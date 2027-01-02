@@ -61,53 +61,92 @@ public interface Minecraft146Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft131Platform.Languages languages();
 
-    @NotNull Minecraft100Platform.BlockTags blockTags();
+    @NotNull Minecraft100Platform.Tags tags();
 
-    @NotNull Minecraft100Platform.ItemTags itemTags();
-
-    @NotNull Minecraft100Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft100Platform.EntityTags entityTags();
-
-    @NotNull Minecraft100Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft100Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft100Platform.StructureTags structureTags();
-
-    @NotNull Minecraft100Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft142Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft100Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft100Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft100Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft100Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft100Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft142Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft100Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft142Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft100Platform.Signals signals();
+    @NotNull Minecraft142Platform.Keys keys();
 
     @NotNull Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Sounds {
+
+        @NotNull Minecraft100Platform.SoundsAmbient ambient();
+
+        @NotNull Minecraft142Platform.SoundsBlock block();
+
+        @NotNull SoundsEntity entity();
+
+        @NotNull Minecraft100Platform.SoundsItem item();
+
+        @NotNull Minecraft100Platform.SoundsWeather weather();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Loots {
+
+        @NotNull LootsBlock block();
+
+        @NotNull Minecraft131Platform.LootsChest chest();
+
+        @NotNull Minecraft142Platform.LootsEntity entity();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Images {
+
+        @NotNull Minecraft100Platform.ImagesAchievement achievement();
+
+        @NotNull Minecraft142Platform.ImagesArmor armor();
+
+        @NotNull Minecraft100Platform.ImagesArt art();
+
+        @NotNull Minecraft100Platform.ImagesEnvironment environment();
+
+        @NotNull Minecraft110Platform.ImagesFont font();
+
+        @NotNull Minecraft142Platform.ImagesGui gui();
+
+        @NotNull ImagesItem item();
+
+        @NotNull Minecraft142Platform.ImagesMisc misc();
+
+        @NotNull Minecraft142Platform.ImagesMob mob();
+
+        @NotNull Minecraft100Platform.ImagesTerrain terrain();
+
+        @NotNull Minecraft100Platform.ImagesTitle title();
+
+        @Nullable Resource<Image> pack();
+
+        @Nullable Resource<Image> particles();
+
+        @Nullable Resource<Image> terrain2();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Models {
+
+        @NotNull ModelsBlock block();
+
+        @NotNull ModelsItem item();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Colors {
+
+        @NotNull Minecraft100Platform.ColorsDye dye();
+
+        @NotNull ColorsFirework firework();
+
+        @NotNull Minecraft100Platform.ColorsMap map();
+
+        @NotNull Minecraft100Platform.ColorsText text();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft142Platform.Blocks {
@@ -137,11 +176,11 @@ public interface Minecraft146Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Sounds extends Minecraft142Platform.Sounds {
+    interface SoundsEntity extends Minecraft142Platform.SoundsEntity {
 
-        @NotNull Feature.Identity<SoundBase> entityArrowHitPlayer();
+        @NotNull Feature.Identity<SoundBase> arrowHitPlayer();
 
-        @NotNull Feature.Identity<SoundBase> entityFireworkRocketLaunch();
+        @NotNull Feature.Identity<SoundBase> fireworkRocketLaunch();
 
     }
 
@@ -153,72 +192,77 @@ public interface Minecraft146Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Loots extends Minecraft142Platform.Loots {
+    interface LootsBlock extends Minecraft142Platform.LootsBlock {
 
-        @NotNull Feature.Identity<LootBase> blocksNetherBrickSlab();
-
-    }
-
-    @ApiStatus.NonExtendable
-    interface Images extends Minecraft142Platform.Images {
-
-        @Nullable Resource<Image> itemLargexmaschest();
-
-        @Nullable Resource<Image> itemSkis();
-
-        @Nullable Resource<Image> itemXmaschest();
+        @NotNull Feature.Identity<LootBase> netherBrickSlab();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Models extends Minecraft144Platform.Models {
+    interface ImagesItem extends Minecraft131Platform.ImagesItem {
 
-        @Nullable Resource<Model> blockNetherBrickSlab();
+        @Nullable Resource<Image> largexmaschest();
 
-        @Nullable Resource<Model> itemEnchantedBook();
+        @Nullable Resource<Image> skis();
 
-        @Nullable Resource<Model> itemFireworkRocket();
-
-        @Nullable Resource<Model> itemFireworkStar();
-
-        @Nullable Resource<Model> itemNetherBrickSlab();
+        @Nullable Resource<Image> xmaschest();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Colors extends Minecraft100Platform.Colors {
+    interface ModelsBlock extends Minecraft142Platform.ModelsBlock {
 
-        @Nullable Color blackFirework();
+        @Nullable Resource<Model> netherBrickSlab();
 
-        @Nullable Color blueFirework();
+    }
 
-        @Nullable Color brownFirework();
+    @ApiStatus.NonExtendable
+    interface ModelsItem extends Minecraft144Platform.ModelsItem {
 
-        @Nullable Color cyanFirework();
+        @Nullable Resource<Model> enchantedBook();
 
-        @Nullable Color grayFirework();
+        @Nullable Resource<Model> fireworkRocket();
 
-        @Nullable Color greenFirework();
+        @Nullable Resource<Model> fireworkStar();
 
-        @Nullable Color lightBlueFirework();
+        @Nullable Resource<Model> netherBrickSlab();
 
-        @Nullable Color limeFirework();
+    }
 
-        @Nullable Color magentaFirework();
+    @ApiStatus.NonExtendable
+    interface ColorsFirework {
 
-        @Nullable Color orangeFirework();
+        @Nullable Color black();
 
-        @Nullable Color pinkFirework();
+        @Nullable Color blue();
 
-        @Nullable Color purpleFirework();
+        @Nullable Color brown();
 
-        @Nullable Color redFirework();
+        @Nullable Color cyan();
 
-        @Nullable Color silverFirework();
+        @Nullable Color gray();
 
-        @Nullable Color whiteFirework();
+        @Nullable Color green();
 
-        @Nullable Color yellowFirework();
+        @Nullable Color lightBlue();
+
+        @Nullable Color lime();
+
+        @Nullable Color magenta();
+
+        @Nullable Color orange();
+
+        @Nullable Color pink();
+
+        @Nullable Color purple();
+
+        @Nullable Color red();
+
+        @Nullable Color silver();
+
+        @Nullable Color white();
+
+        @Nullable Color yellow();
 
     }
 

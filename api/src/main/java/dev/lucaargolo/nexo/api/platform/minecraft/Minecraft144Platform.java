@@ -55,53 +55,20 @@ public interface Minecraft144Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft131Platform.Languages languages();
 
-    @NotNull Minecraft100Platform.BlockTags blockTags();
+    @NotNull Minecraft100Platform.Tags tags();
 
-    @NotNull Minecraft100Platform.ItemTags itemTags();
-
-    @NotNull Minecraft100Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft100Platform.EntityTags entityTags();
-
-    @NotNull Minecraft100Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft100Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft100Platform.StructureTags structureTags();
-
-    @NotNull Minecraft100Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft142Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft100Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft100Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft100Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft100Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft100Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft142Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft100Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft142Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft100Platform.Signals signals();
+    @NotNull Minecraft142Platform.Keys keys();
 
     @NotNull Minecraft100Platform.Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Models {
+
+        @NotNull Minecraft142Platform.ModelsBlock block();
+
+        @NotNull ModelsItem item();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Items extends Minecraft142Platform.Items {
@@ -118,9 +85,9 @@ public interface Minecraft144Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Models extends Minecraft142Platform.Models {
+    interface ModelsItem extends Minecraft142Platform.ModelsItem {
 
-        @Nullable Resource<Model> itemMusicDiscWait();
+        @Nullable Resource<Model> musicDiscWait();
 
     }
 

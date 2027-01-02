@@ -69,7 +69,7 @@ public final class MinecraftSound extends SoundBase {
     }
 
     public static @NotNull Key<Key.SoundChannel> fromMinecraftSource(@NotNull Nexo nexo, @NotNull SoundSource source) {
-        var channels = nexo.minecraft().v1211().soundChannels();
+        var channels = nexo.minecraft().v1211().keys().soundChannel();
         return Objects.requireNonNull(switch (source) {
             case MASTER -> channels.master();
             case MUSIC -> channels.music();

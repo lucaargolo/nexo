@@ -51,51 +51,9 @@ public interface Minecraft132Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft131Platform.Languages languages();
 
-    @NotNull Minecraft100Platform.BlockTags blockTags();
+    @NotNull Minecraft100Platform.Tags tags();
 
-    @NotNull Minecraft100Platform.ItemTags itemTags();
-
-    @NotNull Minecraft100Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft100Platform.EntityTags entityTags();
-
-    @NotNull Minecraft100Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft100Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft100Platform.StructureTags structureTags();
-
-    @NotNull Minecraft100Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft100Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft100Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft100Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft100Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft100Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft100Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft100Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft100Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft100Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft100Platform.Signals signals();
+    @NotNull Minecraft100Platform.Keys keys();
 
     @NotNull Minecraft100Platform.Colors colors();
 

@@ -189,7 +189,7 @@ public class MinecraftBlock extends BlockBase {
         BlockGetter getter = world != null ? world.get() : EmptyBlockGetter.INSTANCE;
         BlockPos blockPos = pos != null ? new BlockPos(pos.x(), pos.y(), pos.z()) : BlockPos.ZERO;
         CollisionContext context = entity != null ? CollisionContext.of(((MinecraftEntityUnit<?>) entity).get()) : CollisionContext.empty();
-        var shapes = this.nexo.minecraft().v1211().blockShapes();
+        var shapes = this.nexo.minecraft().v1211().keys().blockShape();
         if (type.equals(shapes.outline())) {
             return MinecraftShape.fromVoxelShape(state.getShape(getter, blockPos, context));
         }
@@ -215,7 +215,7 @@ public class MinecraftBlock extends BlockBase {
     public @Nullable SoundUnit sound(@NotNull Key<Key.BlockSound> type, @NotNull BlockUnit block) {
         BlockState state = block.feature() == this ? ((MinecraftBlockUnit) block).get() : identity(this).value().defaultBlockState();
         SoundType soundType = state.getSoundType();
-        var blockSounds = this.nexo.minecraft().v1211().blockSounds();
+        var blockSounds = this.nexo.minecraft().v1211().keys().blockSound();
         SoundEvent event;
         if (type.equals(blockSounds.breakSound())) {
             event = soundType.getBreakSound();
@@ -236,7 +236,7 @@ public class MinecraftBlock extends BlockBase {
 
     @Override
     public @Nullable Color color(@NotNull Key<Key.BlockColor> type, @NotNull BlockUnit block) {
-        if (type.equals(this.nexo.minecraft().v1211().blockColors().map())) {
+        if (type.equals(this.nexo.minecraft().v1211().keys().blockColor().map())) {
             BlockState state = block.feature() == this ? ((MinecraftBlockUnit) block).get() : identity(this).value().defaultBlockState();
             MapColor mapColor = state.getMapColor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
             return mapColor == MapColor.NONE ? null : Color.ofRgb(mapColor.col);
@@ -257,7 +257,7 @@ public class MinecraftBlock extends BlockBase {
         Vector3i pos = minecraftBlock.position();
         BlockGetter getter = world != null ? world.get() : EmptyBlockGetter.INSTANCE;
         BlockPos blockPos = pos != null ? new BlockPos(pos.x(), pos.y(), pos.z()) : BlockPos.ZERO;
-        var signals = this.nexo.minecraft().v1211().signals();
+        var signals = this.nexo.minecraft().v1211().keys().signal();
         if (type.equals(signals.analog())) {
             if (world != null && pos != null) {
                 return MinecraftSignal.fromRedstone(analogOutput(state, world.liveLevel(), blockPos));
@@ -327,7 +327,7 @@ public class MinecraftBlock extends BlockBase {
     @Override
     public @Nullable Key<Key.BlockMobility> mobility() {
         PushReaction reaction = identity(this).value().defaultBlockState().getPistonPushReaction();
-        var mobilities = this.nexo.minecraft().v1211().blockMobilities();
+        var mobilities = this.nexo.minecraft().v1211().keys().blockMobility();
         return switch (reaction) {
             case NORMAL -> mobilities.normal();
             case DESTROY -> mobilities.destroy();
@@ -477,7 +477,7 @@ public class MinecraftBlock extends BlockBase {
             extender.override("getSoundType", SoundType.class, BlockState.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state) -> {
                 SoundType base = Objects.requireNonNull(superCall.apply(feature, state));
                 BlockUnit unit = nexo.stateToUnit(state);
-                var blockSounds = nexo.minecraft().v1211().blockSounds();
+                var blockSounds = nexo.minecraft().v1211().keys().blockSound();
                 SoundUnit breakSound = block.sound(Objects.requireNonNull(blockSounds.breakSound()), unit);
                 SoundUnit stepSound = block.sound(Objects.requireNonNull(blockSounds.step()), unit);
                 SoundUnit placeSound = block.sound(Objects.requireNonNull(blockSounds.place()), unit);
@@ -509,7 +509,7 @@ public class MinecraftBlock extends BlockBase {
             overridesShape = false;
         }
         if (overridesShape) {
-            var blockShapes = nexo.minecraft().v1211().blockShapes();
+            var blockShapes = nexo.minecraft().v1211().keys().blockShape();
             Key<Key.BlockShape> outline = Objects.requireNonNull(blockShapes.outline());
             Key<Key.BlockShape> collision = Objects.requireNonNull(blockShapes.collision());
             Key<Key.BlockShape> occlusion = Objects.requireNonNull(blockShapes.occlusion());
@@ -547,7 +547,7 @@ public class MinecraftBlock extends BlockBase {
             extender.override("hasDynamicShape", boolean.class, (feature, superCall) -> true);
         }
         if (overridesSignal) {
-            var signals = nexo.minecraft().v1211().signals();
+            var signals = nexo.minecraft().v1211().keys().signal();
             Key<Key.Signal> redstoneWeak = Objects.requireNonNull(signals.redstoneWeak());
             Key<Key.Signal> redstoneStrong = Objects.requireNonNull(signals.redstoneStrong());
             Key<Key.Signal> analog = Objects.requireNonNull(signals.analog());
@@ -631,7 +631,7 @@ public class MinecraftBlock extends BlockBase {
                             }
                         }
                         if (checkSignal && entity instanceof Entity signalEntity && tickerLevel instanceof ServerLevel serverLevel) {
-                            var signals = nexo.minecraft().v1211().signals();
+                            var signals = nexo.minecraft().v1211().keys().signal();
                             Key<Key.Signal> analogKey = Objects.requireNonNull(signals.analog());
                             Key<Key.Signal> weakKey = Objects.requireNonNull(signals.redstoneWeak());
                             Key<Key.Signal> strongKey = Objects.requireNonNull(signals.redstoneStrong());
@@ -745,7 +745,7 @@ public class MinecraftBlock extends BlockBase {
             properties.pushReaction(toPushReaction(nexo, mobility));
         }
         if (hasTemplateOverride(block, "color", Key.class, BlockUnit.class)) {
-            Key<Key.BlockColor> mapColorKey = Objects.requireNonNull(nexo.minecraft().v1211().blockColors().map());
+            Key<Key.BlockColor> mapColorKey = Objects.requireNonNull(nexo.minecraft().v1211().keys().blockColor().map());
             properties.mapColor(state -> {
                 Color color = block.color(mapColorKey, nexo.stateToUnit(block, state));
                 return color != null ? nearestMapColor(color) : MapColor.NONE;
@@ -843,7 +843,7 @@ public class MinecraftBlock extends BlockBase {
     }
 
     private static @NotNull PushReaction toPushReaction(@NotNull NexoMinecraft nexo, @NotNull Key<Key.BlockMobility> mobility) {
-        var mobilities = nexo.minecraft().v1211().blockMobilities();
+        var mobilities = nexo.minecraft().v1211().keys().blockMobility();
         if (mobility.equals(mobilities.destroy())) {
             return PushReaction.DESTROY;
         }

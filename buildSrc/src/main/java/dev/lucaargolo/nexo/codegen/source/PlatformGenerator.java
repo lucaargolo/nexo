@@ -28,9 +28,53 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
 
 public final class PlatformGenerator {
+
+    private static final Set<String> OBJECT_RESERVED = Set.of(
+            "clone", "finalize", "getClass", "hashCode", "notify", "notifyAll", "toString", "wait"
+    );
+
+    private static final Map<String, String> LOOT_CATEGORY_SINGULAR = Map.of(
+            "blocks", "block",
+            "chests", "chest",
+            "entities", "entity",
+            "dispensers", "dispenser",
+            "pots", "pot",
+            "spawners", "spawner",
+            "brushes", "brush"
+    );
+
+    private static final Map<String, String> TAG_SUB_ACCESSORS = Map.of(
+            "blockTags", "block",
+            "itemTags", "item",
+            "fluidTags", "fluid",
+            "entityTags", "entity",
+            "recipeTags", "recipe",
+            "biomeTags", "biome",
+            "structureTags", "structure"
+    );
+
+    private static final Map<String, String> KEY_SUB_ACCESSORS = Map.ofEntries(
+            Map.entry("blockShapes", "blockShape"),
+            Map.entry("blockSounds", "blockSound"),
+            Map.entry("blockColors", "blockColor"),
+            Map.entry("blockMobilities", "blockMobility"),
+            Map.entry("itemRarities", "itemRarity"),
+            Map.entry("fluidSounds", "fluidSound"),
+            Map.entry("soundChannels", "soundChannel"),
+            Map.entry("biomeColors", "biomeColor"),
+            Map.entry("biomeSounds", "biomeSound"),
+            Map.entry("biomePrecipitations", "biomePrecipitation"),
+            Map.entry("spawnCategories", "spawnCategory"),
+            Map.entry("renderLayers", "renderLayer"),
+            Map.entry("modelTransforms", "modelTransform"),
+            Map.entry("modelLights", "modelLight"),
+            Map.entry("lightLayers", "lightLayer"),
+            Map.entry("signals", "signal")
+    );
 
     private final String currentVersion;
     private final String runtimeAccessor;
@@ -38,6 +82,8 @@ public final class PlatformGenerator {
     private final Map<String, PrevApi> prevApiByKey = new HashMap<>();
     private final Map<String, String> implOwnerBySig = new HashMap<>();
     private final Map<String, PrevImpl> prevImplByKey = new HashMap<>();
+    private final Map<String, String> groupApiOwnerBySig = new HashMap<>();
+    private final Map<String, String> groupImplOwnerBySig = new HashMap<>();
     private final Map<String, String> mapOwnerBySig = new HashMap<>();
     private final Map<String, PrevMap> prevMapByKey = new HashMap<>();
 
@@ -63,8 +109,8 @@ public final class PlatformGenerator {
         for (VersionSnapshot snap : snapshots) {
             String verClass = MinecraftNaming.versionClassName(snap.version());
             String implClass = verClass + "Impl";
-            List<ApiDecl> apiDecls = emitApi(new File(apiMcDir, verClass + ".java"), snap, verClass, keySpecs, colorSpec);
-            emitImpl(new File(commonMcDir, implClass + ".java"), snap, verClass, implClass, mappingsByVersion.get(snap.version()), apiDecls, keySpecs, colorSpec);
+            ApiPlan apiPlan = emitApi(new File(apiMcDir, verClass + ".java"), snap, verClass, keySpecs, colorSpec);
+            emitImpl(new File(commonMcDir, implClass + ".java"), snap, verClass, implClass, mappingsByVersion.get(snap.version()), apiPlan, keySpecs, colorSpec);
         }
         emitRootApi(new File(apiDir, "MinecraftPlatform.java"), snapshots);
         emitRootImpl(new File(commonDir, "MinecraftPlatformImpl.java"), snapshots);
@@ -196,56 +242,149 @@ public final class PlatformGenerator {
         Files.writeString(file.toPath(), sb.toString(), StandardCharsets.UTF_8);
     }
 
-    private List<ApiDecl> emitApi(
-            File file,
-            VersionSnapshot snap,
-            String verClass,
-            List<VersionedKeySpec> keySpecs,
-            VersionedColorSpec colorSpec
-    ) throws IOException {
-        List<ApiDecl> decls = new ArrayList<>();
+    private ApiPlan emitApi(File file, VersionSnapshot snap, String verClass, List<VersionedKeySpec> keySpecs, VersionedColorSpec colorSpec) throws IOException {
+        List<TopApiRef> topRefs = new ArrayList<>();
+        List<ApiDecl> leafDecls = new ArrayList<>();
+        List<GroupApiDecl> groupDecls = new ArrayList<>();
+
         for (FeatureSpec spec : VersionSnapshot.FEATURE_SPECS) {
             Set<String> ids = snap.catalogs().features().get(spec.key());
-            Map<String, String> idToMethod = "commands".equals(spec.key()) ? MinecraftNaming.assignCommandMethodNames(ids) : MinecraftNaming.assignMethodNames(ids);
-            addApiDecl(decls, "feature:" + spec.key(), spec.key(), spec.nestedName(), "@NotNull Feature.Identity<" + spec.type() + ">",
-                    idToMethod, List.of("dev.lucaargolo.nexo.api.feature.Feature", spec.imp()), verClass);
+            String retType = "@NotNull Feature.Identity<" + spec.type() + ">";
+            List<String> imps = List.of("dev.lucaargolo.nexo.api.feature.Feature", spec.imp());
+            if ("sounds".equals(spec.key())) {
+                GroupApiDecl group = buildSplitGroup(
+                        leafDecls, "feature:sounds", "sounds", "Sounds", retType, imps, verClass,
+                        splitBySeparator(ids, '.', UnaryOperator.identity())
+                );
+                groupDecls.add(group);
+                topRefs.add(TopApiRef.ofGroup(group));
+            } else if ("loots".equals(spec.key())) {
+                GroupApiDecl group = buildSplitGroup(
+                        leafDecls, "feature:loots", "loots", "Loots", retType, imps, verClass,
+                        splitBySeparator(ids, '/', cat -> LOOT_CATEGORY_SINGULAR.getOrDefault(cat, cat))
+                );
+                groupDecls.add(group);
+                topRefs.add(TopApiRef.ofGroup(group));
+            } else {
+                Map<String, String> idToMethod = "commands".equals(spec.key())
+                        ? MinecraftNaming.assignCommandMethodNames(ids)
+                        : MinecraftNaming.assignMethodNames(ids);
+                ApiDecl d = addApiDecl(leafDecls, "feature:" + spec.key(), spec.key(), spec.nestedName(), retType, idToMethod, imps, verClass);
+                topRefs.add(TopApiRef.ofLeaf(d));
+            }
         }
+
         List<String> dataImps = List.of("dev.lucaargolo.nexo.api.feature.Feature", "dev.lucaargolo.nexo.api.feature.data.DataBase");
-        addApiDecl(decls, "data:data", "data", "Data", "@NotNull Feature.Identity<DataBase<?>>",
-                MinecraftNaming.assignMethodNames(snap.catalogs().data().components()), dataImps, verClass);
-        addApiDecl(decls, "data:attributes", "attributes", "Attributes", "@NotNull Feature.Identity<DataBase<Double>>",
-                MinecraftNaming.assignMethodNames(snap.catalogs().data().attributes()), dataImps, verClass);
-        addApiDecl(decls, "data:properties", "properties", "Properties", "@NotNull Feature.Identity<DataBase.Constrained<?>>",
-                MinecraftNaming.assignMethodNames(snap.catalogs().data().propertyIds()), dataImps, verClass);
+        topRefs.add(TopApiRef.ofLeaf(addApiDecl(
+                leafDecls, "data:data", "data", "Data", "@NotNull Feature.Identity<DataBase<?>>",
+                MinecraftNaming.assignMethodNames(snap.catalogs().data().components()), dataImps, verClass
+        )));
+        topRefs.add(TopApiRef.ofLeaf(addApiDecl(
+                leafDecls, "data:attributes", "attributes", "Attributes", "@NotNull Feature.Identity<DataBase<Double>>",
+                MinecraftNaming.assignMethodNames(snap.catalogs().data().attributes()), dataImps, verClass
+        )));
+        GroupApiDecl propertiesGroup = buildSplitGroup(
+                leafDecls, "data:properties", "properties", "Properties", "@NotNull Feature.Identity<DataBase.Constrained<?>>", dataImps, verClass,
+                splitProperties(snap.catalogs().data().propertyIds())
+        );
+        groupDecls.add(propertiesGroup);
+        topRefs.add(TopApiRef.ofGroup(propertiesGroup));
+
         for (ResourceSpec spec : VersionSnapshot.RESOURCE_SPECS) {
-            addApiDecl(decls, "resource:" + spec.key(), spec.key(), spec.nestedName(), "@Nullable " + spec.type(),
-                    MinecraftNaming.assignMethodNames(snap.catalogs().resources().get(spec.key())),
-                    List.of("dev.lucaargolo.nexo.api.resource.Resource", spec.imp(), "org.jetbrains.annotations.Nullable"), verClass);
+            Set<String> ids = snap.catalogs().resources().get(spec.key());
+            String retType = "@Nullable " + spec.type();
+            List<String> imps = List.of("dev.lucaargolo.nexo.api.resource.Resource", spec.imp(), "org.jetbrains.annotations.Nullable");
+            if ("images".equals(spec.key()) || "models".equals(spec.key())) {
+                GroupApiDecl group = buildSplitGroup(
+                        leafDecls, "resource:" + spec.key(), spec.key(), spec.nestedName(), retType, imps, verClass,
+                        splitBySeparator(ids, '/', UnaryOperator.identity())
+                );
+                groupDecls.add(group);
+                topRefs.add(TopApiRef.ofGroup(group));
+            } else {
+                ApiDecl d = addApiDecl(
+                        leafDecls, "resource:" + spec.key(), spec.key(), spec.nestedName(), retType,
+                        MinecraftNaming.assignMethodNames(ids), imps, verClass
+                );
+                topRefs.add(TopApiRef.ofLeaf(d));
+            }
         }
+
+        List<SubApiRef> tagSubs = new ArrayList<>();
         for (TagSpec spec : VersionSnapshot.TAG_SPECS) {
-            addApiDecl(decls, "tag:" + spec.key(), spec.key(), spec.nestedName(), "@NotNull Feature.Tag",
-                    MinecraftNaming.assignMethodNames(snap.catalogs().tags().get(spec.key())), List.of("dev.lucaargolo.nexo.api.feature.Feature"), verClass);
+            String subAcc = TAG_SUB_ACCESSORS.getOrDefault(spec.key(), spec.key());
+            ApiDecl d = addApiDecl(
+                    leafDecls, "tag:" + spec.key(), subAcc, spec.nestedName(), "@NotNull Feature.Tag",
+                    MinecraftNaming.assignMethodNames(snap.catalogs().tags().get(spec.key())),
+                    List.of("dev.lucaargolo.nexo.api.feature.Feature"), verClass
+            );
+            tagSubs.add(new SubApiRef(subAcc, d));
         }
+        GroupApiDecl tagsGroup = buildCompositeGroup("group:tags", "tags", "Tags", null, tagSubs, verClass);
+        groupDecls.add(tagsGroup);
+        topRefs.add(TopApiRef.ofGroup(tagsGroup));
+
+        List<SubApiRef> keySubs = new ArrayList<>();
         for (VersionedKeySpec spec : keySpecs) {
+            String subAcc = KEY_SUB_ACCESSORS.getOrDefault(spec.accessor(), spec.accessor());
             Map<String, String> idToMethod = new LinkedHashMap<>();
             spec.entries().getOrDefault(snap.version(), List.of()).forEach(e -> idToMethod.put(e.id(), e.method()));
-            addApiDecl(decls, "key:" + spec.accessor(), spec.accessor(), spec.nestedName(), "@Nullable Key<" + spec.keyType() + ">",
-                    idToMethod, List.of("dev.lucaargolo.nexo.api.util.Key", "org.jetbrains.annotations.Nullable"), verClass);
+            ApiDecl d = addApiDecl(
+                    leafDecls, "key:" + spec.accessor(), subAcc, spec.nestedName(), "@Nullable Key<" + spec.keyType() + ">",
+                    idToMethod, List.of("dev.lucaargolo.nexo.api.util.Key", "org.jetbrains.annotations.Nullable"), verClass
+            );
+            keySubs.add(new SubApiRef(subAcc, d));
         }
-        Map<String, String> colorIdToMethod = new LinkedHashMap<>();
-        colorSpec.entries().getOrDefault(snap.version(), List.of()).forEach(e -> colorIdToMethod.put(e.id(), e.method()));
-        addApiDecl(decls, "color:colors", "colors", "Colors", "@Nullable Color",
-                colorIdToMethod, List.of("dev.lucaargolo.nexo.api.util.Color", "org.jetbrains.annotations.Nullable"), verClass);
+        GroupApiDecl keysGroup = buildCompositeGroup("group:keys", "keys", "Keys", null, keySubs, verClass);
+        groupDecls.add(keysGroup);
+        topRefs.add(TopApiRef.ofGroup(keysGroup));
+
+        Set<String> colorIds = new TreeSet<>();
+        colorSpec.entries().getOrDefault(snap.version(), List.of()).forEach(e -> colorIds.add(e.id()));
+        GroupApiDecl colorsGroup = buildSplitGroup(
+                leafDecls, "color:colors", "colors", "Colors", "@Nullable Color",
+                List.of("dev.lucaargolo.nexo.api.util.Color", "org.jetbrains.annotations.Nullable"), verClass,
+                splitBySeparator(colorIds, '/', UnaryOperator.identity())
+        );
+        groupDecls.add(colorsGroup);
+        topRefs.add(TopApiRef.ofGroup(colorsGroup));
 
         Set<String> imports = new TreeSet<>(List.of("dev.lucaargolo.nexo.api.platform.MinecraftPlatform", "org.jetbrains.annotations.ApiStatus", "org.jetbrains.annotations.NotNull"));
-        decls.stream().filter(d -> d.defineHere() && !d.emitMethods().isEmpty()).forEach(d -> imports.addAll(d.imports()));
+        leafDecls.stream().filter(d -> d.defineHere() && !d.emitMethods().isEmpty()).forEach(d -> imports.addAll(d.imports()));
+        groupDecls.stream()
+                .filter(g -> g.defineHere() && g.directDecl() != null && !g.directDecl().idToMethod().isEmpty())
+                .forEach(g -> imports.addAll(g.directDecl().imports()));
+
         StringBuilder sb = new StringBuilder("package dev.lucaargolo.nexo.api.platform.minecraft;\n\n");
         imports.forEach(imp -> sb.append("import ").append(imp).append(";\n"));
         sb.append("\n@ApiStatus.NonExtendable\npublic interface ").append(verClass).append(" extends MinecraftPlatform.Versioned {\n");
-        for (ApiDecl d : decls) {
-            sb.append("\n    @NotNull ").append(d.defineHere() ? d.nestedName() : d.ownerClass() + "." + d.nestedName()).append(" ").append(d.accessor()).append("();\n");
+        for (TopApiRef ref : topRefs) {
+            sb.append("\n    @NotNull ").append(ref.ownerClass().equals(verClass) ? ref.nestedName() : ref.ownerClass() + "." + ref.nestedName())
+                    .append(" ").append(ref.accessor()).append("();\n");
         }
-        for (ApiDecl d : decls) {
+        for (GroupApiDecl g : groupDecls) {
+            if (!g.defineHere()) {
+                continue;
+            }
+            sb.append("\n    @ApiStatus.NonExtendable\n    interface ").append(g.nestedName());
+            boolean hasBody = !g.subs().isEmpty() || (g.directDecl() != null && !g.directDecl().idToMethod().isEmpty());
+            if (!hasBody) {
+                sb.append(" {}\n");
+            } else {
+                sb.append(" {\n");
+                for (SubApiRef sub : g.subs()) {
+                    ApiDecl sd = sub.decl();
+                    String typeRef = sd.ownerClass().equals(verClass) ? sd.nestedName() : sd.ownerClass() + "." + sd.nestedName();
+                    sb.append("\n        @NotNull ").append(typeRef).append(" ").append(sub.accessor()).append("();\n");
+                }
+                if (g.directDecl() != null) {
+                    g.directDecl().idToMethod().values().forEach(m ->
+                            sb.append("\n        ").append(g.directDecl().returnType()).append(" ").append(m).append("();\n"));
+                }
+                sb.append("\n    }\n");
+            }
+        }
+        for (ApiDecl d : leafDecls) {
             if (!d.defineHere()) {
                 continue;
             }
@@ -262,10 +401,54 @@ public final class PlatformGenerator {
             }
         }
         Files.writeString(file.toPath(), sb.append("\n}\n").toString(), StandardCharsets.UTF_8);
-        return decls;
+        return new ApiPlan(topRefs, leafDecls, groupDecls);
     }
 
-    private void addApiDecl(
+    private GroupApiDecl buildSplitGroup(
+            List<ApiDecl> leafDecls,
+            String baseKey,
+            String groupAccessor,
+            String groupNestedName,
+            String returnType,
+            List<String> imports,
+            String verClass,
+            SplitResult split
+    ) {
+        List<SubApiRef> subs = new ArrayList<>();
+        Set<String> reservedRootNames = new LinkedHashSet<>();
+        for (var entry : split.byCategory().entrySet()) {
+            String catAccessor = entry.getKey();
+            reservedRootNames.add(catAccessor);
+            Map<String, String> origToLeaf = entry.getValue();
+            Map<String, String> idToMethod = assignLeafMethodNames(origToLeaf);
+            String subNested = groupNestedName + capitalize(catAccessor);
+            ApiDecl subDecl = addApiDecl(leafDecls, baseKey + "/" + catAccessor, catAccessor, subNested, returnType, idToMethod, imports, verClass);
+            subs.add(new SubApiRef(catAccessor, subDecl));
+        }
+        ApiDecl directDecl = null;
+        if (!split.rootIds().isEmpty()) {
+            Map<String, String> rootIdToMethod = assignRootMethodNames(split.rootIds(), reservedRootNames);
+            directDecl = new ApiDecl(baseKey + "/_root", groupAccessor, groupNestedName, verClass, null, true, returnType, rootIdToMethod,
+                    new ArrayList<>(rootIdToMethod.values()), imports);
+        }
+        return buildCompositeGroup("group:" + baseKey, groupAccessor, groupNestedName, directDecl, subs, verClass);
+    }
+
+    private GroupApiDecl buildCompositeGroup(String groupKey, String accessor, String nestedName, ApiDecl directDecl, List<SubApiRef> subs, String verClass) {
+        StringBuilder sig = new StringBuilder(groupKey).append(":");
+        for (SubApiRef s : subs) {
+            sig.append(s.accessor()).append("->").append(s.decl().ownerClass()).append(".").append(s.decl().nestedName()).append(";");
+        }
+        if (directDecl != null) {
+            sig.append("|").append(String.join(",", directDecl.idToMethod().keySet()));
+        }
+        String existing = this.groupApiOwnerBySig.putIfAbsent(sig.toString(), verClass);
+        boolean defineHere = existing == null;
+        String owner = defineHere ? verClass : existing;
+        return new GroupApiDecl(groupKey, accessor, nestedName, owner, defineHere, directDecl, List.copyOf(subs));
+    }
+
+    private ApiDecl addApiDecl(
             List<ApiDecl> decls,
             String catalogKey,
             String accessor,
@@ -291,7 +474,9 @@ public final class PlatformGenerator {
             }
         }
         this.prevApiByKey.put(catalogKey, new PrevApi(owner, Set.copyOf(all)));
-        decls.add(new ApiDecl(catalogKey, accessor, nestedName, owner, parent, defineHere, returnType, idToMethod, emit, imports));
+        ApiDecl decl = new ApiDecl(catalogKey, accessor, nestedName, owner, parent, defineHere, returnType, idToMethod, emit, imports);
+        decls.add(decl);
+        return decl;
     }
 
     private void emitImpl(
@@ -300,11 +485,11 @@ public final class PlatformGenerator {
             String verClass,
             String implClass,
             VersionMappings mappings,
-            List<ApiDecl> apiDecls,
+            ApiPlan apiPlan,
             List<VersionedKeySpec> keySpecs,
             VersionedColorSpec colorSpec
     ) throws IOException {
-        List<ImplDecl> decls = collectImplDecls(snap, implClass, mappings, apiDecls, keySpecs, colorSpec);
+        ImplPlan implPlan = collectImplPlan(snap, implClass, mappings, apiPlan, keySpecs, colorSpec);
         List<MapDecl> mapDecls = collectMapDecls(implClass, mappings);
         Map<String, Map<String, String>> renamedTags = collectRenamedTags(mappings);
 
@@ -314,13 +499,35 @@ public final class PlatformGenerator {
                 "dev.lucaargolo.nexo.platform.MinecraftPlatformImpl", "dev.lucaargolo.nexo.platform.VersionedMinecraftPlatformImpl",
                 "org.jetbrains.annotations.NotNull", "org.jetbrains.annotations.Nullable", "java.util.HashMap", "java.util.Map"
         ));
-        for (ImplDecl d : decls) {
+        for (TopImplRef ref : implPlan.topRefs()) {
+            if (!ref.apiOwner().equals(verClass)) {
+                imports.add("dev.lucaargolo.nexo.api.platform.minecraft." + ref.apiOwner());
+            }
+        }
+        for (GroupImplDecl g : implPlan.groupDecls()) {
+            if (!g.defineHere()) {
+                continue;
+            }
+            if (!g.apiOwner().equals(verClass)) {
+                imports.add("dev.lucaargolo.nexo.api.platform.minecraft." + g.apiOwner());
+            }
+            for (SubImplRef sub : g.subs()) {
+                if (!sub.impl().apiOwner().equals(verClass)) {
+                    imports.add("dev.lucaargolo.nexo.api.platform.minecraft." + sub.impl().apiOwner());
+                }
+            }
+            if (g.directImpl() != null) {
+                imports.addAll(g.directImpl().imports());
+            }
+        }
+        for (ImplDecl d : implPlan.leafDecls()) {
+            if (!d.defineHere()) {
+                continue;
+            }
             if (!d.apiOwner().equals(verClass)) {
                 imports.add("dev.lucaargolo.nexo.api.platform.minecraft." + d.apiOwner());
             }
-            if (d.defineHere()) {
-                imports.addAll(d.imports());
-            }
+            imports.addAll(d.imports());
         }
 
         StringBuilder sb = new StringBuilder("package dev.lucaargolo.nexo.platform.minecraft;\n\n");
@@ -331,30 +538,420 @@ public final class PlatformGenerator {
         if (!renamedTags.isEmpty()) {
             sb.append("    private static final @NotNull Map<Feature.@NotNull Type<?, ?>, @NotNull Map<@NotNull String, @NotNull String>> TAG_MAP = buildTagMap();\n\n");
         }
-        for (ImplDecl d : decls) {
-            String apiType = d.apiOwner().equals(verClass) ? d.nestedName() : d.apiOwner() + "." + d.nestedName();
-            sb.append("    private @Nullable ").append(apiType).append(" ").append(d.accessor()).append(";\n");
+        for (TopImplRef ref : implPlan.topRefs()) {
+            String apiType = ref.apiOwner().equals(verClass) ? ref.nestedName() : ref.apiOwner() + "." + ref.nestedName();
+            sb.append("    private @Nullable ").append(apiType).append(" ").append(ref.accessor()).append(";\n");
         }
         sb.append("\n    public ").append(implClass).append("(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {\n")
                 .append("        super(nexo, root, ").append(renamedTags.isEmpty() ? "Map.of()" : "TAG_MAP").append(");\n    }\n")
                 .append("\n    @Override\n    public @NotNull String version() {\n        return \"").append(snap.version()).append("\";\n    }\n")
                 .append("\n    @Override\n    public int dataVersion() {\n        return ").append(snap.dataVersion()).append(";\n    }\n")
                 .append("\n    @Override\n    public int assetVersion() {\n        return ").append(snap.assetVersion()).append(";\n    }\n");
-        for (ImplDecl d : decls) {
-            String apiType = d.apiOwner().equals(verClass) ? d.nestedName() : d.apiOwner() + "." + d.nestedName();
-            String nestedImpl = d.defineHere() ? d.nestedName() + "Impl" : d.implOwner() + "." + d.nestedName() + "Impl";
-            sb.append("\n    @Override\n    public @NotNull ").append(apiType).append(" ").append(d.accessor()).append("() {\n")
-                    .append("        if (this.").append(d.accessor()).append(" == null) {\n")
-                    .append("            this.").append(d.accessor()).append(" = new ").append(nestedImpl)
-                    .append("tag".equals(d.kind()) || "color".equals(d.kind()) ? "();\n" : "(this.nexo);\n")
-                    .append("        }\n        return this.").append(d.accessor()).append(";\n    }\n");
+        for (TopImplRef ref : implPlan.topRefs()) {
+            String apiType = ref.apiOwner().equals(verClass) ? ref.nestedName() : ref.apiOwner() + "." + ref.nestedName();
+            String nestedImpl = ref.defineHere() ? ref.nestedName() + "Impl" : ref.implOwner() + "." + ref.nestedName() + "Impl";
+            sb.append("\n    @Override\n    public @NotNull ").append(apiType).append(" ").append(ref.accessor()).append("() {\n")
+                    .append("        if (this.").append(ref.accessor()).append(" == null) {\n")
+                    .append("            this.").append(ref.accessor()).append(" = new ").append(nestedImpl)
+                    .append(ref.needsNexo() ? "(this.nexo);\n" : "();\n")
+                    .append("        }\n        return this.").append(ref.accessor()).append(";\n    }\n");
         }
         emitBuildFeatureMap(sb, mapDecls);
         if (!renamedTags.isEmpty()) {
             emitBuildTagMap(sb, renamedTags);
         }
-        decls.stream().filter(ImplDecl::defineHere).forEach(d -> emitNestedImpl(sb, verClass, d));
+        implPlan.groupDecls().stream().filter(GroupImplDecl::defineHere).forEach(g -> emitGroupImpl(sb, verClass, g));
+        implPlan.leafDecls().stream().filter(ImplDecl::defineHere).forEach(d -> emitNestedImpl(sb, verClass, d));
         Files.writeString(file.toPath(), sb.append("\n}\n").toString(), StandardCharsets.UTF_8);
+    }
+
+    private ImplPlan collectImplPlan(
+            VersionSnapshot snap,
+            String implClass,
+            VersionMappings mappings,
+            ApiPlan apiPlan,
+            List<VersionedKeySpec> keySpecs,
+            VersionedColorSpec colorSpec
+    ) {
+        Map<String, FeatureSpec> featureSpecsByKey = new HashMap<>();
+        VersionSnapshot.FEATURE_SPECS.forEach(s -> featureSpecsByKey.put("feature:" + s.key(), s));
+        Map<String, ResourceSpec> resourceSpecsByKey = new HashMap<>();
+        VersionSnapshot.RESOURCE_SPECS.forEach(s -> resourceSpecsByKey.put("resource:" + s.key(), s));
+        Map<String, TagSpec> tagSpecsByKey = new HashMap<>();
+        VersionSnapshot.TAG_SPECS.forEach(s -> tagSpecsByKey.put("tag:" + s.key(), s));
+        Map<String, VersionedKeySpec> keySpecsByKey = new HashMap<>();
+        keySpecs.forEach(s -> keySpecsByKey.put("key:" + s.accessor(), s));
+        Map<String, String> activeColors = ColorCatalogs.resolveActiveColors(colorSpec, snap.version(), this.currentVersion);
+
+        List<ImplDecl> leafDecls = new ArrayList<>();
+        Map<String, ImplDecl> leafByKey = new HashMap<>();
+        for (ApiDecl api : apiPlan.leafDecls()) {
+            ImplDecl impl = buildLeafImpl(snap, implClass, mappings, api, featureSpecsByKey, resourceSpecsByKey, tagSpecsByKey, keySpecsByKey, activeColors, leafDecls);
+            leafByKey.put(api.catalogKey(), impl);
+        }
+
+        List<GroupImplDecl> groupDecls = new ArrayList<>();
+        Map<String, GroupImplDecl> groupByKey = new HashMap<>();
+        for (GroupApiDecl g : apiPlan.groupDecls()) {
+            List<SubImplRef> subImpls = new ArrayList<>();
+            boolean needsNexo = false;
+            for (SubApiRef sub : g.subs()) {
+                ImplDecl si = Objects.requireNonNull(leafByKey.get(sub.decl().catalogKey()));
+                subImpls.add(new SubImplRef(sub.accessor(), si));
+                if (needsNexo(si.kind())) {
+                    needsNexo = true;
+                }
+            }
+            ImplDecl directImpl = null;
+            if (g.directDecl() != null) {
+                directImpl = buildDirectImpl(snap, implClass, mappings, g.directDecl(), featureSpecsByKey, resourceSpecsByKey, activeColors);
+                if (needsNexo(directImpl.kind())) {
+                    needsNexo = true;
+                }
+            }
+            StringBuilder sig = new StringBuilder(g.groupKey()).append(":").append(g.ownerClass()).append("=>");
+            for (SubImplRef s : subImpls) {
+                sig.append(s.accessor()).append("->").append(s.impl().implOwner()).append(".").append(s.impl().nestedName()).append(";");
+            }
+            if (directImpl != null) {
+                sig.append("|").append(mapSig(directImpl.resolved()));
+            }
+            String existing = this.groupImplOwnerBySig.putIfAbsent(sig.toString(), implClass);
+            boolean defineHere = existing == null;
+            String implOwner = defineHere ? implClass : existing;
+            GroupImplDecl gImpl = new GroupImplDecl(
+                    g.groupKey(), g.accessor(), g.nestedName(), g.ownerClass(), implOwner, defineHere, needsNexo, directImpl, List.copyOf(subImpls)
+            );
+            groupDecls.add(gImpl);
+            groupByKey.put(g.groupKey(), gImpl);
+        }
+
+        List<TopImplRef> topRefs = new ArrayList<>();
+        for (TopApiRef top : apiPlan.topRefs()) {
+            if (top.isGroup()) {
+                GroupImplDecl g = Objects.requireNonNull(groupByKey.get(top.catalogKey()));
+                topRefs.add(new TopImplRef(g.accessor(), g.nestedName(), g.apiOwner(), g.implOwner(), g.defineHere(), g.needsNexo()));
+            } else {
+                ImplDecl d = Objects.requireNonNull(leafByKey.get(top.catalogKey()));
+                topRefs.add(new TopImplRef(d.accessor(), d.nestedName(), d.apiOwner(), d.implOwner(), d.defineHere(), needsNexo(d.kind())));
+            }
+        }
+        return new ImplPlan(topRefs, leafDecls, groupDecls);
+    }
+
+    private ImplDecl buildLeafImpl(
+            VersionSnapshot snap,
+            String implClass,
+            VersionMappings mappings,
+            ApiDecl api,
+            Map<String, FeatureSpec> featureSpecs,
+            Map<String, ResourceSpec> resourceSpecs,
+            Map<String, TagSpec> tagSpecs,
+            Map<String, VersionedKeySpec> keySpecs,
+            Map<String, String> activeColors,
+            List<ImplDecl> out
+    ) {
+        String baseKey = baseCatalogKey(api.catalogKey());
+        if (featureSpecs.containsKey(baseKey)) {
+            FeatureSpec spec = featureSpecs.get(baseKey);
+            Map<String, String> verToCur = mappings.featureMaps().get(spec.key());
+            Map<String, String> resolved = new LinkedHashMap<>();
+            api.idToMethod().forEach((id, m) -> resolved.put(m, verToCur.getOrDefault(id, "UNBOUND:" + id)));
+            List<String> baseImps = new ArrayList<>(List.of("dev.lucaargolo.nexo.api.feature.Feature", spec.imp()));
+            if ("loots".equals(spec.key())) {
+                baseImps.addAll(List.of("dev.lucaargolo.nexo.feature.loot.MinecraftLoot", "net.minecraft.core.registries.Registries",
+                        "net.minecraft.resources.ResourceKey", "net.minecraft.resources.ResourceLocation"));
+            }
+            return addImplDecl(out, "feature", api, implClass, spec.type(), spec.ftype(), "loots".equals(spec.key()) ? "loots" : "", "", "",
+                    verToCur, Map.of(), resolved, baseImps, List.of("dev.lucaargolo.nexo.api.feature.Feature", spec.imp()));
+        }
+        if ("data:data".equals(baseKey)) {
+            return addDataImpl(out, "DataBase<?>", "get", mappings.compToCur(), api, implClass);
+        }
+        if ("data:attributes".equals(baseKey)) {
+            return addDataImpl(out, "DataBase<Double>", "getDouble", mappings.attrToCur(), api, implClass);
+        }
+        if ("data:properties".equals(baseKey)) {
+            return addDataImpl(out, "DataBase.Constrained<?>", "getConstrained", mappings.propToCur(), api, implClass);
+        }
+        if (resourceSpecs.containsKey(baseKey)) {
+            ResourceSpec spec = resourceSpecs.get(baseKey);
+            Map<String, String> present = mappings.resourceMaps().get(spec.key());
+            String prefix = mappings.resourceLocPrefixes().getOrDefault(spec.key(), spec.locPrefix());
+            Map<String, String> resolved = new LinkedHashMap<>();
+            api.idToMethod().forEach((id, m) -> resolved.put(m, present.containsKey(id) ? prefix + present.get(id) + spec.locSuffix() : "NULL"));
+            List<String> imps = List.of("dev.lucaargolo.nexo.api.resource.Resource", spec.imp());
+            return addImplDecl(out, "resource", api, implClass, spec.type(), spec.rtype(), "", prefix, spec.locSuffix(), Map.of(), present, resolved, imps, imps);
+        }
+        if (tagSpecs.containsKey(baseKey)) {
+            TagSpec spec = tagSpecs.get(baseKey);
+            Map<String, String> tagToCur = mappings.tagMaps().get(spec.key());
+            Map<String, String> resolved = new LinkedHashMap<>();
+            api.idToMethod().forEach((id, m) -> resolved.put(m, tagToCur.getOrDefault(id, id)));
+            List<String> imps = List.of("dev.lucaargolo.nexo.api.feature.Feature");
+            return addImplDecl(out, "tag", api, implClass, "Feature.Tag", spec.ftype(), "", "", "", tagToCur, Map.of(), resolved, imps, imps);
+        }
+        if (keySpecs.containsKey(baseKey)) {
+            VersionedKeySpec spec = keySpecs.get(baseKey);
+            Map<String, String> active = KeyCatalogs.resolveActiveKeys(spec, snap.version(), this.currentVersion);
+            Map<String, String> resolved = new LinkedHashMap<>();
+            api.idToMethod().forEach((id, m) -> resolved.put(m, active.get(id) != null ? active.get(id) : "NULL"));
+            List<String> imps = List.of("dev.lucaargolo.nexo.api.util.Key");
+            return addImplDecl(out, "key", api, implClass, spec.keyType(), "", "", "", "", active, Map.of(), resolved, imps, imps);
+        }
+        Map<String, String> resolved = new LinkedHashMap<>();
+        api.idToMethod().forEach((id, m) -> resolved.put(m, activeColors.get(id) != null ? activeColors.get(id) : "NULL"));
+        List<String> colorImps = List.of("dev.lucaargolo.nexo.api.util.Color", "dev.lucaargolo.nexo.platform.MinecraftColors");
+        return addImplDecl(out, "color", api, implClass, "Color", "", "", "", "", activeColors, Map.of(), resolved, colorImps, colorImps);
+    }
+
+    private ImplDecl buildDirectImpl(
+            VersionSnapshot snap,
+            String implClass,
+            VersionMappings mappings,
+            ApiDecl api,
+            Map<String, FeatureSpec> featureSpecs,
+            Map<String, ResourceSpec> resourceSpecs,
+            Map<String, String> activeColors
+    ) {
+        String baseKey = baseCatalogKey(api.catalogKey());
+        if (featureSpecs.containsKey(baseKey)) {
+            FeatureSpec spec = featureSpecs.get(baseKey);
+            Map<String, String> verToCur = mappings.featureMaps().get(spec.key());
+            Map<String, String> resolved = new LinkedHashMap<>();
+            api.idToMethod().forEach((id, m) -> resolved.put(m, verToCur.getOrDefault(id, "UNBOUND:" + id)));
+            List<String> imps = new ArrayList<>(List.of("dev.lucaargolo.nexo.api.feature.Feature", spec.imp()));
+            if ("loots".equals(spec.key())) {
+                imps.addAll(List.of("dev.lucaargolo.nexo.feature.loot.MinecraftLoot", "net.minecraft.core.registries.Registries",
+                        "net.minecraft.resources.ResourceKey", "net.minecraft.resources.ResourceLocation"));
+            }
+            return new ImplDecl("feature", api.accessor(), api.nestedName(), api.ownerClass(), implClass, null, true,
+                    spec.type(), spec.ftype(), "loots".equals(spec.key()) ? "loots" : "", "", "", api.idToMethod(), verToCur, Map.of(), resolved, imps);
+        }
+        if (resourceSpecs.containsKey(baseKey)) {
+            ResourceSpec spec = resourceSpecs.get(baseKey);
+            Map<String, String> present = mappings.resourceMaps().get(spec.key());
+            String prefix = mappings.resourceLocPrefixes().getOrDefault(spec.key(), spec.locPrefix());
+            Map<String, String> resolved = new LinkedHashMap<>();
+            api.idToMethod().forEach((id, m) -> resolved.put(m, present.containsKey(id) ? prefix + present.get(id) + spec.locSuffix() : "NULL"));
+            List<String> imps = List.of("dev.lucaargolo.nexo.api.resource.Resource", spec.imp());
+            return new ImplDecl("resource", api.accessor(), api.nestedName(), api.ownerClass(), implClass, null, true,
+                    spec.type(), spec.rtype(), "", prefix, spec.locSuffix(), api.idToMethod(), Map.of(), present, resolved, imps);
+        }
+        Map<String, String> resolved = new LinkedHashMap<>();
+        api.idToMethod().forEach((id, m) -> resolved.put(m, activeColors.get(id) != null ? activeColors.get(id) : "NULL"));
+        List<String> imps = List.of("dev.lucaargolo.nexo.api.util.Color", "dev.lucaargolo.nexo.platform.MinecraftColors");
+        return new ImplDecl("color", api.accessor(), api.nestedName(), api.ownerClass(), implClass, null, true,
+                "Color", "", "", "", "", api.idToMethod(), activeColors, Map.of(), resolved, imps);
+    }
+
+    private ImplDecl addDataImpl(List<ImplDecl> decls, String type, String helper, Map<String, String> mapToCur, ApiDecl api, String implClass) {
+        Map<String, String> resolved = new LinkedHashMap<>();
+        api.idToMethod().forEach((id, m) -> resolved.put(m, mapToCur.getOrDefault(id, "UNBOUND:" + id)));
+        List<String> deltaImps = List.of("dev.lucaargolo.nexo.api.feature.Feature", "dev.lucaargolo.nexo.api.feature.data.DataBase");
+        List<String> baseImps = new ArrayList<>(deltaImps);
+        if (!"get".equals(helper)) {
+            baseImps.add("dev.lucaargolo.nexo.feature.MinecraftFeature");
+        }
+        return addImplDecl(decls, "data", api, implClass, type, "Feature.Type.data()", helper, "", "", mapToCur, Map.of(), resolved, baseImps, deltaImps);
+    }
+
+    private ImplDecl addImplDecl(
+            List<ImplDecl> decls,
+            String kind,
+            ApiDecl api,
+            String implClass,
+            String type,
+            String typeExpr,
+            String helper,
+            String locPrefix,
+            String locSuffix,
+            Map<String, String> mapToCur,
+            Map<String, String> resourceTargets,
+            Map<String, String> resolved,
+            List<String> baseImps,
+            List<String> deltaImps
+    ) {
+        String apiOwner = api.ownerClass();
+        String existing = this.implOwnerBySig.putIfAbsent(api.catalogKey() + ":" + apiOwner + "=>" + mapSig(resolved), implClass);
+        boolean defineHere = existing == null;
+        String implOwner = defineHere ? implClass : existing;
+        String parentImpl = null;
+        Map<String, String> emit = Map.of();
+        List<String> reqImps = List.of();
+        PrevImpl prev = this.prevImplByKey.get(api.catalogKey());
+        if (defineHere) {
+            boolean strictExtend = "key".equals(kind) || "color".equals(kind);
+            boolean canExtend = prev != null && (!strictExtend || prev.apiOwner().equals(apiOwner)
+                    || (api.parentApiClass() != null && prev.apiOwner().equals(api.parentApiClass())));
+            if (canExtend) {
+                parentImpl = prev.implOwner();
+                Map<String, String> delta = new LinkedHashMap<>();
+                api.idToMethod().forEach((id, m) -> {
+                    if (!Objects.equals(prev.resolved().get(m), resolved.get(m))) {
+                        delta.put(id, m);
+                    }
+                });
+                emit = delta;
+                reqImps = delta.isEmpty() ? List.of() : deltaImps;
+            } else {
+                emit = api.idToMethod();
+                reqImps = baseImps;
+            }
+        }
+        Map<String, String> effective;
+        if (parentImpl != null && prev != null) {
+            effective = new LinkedHashMap<>(prev.resolved());
+            effective.putAll(resolved);
+        } else {
+            effective = !defineHere && prev != null && prev.implOwner().equals(implOwner) ? prev.resolved() : resolved;
+        }
+        this.prevImplByKey.put(api.catalogKey(), new PrevImpl(apiOwner, implOwner, Map.copyOf(effective)));
+        ImplDecl decl = new ImplDecl(kind, api.accessor(), api.nestedName(), apiOwner, implOwner, parentImpl, defineHere,
+                type, typeExpr, helper, locPrefix, locSuffix, emit, mapToCur, resourceTargets, resolved, reqImps);
+        decls.add(decl);
+        return decl;
+    }
+
+    private void emitGroupImpl(StringBuilder sb, String verClass, GroupImplDecl group) {
+        String apiType = group.apiOwner().equals(verClass) ? group.nestedName() : group.apiOwner() + "." + group.nestedName();
+        String nestedImpl = group.nestedName() + "Impl";
+        sb.append("\n    static class ").append(nestedImpl).append(" implements ").append(apiType).append(" {\n");
+        if (group.needsNexo() || !group.subs().isEmpty()) {
+            sb.append("\n");
+        }
+        if (group.needsNexo()) {
+            sb.append("        protected final @NotNull NexoMinecraft nexo;\n");
+        }
+        for (SubImplRef sub : group.subs()) {
+            ImplDecl si = sub.impl();
+            String subApiType = si.apiOwner().equals(verClass) ? si.nestedName() : si.apiOwner() + "." + si.nestedName();
+            sb.append("        private @Nullable ").append(subApiType).append(" ").append(sub.accessor()).append(";\n");
+        }
+        if (group.needsNexo()) {
+            sb.append("\n        public ").append(nestedImpl).append("(@NotNull NexoMinecraft nexo) {\n            this.nexo = nexo;\n        }\n");
+        }
+        for (SubImplRef sub : group.subs()) {
+            ImplDecl si = sub.impl();
+            String subApiType = si.apiOwner().equals(verClass) ? si.nestedName() : si.apiOwner() + "." + si.nestedName();
+            String subImplRef = si.defineHere() ? si.nestedName() + "Impl" : si.implOwner() + "." + si.nestedName() + "Impl";
+            sb.append("\n        @Override\n        public @NotNull ").append(subApiType).append(" ").append(sub.accessor()).append("() {\n")
+                    .append("            if (this.").append(sub.accessor()).append(" == null) {\n")
+                    .append("                this.").append(sub.accessor()).append(" = new ").append(subImplRef)
+                    .append(needsNexo(si.kind()) ? "(this.nexo);\n" : "();\n")
+                    .append("            }\n            return this.").append(sub.accessor()).append(";\n        }\n");
+        }
+        if (group.directImpl() != null) {
+            emitLeafMethods(sb, group.directImpl());
+        }
+        sb.append("\n    }\n");
+    }
+
+    private void emitNestedImpl(StringBuilder sb, String verClass, ImplDecl decl) {
+        String apiType = decl.apiOwner().equals(verClass) ? decl.nestedName() : decl.apiOwner() + "." + decl.nestedName();
+        String nestedImpl = decl.nestedName() + "Impl";
+        sb.append("\n    static class ").append(nestedImpl);
+        if (decl.parentImpl() != null) {
+            sb.append(" extends ").append(decl.parentImpl()).append(".").append(nestedImpl);
+        }
+        sb.append(" implements ").append(apiType).append(" {\n");
+        if (needsNexo(decl.kind())) {
+            if (decl.parentImpl() == null) {
+                sb.append("\n        protected final @NotNull NexoMinecraft nexo;\n\n        public ")
+                        .append(nestedImpl).append("(@NotNull NexoMinecraft nexo) {\n            this.nexo = nexo;\n        }\n");
+            } else {
+                sb.append("\n        public ").append(nestedImpl).append("(@NotNull NexoMinecraft nexo) {\n            super(nexo);\n        }\n");
+            }
+        }
+        emitLeafMethods(sb, decl);
+        sb.append("\n    }\n");
+    }
+
+    private void emitLeafMethods(StringBuilder sb, ImplDecl decl) {
+        switch (decl.kind()) {
+            case "feature" -> {
+                decl.emit().forEach((id, m) -> {
+                    String resolved = decl.mapToCur().get(id);
+                    sb.append("\n        @Override\n        public @NotNull Feature.Identity<").append(decl.type()).append("> ").append(m).append("() {\n")
+                            .append(resolved != null ? "            return get(" + quote(resolved) + ");\n"
+                                    : "            return Feature.Identity.unbound(" + decl.typeExpr() + ", Location.of(\"minecraft\", " + quote(id) + "));\n")
+                            .append("        }\n");
+                });
+                if (decl.parentImpl() == null) {
+                    sb.append("\n        protected @NotNull Feature.Identity<").append(decl.type()).append("> get(@NotNull String id) {\n")
+                            .append("loots".equals(decl.helper())
+                                    ? "            return MinecraftLoot.wrap(this.nexo, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace(id)), null).identity();\n"
+                                    : "            return this.nexo.features().get(" + decl.typeExpr() + ", Location.of(\"minecraft\", id));\n")
+                            .append("        }\n");
+                }
+            }
+            case "data" -> {
+                decl.emit().forEach((id, m) -> {
+                    String resolved = decl.mapToCur().get(id);
+                    sb.append("\n        @Override\n        public @NotNull Feature.Identity<").append(decl.type()).append("> ").append(m).append("() {\n")
+                            .append(resolved != null ? "            return " + decl.helper() + "(" + quote(resolved) + ");\n"
+                                    : "            return Feature.Identity.unbound(Feature.Type.data(), Location.of(\"minecraft\", " + quote(id) + "));\n")
+                            .append("        }\n");
+                });
+                if (decl.parentImpl() == null) {
+                    sb.append(switch (decl.helper()) {
+                        case "get" -> """
+
+                                protected @NotNull Feature.Identity<DataBase<?>> get(@NotNull String id) {
+                                    return this.nexo.features().get(Feature.Type.data(), Location.of("minecraft", id));
+                                }
+                        """;
+                        case "getDouble" -> """
+
+                                protected @NotNull Feature.Identity<DataBase<Double>> getDouble(@NotNull String id) {
+                                    return MinecraftFeature.filter(
+                                            this.nexo,
+                                            this.nexo.features().get(Feature.Type.data(), Location.of("minecraft", id)),
+                                            data -> data.initial() instanceof Double ? Nexo.<DataBase<Double>>type(DataBase.class).cast(data) : null
+                                    );
+                                }
+                        """;
+                        default -> """
+
+                                protected @NotNull Feature.Identity<DataBase.Constrained<?>> getConstrained(@NotNull String id) {
+                                    return MinecraftFeature.filter(
+                                            this.nexo,
+                                            this.nexo.features().get(Feature.Type.data(), Location.of("minecraft", id)),
+                                            data -> data instanceof DataBase.Constrained<?> constrained ? constrained : null
+                                    );
+                                }
+                        """;
+                    });
+                }
+            }
+            case "resource" -> {
+                decl.emit().forEach((id, m) -> {
+                    String target = decl.resourceTargets().get(id);
+                    sb.append("\n        @Override\n        public @Nullable ").append(decl.type()).append(" ").append(m).append("() {\n")
+                            .append(target != null ? "            return get(" + quote(decl.locPrefix() + target + decl.locSuffix()) + ");\n" : "            return null;\n")
+                            .append("        }\n");
+                });
+                if (decl.parentImpl() == null) {
+                    sb.append("\n        protected @Nullable ").append(decl.type()).append(" get(@NotNull String path) {\n")
+                            .append("            return this.nexo.resources().get(").append(decl.typeExpr())
+                            .append(", Location.of(\"minecraft\", path), this.nexo.minecraft().").append(this.runtimeAccessor).append("());\n        }\n");
+                }
+            }
+            case "tag" -> decl.emit().forEach((id, m) -> sb.append("\n        @Override\n        public @NotNull Feature.Tag ").append(m).append("() {\n")
+                    .append("            return Feature.Tag.of(\"minecraft\", ").append(quote(decl.mapToCur().getOrDefault(id, id))).append(");\n        }\n"));
+            case "key" -> decl.emit().forEach((id, m) -> {
+                String resolved = decl.mapToCur().get(id);
+                sb.append("\n        @Override\n        public ").append(resolved != null ? "@NotNull" : "@Nullable").append(" Key<").append(decl.type()).append("> ")
+                        .append(m).append("() {\n            return ")
+                        .append(resolved != null ? "this.nexo.createKey(\"minecraft\", " + quote(resolved) + ")" : "null").append(";\n        }\n");
+            });
+            case "color" -> decl.emit().forEach((id, m) -> {
+                String resolved = decl.mapToCur().get(id);
+                sb.append("\n        @Override\n        public @Nullable Color ").append(m).append("() {\n            return ")
+                        .append(resolved != null ? "MinecraftColors.resolve(" + quote(resolved) + ")" : "null").append(";\n        }\n");
+            });
+            default -> {}
+        }
     }
 
     private List<MapDecl> collectMapDecls(String implClass, VersionMappings mappings) {
@@ -529,245 +1126,6 @@ public final class PlatformGenerator {
         sb.append("        return Map.copyOf(result);\n    }\n");
     }
 
-    private List<ImplDecl> collectImplDecls(
-            VersionSnapshot snap,
-            String implClass,
-            VersionMappings mappings,
-            List<ApiDecl> apiDecls,
-            List<VersionedKeySpec> keySpecs,
-            VersionedColorSpec colorSpec
-    ) {
-        Map<String, ApiDecl> apiByKey = new HashMap<>();
-        apiDecls.forEach(d -> apiByKey.put(d.catalogKey(), d));
-        List<ImplDecl> decls = new ArrayList<>();
-        for (FeatureSpec spec : VersionSnapshot.FEATURE_SPECS) {
-            ApiDecl api = Objects.requireNonNull(apiByKey.get("feature:" + spec.key()));
-            Map<String, String> verToCur = mappings.featureMaps().get(spec.key());
-            Map<String, String> resolved = new LinkedHashMap<>();
-            api.idToMethod().forEach((id, m) -> resolved.put(m, verToCur.getOrDefault(id, "UNBOUND:" + id)));
-            List<String> baseImps = new ArrayList<>(List.of("dev.lucaargolo.nexo.api.feature.Feature", spec.imp()));
-            if ("loots".equals(spec.key())) {
-                baseImps.addAll(List.of("dev.lucaargolo.nexo.feature.loot.MinecraftLoot", "net.minecraft.core.registries.Registries",
-                        "net.minecraft.resources.ResourceKey", "net.minecraft.resources.ResourceLocation"));
-            }
-            addImplDecl(decls, "feature", api, implClass, spec.type(), spec.ftype(), "", "", "", verToCur, Map.of(),
-                    resolved, baseImps, List.of("dev.lucaargolo.nexo.api.feature.Feature", spec.imp()));
-        }
-        addDataImpl(decls, "data:data", "DataBase<?>", "get", mappings.compToCur(), apiByKey, implClass);
-        addDataImpl(decls, "data:attributes", "DataBase<Double>", "getDouble", mappings.attrToCur(), apiByKey, implClass);
-        addDataImpl(decls, "data:properties", "DataBase.Constrained<?>", "getConstrained", mappings.propToCur(), apiByKey, implClass);
-        for (ResourceSpec spec : VersionSnapshot.RESOURCE_SPECS) {
-            ApiDecl api = Objects.requireNonNull(apiByKey.get("resource:" + spec.key()));
-            Map<String, String> present = mappings.resourceMaps().get(spec.key());
-            String prefix = mappings.resourceLocPrefixes().getOrDefault(spec.key(), spec.locPrefix());
-            Map<String, String> resolved = new LinkedHashMap<>();
-            api.idToMethod().forEach((id, m) -> resolved.put(m, present.containsKey(id) ? prefix + present.get(id) + spec.locSuffix() : "NULL"));
-            List<String> imps = List.of("dev.lucaargolo.nexo.api.resource.Resource", spec.imp());
-            addImplDecl(decls, "resource", api, implClass, spec.type(), spec.rtype(), "", prefix, spec.locSuffix(), Map.of(), present, resolved, imps, imps);
-        }
-        for (TagSpec spec : VersionSnapshot.TAG_SPECS) {
-            ApiDecl api = Objects.requireNonNull(apiByKey.get("tag:" + spec.key()));
-            Map<String, String> tagToCur = mappings.tagMaps().get(spec.key());
-            Map<String, String> resolved = new LinkedHashMap<>();
-            api.idToMethod().forEach((id, m) -> resolved.put(m, tagToCur.getOrDefault(id, id)));
-            List<String> imps = List.of("dev.lucaargolo.nexo.api.feature.Feature");
-            addImplDecl(decls, "tag", api, implClass, "Feature.Tag", spec.ftype(), "", "", "", tagToCur, Map.of(), resolved, imps, imps);
-        }
-        for (VersionedKeySpec spec : keySpecs) {
-            ApiDecl api = Objects.requireNonNull(apiByKey.get("key:" + spec.accessor()));
-            Map<String, String> active = KeyCatalogs.resolveActiveKeys(spec, snap.version(), this.currentVersion);
-            Map<String, String> resolved = new LinkedHashMap<>();
-            api.idToMethod().forEach((id, m) -> resolved.put(m, active.get(id) != null ? active.get(id) : "NULL"));
-            List<String> imps = List.of("dev.lucaargolo.nexo.api.util.Key");
-            addImplDecl(decls, "key", api, implClass, spec.keyType(), "", "", "", "", active, Map.of(), resolved, imps, imps);
-        }
-        ApiDecl colorApi = Objects.requireNonNull(apiByKey.get("color:colors"));
-        Map<String, String> activeColors = ColorCatalogs.resolveActiveColors(colorSpec, snap.version(), this.currentVersion);
-        Map<String, String> resolvedColors = new LinkedHashMap<>();
-        colorApi.idToMethod().forEach((id, m) -> resolvedColors.put(m, activeColors.get(id) != null ? activeColors.get(id) : "NULL"));
-        List<String> colorImps = List.of("dev.lucaargolo.nexo.api.util.Color", "dev.lucaargolo.nexo.platform.MinecraftColors");
-        addImplDecl(decls, "color", colorApi, implClass, "Color", "", "", "", "", activeColors, Map.of(), resolvedColors, colorImps, colorImps);
-        return decls;
-    }
-
-    private void addDataImpl(
-            List<ImplDecl> decls,
-            String catalogKey,
-            String type,
-            String helper,
-            Map<String, String> mapToCur,
-            Map<String, ApiDecl> apiByKey,
-            String implClass
-    ) {
-        ApiDecl api = Objects.requireNonNull(apiByKey.get(catalogKey));
-        Map<String, String> resolved = new LinkedHashMap<>();
-        api.idToMethod().forEach((id, m) -> resolved.put(m, mapToCur.getOrDefault(id, "UNBOUND:" + id)));
-        List<String> deltaImps = List.of("dev.lucaargolo.nexo.api.feature.Feature", "dev.lucaargolo.nexo.api.feature.data.DataBase");
-        List<String> baseImps = new ArrayList<>(deltaImps);
-        if (!"get".equals(helper)) {
-            baseImps.add("dev.lucaargolo.nexo.feature.MinecraftFeature");
-        }
-        addImplDecl(decls, "data", api, implClass, type, "Feature.Type.data()", helper, "", "", mapToCur, Map.of(), resolved, baseImps, deltaImps);
-    }
-
-    private void addImplDecl(
-            List<ImplDecl> decls,
-            String kind,
-            ApiDecl api,
-            String implClass,
-            String type,
-            String typeExpr,
-            String helper,
-            String locPrefix,
-            String locSuffix,
-            Map<String, String> mapToCur,
-            Map<String, String> resourceTargets,
-            Map<String, String> resolved,
-            List<String> baseImps,
-            List<String> deltaImps
-    ) {
-        String apiOwner = api.ownerClass();
-        String existing = this.implOwnerBySig.putIfAbsent(api.catalogKey() + ":" + apiOwner + "=>" + mapSig(resolved), implClass);
-        boolean defineHere = existing == null;
-        String implOwner = defineHere ? implClass : existing;
-        String parentImpl = null;
-        Map<String, String> emit = Map.of();
-        List<String> reqImps = List.of();
-        PrevImpl prev = this.prevImplByKey.get(api.catalogKey());
-        if (defineHere) {
-            boolean strictExtend = "key".equals(kind) || "color".equals(kind);
-            boolean canExtend = prev != null && (!strictExtend || prev.apiOwner().equals(apiOwner)
-                    || (api.parentApiClass() != null && prev.apiOwner().equals(api.parentApiClass())));
-            if (canExtend) {
-                parentImpl = prev.implOwner();
-                Map<String, String> delta = new LinkedHashMap<>();
-                api.idToMethod().forEach((id, m) -> {
-                    if (!Objects.equals(prev.resolved().get(m), resolved.get(m))) {
-                        delta.put(id, m);
-                    }
-                });
-                emit = delta;
-                reqImps = delta.isEmpty() ? List.of() : deltaImps;
-            } else {
-                emit = api.idToMethod();
-                reqImps = baseImps;
-            }
-        }
-        Map<String, String> effective;
-        if (parentImpl != null && prev != null) {
-            effective = new LinkedHashMap<>(prev.resolved());
-            effective.putAll(resolved);
-        } else {
-            effective = !defineHere && prev != null && prev.implOwner().equals(implOwner) ? prev.resolved() : resolved;
-        }
-        this.prevImplByKey.put(api.catalogKey(), new PrevImpl(apiOwner, implOwner, Map.copyOf(effective)));
-        decls.add(new ImplDecl(kind, api.accessor(), api.nestedName(), apiOwner, implOwner, parentImpl, defineHere,
-                type, typeExpr, helper, locPrefix, locSuffix, emit, mapToCur, resourceTargets, reqImps));
-    }
-
-    private void emitNestedImpl(StringBuilder sb, String verClass, ImplDecl decl) {
-        String apiType = decl.apiOwner().equals(verClass) ? decl.nestedName() : decl.apiOwner() + "." + decl.nestedName();
-        String nestedImpl = decl.nestedName() + "Impl";
-        sb.append("\n    static class ").append(nestedImpl);
-        if (decl.parentImpl() != null) {
-            sb.append(" extends ").append(decl.parentImpl()).append(".").append(nestedImpl);
-        }
-        sb.append(" implements ").append(apiType).append(" {\n");
-        if (!"tag".equals(decl.kind()) && !"color".equals(decl.kind())) {
-            if (decl.parentImpl() == null) {
-                sb.append("\n        protected final @NotNull NexoMinecraft nexo;\n\n        public ")
-                        .append(nestedImpl).append("(@NotNull NexoMinecraft nexo) {\n            this.nexo = nexo;\n        }\n");
-            } else {
-                sb.append("\n        public ").append(nestedImpl).append("(@NotNull NexoMinecraft nexo) {\n            super(nexo);\n        }\n");
-            }
-        }
-        switch (decl.kind()) {
-            case "feature" -> {
-                decl.emit().forEach((id, m) -> {
-                    String resolved = decl.mapToCur().get(id);
-                    sb.append("\n        @Override\n        public @NotNull Feature.Identity<").append(decl.type()).append("> ").append(m).append("() {\n")
-                            .append(resolved != null ? "            return get(" + quote(resolved) + ");\n"
-                                    : "            return Feature.Identity.unbound(" + decl.typeExpr() + ", Location.of(\"minecraft\", " + quote(id) + "));\n")
-                            .append("        }\n");
-                });
-                if (decl.parentImpl() == null) {
-                    sb.append("\n        protected @NotNull Feature.Identity<").append(decl.type()).append("> get(@NotNull String id) {\n")
-                            .append("loots".equals(decl.accessor())
-                                    ? "            return MinecraftLoot.wrap(this.nexo, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace(id)), null).identity();\n"
-                                    : "            return this.nexo.features().get(" + decl.typeExpr() + ", Location.of(\"minecraft\", id));\n")
-                            .append("        }\n");
-                }
-            }
-            case "data" -> {
-                decl.emit().forEach((id, m) -> {
-                    String resolved = decl.mapToCur().get(id);
-                    sb.append("\n        @Override\n        public @NotNull Feature.Identity<").append(decl.type()).append("> ").append(m).append("() {\n")
-                            .append(resolved != null ? "            return " + decl.helper() + "(" + quote(resolved) + ");\n"
-                                    : "            return Feature.Identity.unbound(Feature.Type.data(), Location.of(\"minecraft\", " + quote(id) + "));\n")
-                            .append("        }\n");
-                });
-                if (decl.parentImpl() == null) {
-                    sb.append(switch (decl.helper()) {
-                        case "get" -> """
-
-                                protected @NotNull Feature.Identity<DataBase<?>> get(@NotNull String id) {
-                                    return this.nexo.features().get(Feature.Type.data(), Location.of("minecraft", id));
-                                }
-                        """;
-                        case "getDouble" -> """
-
-                                protected @NotNull Feature.Identity<DataBase<Double>> getDouble(@NotNull String id) {
-                                    return MinecraftFeature.filter(
-                                            this.nexo,
-                                            this.nexo.features().get(Feature.Type.data(), Location.of("minecraft", id)),
-                                            data -> data.initial() instanceof Double ? Nexo.<DataBase<Double>>type(DataBase.class).cast(data) : null
-                                    );
-                                }
-                        """;
-                        default -> """
-
-                                protected @NotNull Feature.Identity<DataBase.Constrained<?>> getConstrained(@NotNull String id) {
-                                    return MinecraftFeature.filter(
-                                            this.nexo,
-                                            this.nexo.features().get(Feature.Type.data(), Location.of("minecraft", id)),
-                                            data -> data instanceof DataBase.Constrained<?> constrained ? constrained : null
-                                    );
-                                }
-                        """;
-                    });
-                }
-            }
-            case "resource" -> {
-                decl.emit().forEach((id, m) -> {
-                    String target = decl.resourceTargets().get(id);
-                    sb.append("\n        @Override\n        public @Nullable ").append(decl.type()).append(" ").append(m).append("() {\n")
-                            .append(target != null ? "            return get(" + quote(decl.locPrefix() + target + decl.locSuffix()) + ");\n" : "            return null;\n")
-                            .append("        }\n");
-                });
-                if (decl.parentImpl() == null) {
-                    sb.append("\n        protected @Nullable ").append(decl.type()).append(" get(@NotNull String path) {\n")
-                            .append("            return this.nexo.resources().get(").append(decl.typeExpr())
-                            .append(", Location.of(\"minecraft\", path), this.nexo.minecraft().").append(this.runtimeAccessor).append("());\n        }\n");
-                }
-            }
-            case "tag" -> decl.emit().forEach((id, m) -> sb.append("\n        @Override\n        public @NotNull Feature.Tag ").append(m).append("() {\n")
-                    .append("            return Feature.Tag.of(\"minecraft\", ").append(quote(decl.mapToCur().getOrDefault(id, id))).append(");\n        }\n"));
-            case "key" -> decl.emit().forEach((id, m) -> {
-                String resolved = decl.mapToCur().get(id);
-                sb.append("\n        @Override\n        public ").append(resolved != null ? "@NotNull" : "@Nullable").append(" Key<").append(decl.type()).append("> ")
-                        .append(m).append("() {\n            return ")
-                        .append(resolved != null ? "this.nexo.createKey(\"minecraft\", " + quote(resolved) + ")" : "null").append(";\n        }\n");
-            });
-            case "color" -> decl.emit().forEach((id, m) -> {
-                String resolved = decl.mapToCur().get(id);
-                sb.append("\n        @Override\n        public @Nullable Color ").append(m).append("() {\n            return ")
-                        .append(resolved != null ? "MinecraftColors.resolve(" + quote(resolved) + ")" : "null").append(";\n        }\n");
-            });
-            default -> {}
-        }
-        sb.append("\n    }\n");
-    }
-
     public static void write(
             File cache,
             File apiRoot,
@@ -802,6 +1160,84 @@ public final class PlatformGenerator {
             String currentVersion
     ) throws IOException {
         new PlatformGenerator(currentVersion).emit(apiRoot, commonRoot, snapshots, mappingsByVersion, keySpecs, colorSpec);
+    }
+
+    private static SplitResult splitBySeparator(Set<String> ids, char separator, UnaryOperator<String> catNormalizer) {
+        Set<String> rootIds = new TreeSet<>();
+        Map<String, Map<String, String>> byCat = new TreeMap<>();
+        for (String id : new TreeSet<>(ids)) {
+            int idx = id.indexOf(separator);
+            if (idx <= 0 || idx + 1 >= id.length()) {
+                rootIds.add(id);
+            } else {
+                String rawCat = catNormalizer.apply(id.substring(0, idx));
+                String catAccessor = MinecraftNaming.toMethodName(rawCat);
+                String leaf = id.substring(idx + 1);
+                byCat.computeIfAbsent(catAccessor, ignored -> new LinkedHashMap<>()).put(id, leaf);
+            }
+        }
+        return new SplitResult(rootIds, byCat);
+    }
+
+    private static SplitResult splitProperties(Set<String> ids) {
+        Map<String, Map<String, String>> byCat = new TreeMap<>();
+        for (String id : new TreeSet<>(ids)) {
+            if (id.startsWith("fluid/")) {
+                byCat.computeIfAbsent("fluid", ignored -> new LinkedHashMap<>()).put(id, id.substring(6));
+            } else {
+                byCat.computeIfAbsent("block", ignored -> new LinkedHashMap<>()).put(id, id);
+            }
+        }
+        return new SplitResult(Set.of(), byCat);
+    }
+
+    private static Map<String, String> assignLeafMethodNames(Map<String, String> origToLeaf) {
+        Map<String, String> result = new LinkedHashMap<>();
+        Set<String> used = new LinkedHashSet<>();
+        for (var entry : origToLeaf.entrySet()) {
+            String base = MinecraftNaming.toMethodName(entry.getValue());
+            if (OBJECT_RESERVED.contains(base)) {
+                base = base + "_";
+            }
+            String name = base;
+            int suffix = 2;
+            while (!used.add(name)) {
+                name = base + suffix++;
+            }
+            result.put(entry.getKey(), name);
+        }
+        return result;
+    }
+
+    private static Map<String, String> assignRootMethodNames(Set<String> rootIds, Set<String> reserved) {
+        Map<String, String> result = new LinkedHashMap<>();
+        Set<String> used = new LinkedHashSet<>(reserved);
+        for (String id : new TreeSet<>(rootIds)) {
+            String base = MinecraftNaming.toMethodName(id);
+            if (OBJECT_RESERVED.contains(base)) {
+                base = base + "_";
+            }
+            String name = base;
+            int suffix = 2;
+            while (!used.add(name)) {
+                name = base + suffix++;
+            }
+            result.put(id, name);
+        }
+        return result;
+    }
+
+    private static String baseCatalogKey(String catalogKey) {
+        int slash = catalogKey.indexOf('/');
+        return slash >= 0 ? catalogKey.substring(0, slash) : catalogKey;
+    }
+
+    private static boolean needsNexo(String kind) {
+        return !"tag".equals(kind) && !"color".equals(kind);
+    }
+
+    private static String capitalize(String value) {
+        return value.isEmpty() ? value : Character.toUpperCase(value.charAt(0)) + value.substring(1);
     }
 
     private static String quote(String value) {
@@ -862,6 +1298,52 @@ public final class PlatformGenerator {
         }
     }
 
+    private record SplitResult(Set<String> rootIds, Map<String, Map<String, String>> byCategory) {}
+
+    private record TopApiRef(String catalogKey, String accessor, String nestedName, String ownerClass, boolean isGroup) {
+
+        private static TopApiRef ofLeaf(ApiDecl d) {
+            return new TopApiRef(d.catalogKey(), d.accessor(), d.nestedName(), d.ownerClass(), false);
+        }
+
+        private static TopApiRef ofGroup(GroupApiDecl g) {
+            return new TopApiRef(g.groupKey(), g.accessor(), g.nestedName(), g.ownerClass(), true);
+        }
+
+    }
+
+    private record SubApiRef(String accessor, ApiDecl decl) {}
+
+    private record GroupApiDecl(
+            String groupKey,
+            String accessor,
+            String nestedName,
+            String ownerClass,
+            boolean defineHere,
+            ApiDecl directDecl,
+            List<SubApiRef> subs
+    ) {}
+
+    private record ApiPlan(List<TopApiRef> topRefs, List<ApiDecl> leafDecls, List<GroupApiDecl> groupDecls) {}
+
+    private record TopImplRef(String accessor, String nestedName, String apiOwner, String implOwner, boolean defineHere, boolean needsNexo) {}
+
+    private record SubImplRef(String accessor, ImplDecl impl) {}
+
+    private record GroupImplDecl(
+            String groupKey,
+            String accessor,
+            String nestedName,
+            String apiOwner,
+            String implOwner,
+            boolean defineHere,
+            boolean needsNexo,
+            ImplDecl directImpl,
+            List<SubImplRef> subs
+    ) {}
+
+    private record ImplPlan(List<TopImplRef> topRefs, List<ImplDecl> leafDecls, List<GroupImplDecl> groupDecls) {}
+
     private record PrevApi(String ownerClass, Set<String> methods) {}
 
     private record ApiDecl(
@@ -895,6 +1377,7 @@ public final class PlatformGenerator {
             Map<String, String> emit,
             Map<String, String> mapToCur,
             Map<String, String> resourceTargets,
+            Map<String, String> resolved,
             List<String> imports
     ) {}
 

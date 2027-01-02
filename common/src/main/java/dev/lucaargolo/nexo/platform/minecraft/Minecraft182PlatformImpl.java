@@ -47,29 +47,8 @@ public final class Minecraft182PlatformImpl extends VersionedMinecraftPlatformIm
     private @Nullable Models models;
     private @Nullable Minecraft110Platform.Fonts fonts;
     private @Nullable Minecraft180Platform.Languages languages;
-    private @Nullable Minecraft100Platform.BlockTags blockTags;
-    private @Nullable Minecraft100Platform.ItemTags itemTags;
-    private @Nullable Minecraft100Platform.FluidTags fluidTags;
-    private @Nullable Minecraft100Platform.EntityTags entityTags;
-    private @Nullable Minecraft100Platform.RecipeTags recipeTags;
-    private @Nullable Minecraft100Platform.BiomeTags biomeTags;
-    private @Nullable Minecraft100Platform.StructureTags structureTags;
-    private @Nullable Minecraft100Platform.BlockShapes blockShapes;
-    private @Nullable Minecraft142Platform.BlockSounds blockSounds;
-    private @Nullable Minecraft100Platform.BlockColors blockColors;
-    private @Nullable Minecraft100Platform.BlockMobilities blockMobilities;
-    private @Nullable Minecraft100Platform.ItemRarities itemRarities;
-    private @Nullable Minecraft100Platform.FluidSounds fluidSounds;
-    private @Nullable Minecraft172Platform.SoundChannels soundChannels;
-    private @Nullable Minecraft100Platform.BiomeColors biomeColors;
-    private @Nullable Minecraft172Platform.BiomeSounds biomeSounds;
-    private @Nullable Minecraft100Platform.BiomePrecipitations biomePrecipitations;
-    private @Nullable Minecraft142Platform.SpawnCategories spawnCategories;
-    private @Nullable Minecraft180Platform.RenderLayers renderLayers;
-    private @Nullable ModelTransforms modelTransforms;
-    private @Nullable Minecraft100Platform.ModelLights modelLights;
-    private @Nullable Minecraft100Platform.LightLayers lightLayers;
-    private @Nullable Minecraft150Platform.Signals signals;
+    private @Nullable Minecraft100Platform.Tags tags;
+    private @Nullable Keys keys;
     private @Nullable Minecraft172Platform.Colors colors;
 
     public Minecraft182PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
@@ -214,7 +193,7 @@ public final class Minecraft182PlatformImpl extends VersionedMinecraftPlatformIm
     @Override
     public @NotNull Minecraft100Platform.Properties properties() {
         if (this.properties == null) {
-            this.properties = new Minecraft100PlatformImpl.PropertiesImpl(this.nexo);
+            this.properties = new Minecraft100PlatformImpl.PropertiesImpl();
         }
         return this.properties;
     }
@@ -260,187 +239,19 @@ public final class Minecraft182PlatformImpl extends VersionedMinecraftPlatformIm
     }
 
     @Override
-    public @NotNull Minecraft100Platform.BlockTags blockTags() {
-        if (this.blockTags == null) {
-            this.blockTags = new Minecraft100PlatformImpl.BlockTagsImpl();
+    public @NotNull Minecraft100Platform.Tags tags() {
+        if (this.tags == null) {
+            this.tags = new Minecraft100PlatformImpl.TagsImpl();
         }
-        return this.blockTags;
+        return this.tags;
     }
 
     @Override
-    public @NotNull Minecraft100Platform.ItemTags itemTags() {
-        if (this.itemTags == null) {
-            this.itemTags = new Minecraft100PlatformImpl.ItemTagsImpl();
+    public @NotNull Keys keys() {
+        if (this.keys == null) {
+            this.keys = new KeysImpl(this.nexo);
         }
-        return this.itemTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.FluidTags fluidTags() {
-        if (this.fluidTags == null) {
-            this.fluidTags = new Minecraft100PlatformImpl.FluidTagsImpl();
-        }
-        return this.fluidTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.EntityTags entityTags() {
-        if (this.entityTags == null) {
-            this.entityTags = new Minecraft100PlatformImpl.EntityTagsImpl();
-        }
-        return this.entityTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.RecipeTags recipeTags() {
-        if (this.recipeTags == null) {
-            this.recipeTags = new Minecraft100PlatformImpl.RecipeTagsImpl();
-        }
-        return this.recipeTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BiomeTags biomeTags() {
-        if (this.biomeTags == null) {
-            this.biomeTags = new Minecraft100PlatformImpl.BiomeTagsImpl();
-        }
-        return this.biomeTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.StructureTags structureTags() {
-        if (this.structureTags == null) {
-            this.structureTags = new Minecraft100PlatformImpl.StructureTagsImpl();
-        }
-        return this.structureTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BlockShapes blockShapes() {
-        if (this.blockShapes == null) {
-            this.blockShapes = new Minecraft100PlatformImpl.BlockShapesImpl(this.nexo);
-        }
-        return this.blockShapes;
-    }
-
-    @Override
-    public @NotNull Minecraft142Platform.BlockSounds blockSounds() {
-        if (this.blockSounds == null) {
-            this.blockSounds = new Minecraft142PlatformImpl.BlockSoundsImpl(this.nexo);
-        }
-        return this.blockSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BlockColors blockColors() {
-        if (this.blockColors == null) {
-            this.blockColors = new Minecraft100PlatformImpl.BlockColorsImpl(this.nexo);
-        }
-        return this.blockColors;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BlockMobilities blockMobilities() {
-        if (this.blockMobilities == null) {
-            this.blockMobilities = new Minecraft100PlatformImpl.BlockMobilitiesImpl(this.nexo);
-        }
-        return this.blockMobilities;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.ItemRarities itemRarities() {
-        if (this.itemRarities == null) {
-            this.itemRarities = new Minecraft100PlatformImpl.ItemRaritiesImpl(this.nexo);
-        }
-        return this.itemRarities;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.FluidSounds fluidSounds() {
-        if (this.fluidSounds == null) {
-            this.fluidSounds = new Minecraft100PlatformImpl.FluidSoundsImpl(this.nexo);
-        }
-        return this.fluidSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft172Platform.SoundChannels soundChannels() {
-        if (this.soundChannels == null) {
-            this.soundChannels = new Minecraft172PlatformImpl.SoundChannelsImpl(this.nexo);
-        }
-        return this.soundChannels;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BiomeColors biomeColors() {
-        if (this.biomeColors == null) {
-            this.biomeColors = new Minecraft100PlatformImpl.BiomeColorsImpl(this.nexo);
-        }
-        return this.biomeColors;
-    }
-
-    @Override
-    public @NotNull Minecraft172Platform.BiomeSounds biomeSounds() {
-        if (this.biomeSounds == null) {
-            this.biomeSounds = new Minecraft172PlatformImpl.BiomeSoundsImpl(this.nexo);
-        }
-        return this.biomeSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations() {
-        if (this.biomePrecipitations == null) {
-            this.biomePrecipitations = new Minecraft100PlatformImpl.BiomePrecipitationsImpl(this.nexo);
-        }
-        return this.biomePrecipitations;
-    }
-
-    @Override
-    public @NotNull Minecraft142Platform.SpawnCategories spawnCategories() {
-        if (this.spawnCategories == null) {
-            this.spawnCategories = new Minecraft142PlatformImpl.SpawnCategoriesImpl(this.nexo);
-        }
-        return this.spawnCategories;
-    }
-
-    @Override
-    public @NotNull Minecraft180Platform.RenderLayers renderLayers() {
-        if (this.renderLayers == null) {
-            this.renderLayers = new Minecraft180PlatformImpl.RenderLayersImpl(this.nexo);
-        }
-        return this.renderLayers;
-    }
-
-    @Override
-    public @NotNull ModelTransforms modelTransforms() {
-        if (this.modelTransforms == null) {
-            this.modelTransforms = new ModelTransformsImpl(this.nexo);
-        }
-        return this.modelTransforms;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.ModelLights modelLights() {
-        if (this.modelLights == null) {
-            this.modelLights = new Minecraft100PlatformImpl.ModelLightsImpl(this.nexo);
-        }
-        return this.modelLights;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.LightLayers lightLayers() {
-        if (this.lightLayers == null) {
-            this.lightLayers = new Minecraft100PlatformImpl.LightLayersImpl(this.nexo);
-        }
-        return this.lightLayers;
-    }
-
-    @Override
-    public @NotNull Minecraft150Platform.Signals signals() {
-        if (this.signals == null) {
-            this.signals = new Minecraft150PlatformImpl.SignalsImpl(this.nexo);
-        }
-        return this.signals;
+        return this.keys;
     }
 
     @Override
@@ -477,6 +288,188 @@ public final class Minecraft182PlatformImpl extends VersionedMinecraftPlatformIm
         map.put("ThrownEgg", "egg");
     }
 
+    static class ModelsImpl implements Models {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable ModelsBlock block;
+        private @Nullable Minecraft180Platform.ModelsItem item;
+
+        public ModelsImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull ModelsBlock block() {
+            if (this.block == null) {
+                this.block = new ModelsBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull Minecraft180Platform.ModelsItem item() {
+            if (this.item == null) {
+                this.item = new Minecraft180PlatformImpl.ModelsItemImpl(this.nexo);
+            }
+            return this.item;
+        }
+
+    }
+
+    static class KeysImpl implements Keys {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable Minecraft100Platform.BlockShapes blockShape;
+        private @Nullable Minecraft142Platform.BlockSounds blockSound;
+        private @Nullable Minecraft100Platform.BlockColors blockColor;
+        private @Nullable Minecraft100Platform.BlockMobilities blockMobility;
+        private @Nullable Minecraft100Platform.ItemRarities itemRarity;
+        private @Nullable Minecraft100Platform.FluidSounds fluidSound;
+        private @Nullable Minecraft172Platform.SoundChannels soundChannel;
+        private @Nullable Minecraft100Platform.BiomeColors biomeColor;
+        private @Nullable Minecraft172Platform.BiomeSounds biomeSound;
+        private @Nullable Minecraft100Platform.BiomePrecipitations biomePrecipitation;
+        private @Nullable Minecraft142Platform.SpawnCategories spawnCategory;
+        private @Nullable Minecraft180Platform.RenderLayers renderLayer;
+        private @Nullable ModelTransforms modelTransform;
+        private @Nullable Minecraft100Platform.ModelLights modelLight;
+        private @Nullable Minecraft100Platform.LightLayers lightLayer;
+        private @Nullable Minecraft150Platform.Signals signal;
+
+        public KeysImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.BlockShapes blockShape() {
+            if (this.blockShape == null) {
+                this.blockShape = new Minecraft100PlatformImpl.BlockShapesImpl(this.nexo);
+            }
+            return this.blockShape;
+        }
+
+        @Override
+        public @NotNull Minecraft142Platform.BlockSounds blockSound() {
+            if (this.blockSound == null) {
+                this.blockSound = new Minecraft142PlatformImpl.BlockSoundsImpl(this.nexo);
+            }
+            return this.blockSound;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.BlockColors blockColor() {
+            if (this.blockColor == null) {
+                this.blockColor = new Minecraft100PlatformImpl.BlockColorsImpl(this.nexo);
+            }
+            return this.blockColor;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.BlockMobilities blockMobility() {
+            if (this.blockMobility == null) {
+                this.blockMobility = new Minecraft100PlatformImpl.BlockMobilitiesImpl(this.nexo);
+            }
+            return this.blockMobility;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ItemRarities itemRarity() {
+            if (this.itemRarity == null) {
+                this.itemRarity = new Minecraft100PlatformImpl.ItemRaritiesImpl(this.nexo);
+            }
+            return this.itemRarity;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.FluidSounds fluidSound() {
+            if (this.fluidSound == null) {
+                this.fluidSound = new Minecraft100PlatformImpl.FluidSoundsImpl(this.nexo);
+            }
+            return this.fluidSound;
+        }
+
+        @Override
+        public @NotNull Minecraft172Platform.SoundChannels soundChannel() {
+            if (this.soundChannel == null) {
+                this.soundChannel = new Minecraft172PlatformImpl.SoundChannelsImpl(this.nexo);
+            }
+            return this.soundChannel;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.BiomeColors biomeColor() {
+            if (this.biomeColor == null) {
+                this.biomeColor = new Minecraft100PlatformImpl.BiomeColorsImpl(this.nexo);
+            }
+            return this.biomeColor;
+        }
+
+        @Override
+        public @NotNull Minecraft172Platform.BiomeSounds biomeSound() {
+            if (this.biomeSound == null) {
+                this.biomeSound = new Minecraft172PlatformImpl.BiomeSoundsImpl(this.nexo);
+            }
+            return this.biomeSound;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitation() {
+            if (this.biomePrecipitation == null) {
+                this.biomePrecipitation = new Minecraft100PlatformImpl.BiomePrecipitationsImpl(this.nexo);
+            }
+            return this.biomePrecipitation;
+        }
+
+        @Override
+        public @NotNull Minecraft142Platform.SpawnCategories spawnCategory() {
+            if (this.spawnCategory == null) {
+                this.spawnCategory = new Minecraft142PlatformImpl.SpawnCategoriesImpl(this.nexo);
+            }
+            return this.spawnCategory;
+        }
+
+        @Override
+        public @NotNull Minecraft180Platform.RenderLayers renderLayer() {
+            if (this.renderLayer == null) {
+                this.renderLayer = new Minecraft180PlatformImpl.RenderLayersImpl(this.nexo);
+            }
+            return this.renderLayer;
+        }
+
+        @Override
+        public @NotNull ModelTransforms modelTransform() {
+            if (this.modelTransform == null) {
+                this.modelTransform = new ModelTransformsImpl(this.nexo);
+            }
+            return this.modelTransform;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ModelLights modelLight() {
+            if (this.modelLight == null) {
+                this.modelLight = new Minecraft100PlatformImpl.ModelLightsImpl(this.nexo);
+            }
+            return this.modelLight;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.LightLayers lightLayer() {
+            if (this.lightLayer == null) {
+                this.lightLayer = new Minecraft100PlatformImpl.LightLayersImpl(this.nexo);
+            }
+            return this.lightLayer;
+        }
+
+        @Override
+        public @NotNull Minecraft150Platform.Signals signal() {
+            if (this.signal == null) {
+                this.signal = new Minecraft150PlatformImpl.SignalsImpl(this.nexo);
+            }
+            return this.signal;
+        }
+
+    }
+
     static class EntitiesImpl extends Minecraft180PlatformImpl.EntitiesImpl implements Entities {
 
         public EntitiesImpl(@NotNull NexoMinecraft nexo) {
@@ -490,639 +483,639 @@ public final class Minecraft182PlatformImpl extends VersionedMinecraftPlatformIm
 
     }
 
-    static class ModelsImpl extends Minecraft180PlatformImpl.ModelsImpl implements Models {
+    static class ModelsBlockImpl extends Minecraft180PlatformImpl.ModelsBlockImpl implements ModelsBlock {
 
-        public ModelsImpl(@NotNull NexoMinecraft nexo) {
+        public ModelsBlockImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
         @Override
-        public @Nullable Resource<Model> blockBlackPaneNew() {
+        public @Nullable Resource<Model> blackPaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBlackPaneNsw() {
+        public @Nullable Resource<Model> blackPaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBlackPaneNw() {
+        public @Nullable Resource<Model> blackPaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBlackPaneS() {
+        public @Nullable Resource<Model> blackPaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBlackPaneSe() {
+        public @Nullable Resource<Model> blackPaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBlackPaneSew() {
+        public @Nullable Resource<Model> blackPaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBlackPaneSw() {
+        public @Nullable Resource<Model> blackPaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBluePaneNew() {
+        public @Nullable Resource<Model> bluePaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBluePaneNsw() {
+        public @Nullable Resource<Model> bluePaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBluePaneNw() {
+        public @Nullable Resource<Model> bluePaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBluePaneS() {
+        public @Nullable Resource<Model> bluePaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBluePaneSe() {
+        public @Nullable Resource<Model> bluePaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBluePaneSew() {
+        public @Nullable Resource<Model> bluePaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBluePaneSw() {
+        public @Nullable Resource<Model> bluePaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBrownPaneNew() {
+        public @Nullable Resource<Model> brownPaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBrownPaneNsw() {
+        public @Nullable Resource<Model> brownPaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBrownPaneNw() {
+        public @Nullable Resource<Model> brownPaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBrownPaneS() {
+        public @Nullable Resource<Model> brownPaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBrownPaneSe() {
+        public @Nullable Resource<Model> brownPaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBrownPaneSew() {
+        public @Nullable Resource<Model> brownPaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockBrownPaneSw() {
+        public @Nullable Resource<Model> brownPaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockCyanPaneNew() {
+        public @Nullable Resource<Model> cyanPaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockCyanPaneNsw() {
+        public @Nullable Resource<Model> cyanPaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockCyanPaneNw() {
+        public @Nullable Resource<Model> cyanPaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockCyanPaneS() {
+        public @Nullable Resource<Model> cyanPaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockCyanPaneSe() {
+        public @Nullable Resource<Model> cyanPaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockCyanPaneSew() {
+        public @Nullable Resource<Model> cyanPaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockCyanPaneSw() {
+        public @Nullable Resource<Model> cyanPaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGlassPaneNew() {
+        public @Nullable Resource<Model> glassPaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGlassPaneNsw() {
+        public @Nullable Resource<Model> glassPaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGlassPaneNw() {
+        public @Nullable Resource<Model> glassPaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGlassPaneS() {
+        public @Nullable Resource<Model> glassPaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGlassPaneSe() {
+        public @Nullable Resource<Model> glassPaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGlassPaneSew() {
+        public @Nullable Resource<Model> glassPaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGlassPaneSw() {
+        public @Nullable Resource<Model> glassPaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGrayPaneNew() {
+        public @Nullable Resource<Model> grayPaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGrayPaneNsw() {
+        public @Nullable Resource<Model> grayPaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGrayPaneNw() {
+        public @Nullable Resource<Model> grayPaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGrayPaneS() {
+        public @Nullable Resource<Model> grayPaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGrayPaneSe() {
+        public @Nullable Resource<Model> grayPaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGrayPaneSew() {
+        public @Nullable Resource<Model> grayPaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGrayPaneSw() {
+        public @Nullable Resource<Model> grayPaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGreenPaneNew() {
+        public @Nullable Resource<Model> greenPaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGreenPaneNsw() {
+        public @Nullable Resource<Model> greenPaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGreenPaneNw() {
+        public @Nullable Resource<Model> greenPaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGreenPaneS() {
+        public @Nullable Resource<Model> greenPaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGreenPaneSe() {
+        public @Nullable Resource<Model> greenPaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGreenPaneSew() {
+        public @Nullable Resource<Model> greenPaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGreenPaneSw() {
+        public @Nullable Resource<Model> greenPaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockLightBluePaneNew() {
+        public @Nullable Resource<Model> lightBluePaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockLightBluePaneNsw() {
+        public @Nullable Resource<Model> lightBluePaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockLightBluePaneNw() {
+        public @Nullable Resource<Model> lightBluePaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockLightBluePaneS() {
+        public @Nullable Resource<Model> lightBluePaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockLightBluePaneSe() {
+        public @Nullable Resource<Model> lightBluePaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockLightBluePaneSew() {
+        public @Nullable Resource<Model> lightBluePaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockLightBluePaneSw() {
+        public @Nullable Resource<Model> lightBluePaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockLimePaneNew() {
+        public @Nullable Resource<Model> limePaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockLimePaneNsw() {
+        public @Nullable Resource<Model> limePaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockLimePaneNw() {
+        public @Nullable Resource<Model> limePaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockLimePaneS() {
+        public @Nullable Resource<Model> limePaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockLimePaneSe() {
+        public @Nullable Resource<Model> limePaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockLimePaneSew() {
+        public @Nullable Resource<Model> limePaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockLimePaneSw() {
+        public @Nullable Resource<Model> limePaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockMagentaPaneNew() {
+        public @Nullable Resource<Model> magentaPaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockMagentaPaneNsw() {
+        public @Nullable Resource<Model> magentaPaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockMagentaPaneNw() {
+        public @Nullable Resource<Model> magentaPaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockMagentaPaneS() {
+        public @Nullable Resource<Model> magentaPaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockMagentaPaneSe() {
+        public @Nullable Resource<Model> magentaPaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockMagentaPaneSew() {
+        public @Nullable Resource<Model> magentaPaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockMagentaPaneSw() {
+        public @Nullable Resource<Model> magentaPaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockOrangePaneNew() {
+        public @Nullable Resource<Model> orangePaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockOrangePaneNsw() {
+        public @Nullable Resource<Model> orangePaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockOrangePaneNw() {
+        public @Nullable Resource<Model> orangePaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockOrangePaneS() {
+        public @Nullable Resource<Model> orangePaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockOrangePaneSe() {
+        public @Nullable Resource<Model> orangePaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockOrangePaneSew() {
+        public @Nullable Resource<Model> orangePaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockOrangePaneSw() {
+        public @Nullable Resource<Model> orangePaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPaneNew() {
+        public @Nullable Resource<Model> paneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPaneNsw() {
+        public @Nullable Resource<Model> paneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPaneNw() {
+        public @Nullable Resource<Model> paneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPaneS() {
+        public @Nullable Resource<Model> paneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPaneSe() {
+        public @Nullable Resource<Model> paneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPaneSew() {
+        public @Nullable Resource<Model> paneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPaneSw() {
+        public @Nullable Resource<Model> paneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPinkPaneNew() {
+        public @Nullable Resource<Model> pinkPaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPinkPaneNsw() {
+        public @Nullable Resource<Model> pinkPaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPinkPaneNw() {
+        public @Nullable Resource<Model> pinkPaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPinkPaneS() {
+        public @Nullable Resource<Model> pinkPaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPinkPaneSe() {
+        public @Nullable Resource<Model> pinkPaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPinkPaneSew() {
+        public @Nullable Resource<Model> pinkPaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPinkPaneSw() {
+        public @Nullable Resource<Model> pinkPaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPurplePaneNew() {
+        public @Nullable Resource<Model> purplePaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPurplePaneNsw() {
+        public @Nullable Resource<Model> purplePaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPurplePaneNw() {
+        public @Nullable Resource<Model> purplePaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPurplePaneS() {
+        public @Nullable Resource<Model> purplePaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPurplePaneSe() {
+        public @Nullable Resource<Model> purplePaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPurplePaneSew() {
+        public @Nullable Resource<Model> purplePaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockPurplePaneSw() {
+        public @Nullable Resource<Model> purplePaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedPaneNew() {
+        public @Nullable Resource<Model> redPaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedPaneNsw() {
+        public @Nullable Resource<Model> redPaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedPaneNw() {
+        public @Nullable Resource<Model> redPaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedPaneS() {
+        public @Nullable Resource<Model> redPaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedPaneSe() {
+        public @Nullable Resource<Model> redPaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedPaneSew() {
+        public @Nullable Resource<Model> redPaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedPaneSw() {
+        public @Nullable Resource<Model> redPaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockSilverPaneNew() {
+        public @Nullable Resource<Model> silverPaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockSilverPaneNsw() {
+        public @Nullable Resource<Model> silverPaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockSilverPaneNw() {
+        public @Nullable Resource<Model> silverPaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockSilverPaneS() {
+        public @Nullable Resource<Model> silverPaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockSilverPaneSe() {
+        public @Nullable Resource<Model> silverPaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockSilverPaneSew() {
+        public @Nullable Resource<Model> silverPaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockSilverPaneSw() {
+        public @Nullable Resource<Model> silverPaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockWhitePaneNew() {
+        public @Nullable Resource<Model> whitePaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockWhitePaneNsw() {
+        public @Nullable Resource<Model> whitePaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockWhitePaneNw() {
+        public @Nullable Resource<Model> whitePaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockWhitePaneS() {
+        public @Nullable Resource<Model> whitePaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockWhitePaneSe() {
+        public @Nullable Resource<Model> whitePaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockWhitePaneSew() {
+        public @Nullable Resource<Model> whitePaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockWhitePaneSw() {
+        public @Nullable Resource<Model> whitePaneSw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockYellowPaneNew() {
+        public @Nullable Resource<Model> yellowPaneNew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockYellowPaneNsw() {
+        public @Nullable Resource<Model> yellowPaneNsw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockYellowPaneNw() {
+        public @Nullable Resource<Model> yellowPaneNw() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockYellowPaneS() {
+        public @Nullable Resource<Model> yellowPaneS() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockYellowPaneSe() {
+        public @Nullable Resource<Model> yellowPaneSe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockYellowPaneSew() {
+        public @Nullable Resource<Model> yellowPaneSew() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockYellowPaneSw() {
+        public @Nullable Resource<Model> yellowPaneSw() {
             return null;
         }
 

@@ -4,9 +4,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft100Platform;
-import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1120Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1130Platform;
-import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1160Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1170Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1180Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1193Platform;
@@ -16,8 +14,6 @@ import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1214Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1215Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1216Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1219Platform;
-import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft150Platform;
-import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft190Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft2610Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft2612Platform;
 import dev.lucaargolo.nexo.api.util.Key;
@@ -53,29 +49,8 @@ public final class Minecraft2612PlatformImpl extends VersionedMinecraftPlatformI
     private @Nullable Minecraft2610Platform.Models models;
     private @Nullable Minecraft1180Platform.Fonts fonts;
     private @Nullable Minecraft1193Platform.Languages languages;
-    private @Nullable Minecraft2610Platform.BlockTags blockTags;
-    private @Nullable Minecraft2610Platform.ItemTags itemTags;
-    private @Nullable Minecraft2610Platform.FluidTags fluidTags;
-    private @Nullable Minecraft2610Platform.EntityTags entityTags;
-    private @Nullable Minecraft1160Platform.RecipeTags recipeTags;
-    private @Nullable Minecraft12111Platform.BiomeTags biomeTags;
-    private @Nullable Minecraft1215Platform.StructureTags structureTags;
-    private @Nullable Minecraft1160Platform.BlockShapes blockShapes;
-    private @Nullable Minecraft190Platform.BlockSounds blockSounds;
-    private @Nullable Minecraft100Platform.BlockColors blockColors;
-    private @Nullable Minecraft1120Platform.BlockMobilities blockMobilities;
-    private @Nullable Minecraft100Platform.ItemRarities itemRarities;
-    private @Nullable Minecraft190Platform.FluidSounds fluidSounds;
-    private @Nullable Minecraft1216Platform.SoundChannels soundChannels;
-    private @Nullable Minecraft1215Platform.BiomeColors biomeColors;
-    private @Nullable Minecraft1160Platform.BiomeSounds biomeSounds;
-    private @Nullable Minecraft100Platform.BiomePrecipitations biomePrecipitations;
-    private @Nullable Minecraft1180Platform.SpawnCategories spawnCategories;
-    private @Nullable Minecraft2610Platform.RenderLayers renderLayers;
-    private @Nullable Minecraft1219Platform.ModelTransforms modelTransforms;
-    private @Nullable Minecraft100Platform.ModelLights modelLights;
-    private @Nullable Minecraft100Platform.LightLayers lightLayers;
-    private @Nullable Minecraft150Platform.Signals signals;
+    private @Nullable Minecraft2610Platform.Tags tags;
+    private @Nullable Minecraft2610Platform.Keys keys;
     private @Nullable Minecraft1170Platform.Colors colors;
 
     public Minecraft2612PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
@@ -266,187 +241,19 @@ public final class Minecraft2612PlatformImpl extends VersionedMinecraftPlatformI
     }
 
     @Override
-    public @NotNull Minecraft2610Platform.BlockTags blockTags() {
-        if (this.blockTags == null) {
-            this.blockTags = new Minecraft2610PlatformImpl.BlockTagsImpl();
+    public @NotNull Minecraft2610Platform.Tags tags() {
+        if (this.tags == null) {
+            this.tags = new Minecraft2610PlatformImpl.TagsImpl();
         }
-        return this.blockTags;
+        return this.tags;
     }
 
     @Override
-    public @NotNull Minecraft2610Platform.ItemTags itemTags() {
-        if (this.itemTags == null) {
-            this.itemTags = new Minecraft2610PlatformImpl.ItemTagsImpl();
+    public @NotNull Minecraft2610Platform.Keys keys() {
+        if (this.keys == null) {
+            this.keys = new Minecraft2610PlatformImpl.KeysImpl(this.nexo);
         }
-        return this.itemTags;
-    }
-
-    @Override
-    public @NotNull Minecraft2610Platform.FluidTags fluidTags() {
-        if (this.fluidTags == null) {
-            this.fluidTags = new Minecraft2610PlatformImpl.FluidTagsImpl();
-        }
-        return this.fluidTags;
-    }
-
-    @Override
-    public @NotNull Minecraft2610Platform.EntityTags entityTags() {
-        if (this.entityTags == null) {
-            this.entityTags = new Minecraft2610PlatformImpl.EntityTagsImpl();
-        }
-        return this.entityTags;
-    }
-
-    @Override
-    public @NotNull Minecraft1160Platform.RecipeTags recipeTags() {
-        if (this.recipeTags == null) {
-            this.recipeTags = new Minecraft1160PlatformImpl.RecipeTagsImpl();
-        }
-        return this.recipeTags;
-    }
-
-    @Override
-    public @NotNull Minecraft12111Platform.BiomeTags biomeTags() {
-        if (this.biomeTags == null) {
-            this.biomeTags = new Minecraft12111PlatformImpl.BiomeTagsImpl();
-        }
-        return this.biomeTags;
-    }
-
-    @Override
-    public @NotNull Minecraft1215Platform.StructureTags structureTags() {
-        if (this.structureTags == null) {
-            this.structureTags = new Minecraft1215PlatformImpl.StructureTagsImpl();
-        }
-        return this.structureTags;
-    }
-
-    @Override
-    public @NotNull Minecraft1160Platform.BlockShapes blockShapes() {
-        if (this.blockShapes == null) {
-            this.blockShapes = new Minecraft1160PlatformImpl.BlockShapesImpl(this.nexo);
-        }
-        return this.blockShapes;
-    }
-
-    @Override
-    public @NotNull Minecraft190Platform.BlockSounds blockSounds() {
-        if (this.blockSounds == null) {
-            this.blockSounds = new Minecraft190PlatformImpl.BlockSoundsImpl(this.nexo);
-        }
-        return this.blockSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BlockColors blockColors() {
-        if (this.blockColors == null) {
-            this.blockColors = new Minecraft100PlatformImpl.BlockColorsImpl(this.nexo);
-        }
-        return this.blockColors;
-    }
-
-    @Override
-    public @NotNull Minecraft1120Platform.BlockMobilities blockMobilities() {
-        if (this.blockMobilities == null) {
-            this.blockMobilities = new Minecraft1120PlatformImpl.BlockMobilitiesImpl(this.nexo);
-        }
-        return this.blockMobilities;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.ItemRarities itemRarities() {
-        if (this.itemRarities == null) {
-            this.itemRarities = new Minecraft100PlatformImpl.ItemRaritiesImpl(this.nexo);
-        }
-        return this.itemRarities;
-    }
-
-    @Override
-    public @NotNull Minecraft190Platform.FluidSounds fluidSounds() {
-        if (this.fluidSounds == null) {
-            this.fluidSounds = new Minecraft190PlatformImpl.FluidSoundsImpl(this.nexo);
-        }
-        return this.fluidSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft1216Platform.SoundChannels soundChannels() {
-        if (this.soundChannels == null) {
-            this.soundChannels = new Minecraft1216PlatformImpl.SoundChannelsImpl(this.nexo);
-        }
-        return this.soundChannels;
-    }
-
-    @Override
-    public @NotNull Minecraft1215Platform.BiomeColors biomeColors() {
-        if (this.biomeColors == null) {
-            this.biomeColors = new Minecraft1215PlatformImpl.BiomeColorsImpl(this.nexo);
-        }
-        return this.biomeColors;
-    }
-
-    @Override
-    public @NotNull Minecraft1160Platform.BiomeSounds biomeSounds() {
-        if (this.biomeSounds == null) {
-            this.biomeSounds = new Minecraft1160PlatformImpl.BiomeSoundsImpl(this.nexo);
-        }
-        return this.biomeSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations() {
-        if (this.biomePrecipitations == null) {
-            this.biomePrecipitations = new Minecraft100PlatformImpl.BiomePrecipitationsImpl(this.nexo);
-        }
-        return this.biomePrecipitations;
-    }
-
-    @Override
-    public @NotNull Minecraft1180Platform.SpawnCategories spawnCategories() {
-        if (this.spawnCategories == null) {
-            this.spawnCategories = new Minecraft1180PlatformImpl.SpawnCategoriesImpl(this.nexo);
-        }
-        return this.spawnCategories;
-    }
-
-    @Override
-    public @NotNull Minecraft2610Platform.RenderLayers renderLayers() {
-        if (this.renderLayers == null) {
-            this.renderLayers = new Minecraft2610PlatformImpl.RenderLayersImpl(this.nexo);
-        }
-        return this.renderLayers;
-    }
-
-    @Override
-    public @NotNull Minecraft1219Platform.ModelTransforms modelTransforms() {
-        if (this.modelTransforms == null) {
-            this.modelTransforms = new Minecraft1219PlatformImpl.ModelTransformsImpl(this.nexo);
-        }
-        return this.modelTransforms;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.ModelLights modelLights() {
-        if (this.modelLights == null) {
-            this.modelLights = new Minecraft100PlatformImpl.ModelLightsImpl(this.nexo);
-        }
-        return this.modelLights;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.LightLayers lightLayers() {
-        if (this.lightLayers == null) {
-            this.lightLayers = new Minecraft100PlatformImpl.LightLayersImpl(this.nexo);
-        }
-        return this.lightLayers;
-    }
-
-    @Override
-    public @NotNull Minecraft150Platform.Signals signals() {
-        if (this.signals == null) {
-            this.signals = new Minecraft150PlatformImpl.SignalsImpl(this.nexo);
-        }
-        return this.signals;
+        return this.keys;
     }
 
     @Override

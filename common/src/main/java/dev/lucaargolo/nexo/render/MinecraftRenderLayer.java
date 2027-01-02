@@ -18,7 +18,7 @@ public final class MinecraftRenderLayer {
     private MinecraftRenderLayer() {}
 
     public static @NotNull Key<Key.RenderLayer> resolve(@NotNull Nexo nexo, @Nullable Material<?> material) {
-        var layers = nexo.minecraft().v1211().renderLayers();
+        var layers = nexo.minecraft().v1211().keys().renderLayer();
         if (material != null) {
             Key<Key.RenderLayer> explicit = material.layer();
             if (explicit != null) {
@@ -35,7 +35,7 @@ public final class MinecraftRenderLayer {
         if (layer == null) {
             return false;
         }
-        var layers = nexo.minecraft().v1211().renderLayers();
+        var layers = nexo.minecraft().v1211().keys().renderLayer();
         return layer.equals(layers.solid())
                 || layer.equals(layers.cutout())
                 || layer.equals(layers.cutoutMipped())
@@ -47,7 +47,7 @@ public final class MinecraftRenderLayer {
         if (layer == null) {
             return 0;
         }
-        var layers = nexo.minecraft().v1211().renderLayers();
+        var layers = nexo.minecraft().v1211().keys().renderLayer();
         if (layer.equals(layers.translucent())) {
             return 2;
         }
@@ -58,7 +58,7 @@ public final class MinecraftRenderLayer {
     }
 
     public static @NotNull RenderType toRenderType(@NotNull Nexo nexo, @NotNull Key<Key.RenderLayer> layer) {
-        var layers = nexo.minecraft().v1211().renderLayers();
+        var layers = nexo.minecraft().v1211().keys().renderLayer();
         if (layer.equals(layers.cutout())) {
             return RenderType.cutout();
         }
@@ -75,7 +75,7 @@ public final class MinecraftRenderLayer {
     }
 
     public static @Nullable Key<Key.RenderLayer> fromRenderType(@NotNull Nexo nexo, @NotNull RenderType renderType) {
-        var layers = nexo.minecraft().v1211().renderLayers();
+        var layers = nexo.minecraft().v1211().keys().renderLayer();
         if (renderType == RenderType.solid()) {
             return layers.solid();
         }

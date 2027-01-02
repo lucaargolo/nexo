@@ -62,53 +62,79 @@ public interface Minecraft131Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Languages languages();
 
-    @NotNull Minecraft100Platform.BlockTags blockTags();
+    @NotNull Minecraft100Platform.Tags tags();
 
-    @NotNull Minecraft100Platform.ItemTags itemTags();
-
-    @NotNull Minecraft100Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft100Platform.EntityTags entityTags();
-
-    @NotNull Minecraft100Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft100Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft100Platform.StructureTags structureTags();
-
-    @NotNull Minecraft100Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft100Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft100Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft100Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft100Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft100Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft100Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft100Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft100Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft100Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft100Platform.Signals signals();
+    @NotNull Minecraft100Platform.Keys keys();
 
     @NotNull Minecraft100Platform.Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Sounds {
+
+        @NotNull Minecraft100Platform.SoundsAmbient ambient();
+
+        @NotNull SoundsBlock block();
+
+        @NotNull Minecraft121Platform.SoundsEntity entity();
+
+        @NotNull Minecraft100Platform.SoundsItem item();
+
+        @NotNull Minecraft100Platform.SoundsWeather weather();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Loots {
+
+        @NotNull LootsBlock block();
+
+        @NotNull LootsChest chest();
+
+        @NotNull Minecraft121Platform.LootsEntity entity();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Images {
+
+        @NotNull Minecraft100Platform.ImagesAchievement achievement();
+
+        @NotNull Minecraft100Platform.ImagesArmor armor();
+
+        @NotNull Minecraft100Platform.ImagesArt art();
+
+        @NotNull Minecraft100Platform.ImagesEnvironment environment();
+
+        @NotNull Minecraft110Platform.ImagesFont font();
+
+        @NotNull ImagesGui gui();
+
+        @NotNull ImagesItem item();
+
+        @NotNull Minecraft100Platform.ImagesMisc misc();
+
+        @NotNull Minecraft121Platform.ImagesMob mob();
+
+        @NotNull Minecraft100Platform.ImagesTerrain terrain();
+
+        @NotNull Minecraft100Platform.ImagesTitle title();
+
+        @Nullable Resource<Image> pack();
+
+        @Nullable Resource<Image> particles();
+
+        @Nullable Resource<Image> terrain2();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Models {
+
+        @NotNull ModelsBlock block();
+
+        @NotNull ModelsItem item();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft124Platform.Blocks {
@@ -264,272 +290,121 @@ public interface Minecraft131Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Sounds {
+    interface SoundsBlock {
 
-        @NotNull Feature.Identity<SoundBase> ambientCave();
+        @NotNull Feature.Identity<SoundBase> dispenserDispense();
 
-        @NotNull Feature.Identity<SoundBase> blockDispenserDispense();
+        @NotNull Feature.Identity<SoundBase> enderChestClose();
 
-        @NotNull Feature.Identity<SoundBase> blockEnderChestClose();
+        @NotNull Feature.Identity<SoundBase> enderChestOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockEnderChestOpen();
+        @NotNull Feature.Identity<SoundBase> fireAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockFireAmbient();
+        @NotNull Feature.Identity<SoundBase> grassStep();
 
-        @NotNull Feature.Identity<SoundBase> blockGrassStep();
+        @NotNull Feature.Identity<SoundBase> gravelStep();
 
-        @NotNull Feature.Identity<SoundBase> blockGravelStep();
+        @NotNull Feature.Identity<SoundBase> lavaAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockLavaAmbient();
+        @NotNull Feature.Identity<SoundBase> lavaExtinguish();
 
-        @NotNull Feature.Identity<SoundBase> blockLavaExtinguish();
+        @NotNull Feature.Identity<SoundBase> lavaPop();
 
-        @NotNull Feature.Identity<SoundBase> blockLavaPop();
+        @NotNull Feature.Identity<SoundBase> pistonContract();
 
-        @NotNull Feature.Identity<SoundBase> blockPistonContract();
+        @NotNull Feature.Identity<SoundBase> pistonExtend();
 
-        @NotNull Feature.Identity<SoundBase> blockPistonExtend();
+        @NotNull Feature.Identity<SoundBase> portalAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockPortalAmbient();
+        @NotNull Feature.Identity<SoundBase> portalTrigger();
 
-        @NotNull Feature.Identity<SoundBase> blockPortalTrigger();
+        @NotNull Feature.Identity<SoundBase> stoneStep();
 
-        @NotNull Feature.Identity<SoundBase> blockStoneStep();
+        @NotNull Feature.Identity<SoundBase> waterAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockWaterAmbient();
+        @NotNull Feature.Identity<SoundBase> woodStep();
 
-        @NotNull Feature.Identity<SoundBase> blockWoodStep();
+        @NotNull Feature.Identity<SoundBase> woodenDoorClose();
 
-        @NotNull Feature.Identity<SoundBase> blockWoodenDoorClose();
+        @NotNull Feature.Identity<SoundBase> woodenDoorOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockWoodenDoorOpen();
-
-        @NotNull Feature.Identity<SoundBase> blockWoolStep();
-
-        @NotNull Feature.Identity<SoundBase> entityArrowHit();
-
-        @NotNull Feature.Identity<SoundBase> entityArrowShoot();
-
-        @NotNull Feature.Identity<SoundBase> entityBlazeAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityBlazeDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityBlazeHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityCatAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityCatHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityCatPurr();
-
-        @NotNull Feature.Identity<SoundBase> entityCatPurreow();
-
-        @NotNull Feature.Identity<SoundBase> entityChickenAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityChickenEgg();
-
-        @NotNull Feature.Identity<SoundBase> entityChickenHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityCowAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityCowHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityCreeperDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityCreeperHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityCreeperPrimed();
-
-        @NotNull Feature.Identity<SoundBase> entityEndermanAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityEndermanDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityEndermanHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityEndermanTeleport();
-
-        @NotNull Feature.Identity<SoundBase> entityExperienceOrbPickup();
-
-        @NotNull Feature.Identity<SoundBase> entityFishingBobberSplash();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericBigFall();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericDrink();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericEat();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericExplode();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericSmallFall();
-
-        @NotNull Feature.Identity<SoundBase> entityGhastAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityGhastDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityGhastHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityGhastShoot();
-
-        @NotNull Feature.Identity<SoundBase> entityGhastWarn();
-
-        @NotNull Feature.Identity<SoundBase> entityIronGolemAttack();
-
-        @NotNull Feature.Identity<SoundBase> entityIronGolemDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityIronGolemHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityIronGolemStep();
-
-        @NotNull Feature.Identity<SoundBase> entityItemBreak();
-
-        @NotNull Feature.Identity<SoundBase> entityItemPickup();
-
-        @NotNull Feature.Identity<SoundBase> entityLightningBoltThunder();
-
-        @NotNull Feature.Identity<SoundBase> entityMagmaCubeSquish();
-
-        @NotNull Feature.Identity<SoundBase> entityMagmaCubeSquishSmall();
-
-        @NotNull Feature.Identity<SoundBase> entityPigAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityPigDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerBurp();
-
-        @NotNull Feature.Identity<SoundBase> entitySheepAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entitySilverfishAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entitySilverfishDeath();
-
-        @NotNull Feature.Identity<SoundBase> entitySilverfishHurt();
-
-        @NotNull Feature.Identity<SoundBase> entitySilverfishStep();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonHurt();
-
-        @NotNull Feature.Identity<SoundBase> entitySlimeAttack();
-
-        @NotNull Feature.Identity<SoundBase> entitySlimeSquish();
-
-        @NotNull Feature.Identity<SoundBase> entitySpiderAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entitySpiderDeath();
-
-        @NotNull Feature.Identity<SoundBase> entitySplashPotionBreak();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfGrowl();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfPant();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfShake();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfWhine();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieAttackIronDoor();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieAttackWoodenDoor();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieBreakWoodenDoor();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinAngry();
-
-        @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinHurt();
-
-        @NotNull Feature.Identity<SoundBase> itemFlintandsteelUse();
-
-        @NotNull Feature.Identity<SoundBase> weatherRainAbove();
+        @NotNull Feature.Identity<SoundBase> woolStep();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Loots extends Minecraft124Platform.Loots {
+    interface LootsBlock extends Minecraft124Platform.LootsBlock {
 
-        @NotNull Feature.Identity<LootBase> blocksBirchLeaves();
+        @NotNull Feature.Identity<LootBase> birchLeaves();
 
-        @NotNull Feature.Identity<LootBase> blocksBirchLog();
+        @NotNull Feature.Identity<LootBase> birchLog();
 
-        @NotNull Feature.Identity<LootBase> blocksBirchSapling();
+        @NotNull Feature.Identity<LootBase> birchSapling();
 
-        @NotNull Feature.Identity<LootBase> blocksBirchSlab();
+        @NotNull Feature.Identity<LootBase> birchSlab();
 
-        @NotNull Feature.Identity<LootBase> blocksBirchStairs();
+        @NotNull Feature.Identity<LootBase> birchStairs();
 
-        @NotNull Feature.Identity<LootBase> blocksChiseledStoneBricks();
+        @NotNull Feature.Identity<LootBase> chiseledStoneBricks();
 
-        @NotNull Feature.Identity<LootBase> blocksCocoa();
+        @NotNull Feature.Identity<LootBase> cocoa();
 
-        @NotNull Feature.Identity<LootBase> blocksCrackedStoneBricks();
+        @NotNull Feature.Identity<LootBase> crackedStoneBricks();
 
-        @NotNull Feature.Identity<LootBase> blocksEmeraldBlock();
+        @NotNull Feature.Identity<LootBase> emeraldBlock();
 
-        @NotNull Feature.Identity<LootBase> blocksEmeraldOre();
+        @NotNull Feature.Identity<LootBase> emeraldOre();
 
-        @NotNull Feature.Identity<LootBase> blocksEnderChest();
+        @NotNull Feature.Identity<LootBase> enderChest();
 
-        @NotNull Feature.Identity<LootBase> blocksInfestedCobblestone();
+        @NotNull Feature.Identity<LootBase> infestedCobblestone();
 
-        @NotNull Feature.Identity<LootBase> blocksInfestedStone();
+        @NotNull Feature.Identity<LootBase> infestedStone();
 
-        @NotNull Feature.Identity<LootBase> blocksInfestedStoneBricks();
+        @NotNull Feature.Identity<LootBase> infestedStoneBricks();
 
-        @NotNull Feature.Identity<LootBase> blocksJungleLeaves();
+        @NotNull Feature.Identity<LootBase> jungleLeaves();
 
-        @NotNull Feature.Identity<LootBase> blocksJungleLog();
+        @NotNull Feature.Identity<LootBase> jungleLog();
 
-        @NotNull Feature.Identity<LootBase> blocksJungleSapling();
+        @NotNull Feature.Identity<LootBase> jungleSapling();
 
-        @NotNull Feature.Identity<LootBase> blocksJungleSlab();
+        @NotNull Feature.Identity<LootBase> jungleSlab();
 
-        @NotNull Feature.Identity<LootBase> blocksJungleStairs();
+        @NotNull Feature.Identity<LootBase> jungleStairs();
 
-        @NotNull Feature.Identity<LootBase> blocksMossyStoneBricks();
+        @NotNull Feature.Identity<LootBase> mossyStoneBricks();
 
-        @NotNull Feature.Identity<LootBase> blocksOakSlab();
+        @NotNull Feature.Identity<LootBase> oakSlab();
 
-        @NotNull Feature.Identity<LootBase> blocksSandstoneStairs();
+        @NotNull Feature.Identity<LootBase> sandstoneStairs();
 
-        @NotNull Feature.Identity<LootBase> blocksSpruceLeaves();
+        @NotNull Feature.Identity<LootBase> spruceLeaves();
 
-        @NotNull Feature.Identity<LootBase> blocksSpruceLog();
+        @NotNull Feature.Identity<LootBase> spruceLog();
 
-        @NotNull Feature.Identity<LootBase> blocksSpruceSapling();
+        @NotNull Feature.Identity<LootBase> spruceSapling();
 
-        @NotNull Feature.Identity<LootBase> blocksSpruceSlab();
+        @NotNull Feature.Identity<LootBase> spruceSlab();
 
-        @NotNull Feature.Identity<LootBase> blocksSpruceStairs();
+        @NotNull Feature.Identity<LootBase> spruceStairs();
 
-        @NotNull Feature.Identity<LootBase> blocksTripwire();
+        @NotNull Feature.Identity<LootBase> tripwire();
 
-        @NotNull Feature.Identity<LootBase> blocksTripwireHook();
+        @NotNull Feature.Identity<LootBase> tripwireHook();
 
-        @NotNull Feature.Identity<LootBase> chestsDesertPyramid();
+    }
 
-        @NotNull Feature.Identity<LootBase> chestsJungleTemple();
+    @ApiStatus.NonExtendable
+    interface LootsChest extends Minecraft110Platform.LootsChest {
 
-        @NotNull Feature.Identity<LootBase> chestsJungleTempleDispenser();
+        @NotNull Feature.Identity<LootBase> desertPyramid();
 
-        @NotNull Feature.Identity<LootBase> chestsSpawnBonusChest();
+        @NotNull Feature.Identity<LootBase> jungleTemple();
+
+        @NotNull Feature.Identity<LootBase> jungleTempleDispenser();
+
+        @NotNull Feature.Identity<LootBase> spawnBonusChest();
 
     }
 
@@ -602,146 +477,156 @@ public interface Minecraft131Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Images extends Minecraft121Platform.Images {
+    interface ImagesGui extends Minecraft100Platform.ImagesGui {
 
-        @Nullable Resource<Image> guiBook();
+        @Nullable Resource<Image> book();
 
-        @Nullable Resource<Image> guiCreativeInvListItems();
+        @Nullable Resource<Image> creativeInvListItems();
 
-        @Nullable Resource<Image> guiCreativeInvSearch();
+        @Nullable Resource<Image> creativeInvSearch();
 
-        @Nullable Resource<Image> guiCreativeInvSurvivalInv();
+        @Nullable Resource<Image> creativeInvSurvivalInv();
 
-        @Nullable Resource<Image> guiDemoBg();
+        @Nullable Resource<Image> demoBg();
 
-        @Nullable Resource<Image> guiTrading();
-
-        @Nullable Resource<Image> itemEnderchest();
+        @Nullable Resource<Image> trading();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Models extends Minecraft124Platform.Models {
+    interface ImagesItem extends Minecraft100Platform.ImagesItem {
 
-        @Nullable Resource<Model> blockBirchLeaves();
+        @Nullable Resource<Image> enderchest();
 
-        @Nullable Resource<Model> blockBirchLog();
+    }
 
-        @Nullable Resource<Model> blockBirchSapling();
+    @ApiStatus.NonExtendable
+    interface ModelsBlock extends Minecraft124Platform.ModelsBlock {
 
-        @Nullable Resource<Model> blockBirchSlab();
+        @Nullable Resource<Model> birchLeaves();
 
-        @Nullable Resource<Model> blockBirchStairs();
+        @Nullable Resource<Model> birchLog();
 
-        @Nullable Resource<Model> blockChiseledStoneBricks();
+        @Nullable Resource<Model> birchSapling();
 
-        @Nullable Resource<Model> blockCocoa();
+        @Nullable Resource<Model> birchSlab();
 
-        @Nullable Resource<Model> blockCrackedStoneBricks();
+        @Nullable Resource<Model> birchStairs();
 
-        @Nullable Resource<Model> blockEmeraldBlock();
+        @Nullable Resource<Model> chiseledStoneBricks();
 
-        @Nullable Resource<Model> blockEmeraldOre();
+        @Nullable Resource<Model> cocoa();
 
-        @Nullable Resource<Model> blockEndPortal();
+        @Nullable Resource<Model> crackedStoneBricks();
 
-        @Nullable Resource<Model> blockEnderChest();
+        @Nullable Resource<Model> emeraldBlock();
 
-        @Nullable Resource<Model> blockInfestedCobblestone();
+        @Nullable Resource<Model> emeraldOre();
 
-        @Nullable Resource<Model> blockInfestedStone();
+        @Nullable Resource<Model> endPortal();
 
-        @Nullable Resource<Model> blockInfestedStoneBricks();
+        @Nullable Resource<Model> enderChest();
 
-        @Nullable Resource<Model> blockJungleLeaves();
+        @Nullable Resource<Model> infestedCobblestone();
 
-        @Nullable Resource<Model> blockJungleLog();
+        @Nullable Resource<Model> infestedStone();
 
-        @Nullable Resource<Model> blockJungleSapling();
+        @Nullable Resource<Model> infestedStoneBricks();
 
-        @Nullable Resource<Model> blockJungleSlab();
+        @Nullable Resource<Model> jungleLeaves();
 
-        @Nullable Resource<Model> blockJungleStairs();
+        @Nullable Resource<Model> jungleLog();
 
-        @Nullable Resource<Model> blockMossyStoneBricks();
+        @Nullable Resource<Model> jungleSapling();
 
-        @Nullable Resource<Model> blockOakSlab();
+        @Nullable Resource<Model> jungleSlab();
 
-        @Nullable Resource<Model> blockSandstoneStairs();
+        @Nullable Resource<Model> jungleStairs();
 
-        @Nullable Resource<Model> blockSpruceLeaves();
+        @Nullable Resource<Model> mossyStoneBricks();
 
-        @Nullable Resource<Model> blockSpruceLog();
+        @Nullable Resource<Model> oakSlab();
 
-        @Nullable Resource<Model> blockSpruceSapling();
+        @Nullable Resource<Model> sandstoneStairs();
 
-        @Nullable Resource<Model> blockSpruceSlab();
+        @Nullable Resource<Model> spruceLeaves();
 
-        @Nullable Resource<Model> blockSpruceStairs();
+        @Nullable Resource<Model> spruceLog();
 
-        @Nullable Resource<Model> blockTripwire();
+        @Nullable Resource<Model> spruceSapling();
 
-        @Nullable Resource<Model> blockTripwireHook();
+        @Nullable Resource<Model> spruceSlab();
 
-        @Nullable Resource<Model> itemBirchLeaves();
+        @Nullable Resource<Model> spruceStairs();
 
-        @Nullable Resource<Model> itemBirchLog();
+        @Nullable Resource<Model> tripwire();
 
-        @Nullable Resource<Model> itemBirchSapling();
+        @Nullable Resource<Model> tripwireHook();
 
-        @Nullable Resource<Model> itemBirchSlab();
+    }
 
-        @Nullable Resource<Model> itemBirchStairs();
+    @ApiStatus.NonExtendable
+    interface ModelsItem extends Minecraft124Platform.ModelsItem {
 
-        @Nullable Resource<Model> itemChiseledStoneBricks();
+        @Nullable Resource<Model> birchLeaves();
 
-        @Nullable Resource<Model> itemCrackedStoneBricks();
+        @Nullable Resource<Model> birchLog();
 
-        @Nullable Resource<Model> itemEmerald();
+        @Nullable Resource<Model> birchSapling();
 
-        @Nullable Resource<Model> itemEmeraldBlock();
+        @Nullable Resource<Model> birchSlab();
 
-        @Nullable Resource<Model> itemEmeraldOre();
+        @Nullable Resource<Model> birchStairs();
 
-        @Nullable Resource<Model> itemEnderChest();
+        @Nullable Resource<Model> chiseledStoneBricks();
 
-        @Nullable Resource<Model> itemInfestedCobblestone();
+        @Nullable Resource<Model> crackedStoneBricks();
 
-        @Nullable Resource<Model> itemInfestedStone();
+        @Nullable Resource<Model> emerald();
 
-        @Nullable Resource<Model> itemInfestedStoneBricks();
+        @Nullable Resource<Model> emeraldBlock();
 
-        @Nullable Resource<Model> itemJungleLeaves();
+        @Nullable Resource<Model> emeraldOre();
 
-        @Nullable Resource<Model> itemJungleLog();
+        @Nullable Resource<Model> enderChest();
 
-        @Nullable Resource<Model> itemJungleSapling();
+        @Nullable Resource<Model> infestedCobblestone();
 
-        @Nullable Resource<Model> itemJungleSlab();
+        @Nullable Resource<Model> infestedStone();
 
-        @Nullable Resource<Model> itemJungleStairs();
+        @Nullable Resource<Model> infestedStoneBricks();
 
-        @Nullable Resource<Model> itemMossyStoneBricks();
+        @Nullable Resource<Model> jungleLeaves();
 
-        @Nullable Resource<Model> itemOakSlab();
+        @Nullable Resource<Model> jungleLog();
 
-        @Nullable Resource<Model> itemSandstoneStairs();
+        @Nullable Resource<Model> jungleSapling();
 
-        @Nullable Resource<Model> itemSpruceLeaves();
+        @Nullable Resource<Model> jungleSlab();
 
-        @Nullable Resource<Model> itemSpruceLog();
+        @Nullable Resource<Model> jungleStairs();
 
-        @Nullable Resource<Model> itemSpruceSapling();
+        @Nullable Resource<Model> mossyStoneBricks();
 
-        @Nullable Resource<Model> itemSpruceSlab();
+        @Nullable Resource<Model> oakSlab();
 
-        @Nullable Resource<Model> itemSpruceStairs();
+        @Nullable Resource<Model> sandstoneStairs();
 
-        @Nullable Resource<Model> itemTripwireHook();
+        @Nullable Resource<Model> spruceLeaves();
 
-        @Nullable Resource<Model> itemWritableBook();
+        @Nullable Resource<Model> spruceLog();
 
-        @Nullable Resource<Model> itemWrittenBook();
+        @Nullable Resource<Model> spruceSapling();
+
+        @Nullable Resource<Model> spruceSlab();
+
+        @Nullable Resource<Model> spruceStairs();
+
+        @Nullable Resource<Model> tripwireHook();
+
+        @Nullable Resource<Model> writableBook();
+
+        @Nullable Resource<Model> writtenBook();
 
     }
 

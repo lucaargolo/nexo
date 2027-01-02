@@ -60,53 +60,121 @@ public interface Minecraft1162Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft1160Platform.Languages languages();
 
-    @NotNull BlockTags blockTags();
+    @NotNull Tags tags();
 
-    @NotNull ItemTags itemTags();
-
-    @NotNull Minecraft1130Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft1160Platform.EntityTags entityTags();
-
-    @NotNull Minecraft1160Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft100Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft100Platform.StructureTags structureTags();
-
-    @NotNull Minecraft1160Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft190Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft1120Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft190Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft190Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft1130Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft1160Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft1160Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft1160Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft190Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft150Platform.Signals signals();
+    @NotNull Minecraft1160Platform.Keys keys();
 
     @NotNull Minecraft1160Platform.Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Sounds {
+
+        @NotNull Minecraft1160Platform.SoundsAmbient ambient();
+
+        @NotNull Minecraft1160Platform.SoundsBlock block();
+
+        @NotNull Minecraft190Platform.SoundsEnchant enchant();
+
+        @NotNull SoundsEntity entity();
+
+        @NotNull Minecraft1140Platform.SoundsEvent event();
+
+        @NotNull Minecraft1160Platform.SoundsItem item();
+
+        @NotNull Minecraft1160Platform.SoundsMusic music();
+
+        @NotNull Minecraft1160Platform.SoundsMusicDisc musicDisc();
+
+        @NotNull Minecraft1160Platform.SoundsParticle particle();
+
+        @NotNull Minecraft1140Platform.SoundsUi ui();
+
+        @NotNull Minecraft190Platform.SoundsWeather weather();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Loots {
+
+        @NotNull Minecraft1160Platform.LootsBlock block();
+
+        @NotNull Minecraft1160Platform.LootsChest chest();
+
+        @NotNull LootsEntity entity();
+
+        @NotNull Minecraft1160Platform.LootsGameplay gameplay();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Properties {
+
+        @NotNull PropertiesBlock block();
+
+        @NotNull Minecraft1130Platform.PropertiesFluid fluid();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Images {
+
+        @NotNull Minecraft1160Platform.ImagesBlock block();
+
+        @NotNull Minecraft161Platform.ImagesColormap colormap();
+
+        @NotNull Minecraft174Platform.ImagesEffect effect();
+
+        @NotNull ImagesEntity entity();
+
+        @NotNull Minecraft161Platform.ImagesEnvironment environment();
+
+        @NotNull Minecraft1130Platform.ImagesFont font();
+
+        @NotNull Minecraft1160Platform.ImagesGui gui();
+
+        @NotNull Minecraft1160Platform.ImagesItem item();
+
+        @NotNull Minecraft1150Platform.ImagesMap map();
+
+        @NotNull ImagesMisc misc();
+
+        @NotNull Minecraft1140Platform.ImagesMobEffect mobEffect();
+
+        @NotNull Minecraft1160Platform.ImagesModels models();
+
+        @NotNull Minecraft1140Platform.ImagesPainting painting();
+
+        @NotNull Minecraft1160Platform.ImagesParticle particle();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Models {
+
+        @NotNull Minecraft1160Platform.ModelsBlock block();
+
+        @NotNull ModelsItem item();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Tags {
+
+        @NotNull BlockTags block();
+
+        @NotNull ItemTags item();
+
+        @NotNull Minecraft1130Platform.FluidTags fluid();
+
+        @NotNull Minecraft1160Platform.EntityTags entity();
+
+        @NotNull Minecraft1160Platform.RecipeTags recipe();
+
+        @NotNull Minecraft100Platform.BiomeTags biome();
+
+        @NotNull Minecraft100Platform.StructureTags structure();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Items extends Minecraft1160Platform.Items {
@@ -123,28 +191,28 @@ public interface Minecraft1162Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Sounds extends Minecraft1160Platform.Sounds {
+    interface SoundsEntity extends Minecraft1160Platform.SoundsEntity {
 
-        @NotNull Feature.Identity<SoundBase> entityParrotImitatePiglinBrute();
+        @NotNull Feature.Identity<SoundBase> parrotImitatePiglinBrute();
 
-        @NotNull Feature.Identity<SoundBase> entityPiglinBruteAmbient();
+        @NotNull Feature.Identity<SoundBase> piglinBruteAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entityPiglinBruteAngry();
+        @NotNull Feature.Identity<SoundBase> piglinBruteAngry();
 
-        @NotNull Feature.Identity<SoundBase> entityPiglinBruteConvertedToZombified();
+        @NotNull Feature.Identity<SoundBase> piglinBruteConvertedToZombified();
 
-        @NotNull Feature.Identity<SoundBase> entityPiglinBruteDeath();
+        @NotNull Feature.Identity<SoundBase> piglinBruteDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityPiglinBruteHurt();
+        @NotNull Feature.Identity<SoundBase> piglinBruteHurt();
 
-        @NotNull Feature.Identity<SoundBase> entityPiglinBruteStep();
+        @NotNull Feature.Identity<SoundBase> piglinBruteStep();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Loots extends Minecraft1160Platform.Loots {
+    interface LootsEntity extends Minecraft1160Platform.LootsEntity {
 
-        @NotNull Feature.Identity<LootBase> entitiesPiglinBrute();
+        @NotNull Feature.Identity<LootBase> piglinBrute();
 
     }
 
@@ -216,7 +284,7 @@ public interface Minecraft1162Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Properties extends Minecraft1160Platform.Properties {
+    interface PropertiesBlock extends Minecraft1160Platform.PropertiesBlock {
 
         @NotNull Feature.Identity<DataBase.Constrained<?>> chainAxis();
 
@@ -227,18 +295,23 @@ public interface Minecraft1162Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Images extends Minecraft1160Platform.Images {
+    interface ImagesEntity extends Minecraft1160Platform.ImagesEntity {
 
-        @Nullable Resource<Image> entityPiglinPiglinBrute();
-
-        @Nullable Resource<Image> miscNausea();
+        @Nullable Resource<Image> piglinPiglinBrute();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Models extends Minecraft1160Platform.Models {
+    interface ImagesMisc extends Minecraft180Platform.ImagesMisc {
 
-        @Nullable Resource<Model> itemPiglinBruteSpawnEgg();
+        @Nullable Resource<Image> nausea();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface ModelsItem extends Minecraft1160Platform.ModelsItem {
+
+        @Nullable Resource<Model> piglinBruteSpawnEgg();
 
     }
 

@@ -52,60 +52,51 @@ public interface Minecraft1191Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft1180Platform.Languages languages();
 
-    @NotNull Minecraft1190Platform.BlockTags blockTags();
+    @NotNull Minecraft1190Platform.Tags tags();
 
-    @NotNull Minecraft1190Platform.ItemTags itemTags();
-
-    @NotNull Minecraft1130Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft1190Platform.EntityTags entityTags();
-
-    @NotNull Minecraft1160Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft1190Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft1190Platform.StructureTags structureTags();
-
-    @NotNull Minecraft1160Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft190Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft1120Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft190Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft190Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft1130Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft1160Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft1180Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft1160Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft190Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft150Platform.Signals signals();
+    @NotNull Minecraft1180Platform.Keys keys();
 
     @NotNull Minecraft1170Platform.Colors colors();
 
     @ApiStatus.NonExtendable
-    interface Images extends Minecraft1190Platform.Images {
+    interface Images {
 
-        @Nullable Resource<Image> guiChatTags();
+        @NotNull Minecraft1190Platform.ImagesBlock block();
 
-        @Nullable Resource<Image> guiReportButton();
+        @NotNull Minecraft161Platform.ImagesColormap colormap();
+
+        @NotNull Minecraft174Platform.ImagesEffect effect();
+
+        @NotNull Minecraft1190Platform.ImagesEntity entity();
+
+        @NotNull Minecraft161Platform.ImagesEnvironment environment();
+
+        @NotNull Minecraft1180Platform.ImagesFont font();
+
+        @NotNull ImagesGui gui();
+
+        @NotNull Minecraft1190Platform.ImagesItem item();
+
+        @NotNull Minecraft1150Platform.ImagesMap map();
+
+        @NotNull Minecraft1170Platform.ImagesMisc misc();
+
+        @NotNull Minecraft1190Platform.ImagesMobEffect mobEffect();
+
+        @NotNull Minecraft1170Platform.ImagesModels models();
+
+        @NotNull Minecraft1190Platform.ImagesPainting painting();
+
+        @NotNull Minecraft1190Platform.ImagesParticle particle();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface ImagesGui extends Minecraft1170Platform.ImagesGui {
+
+        @Nullable Resource<Image> chatTags();
+
+        @Nullable Resource<Image> reportButton();
 
     }
 

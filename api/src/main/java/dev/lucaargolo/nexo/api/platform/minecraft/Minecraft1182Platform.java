@@ -51,53 +51,30 @@ public interface Minecraft1182Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft1180Platform.Languages languages();
 
-    @NotNull BlockTags blockTags();
+    @NotNull Tags tags();
 
-    @NotNull Minecraft1180Platform.ItemTags itemTags();
-
-    @NotNull Minecraft1130Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft1170Platform.EntityTags entityTags();
-
-    @NotNull Minecraft1160Platform.RecipeTags recipeTags();
-
-    @NotNull BiomeTags biomeTags();
-
-    @NotNull StructureTags structureTags();
-
-    @NotNull Minecraft1160Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft190Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft1120Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft190Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft190Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft1130Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft1160Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft1180Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft1160Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft190Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft150Platform.Signals signals();
+    @NotNull Minecraft1180Platform.Keys keys();
 
     @NotNull Minecraft1170Platform.Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Tags {
+
+        @NotNull BlockTags block();
+
+        @NotNull Minecraft1180Platform.ItemTags item();
+
+        @NotNull Minecraft1130Platform.FluidTags fluid();
+
+        @NotNull Minecraft1170Platform.EntityTags entity();
+
+        @NotNull Minecraft1160Platform.RecipeTags recipe();
+
+        @NotNull BiomeTags biome();
+
+        @NotNull StructureTags structure();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Commands extends Minecraft1180Platform.Commands {

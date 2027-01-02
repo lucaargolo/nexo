@@ -33,7 +33,7 @@ public final class BlockPropertyTest {
     private BlockPropertyTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
-        Key<Key.BlockMobility> blockMobility = Objects.requireNonNull(nexo.minecraft().v1211().blockMobilities().block());
+        Key<Key.BlockMobility> blockMobility = Objects.requireNonNull(nexo.minecraft().v1211().keys().blockMobility().block());
         Feature.Identity<BlockBase> obsidianRef = nexo.minecraft().v1211().blocks().obsidian();
         BlockBase obsidian = obsidianRef.get();
         BlockBase stone = nexo.minecraft().v1211().blocks().stone().get();
@@ -85,12 +85,12 @@ public final class BlockPropertyTest {
                     WorldUnit world = TestAssertions.assertNotNull(test.world(), "overworld");
                     var blocks = nexo.minecraft().v1211().blocks();
                     var items = nexo.minecraft().v1211().items();
-                    var blockTags = nexo.minecraft().v1211().blockTags();
-                    Key<Key.BlockColor> mapColor = Objects.requireNonNull(nexo.minecraft().v1211().blockColors().map());
-                    Key<Key.BlockSound> breakSound = Objects.requireNonNull(nexo.minecraft().v1211().blockSounds().breakSound());
-                    Key<Key.BlockMobility> normalMobility = Objects.requireNonNull(nexo.minecraft().v1211().blockMobilities().normal());
-                    Key<Key.BlockMobility> destroyMobility = Objects.requireNonNull(nexo.minecraft().v1211().blockMobilities().destroy());
-                    Key<Key.BlockMobility> pushOnlyMobility = Objects.requireNonNull(nexo.minecraft().v1211().blockMobilities().pushOnly());
+                    var blockTags = nexo.minecraft().v1211().tags().block();
+                    Key<Key.BlockColor> mapColor = Objects.requireNonNull(nexo.minecraft().v1211().keys().blockColor().map());
+                    Key<Key.BlockSound> breakSound = Objects.requireNonNull(nexo.minecraft().v1211().keys().blockSound().breakSound());
+                    Key<Key.BlockMobility> normalMobility = Objects.requireNonNull(nexo.minecraft().v1211().keys().blockMobility().normal());
+                    Key<Key.BlockMobility> destroyMobility = Objects.requireNonNull(nexo.minecraft().v1211().keys().blockMobility().destroy());
+                    Key<Key.BlockMobility> pushOnlyMobility = Objects.requireNonNull(nexo.minecraft().v1211().keys().blockMobility().pushOnly());
 
                     BlockBase bedrock = blocks.bedrock().get();
                     BlockBase dirt = blocks.dirt().get();

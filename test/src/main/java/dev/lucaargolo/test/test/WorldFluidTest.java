@@ -46,8 +46,8 @@ public final class WorldFluidTest {
                     Feature.Identity<BlockBase> oakStairs = nexo.minecraft().v1211().blocks().oakStairs();
 
                     // 1. FluidBase sound(Key, FluidUnit)
-                    Key<Key.FluidSound> fillKey = Objects.requireNonNull(nexo.minecraft().v1211().fluidSounds().fill());
-                    Key<Key.FluidSound> emptyKey = Objects.requireNonNull(nexo.minecraft().v1211().fluidSounds().empty());
+                    Key<Key.FluidSound> fillKey = Objects.requireNonNull(nexo.minecraft().v1211().keys().fluidSound().fill());
+                    Key<Key.FluidSound> emptyKey = Objects.requireNonNull(nexo.minecraft().v1211().keys().fluidSound().empty());
                     SoundUnit waterFill = TestAssertions.assertNotNull(water.get().sound(fillKey, Objects.requireNonNull(nexo.units().create(water))), "Water fill sound should not be null");
                     SoundUnit waterEmpty = TestAssertions.assertNotNull(water.get().sound(emptyKey, Objects.requireNonNull(nexo.units().create(water))), "Water empty sound should not be null");
                     SoundUnit lavaFill = TestAssertions.assertNotNull(lava.get().sound(fillKey, Objects.requireNonNull(nexo.units().create(lava))), "Lava fill sound should not be null");
@@ -132,9 +132,9 @@ public final class WorldFluidTest {
         TestAssertions.assertEquals(canonical, nexo.features().get(Feature.Type.data(), legacyId), "The old ID should alias the same registered data");
         TestAssertions.assertEquals(canonical, nexo.minecraft().v1212().feature(Feature.Type.data(), legacyId),
                 "Versioned lookup should resolve the unambiguous fluid alias");
-        TestAssertions.assertEquals(canonical, nexo.minecraft().v1212().properties().flowingWaterLevel(),
+        TestAssertions.assertEquals(canonical, nexo.minecraft().v1212().properties().block().flowingWaterLevel(),
                 "The historical accessor should resolve through the fluid owner");
-        TestAssertions.assertEquals(canonical, nexo.minecraft().v1212().properties().fluidFlowingWaterLevel(),
+        TestAssertions.assertEquals(canonical, nexo.minecraft().v1212().properties().fluid().flowingWaterLevel(),
                 "The fluid-qualified accessor should resolve the same property");
 
         Location missingId = NexoTestMod.id("Native-incompatible/value");
@@ -142,10 +142,10 @@ public final class WorldFluidTest {
                 "A Nexo-only location should remain available for normal data lookup");
 
         Location blockId = Location.of("minecraft", "water/level");
-        var blockProperty = nexo.minecraft().v2640().properties().waterLevel();
+        var blockProperty = nexo.minecraft().v2640().properties().block().waterLevel();
         TestAssertions.assertEquals(blockId, blockProperty.location(), "The shared historical ID should belong to the block");
         TestAssertions.assertEquals(16, blockProperty.get().values().size(), "The block should retain its sixteen levels");
-        TestAssertions.assertEquals(null, nexo.minecraft().v2640().properties().fluidWaterLevel().orNull(),
+        TestAssertions.assertEquals(null, nexo.minecraft().v2640().properties().fluid().waterLevel().orNull(),
                 "The unified fluid level should not resolve to the unrelated block property");
     }
 

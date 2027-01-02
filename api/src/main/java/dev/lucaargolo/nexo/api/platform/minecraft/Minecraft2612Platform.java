@@ -49,51 +49,9 @@ public interface Minecraft2612Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft1193Platform.Languages languages();
 
-    @NotNull Minecraft2610Platform.BlockTags blockTags();
+    @NotNull Minecraft2610Platform.Tags tags();
 
-    @NotNull Minecraft2610Platform.ItemTags itemTags();
-
-    @NotNull Minecraft2610Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft2610Platform.EntityTags entityTags();
-
-    @NotNull Minecraft1160Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft12111Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft1215Platform.StructureTags structureTags();
-
-    @NotNull Minecraft1160Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft190Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft1120Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft190Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft1216Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft1215Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft1160Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft1180Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft2610Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft1219Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft150Platform.Signals signals();
+    @NotNull Minecraft2610Platform.Keys keys();
 
     @NotNull Minecraft1170Platform.Colors colors();
 

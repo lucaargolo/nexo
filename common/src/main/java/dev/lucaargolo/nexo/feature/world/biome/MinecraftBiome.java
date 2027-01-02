@@ -69,7 +69,7 @@ public class MinecraftBiome extends BiomeBase {
     @Override
     public @Nullable Key<Key.BiomePrecipitation> precipitation() {
         Biome biome = MinecraftFeature.BIOME.convert(this);
-        var precipitations = nexo().minecraft().v1211().biomePrecipitations();
+        var precipitations = nexo().minecraft().v1211().keys().biomePrecipitation();
         if (!biome.hasPrecipitation()) {
             return precipitations.none();
         }
@@ -79,7 +79,7 @@ public class MinecraftBiome extends BiomeBase {
     @Override
     public @Nullable Color color(@NotNull Key<Key.BiomeColor> type) {
         Biome biome = MinecraftFeature.BIOME.convert(this);
-        var colors = nexo().minecraft().v1211().biomeColors();
+        var colors = nexo().minecraft().v1211().keys().biomeColor();
         if (type.equals(colors.fog())) {
             return Color.ofRgb(biome.getFogColor());
         }
@@ -104,7 +104,7 @@ public class MinecraftBiome extends BiomeBase {
     @Override
     public @Nullable SoundUnit sound(@NotNull Key<Key.BiomeSound> type) {
         Biome biome = MinecraftFeature.BIOME.convert(this);
-        var sounds = nexo().minecraft().v1211().biomeSounds();
+        var sounds = nexo().minecraft().v1211().keys().biomeSound();
         Holder<SoundEvent> holder = null;
         if (type.equals(sounds.ambient())) {
             holder = biome.getAmbientLoop().orElse(null);
@@ -191,9 +191,9 @@ public class MinecraftBiome extends BiomeBase {
     }
 
     public static Biome craft(NexoMinecraft nexo, BiomeBase biome) {
-        var colors = nexo.minecraft().v1211().biomeColors();
-        var sounds = nexo.minecraft().v1211().biomeSounds();
-        var precipitations = nexo.minecraft().v1211().biomePrecipitations();
+        var colors = nexo.minecraft().v1211().keys().biomeColor();
+        var sounds = nexo.minecraft().v1211().keys().biomeSound();
+        var precipitations = nexo.minecraft().v1211().keys().biomePrecipitation();
         Color fog = biome.color(Objects.requireNonNull(colors.fog()));
         Color water = biome.color(Objects.requireNonNull(colors.water()));
         Color waterFog = biome.color(Objects.requireNonNull(colors.waterFog()));
@@ -267,7 +267,7 @@ public class MinecraftBiome extends BiomeBase {
     }
 
     private static @NotNull Key<Key.SpawnCategory> fromMobCategory(@NotNull Nexo nexo, @NotNull MobCategory category) {
-        var categories = nexo.minecraft().v1211().spawnCategories();
+        var categories = nexo.minecraft().v1211().keys().spawnCategory();
         return Objects.requireNonNull(switch (category) {
             case MONSTER -> categories.monster();
             case CREATURE -> categories.creature();

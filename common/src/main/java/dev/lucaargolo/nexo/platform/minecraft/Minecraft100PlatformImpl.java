@@ -64,29 +64,8 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
     private @Nullable Models models;
     private @Nullable Fonts fonts;
     private @Nullable Languages languages;
-    private @Nullable BlockTags blockTags;
-    private @Nullable ItemTags itemTags;
-    private @Nullable FluidTags fluidTags;
-    private @Nullable EntityTags entityTags;
-    private @Nullable RecipeTags recipeTags;
-    private @Nullable BiomeTags biomeTags;
-    private @Nullable StructureTags structureTags;
-    private @Nullable BlockShapes blockShapes;
-    private @Nullable BlockSounds blockSounds;
-    private @Nullable BlockColors blockColors;
-    private @Nullable BlockMobilities blockMobilities;
-    private @Nullable ItemRarities itemRarities;
-    private @Nullable FluidSounds fluidSounds;
-    private @Nullable SoundChannels soundChannels;
-    private @Nullable BiomeColors biomeColors;
-    private @Nullable BiomeSounds biomeSounds;
-    private @Nullable BiomePrecipitations biomePrecipitations;
-    private @Nullable SpawnCategories spawnCategories;
-    private @Nullable RenderLayers renderLayers;
-    private @Nullable ModelTransforms modelTransforms;
-    private @Nullable ModelLights modelLights;
-    private @Nullable LightLayers lightLayers;
-    private @Nullable Signals signals;
+    private @Nullable Tags tags;
+    private @Nullable Keys keys;
     private @Nullable Colors colors;
 
     public Minecraft100PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
@@ -231,7 +210,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
     @Override
     public @NotNull Properties properties() {
         if (this.properties == null) {
-            this.properties = new PropertiesImpl(this.nexo);
+            this.properties = new PropertiesImpl();
         }
         return this.properties;
     }
@@ -277,187 +256,19 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
     }
 
     @Override
-    public @NotNull BlockTags blockTags() {
-        if (this.blockTags == null) {
-            this.blockTags = new BlockTagsImpl();
+    public @NotNull Tags tags() {
+        if (this.tags == null) {
+            this.tags = new TagsImpl();
         }
-        return this.blockTags;
+        return this.tags;
     }
 
     @Override
-    public @NotNull ItemTags itemTags() {
-        if (this.itemTags == null) {
-            this.itemTags = new ItemTagsImpl();
+    public @NotNull Keys keys() {
+        if (this.keys == null) {
+            this.keys = new KeysImpl(this.nexo);
         }
-        return this.itemTags;
-    }
-
-    @Override
-    public @NotNull FluidTags fluidTags() {
-        if (this.fluidTags == null) {
-            this.fluidTags = new FluidTagsImpl();
-        }
-        return this.fluidTags;
-    }
-
-    @Override
-    public @NotNull EntityTags entityTags() {
-        if (this.entityTags == null) {
-            this.entityTags = new EntityTagsImpl();
-        }
-        return this.entityTags;
-    }
-
-    @Override
-    public @NotNull RecipeTags recipeTags() {
-        if (this.recipeTags == null) {
-            this.recipeTags = new RecipeTagsImpl();
-        }
-        return this.recipeTags;
-    }
-
-    @Override
-    public @NotNull BiomeTags biomeTags() {
-        if (this.biomeTags == null) {
-            this.biomeTags = new BiomeTagsImpl();
-        }
-        return this.biomeTags;
-    }
-
-    @Override
-    public @NotNull StructureTags structureTags() {
-        if (this.structureTags == null) {
-            this.structureTags = new StructureTagsImpl();
-        }
-        return this.structureTags;
-    }
-
-    @Override
-    public @NotNull BlockShapes blockShapes() {
-        if (this.blockShapes == null) {
-            this.blockShapes = new BlockShapesImpl(this.nexo);
-        }
-        return this.blockShapes;
-    }
-
-    @Override
-    public @NotNull BlockSounds blockSounds() {
-        if (this.blockSounds == null) {
-            this.blockSounds = new BlockSoundsImpl(this.nexo);
-        }
-        return this.blockSounds;
-    }
-
-    @Override
-    public @NotNull BlockColors blockColors() {
-        if (this.blockColors == null) {
-            this.blockColors = new BlockColorsImpl(this.nexo);
-        }
-        return this.blockColors;
-    }
-
-    @Override
-    public @NotNull BlockMobilities blockMobilities() {
-        if (this.blockMobilities == null) {
-            this.blockMobilities = new BlockMobilitiesImpl(this.nexo);
-        }
-        return this.blockMobilities;
-    }
-
-    @Override
-    public @NotNull ItemRarities itemRarities() {
-        if (this.itemRarities == null) {
-            this.itemRarities = new ItemRaritiesImpl(this.nexo);
-        }
-        return this.itemRarities;
-    }
-
-    @Override
-    public @NotNull FluidSounds fluidSounds() {
-        if (this.fluidSounds == null) {
-            this.fluidSounds = new FluidSoundsImpl(this.nexo);
-        }
-        return this.fluidSounds;
-    }
-
-    @Override
-    public @NotNull SoundChannels soundChannels() {
-        if (this.soundChannels == null) {
-            this.soundChannels = new SoundChannelsImpl(this.nexo);
-        }
-        return this.soundChannels;
-    }
-
-    @Override
-    public @NotNull BiomeColors biomeColors() {
-        if (this.biomeColors == null) {
-            this.biomeColors = new BiomeColorsImpl(this.nexo);
-        }
-        return this.biomeColors;
-    }
-
-    @Override
-    public @NotNull BiomeSounds biomeSounds() {
-        if (this.biomeSounds == null) {
-            this.biomeSounds = new BiomeSoundsImpl(this.nexo);
-        }
-        return this.biomeSounds;
-    }
-
-    @Override
-    public @NotNull BiomePrecipitations biomePrecipitations() {
-        if (this.biomePrecipitations == null) {
-            this.biomePrecipitations = new BiomePrecipitationsImpl(this.nexo);
-        }
-        return this.biomePrecipitations;
-    }
-
-    @Override
-    public @NotNull SpawnCategories spawnCategories() {
-        if (this.spawnCategories == null) {
-            this.spawnCategories = new SpawnCategoriesImpl(this.nexo);
-        }
-        return this.spawnCategories;
-    }
-
-    @Override
-    public @NotNull RenderLayers renderLayers() {
-        if (this.renderLayers == null) {
-            this.renderLayers = new RenderLayersImpl(this.nexo);
-        }
-        return this.renderLayers;
-    }
-
-    @Override
-    public @NotNull ModelTransforms modelTransforms() {
-        if (this.modelTransforms == null) {
-            this.modelTransforms = new ModelTransformsImpl(this.nexo);
-        }
-        return this.modelTransforms;
-    }
-
-    @Override
-    public @NotNull ModelLights modelLights() {
-        if (this.modelLights == null) {
-            this.modelLights = new ModelLightsImpl(this.nexo);
-        }
-        return this.modelLights;
-    }
-
-    @Override
-    public @NotNull LightLayers lightLayers() {
-        if (this.lightLayers == null) {
-            this.lightLayers = new LightLayersImpl(this.nexo);
-        }
-        return this.lightLayers;
-    }
-
-    @Override
-    public @NotNull Signals signals() {
-        if (this.signals == null) {
-            this.signals = new SignalsImpl(this.nexo);
-        }
-        return this.signals;
+        return this.keys;
     }
 
     @Override
@@ -1019,6 +830,512 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
                 "list", "op", "pardon", "pardon-ip", "save-all", "save-off", "save-on", "say",
                 "stop", "tell", "time", "tp", "whitelist", "xp"
         );
+    }
+
+    static class SoundsImpl implements Sounds {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable SoundsAmbient ambient;
+        private @Nullable SoundsBlock block;
+        private @Nullable SoundsEntity entity;
+        private @Nullable SoundsItem item;
+        private @Nullable SoundsWeather weather;
+
+        public SoundsImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull SoundsAmbient ambient() {
+            if (this.ambient == null) {
+                this.ambient = new SoundsAmbientImpl(this.nexo);
+            }
+            return this.ambient;
+        }
+
+        @Override
+        public @NotNull SoundsBlock block() {
+            if (this.block == null) {
+                this.block = new SoundsBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull SoundsEntity entity() {
+            if (this.entity == null) {
+                this.entity = new SoundsEntityImpl(this.nexo);
+            }
+            return this.entity;
+        }
+
+        @Override
+        public @NotNull SoundsItem item() {
+            if (this.item == null) {
+                this.item = new SoundsItemImpl(this.nexo);
+            }
+            return this.item;
+        }
+
+        @Override
+        public @NotNull SoundsWeather weather() {
+            if (this.weather == null) {
+                this.weather = new SoundsWeatherImpl(this.nexo);
+            }
+            return this.weather;
+        }
+
+    }
+
+    static class LootsImpl implements Loots {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable LootsBlock block;
+        private @Nullable LootsChest chest;
+        private @Nullable LootsEntity entity;
+
+        public LootsImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull LootsBlock block() {
+            if (this.block == null) {
+                this.block = new LootsBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull LootsChest chest() {
+            if (this.chest == null) {
+                this.chest = new LootsChestImpl(this.nexo);
+            }
+            return this.chest;
+        }
+
+        @Override
+        public @NotNull LootsEntity entity() {
+            if (this.entity == null) {
+                this.entity = new LootsEntityImpl(this.nexo);
+            }
+            return this.entity;
+        }
+
+    }
+
+    static class PropertiesImpl implements Properties {
+
+    }
+
+    static class ImagesImpl implements Images {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable ImagesAchievement achievement;
+        private @Nullable ImagesArmor armor;
+        private @Nullable ImagesArt art;
+        private @Nullable ImagesEnvironment environment;
+        private @Nullable ImagesFont font;
+        private @Nullable ImagesGui gui;
+        private @Nullable ImagesItem item;
+        private @Nullable ImagesMisc misc;
+        private @Nullable ImagesMob mob;
+        private @Nullable ImagesTerrain terrain;
+        private @Nullable ImagesTitle title;
+
+        public ImagesImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull ImagesAchievement achievement() {
+            if (this.achievement == null) {
+                this.achievement = new ImagesAchievementImpl(this.nexo);
+            }
+            return this.achievement;
+        }
+
+        @Override
+        public @NotNull ImagesArmor armor() {
+            if (this.armor == null) {
+                this.armor = new ImagesArmorImpl(this.nexo);
+            }
+            return this.armor;
+        }
+
+        @Override
+        public @NotNull ImagesArt art() {
+            if (this.art == null) {
+                this.art = new ImagesArtImpl(this.nexo);
+            }
+            return this.art;
+        }
+
+        @Override
+        public @NotNull ImagesEnvironment environment() {
+            if (this.environment == null) {
+                this.environment = new ImagesEnvironmentImpl(this.nexo);
+            }
+            return this.environment;
+        }
+
+        @Override
+        public @NotNull ImagesFont font() {
+            if (this.font == null) {
+                this.font = new ImagesFontImpl(this.nexo);
+            }
+            return this.font;
+        }
+
+        @Override
+        public @NotNull ImagesGui gui() {
+            if (this.gui == null) {
+                this.gui = new ImagesGuiImpl(this.nexo);
+            }
+            return this.gui;
+        }
+
+        @Override
+        public @NotNull ImagesItem item() {
+            if (this.item == null) {
+                this.item = new ImagesItemImpl(this.nexo);
+            }
+            return this.item;
+        }
+
+        @Override
+        public @NotNull ImagesMisc misc() {
+            if (this.misc == null) {
+                this.misc = new ImagesMiscImpl(this.nexo);
+            }
+            return this.misc;
+        }
+
+        @Override
+        public @NotNull ImagesMob mob() {
+            if (this.mob == null) {
+                this.mob = new ImagesMobImpl(this.nexo);
+            }
+            return this.mob;
+        }
+
+        @Override
+        public @NotNull ImagesTerrain terrain() {
+            if (this.terrain == null) {
+                this.terrain = new ImagesTerrainImpl(this.nexo);
+            }
+            return this.terrain;
+        }
+
+        @Override
+        public @NotNull ImagesTitle title() {
+            if (this.title == null) {
+                this.title = new ImagesTitleImpl(this.nexo);
+            }
+            return this.title;
+        }
+
+        @Override
+        public @Nullable Resource<Image> pack() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> particles() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> terrain2() {
+            return null;
+        }
+
+        protected @Nullable Resource<Image> get(@NotNull String path) {
+            return this.nexo.resources().get(Resource.Type.IMAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+        }
+
+    }
+
+    static class ModelsImpl implements Models {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable ModelsBlock block;
+        private @Nullable ModelsItem item;
+
+        public ModelsImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull ModelsBlock block() {
+            if (this.block == null) {
+                this.block = new ModelsBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull ModelsItem item() {
+            if (this.item == null) {
+                this.item = new ModelsItemImpl(this.nexo);
+            }
+            return this.item;
+        }
+
+    }
+
+    static class TagsImpl implements Tags {
+
+        private @Nullable BlockTags block;
+        private @Nullable ItemTags item;
+        private @Nullable FluidTags fluid;
+        private @Nullable EntityTags entity;
+        private @Nullable RecipeTags recipe;
+        private @Nullable BiomeTags biome;
+        private @Nullable StructureTags structure;
+
+        @Override
+        public @NotNull BlockTags block() {
+            if (this.block == null) {
+                this.block = new BlockTagsImpl();
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull ItemTags item() {
+            if (this.item == null) {
+                this.item = new ItemTagsImpl();
+            }
+            return this.item;
+        }
+
+        @Override
+        public @NotNull FluidTags fluid() {
+            if (this.fluid == null) {
+                this.fluid = new FluidTagsImpl();
+            }
+            return this.fluid;
+        }
+
+        @Override
+        public @NotNull EntityTags entity() {
+            if (this.entity == null) {
+                this.entity = new EntityTagsImpl();
+            }
+            return this.entity;
+        }
+
+        @Override
+        public @NotNull RecipeTags recipe() {
+            if (this.recipe == null) {
+                this.recipe = new RecipeTagsImpl();
+            }
+            return this.recipe;
+        }
+
+        @Override
+        public @NotNull BiomeTags biome() {
+            if (this.biome == null) {
+                this.biome = new BiomeTagsImpl();
+            }
+            return this.biome;
+        }
+
+        @Override
+        public @NotNull StructureTags structure() {
+            if (this.structure == null) {
+                this.structure = new StructureTagsImpl();
+            }
+            return this.structure;
+        }
+
+    }
+
+    static class KeysImpl implements Keys {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable BlockShapes blockShape;
+        private @Nullable BlockSounds blockSound;
+        private @Nullable BlockColors blockColor;
+        private @Nullable BlockMobilities blockMobility;
+        private @Nullable ItemRarities itemRarity;
+        private @Nullable FluidSounds fluidSound;
+        private @Nullable SoundChannels soundChannel;
+        private @Nullable BiomeColors biomeColor;
+        private @Nullable BiomeSounds biomeSound;
+        private @Nullable BiomePrecipitations biomePrecipitation;
+        private @Nullable SpawnCategories spawnCategory;
+        private @Nullable RenderLayers renderLayer;
+        private @Nullable ModelTransforms modelTransform;
+        private @Nullable ModelLights modelLight;
+        private @Nullable LightLayers lightLayer;
+        private @Nullable Signals signal;
+
+        public KeysImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull BlockShapes blockShape() {
+            if (this.blockShape == null) {
+                this.blockShape = new BlockShapesImpl(this.nexo);
+            }
+            return this.blockShape;
+        }
+
+        @Override
+        public @NotNull BlockSounds blockSound() {
+            if (this.blockSound == null) {
+                this.blockSound = new BlockSoundsImpl(this.nexo);
+            }
+            return this.blockSound;
+        }
+
+        @Override
+        public @NotNull BlockColors blockColor() {
+            if (this.blockColor == null) {
+                this.blockColor = new BlockColorsImpl(this.nexo);
+            }
+            return this.blockColor;
+        }
+
+        @Override
+        public @NotNull BlockMobilities blockMobility() {
+            if (this.blockMobility == null) {
+                this.blockMobility = new BlockMobilitiesImpl(this.nexo);
+            }
+            return this.blockMobility;
+        }
+
+        @Override
+        public @NotNull ItemRarities itemRarity() {
+            if (this.itemRarity == null) {
+                this.itemRarity = new ItemRaritiesImpl(this.nexo);
+            }
+            return this.itemRarity;
+        }
+
+        @Override
+        public @NotNull FluidSounds fluidSound() {
+            if (this.fluidSound == null) {
+                this.fluidSound = new FluidSoundsImpl(this.nexo);
+            }
+            return this.fluidSound;
+        }
+
+        @Override
+        public @NotNull SoundChannels soundChannel() {
+            if (this.soundChannel == null) {
+                this.soundChannel = new SoundChannelsImpl(this.nexo);
+            }
+            return this.soundChannel;
+        }
+
+        @Override
+        public @NotNull BiomeColors biomeColor() {
+            if (this.biomeColor == null) {
+                this.biomeColor = new BiomeColorsImpl(this.nexo);
+            }
+            return this.biomeColor;
+        }
+
+        @Override
+        public @NotNull BiomeSounds biomeSound() {
+            if (this.biomeSound == null) {
+                this.biomeSound = new BiomeSoundsImpl(this.nexo);
+            }
+            return this.biomeSound;
+        }
+
+        @Override
+        public @NotNull BiomePrecipitations biomePrecipitation() {
+            if (this.biomePrecipitation == null) {
+                this.biomePrecipitation = new BiomePrecipitationsImpl(this.nexo);
+            }
+            return this.biomePrecipitation;
+        }
+
+        @Override
+        public @NotNull SpawnCategories spawnCategory() {
+            if (this.spawnCategory == null) {
+                this.spawnCategory = new SpawnCategoriesImpl(this.nexo);
+            }
+            return this.spawnCategory;
+        }
+
+        @Override
+        public @NotNull RenderLayers renderLayer() {
+            if (this.renderLayer == null) {
+                this.renderLayer = new RenderLayersImpl(this.nexo);
+            }
+            return this.renderLayer;
+        }
+
+        @Override
+        public @NotNull ModelTransforms modelTransform() {
+            if (this.modelTransform == null) {
+                this.modelTransform = new ModelTransformsImpl(this.nexo);
+            }
+            return this.modelTransform;
+        }
+
+        @Override
+        public @NotNull ModelLights modelLight() {
+            if (this.modelLight == null) {
+                this.modelLight = new ModelLightsImpl(this.nexo);
+            }
+            return this.modelLight;
+        }
+
+        @Override
+        public @NotNull LightLayers lightLayer() {
+            if (this.lightLayer == null) {
+                this.lightLayer = new LightLayersImpl(this.nexo);
+            }
+            return this.lightLayer;
+        }
+
+        @Override
+        public @NotNull Signals signal() {
+            if (this.signal == null) {
+                this.signal = new SignalsImpl(this.nexo);
+            }
+            return this.signal;
+        }
+
+    }
+
+    static class ColorsImpl implements Colors {
+
+        private @Nullable ColorsDye dye;
+        private @Nullable ColorsMap map;
+        private @Nullable ColorsText text;
+
+        @Override
+        public @NotNull ColorsDye dye() {
+            if (this.dye == null) {
+                this.dye = new ColorsDyeImpl();
+            }
+            return this.dye;
+        }
+
+        @Override
+        public @NotNull ColorsMap map() {
+            if (this.map == null) {
+                this.map = new ColorsMapImpl();
+            }
+            return this.map;
+        }
+
+        @Override
+        public @NotNull ColorsText text() {
+            if (this.text == null) {
+                this.text = new ColorsTextImpl();
+            }
+            return this.text;
+        }
+
     }
 
     static class BlocksImpl implements Blocks {
@@ -3261,436 +3578,492 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
     }
 
-    static class SoundsImpl implements Sounds {
+    static class SoundsAmbientImpl implements SoundsAmbient {
 
         protected final @NotNull NexoMinecraft nexo;
 
-        public SoundsImpl(@NotNull NexoMinecraft nexo) {
+        public SoundsAmbientImpl(@NotNull NexoMinecraft nexo) {
             this.nexo = nexo;
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> ambientCave() {
+        public @NotNull Feature.Identity<SoundBase> cave() {
             return get("ambient.cave");
         }
 
+        protected @NotNull Feature.Identity<SoundBase> get(@NotNull String id) {
+            return this.nexo.features().get(Feature.Type.SOUND, Location.of("minecraft", id));
+        }
+
+    }
+
+    static class SoundsBlockImpl implements SoundsBlock {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public SoundsBlockImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockDispenserDispense() {
+        public @NotNull Feature.Identity<SoundBase> dispenserDispense() {
             return get("block.dispenser.dispense");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockEnderChestClose() {
+        public @NotNull Feature.Identity<SoundBase> enderChestClose() {
             return get("block.ender_chest.close");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockEnderChestOpen() {
+        public @NotNull Feature.Identity<SoundBase> enderChestOpen() {
             return get("block.ender_chest.open");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockFireAmbient() {
+        public @NotNull Feature.Identity<SoundBase> fireAmbient() {
             return get("block.fire.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockGrassStep() {
+        public @NotNull Feature.Identity<SoundBase> grassStep() {
             return get("block.grass.step");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockGravelStep() {
+        public @NotNull Feature.Identity<SoundBase> gravelStep() {
             return get("block.gravel.step");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockLavaExtinguish() {
+        public @NotNull Feature.Identity<SoundBase> lavaExtinguish() {
             return get("block.lava.extinguish");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockPistonContract() {
+        public @NotNull Feature.Identity<SoundBase> pistonContract() {
             return get("block.piston.contract");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockPistonExtend() {
+        public @NotNull Feature.Identity<SoundBase> pistonExtend() {
             return get("block.piston.extend");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockPortalAmbient() {
+        public @NotNull Feature.Identity<SoundBase> portalAmbient() {
             return get("block.portal.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockPortalTravel() {
+        public @NotNull Feature.Identity<SoundBase> portalTravel() {
             return get("block.portal.travel");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockPortalTrigger() {
+        public @NotNull Feature.Identity<SoundBase> portalTrigger() {
             return get("block.portal.trigger");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockStoneStep() {
+        public @NotNull Feature.Identity<SoundBase> stoneStep() {
             return get("block.stone.step");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockWaterAmbient() {
+        public @NotNull Feature.Identity<SoundBase> waterAmbient() {
             return get("block.water.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockWoodStep() {
+        public @NotNull Feature.Identity<SoundBase> woodStep() {
             return get("block.wood.step");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockWoodenDoorClose() {
+        public @NotNull Feature.Identity<SoundBase> woodenDoorClose() {
             return get("block.wooden_door.close");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockWoodenDoorOpen() {
+        public @NotNull Feature.Identity<SoundBase> woodenDoorOpen() {
             return get("block.wooden_door.open");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockWoolStep() {
+        public @NotNull Feature.Identity<SoundBase> woolStep() {
             return get("block.wool.step");
         }
 
+        protected @NotNull Feature.Identity<SoundBase> get(@NotNull String id) {
+            return this.nexo.features().get(Feature.Type.SOUND, Location.of("minecraft", id));
+        }
+
+    }
+
+    static class SoundsEntityImpl implements SoundsEntity {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public SoundsEntityImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityArrowHit() {
+        public @NotNull Feature.Identity<SoundBase> arrowHit() {
             return get("entity.arrow.hit");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityArrowShoot() {
+        public @NotNull Feature.Identity<SoundBase> arrowShoot() {
             return get("entity.arrow.shoot");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityBlazeAmbient() {
+        public @NotNull Feature.Identity<SoundBase> blazeAmbient() {
             return get("entity.blaze.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityBlazeDeath() {
+        public @NotNull Feature.Identity<SoundBase> blazeDeath() {
             return get("entity.blaze.death");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityBlazeHurt() {
+        public @NotNull Feature.Identity<SoundBase> blazeHurt() {
             return get("entity.blaze.hurt");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityChickenAmbient() {
+        public @NotNull Feature.Identity<SoundBase> chickenAmbient() {
             return get("entity.chicken.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityChickenEgg() {
+        public @NotNull Feature.Identity<SoundBase> chickenEgg() {
             return get("entity.chicken.egg");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityChickenHurt() {
+        public @NotNull Feature.Identity<SoundBase> chickenHurt() {
             return get("entity.chicken.hurt");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityCowAmbient() {
+        public @NotNull Feature.Identity<SoundBase> cowAmbient() {
             return get("entity.cow.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityCowHurt() {
+        public @NotNull Feature.Identity<SoundBase> cowHurt() {
             return get("entity.cow.hurt");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityCreeperDeath() {
+        public @NotNull Feature.Identity<SoundBase> creeperDeath() {
             return get("entity.creeper.death");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityCreeperHurt() {
+        public @NotNull Feature.Identity<SoundBase> creeperHurt() {
             return get("entity.creeper.hurt");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityCreeperPrimed() {
+        public @NotNull Feature.Identity<SoundBase> creeperPrimed() {
             return get("entity.creeper.primed");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityEndermanAmbient() {
+        public @NotNull Feature.Identity<SoundBase> endermanAmbient() {
             return get("entity.enderman.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityEndermanDeath() {
+        public @NotNull Feature.Identity<SoundBase> endermanDeath() {
             return get("entity.enderman.death");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityEndermanHurt() {
+        public @NotNull Feature.Identity<SoundBase> endermanHurt() {
             return get("entity.enderman.hurt");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityEndermanTeleport() {
+        public @NotNull Feature.Identity<SoundBase> endermanTeleport() {
             return get("entity.enderman.teleport");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityExperienceOrbPickup() {
+        public @NotNull Feature.Identity<SoundBase> experienceOrbPickup() {
             return get("entity.experience_orb.pickup");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityFishingBobberSplash() {
+        public @NotNull Feature.Identity<SoundBase> fishingBobberSplash() {
             return get("entity.fishing_bobber.splash");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityGenericBigFall() {
+        public @NotNull Feature.Identity<SoundBase> genericBigFall() {
             return get("entity.generic.big_fall");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityGenericDrink() {
+        public @NotNull Feature.Identity<SoundBase> genericDrink() {
             return get("entity.generic.drink");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityGenericEat() {
+        public @NotNull Feature.Identity<SoundBase> genericEat() {
             return get("entity.generic.eat");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityGenericExplode() {
+        public @NotNull Feature.Identity<SoundBase> genericExplode() {
             return get("entity.generic.explode");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityGenericHurt() {
+        public @NotNull Feature.Identity<SoundBase> genericHurt() {
             return get("entity.generic.hurt");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityGenericSmallFall() {
+        public @NotNull Feature.Identity<SoundBase> genericSmallFall() {
             return get("entity.generic.small_fall");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityGhastAmbient() {
+        public @NotNull Feature.Identity<SoundBase> ghastAmbient() {
             return get("entity.ghast.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityGhastDeath() {
+        public @NotNull Feature.Identity<SoundBase> ghastDeath() {
             return get("entity.ghast.death");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityGhastHurt() {
+        public @NotNull Feature.Identity<SoundBase> ghastHurt() {
             return get("entity.ghast.hurt");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityGhastShoot() {
+        public @NotNull Feature.Identity<SoundBase> ghastShoot() {
             return get("entity.ghast.shoot");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityGhastWarn() {
+        public @NotNull Feature.Identity<SoundBase> ghastWarn() {
             return get("entity.ghast.warn");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityItemBreak() {
+        public @NotNull Feature.Identity<SoundBase> itemBreak() {
             return get("entity.item.break");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityItemPickup() {
+        public @NotNull Feature.Identity<SoundBase> itemPickup() {
             return get("entity.item.pickup");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityLightningBoltThunder() {
+        public @NotNull Feature.Identity<SoundBase> lightningBoltThunder() {
             return get("entity.lightning_bolt.thunder");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityMagmaCubeSquish() {
+        public @NotNull Feature.Identity<SoundBase> magmaCubeSquish() {
             return get("entity.magma_cube.squish");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityMagmaCubeSquishSmall() {
+        public @NotNull Feature.Identity<SoundBase> magmaCubeSquishSmall() {
             return get("entity.magma_cube.squish_small");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityPigAmbient() {
+        public @NotNull Feature.Identity<SoundBase> pigAmbient() {
             return get("entity.pig.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityPigDeath() {
+        public @NotNull Feature.Identity<SoundBase> pigDeath() {
             return get("entity.pig.death");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityPlayerBurp() {
+        public @NotNull Feature.Identity<SoundBase> playerBurp() {
             return get("entity.player.burp");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entitySheepAmbient() {
+        public @NotNull Feature.Identity<SoundBase> sheepAmbient() {
             return get("entity.sheep.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entitySilverfishAmbient() {
+        public @NotNull Feature.Identity<SoundBase> silverfishAmbient() {
             return get("entity.silverfish.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entitySilverfishDeath() {
+        public @NotNull Feature.Identity<SoundBase> silverfishDeath() {
             return get("entity.silverfish.death");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entitySilverfishHurt() {
+        public @NotNull Feature.Identity<SoundBase> silverfishHurt() {
             return get("entity.silverfish.hurt");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entitySilverfishStep() {
+        public @NotNull Feature.Identity<SoundBase> silverfishStep() {
             return get("entity.silverfish.step");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entitySkeletonAmbient() {
+        public @NotNull Feature.Identity<SoundBase> skeletonAmbient() {
             return get("entity.skeleton.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entitySkeletonHurt() {
+        public @NotNull Feature.Identity<SoundBase> skeletonHurt() {
             return get("entity.skeleton.hurt");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entitySlimeAttack() {
+        public @NotNull Feature.Identity<SoundBase> slimeAttack() {
             return get("entity.slime.attack");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entitySlimeSquish() {
+        public @NotNull Feature.Identity<SoundBase> slimeSquish() {
             return get("entity.slime.squish");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entitySpiderAmbient() {
+        public @NotNull Feature.Identity<SoundBase> spiderAmbient() {
             return get("entity.spider.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entitySpiderDeath() {
+        public @NotNull Feature.Identity<SoundBase> spiderDeath() {
             return get("entity.spider.death");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entitySplashPotionBreak() {
+        public @NotNull Feature.Identity<SoundBase> splashPotionBreak() {
             return get("entity.splash_potion.break");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityWolfAmbient() {
+        public @NotNull Feature.Identity<SoundBase> wolfAmbient() {
             return get("entity.wolf.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityWolfDeath() {
+        public @NotNull Feature.Identity<SoundBase> wolfDeath() {
             return get("entity.wolf.death");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityWolfGrowl() {
+        public @NotNull Feature.Identity<SoundBase> wolfGrowl() {
             return get("entity.wolf.growl");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityWolfHurt() {
+        public @NotNull Feature.Identity<SoundBase> wolfHurt() {
             return get("entity.wolf.hurt");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityWolfPant() {
+        public @NotNull Feature.Identity<SoundBase> wolfPant() {
             return get("entity.wolf.pant");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityWolfShake() {
+        public @NotNull Feature.Identity<SoundBase> wolfShake() {
             return get("entity.wolf.shake");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityWolfWhine() {
+        public @NotNull Feature.Identity<SoundBase> wolfWhine() {
             return get("entity.wolf.whine");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityZombieAmbient() {
+        public @NotNull Feature.Identity<SoundBase> zombieAmbient() {
             return get("entity.zombie.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityZombieDeath() {
+        public @NotNull Feature.Identity<SoundBase> zombieDeath() {
             return get("entity.zombie.death");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityZombieHurt() {
+        public @NotNull Feature.Identity<SoundBase> zombieHurt() {
             return get("entity.zombie.hurt");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinAmbient() {
+        public @NotNull Feature.Identity<SoundBase> zombifiedPiglinAmbient() {
             return get("entity.zombified_piglin.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinAngry() {
+        public @NotNull Feature.Identity<SoundBase> zombifiedPiglinAngry() {
             return get("entity.zombified_piglin.angry");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinDeath() {
+        public @NotNull Feature.Identity<SoundBase> zombifiedPiglinDeath() {
             return get("entity.zombified_piglin.death");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinHurt() {
+        public @NotNull Feature.Identity<SoundBase> zombifiedPiglinHurt() {
             return get("entity.zombified_piglin.hurt");
         }
 
-        @Override
-        public @NotNull Feature.Identity<SoundBase> itemFlintandsteelUse() {
-            return get("item.flintandsteel.use");
+        protected @NotNull Feature.Identity<SoundBase> get(@NotNull String id) {
+            return this.nexo.features().get(Feature.Type.SOUND, Location.of("minecraft", id));
+        }
+
+    }
+
+    static class SoundsItemImpl implements SoundsItem {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public SoundsItemImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> weatherRainAbove() {
+        public @NotNull Feature.Identity<SoundBase> flintandsteelUse() {
+            return get("item.flintandsteel.use");
+        }
+
+        protected @NotNull Feature.Identity<SoundBase> get(@NotNull String id) {
+            return this.nexo.features().get(Feature.Type.SOUND, Location.of("minecraft", id));
+        }
+
+    }
+
+    static class SoundsWeatherImpl implements SoundsWeather {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public SoundsWeatherImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull Feature.Identity<SoundBase> rainAbove() {
             return get("weather.rain.above");
         }
 
@@ -3844,761 +4217,789 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
     }
 
-    static class LootsImpl implements Loots {
+    static class LootsBlockImpl implements LootsBlock {
 
         protected final @NotNull NexoMinecraft nexo;
 
-        public LootsImpl(@NotNull NexoMinecraft nexo) {
+        public LootsBlockImpl(@NotNull NexoMinecraft nexo) {
             this.nexo = nexo;
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBlackWool() {
+        public @NotNull Feature.Identity<LootBase> blackWool() {
             return get("blocks/black_wool");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBlueWool() {
+        public @NotNull Feature.Identity<LootBase> blueWool() {
             return get("blocks/blue_wool");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBookshelf() {
+        public @NotNull Feature.Identity<LootBase> bookshelf() {
             return get("blocks/bookshelf");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBrickSlab() {
+        public @NotNull Feature.Identity<LootBase> brickSlab() {
             return get("blocks/brick_slab");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBrickStairs() {
+        public @NotNull Feature.Identity<LootBase> brickStairs() {
             return get("blocks/brick_stairs");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBricks() {
+        public @NotNull Feature.Identity<LootBase> bricks() {
             return get("blocks/bricks");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBrownMushroom() {
+        public @NotNull Feature.Identity<LootBase> brownMushroom() {
             return get("blocks/brown_mushroom");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBrownMushroomBlock() {
+        public @NotNull Feature.Identity<LootBase> brownMushroomBlock() {
             return get("blocks/brown_mushroom_block");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBrownWool() {
+        public @NotNull Feature.Identity<LootBase> brownWool() {
             return get("blocks/brown_wool");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksCactus() {
+        public @NotNull Feature.Identity<LootBase> cactus() {
             return get("blocks/cactus");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksCake() {
+        public @NotNull Feature.Identity<LootBase> cake() {
             return get("blocks/cake");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksCarvedPumpkin() {
+        public @NotNull Feature.Identity<LootBase> carvedPumpkin() {
             return get("blocks/carved_pumpkin");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksCauldron() {
+        public @NotNull Feature.Identity<LootBase> cauldron() {
             return get("blocks/cauldron");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksChest() {
+        public @NotNull Feature.Identity<LootBase> chest() {
             return get("blocks/chest");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksClay() {
+        public @NotNull Feature.Identity<LootBase> clay() {
             return get("blocks/clay");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksCoalOre() {
+        public @NotNull Feature.Identity<LootBase> coalOre() {
             return get("blocks/coal_ore");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksCobblestone() {
+        public @NotNull Feature.Identity<LootBase> cobblestone() {
             return get("blocks/cobblestone");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksCobblestoneSlab() {
+        public @NotNull Feature.Identity<LootBase> cobblestoneSlab() {
             return get("blocks/cobblestone_slab");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksCobblestoneStairs() {
+        public @NotNull Feature.Identity<LootBase> cobblestoneStairs() {
             return get("blocks/cobblestone_stairs");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksCobweb() {
+        public @NotNull Feature.Identity<LootBase> cobweb() {
             return get("blocks/cobweb");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksCraftingTable() {
+        public @NotNull Feature.Identity<LootBase> craftingTable() {
             return get("blocks/crafting_table");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksCyanWool() {
+        public @NotNull Feature.Identity<LootBase> cyanWool() {
             return get("blocks/cyan_wool");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksDandelion() {
+        public @NotNull Feature.Identity<LootBase> dandelion() {
             return get("blocks/dandelion");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksDeadBush() {
+        public @NotNull Feature.Identity<LootBase> deadBush() {
             return get("blocks/dead_bush");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksDetectorRail() {
+        public @NotNull Feature.Identity<LootBase> detectorRail() {
             return get("blocks/detector_rail");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksDiamondBlock() {
+        public @NotNull Feature.Identity<LootBase> diamondBlock() {
             return get("blocks/diamond_block");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksDiamondOre() {
+        public @NotNull Feature.Identity<LootBase> diamondOre() {
             return get("blocks/diamond_ore");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksDirt() {
+        public @NotNull Feature.Identity<LootBase> dirt() {
             return get("blocks/dirt");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksDispenser() {
+        public @NotNull Feature.Identity<LootBase> dispenser() {
             return get("blocks/dispenser");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksDragonEgg() {
+        public @NotNull Feature.Identity<LootBase> dragonEgg() {
             return get("blocks/dragon_egg");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksEnchantingTable() {
+        public @NotNull Feature.Identity<LootBase> enchantingTable() {
             return get("blocks/enchanting_table");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksEndStone() {
+        public @NotNull Feature.Identity<LootBase> endStone() {
             return get("blocks/end_stone");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksFarmland() {
+        public @NotNull Feature.Identity<LootBase> farmland() {
             return get("blocks/farmland");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksFern() {
+        public @NotNull Feature.Identity<LootBase> fern() {
             return get("blocks/fern");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksFire() {
+        public @NotNull Feature.Identity<LootBase> fire() {
             return get("blocks/fire");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksFurnace() {
+        public @NotNull Feature.Identity<LootBase> furnace() {
             return get("blocks/furnace");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksGlass() {
+        public @NotNull Feature.Identity<LootBase> glass() {
             return get("blocks/glass");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksGlassPane() {
+        public @NotNull Feature.Identity<LootBase> glassPane() {
             return get("blocks/glass_pane");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksGlowstone() {
+        public @NotNull Feature.Identity<LootBase> glowstone() {
             return get("blocks/glowstone");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksGoldBlock() {
+        public @NotNull Feature.Identity<LootBase> goldBlock() {
             return get("blocks/gold_block");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksGoldOre() {
+        public @NotNull Feature.Identity<LootBase> goldOre() {
             return get("blocks/gold_ore");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksGrassBlock() {
+        public @NotNull Feature.Identity<LootBase> grassBlock() {
             return get("blocks/grass_block");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksGravel() {
+        public @NotNull Feature.Identity<LootBase> gravel() {
             return get("blocks/gravel");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksGrayWool() {
+        public @NotNull Feature.Identity<LootBase> grayWool() {
             return get("blocks/gray_wool");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksGreenWool() {
+        public @NotNull Feature.Identity<LootBase> greenWool() {
             return get("blocks/green_wool");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksIce() {
+        public @NotNull Feature.Identity<LootBase> ice() {
             return get("blocks/ice");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksIronBars() {
+        public @NotNull Feature.Identity<LootBase> ironBars() {
             return get("blocks/iron_bars");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksIronBlock() {
+        public @NotNull Feature.Identity<LootBase> ironBlock() {
             return get("blocks/iron_block");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksIronDoor() {
+        public @NotNull Feature.Identity<LootBase> ironDoor() {
             return get("blocks/iron_door");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksIronOre() {
+        public @NotNull Feature.Identity<LootBase> ironOre() {
             return get("blocks/iron_ore");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksJackOLantern() {
+        public @NotNull Feature.Identity<LootBase> jackOLantern() {
             return get("blocks/jack_o_lantern");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksJukebox() {
+        public @NotNull Feature.Identity<LootBase> jukebox() {
             return get("blocks/jukebox");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLadder() {
+        public @NotNull Feature.Identity<LootBase> ladder() {
             return get("blocks/ladder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLapisBlock() {
+        public @NotNull Feature.Identity<LootBase> lapisBlock() {
             return get("blocks/lapis_block");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLapisOre() {
+        public @NotNull Feature.Identity<LootBase> lapisOre() {
             return get("blocks/lapis_ore");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLever() {
+        public @NotNull Feature.Identity<LootBase> lever() {
             return get("blocks/lever");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLightBlueWool() {
+        public @NotNull Feature.Identity<LootBase> lightBlueWool() {
             return get("blocks/light_blue_wool");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLightGrayWool() {
+        public @NotNull Feature.Identity<LootBase> lightGrayWool() {
             return get("blocks/light_gray_wool");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLilyPad() {
+        public @NotNull Feature.Identity<LootBase> lilyPad() {
             return get("blocks/lily_pad");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLimeWool() {
+        public @NotNull Feature.Identity<LootBase> limeWool() {
             return get("blocks/lime_wool");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksMagentaWool() {
+        public @NotNull Feature.Identity<LootBase> magentaWool() {
             return get("blocks/magenta_wool");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksMelon() {
+        public @NotNull Feature.Identity<LootBase> melon() {
             return get("blocks/melon");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksMossyCobblestone() {
+        public @NotNull Feature.Identity<LootBase> mossyCobblestone() {
             return get("blocks/mossy_cobblestone");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksMycelium() {
+        public @NotNull Feature.Identity<LootBase> mycelium() {
             return get("blocks/mycelium");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksNetherBrickFence() {
+        public @NotNull Feature.Identity<LootBase> netherBrickFence() {
             return get("blocks/nether_brick_fence");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksNetherBrickStairs() {
+        public @NotNull Feature.Identity<LootBase> netherBrickStairs() {
             return get("blocks/nether_brick_stairs");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksNetherBricks() {
+        public @NotNull Feature.Identity<LootBase> netherBricks() {
             return get("blocks/nether_bricks");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksNetherPortal() {
+        public @NotNull Feature.Identity<LootBase> netherPortal() {
             return get("blocks/nether_portal");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksNetherWart() {
+        public @NotNull Feature.Identity<LootBase> netherWart() {
             return get("blocks/nether_wart");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksNetherrack() {
+        public @NotNull Feature.Identity<LootBase> netherrack() {
             return get("blocks/netherrack");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksNoteBlock() {
+        public @NotNull Feature.Identity<LootBase> noteBlock() {
             return get("blocks/note_block");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksOakDoor() {
+        public @NotNull Feature.Identity<LootBase> oakDoor() {
             return get("blocks/oak_door");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksOakFence() {
+        public @NotNull Feature.Identity<LootBase> oakFence() {
             return get("blocks/oak_fence");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksOakFenceGate() {
+        public @NotNull Feature.Identity<LootBase> oakFenceGate() {
             return get("blocks/oak_fence_gate");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksOakLeaves() {
+        public @NotNull Feature.Identity<LootBase> oakLeaves() {
             return get("blocks/oak_leaves");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksOakLog() {
+        public @NotNull Feature.Identity<LootBase> oakLog() {
             return get("blocks/oak_log");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksOakPlanks() {
+        public @NotNull Feature.Identity<LootBase> oakPlanks() {
             return get("blocks/oak_planks");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksOakPressurePlate() {
+        public @NotNull Feature.Identity<LootBase> oakPressurePlate() {
             return get("blocks/oak_pressure_plate");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksOakSapling() {
+        public @NotNull Feature.Identity<LootBase> oakSapling() {
             return get("blocks/oak_sapling");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksOakSign() {
+        public @NotNull Feature.Identity<LootBase> oakSign() {
             return get("blocks/oak_sign");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksOakStairs() {
+        public @NotNull Feature.Identity<LootBase> oakStairs() {
             return get("blocks/oak_stairs");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksOakTrapdoor() {
+        public @NotNull Feature.Identity<LootBase> oakTrapdoor() {
             return get("blocks/oak_trapdoor");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksObsidian() {
+        public @NotNull Feature.Identity<LootBase> obsidian() {
             return get("blocks/obsidian");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksOrangeWool() {
+        public @NotNull Feature.Identity<LootBase> orangeWool() {
             return get("blocks/orange_wool");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksPetrifiedOakSlab() {
+        public @NotNull Feature.Identity<LootBase> petrifiedOakSlab() {
             return get("blocks/petrified_oak_slab");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksPinkWool() {
+        public @NotNull Feature.Identity<LootBase> pinkWool() {
             return get("blocks/pink_wool");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksPiston() {
+        public @NotNull Feature.Identity<LootBase> piston() {
             return get("blocks/piston");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksPoppy() {
+        public @NotNull Feature.Identity<LootBase> poppy() {
             return get("blocks/poppy");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksPoweredRail() {
+        public @NotNull Feature.Identity<LootBase> poweredRail() {
             return get("blocks/powered_rail");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksPurpleWool() {
+        public @NotNull Feature.Identity<LootBase> purpleWool() {
             return get("blocks/purple_wool");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksRail() {
+        public @NotNull Feature.Identity<LootBase> rail() {
             return get("blocks/rail");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksRedBed() {
+        public @NotNull Feature.Identity<LootBase> redBed() {
             return get("blocks/red_bed");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksRedMushroom() {
+        public @NotNull Feature.Identity<LootBase> redMushroom() {
             return get("blocks/red_mushroom");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksRedMushroomBlock() {
+        public @NotNull Feature.Identity<LootBase> redMushroomBlock() {
             return get("blocks/red_mushroom_block");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksRedWool() {
+        public @NotNull Feature.Identity<LootBase> redWool() {
             return get("blocks/red_wool");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksRedstoneOre() {
+        public @NotNull Feature.Identity<LootBase> redstoneOre() {
             return get("blocks/redstone_ore");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksRedstoneTorch() {
+        public @NotNull Feature.Identity<LootBase> redstoneTorch() {
             return get("blocks/redstone_torch");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksRedstoneWire() {
+        public @NotNull Feature.Identity<LootBase> redstoneWire() {
             return get("blocks/redstone_wire");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksSand() {
+        public @NotNull Feature.Identity<LootBase> sand() {
             return get("blocks/sand");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksSandstone() {
+        public @NotNull Feature.Identity<LootBase> sandstone() {
             return get("blocks/sandstone");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksSandstoneSlab() {
+        public @NotNull Feature.Identity<LootBase> sandstoneSlab() {
             return get("blocks/sandstone_slab");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksShortGrass() {
+        public @NotNull Feature.Identity<LootBase> shortGrass() {
             return get("blocks/short_grass");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksSmoothStoneSlab() {
+        public @NotNull Feature.Identity<LootBase> smoothStoneSlab() {
             return get("blocks/smooth_stone_slab");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksSnow() {
+        public @NotNull Feature.Identity<LootBase> snow() {
             return get("blocks/snow");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksSnowBlock() {
+        public @NotNull Feature.Identity<LootBase> snowBlock() {
             return get("blocks/snow_block");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksSoulSand() {
+        public @NotNull Feature.Identity<LootBase> soulSand() {
             return get("blocks/soul_sand");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksSpawner() {
+        public @NotNull Feature.Identity<LootBase> spawner() {
             return get("blocks/spawner");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksSponge() {
+        public @NotNull Feature.Identity<LootBase> sponge() {
             return get("blocks/sponge");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksStickyPiston() {
+        public @NotNull Feature.Identity<LootBase> stickyPiston() {
             return get("blocks/sticky_piston");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksStone() {
+        public @NotNull Feature.Identity<LootBase> stone() {
             return get("blocks/stone");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksStoneBrickSlab() {
+        public @NotNull Feature.Identity<LootBase> stoneBrickSlab() {
             return get("blocks/stone_brick_slab");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksStoneBrickStairs() {
+        public @NotNull Feature.Identity<LootBase> stoneBrickStairs() {
             return get("blocks/stone_brick_stairs");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksStoneBricks() {
+        public @NotNull Feature.Identity<LootBase> stoneBricks() {
             return get("blocks/stone_bricks");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksStoneButton() {
+        public @NotNull Feature.Identity<LootBase> stoneButton() {
             return get("blocks/stone_button");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksStonePressurePlate() {
+        public @NotNull Feature.Identity<LootBase> stonePressurePlate() {
             return get("blocks/stone_pressure_plate");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksSugarCane() {
+        public @NotNull Feature.Identity<LootBase> sugarCane() {
             return get("blocks/sugar_cane");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksTnt() {
+        public @NotNull Feature.Identity<LootBase> tnt() {
             return get("blocks/tnt");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksTorch() {
+        public @NotNull Feature.Identity<LootBase> torch() {
             return get("blocks/torch");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksVine() {
+        public @NotNull Feature.Identity<LootBase> vine() {
             return get("blocks/vine");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksWheat() {
+        public @NotNull Feature.Identity<LootBase> wheat() {
             return get("blocks/wheat");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksWhiteWool() {
+        public @NotNull Feature.Identity<LootBase> whiteWool() {
             return get("blocks/white_wool");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksYellowWool() {
+        public @NotNull Feature.Identity<LootBase> yellowWool() {
             return get("blocks/yellow_wool");
         }
 
+        protected @NotNull Feature.Identity<LootBase> get(@NotNull String id) {
+            return MinecraftLoot.wrap(this.nexo, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace(id)), null).identity();
+        }
+
+    }
+
+    static class LootsChestImpl implements LootsChest {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public LootsChestImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
         @Override
-        public @NotNull Feature.Identity<LootBase> chestsAbandonedMineshaft() {
+        public @NotNull Feature.Identity<LootBase> abandonedMineshaft() {
             return get("chests/abandoned_mineshaft");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> chestsSimpleDungeon() {
+        public @NotNull Feature.Identity<LootBase> simpleDungeon() {
             return get("chests/simple_dungeon");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> chestsStrongholdCorridor() {
+        public @NotNull Feature.Identity<LootBase> strongholdCorridor() {
             return get("chests/stronghold_corridor");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> chestsStrongholdCrossing() {
+        public @NotNull Feature.Identity<LootBase> strongholdCrossing() {
             return get("chests/stronghold_crossing");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> chestsStrongholdLibrary() {
+        public @NotNull Feature.Identity<LootBase> strongholdLibrary() {
             return get("chests/stronghold_library");
         }
 
+        protected @NotNull Feature.Identity<LootBase> get(@NotNull String id) {
+            return MinecraftLoot.wrap(this.nexo, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace(id)), null).identity();
+        }
+
+    }
+
+    static class LootsEntityImpl implements LootsEntity {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public LootsEntityImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesBlaze() {
+        public @NotNull Feature.Identity<LootBase> blaze() {
             return get("entities/blaze");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesCaveSpider() {
+        public @NotNull Feature.Identity<LootBase> caveSpider() {
             return get("entities/cave_spider");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesChicken() {
+        public @NotNull Feature.Identity<LootBase> chicken() {
             return get("entities/chicken");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesCow() {
+        public @NotNull Feature.Identity<LootBase> cow() {
             return get("entities/cow");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesCreeper() {
+        public @NotNull Feature.Identity<LootBase> creeper() {
             return get("entities/creeper");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesEnderDragon() {
+        public @NotNull Feature.Identity<LootBase> enderDragon() {
             return get("entities/ender_dragon");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesEnderman() {
+        public @NotNull Feature.Identity<LootBase> enderman() {
             return get("entities/enderman");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesGhast() {
+        public @NotNull Feature.Identity<LootBase> ghast() {
             return get("entities/ghast");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesGiant() {
+        public @NotNull Feature.Identity<LootBase> giant() {
             return get("entities/giant");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesMagmaCube() {
+        public @NotNull Feature.Identity<LootBase> magmaCube() {
             return get("entities/magma_cube");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesMooshroom() {
+        public @NotNull Feature.Identity<LootBase> mooshroom() {
             return get("entities/mooshroom");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesPig() {
+        public @NotNull Feature.Identity<LootBase> pig() {
             return get("entities/pig");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesSheep() {
+        public @NotNull Feature.Identity<LootBase> sheep() {
             return get("entities/sheep");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesSilverfish() {
+        public @NotNull Feature.Identity<LootBase> silverfish() {
             return get("entities/silverfish");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesSkeleton() {
+        public @NotNull Feature.Identity<LootBase> skeleton() {
             return get("entities/skeleton");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesSlime() {
+        public @NotNull Feature.Identity<LootBase> slime() {
             return get("entities/slime");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesSnowGolem() {
+        public @NotNull Feature.Identity<LootBase> snowGolem() {
             return get("entities/snow_golem");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesSpider() {
+        public @NotNull Feature.Identity<LootBase> spider() {
             return get("entities/spider");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesSquid() {
+        public @NotNull Feature.Identity<LootBase> squid() {
             return get("entities/squid");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesVillager() {
+        public @NotNull Feature.Identity<LootBase> villager() {
             return get("entities/villager");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesWolf() {
+        public @NotNull Feature.Identity<LootBase> wolf() {
             return get("entities/wolf");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesZombie() {
+        public @NotNull Feature.Identity<LootBase> zombie() {
             return get("entities/zombie");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesZombifiedPiglin() {
+        public @NotNull Feature.Identity<LootBase> zombifiedPiglin() {
             return get("entities/zombified_piglin");
         }
 
@@ -4970,24 +5371,6 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
     }
 
-    static class PropertiesImpl implements Properties {
-
-        protected final @NotNull NexoMinecraft nexo;
-
-        public PropertiesImpl(@NotNull NexoMinecraft nexo) {
-            this.nexo = nexo;
-        }
-
-        protected @NotNull Feature.Identity<DataBase.Constrained<?>> getConstrained(@NotNull String id) {
-            return MinecraftFeature.filter(
-                    this.nexo,
-                    this.nexo.features().get(Feature.Type.data(), Location.of("minecraft", id)),
-                    data -> data instanceof DataBase.Constrained<?> constrained ? constrained : null
-            );
-        }
-
-    }
-
     static class ShadersImpl implements Shaders {
 
         protected final @NotNull NexoMinecraft nexo;
@@ -5002,601 +5385,21 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
     }
 
-    static class ImagesImpl implements Images {
+    static class ImagesAchievementImpl implements ImagesAchievement {
 
         protected final @NotNull NexoMinecraft nexo;
 
-        public ImagesImpl(@NotNull NexoMinecraft nexo) {
+        public ImagesAchievementImpl(@NotNull NexoMinecraft nexo) {
             this.nexo = nexo;
         }
 
         @Override
-        public @Nullable Resource<Image> achievementBg() {
+        public @Nullable Resource<Image> bg() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> achievementIcons() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> armorChain1() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> armorChain2() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> armorCloth1() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> armorCloth2() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> armorDiamond1() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> armorDiamond2() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> armorGold1() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> armorGold2() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> armorIron1() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> armorIron2() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> armorPower() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> artKz() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> environmentClouds() {
-            return get("textures/environment/clouds.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> environmentLightNormal() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> environmentRain() {
-            return get("textures/environment/rain.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> environmentSnow() {
-            return get("textures/environment/snow.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> fontAlternate() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> fontDefault() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiAlchemy() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiAllitems() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiBackground() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiContainer() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiCrafting() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiCrashLogo() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiEnchant() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiFurnace() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiGui() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiIcons() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiInventory() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiItems() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiParticles() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiSlot() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiTrap() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiUnknownPack() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemArrows() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemBoat() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemBook() {
-            return get("textures/item/book.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemCart() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemChest() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemDoor() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemLargechest() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemSign() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemXporb() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> miscDial() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> miscExplosion() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> miscFoliagecolor() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> miscFootprint() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> miscGlint() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> miscGrasscolor() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> miscMapbg() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> miscMapicons() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> miscParticlefield() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> miscPumpkinblur() {
-            return get("textures/misc/pumpkinblur.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> miscShadow() {
-            return get("textures/misc/shadow.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> miscTunnel() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> miscVignette() {
-            return get("textures/misc/vignette.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> miscWater() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> miscWatercolor() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobCavespider() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobChar() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobChicken() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobCow() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobCreeper() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobEnderdragonBeam() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobEnderdragonBody() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobEnderdragonCrystal() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobEnderdragonDragon() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobEnderdragonEnder() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobEnderdragonEnderEyes() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobEnderdragonShuffle() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobEnderman() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobEndermanEyes() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobFire() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobGhast() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobGhastFire() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobLava() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobPig() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobPigman() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobPigzombie() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobRedcow() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobSaddle() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobSheep() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobSheepFur() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobSilverfish() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobSkeleton() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobSlime() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobSnowman() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobSpider() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobSpiderEyes() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobSquid() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobVillager() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobVillagerButcher() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobVillagerFarmer() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobVillagerLibrarian() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobVillagerPriest() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobVillagerSmith() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobVillagerVillager() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobWolf() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobWolfAngry() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobWolfTame() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> mobZombie() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> pack() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> particles() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> terrain() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> terrainMoon() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> terrainMoonPhases() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> terrainSun() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> titleBgPanorama0() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> titleBgPanorama1() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> titleBgPanorama2() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> titleBgPanorama3() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> titleBgPanorama4() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> titleBgPanorama5() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> titleBlack() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> titleMclogo() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> titleMojang() {
+        public @Nullable Resource<Image> icons() {
             return null;
         }
 
@@ -5606,1976 +5409,2695 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
     }
 
-    static class ModelsImpl implements Models {
+    static class ImagesArmorImpl implements ImagesArmor {
 
         protected final @NotNull NexoMinecraft nexo;
 
-        public ModelsImpl(@NotNull NexoMinecraft nexo) {
+        public ImagesArmorImpl(@NotNull NexoMinecraft nexo) {
             this.nexo = nexo;
         }
 
         @Override
-        public @Nullable Resource<Model> blockAir() {
+        public @Nullable Resource<Image> chain1() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> chain2() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> cloth1() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> cloth2() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> diamond1() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> diamond2() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> gold1() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> gold2() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> iron1() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> iron2() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> power() {
+            return null;
+        }
+
+        protected @Nullable Resource<Image> get(@NotNull String path) {
+            return this.nexo.resources().get(Resource.Type.IMAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+        }
+
+    }
+
+    static class ImagesArtImpl implements ImagesArt {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public ImagesArtImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @Nullable Resource<Image> kz() {
+            return null;
+        }
+
+        protected @Nullable Resource<Image> get(@NotNull String path) {
+            return this.nexo.resources().get(Resource.Type.IMAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+        }
+
+    }
+
+    static class ImagesEnvironmentImpl implements ImagesEnvironment {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public ImagesEnvironmentImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @Nullable Resource<Image> clouds() {
+            return get("textures/environment/clouds.png");
+        }
+
+        @Override
+        public @Nullable Resource<Image> lightNormal() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> rain() {
+            return get("textures/environment/rain.png");
+        }
+
+        @Override
+        public @Nullable Resource<Image> snow() {
+            return get("textures/environment/snow.png");
+        }
+
+        protected @Nullable Resource<Image> get(@NotNull String path) {
+            return this.nexo.resources().get(Resource.Type.IMAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+        }
+
+    }
+
+    static class ImagesFontImpl implements ImagesFont {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public ImagesFontImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @Nullable Resource<Image> alternate() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> standard() {
+            return null;
+        }
+
+        protected @Nullable Resource<Image> get(@NotNull String path) {
+            return this.nexo.resources().get(Resource.Type.IMAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+        }
+
+    }
+
+    static class ImagesGuiImpl implements ImagesGui {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public ImagesGuiImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @Nullable Resource<Image> alchemy() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> allitems() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> background() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> container() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> crafting() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> crashLogo() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> enchant() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> furnace() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> gui() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> icons() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> inventory() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> items() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> particles() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> slot() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> trap() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> unknownPack() {
+            return null;
+        }
+
+        protected @Nullable Resource<Image> get(@NotNull String path) {
+            return this.nexo.resources().get(Resource.Type.IMAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+        }
+
+    }
+
+    static class ImagesItemImpl implements ImagesItem {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public ImagesItemImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @Nullable Resource<Image> arrows() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> boat() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> book() {
+            return get("textures/item/book.png");
+        }
+
+        @Override
+        public @Nullable Resource<Image> cart() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> chest() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> door() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> largechest() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> sign() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> xporb() {
+            return null;
+        }
+
+        protected @Nullable Resource<Image> get(@NotNull String path) {
+            return this.nexo.resources().get(Resource.Type.IMAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+        }
+
+    }
+
+    static class ImagesMiscImpl implements ImagesMisc {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public ImagesMiscImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @Nullable Resource<Image> dial() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> explosion() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> foliagecolor() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> footprint() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> glint() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> grasscolor() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> mapbg() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> mapicons() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> particlefield() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> pumpkinblur() {
+            return get("textures/misc/pumpkinblur.png");
+        }
+
+        @Override
+        public @Nullable Resource<Image> shadow() {
+            return get("textures/misc/shadow.png");
+        }
+
+        @Override
+        public @Nullable Resource<Image> tunnel() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> vignette() {
+            return get("textures/misc/vignette.png");
+        }
+
+        @Override
+        public @Nullable Resource<Image> water() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> watercolor() {
+            return null;
+        }
+
+        protected @Nullable Resource<Image> get(@NotNull String path) {
+            return this.nexo.resources().get(Resource.Type.IMAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+        }
+
+    }
+
+    static class ImagesMobImpl implements ImagesMob {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public ImagesMobImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @Nullable Resource<Image> cavespider() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> char_() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> chicken() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> cow() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> creeper() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> enderdragonBeam() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> enderdragonBody() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> enderdragonCrystal() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> enderdragonDragon() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> enderdragonEnder() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> enderdragonEnderEyes() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> enderdragonShuffle() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> enderman() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> endermanEyes() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> fire() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> ghast() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> ghastFire() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> lava() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> pig() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> pigman() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> pigzombie() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> redcow() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> saddle() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> sheep() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> sheepFur() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> silverfish() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> skeleton() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> slime() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> snowman() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> spider() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> spiderEyes() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> squid() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> villager() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> villagerButcher() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> villagerFarmer() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> villagerLibrarian() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> villagerPriest() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> villagerSmith() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> villagerVillager() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> wolf() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> wolfAngry() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> wolfTame() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> zombie() {
+            return null;
+        }
+
+        protected @Nullable Resource<Image> get(@NotNull String path) {
+            return this.nexo.resources().get(Resource.Type.IMAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+        }
+
+    }
+
+    static class ImagesTerrainImpl implements ImagesTerrain {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public ImagesTerrainImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @Nullable Resource<Image> moon() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> moonPhases() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> sun() {
+            return null;
+        }
+
+        protected @Nullable Resource<Image> get(@NotNull String path) {
+            return this.nexo.resources().get(Resource.Type.IMAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+        }
+
+    }
+
+    static class ImagesTitleImpl implements ImagesTitle {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public ImagesTitleImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @Nullable Resource<Image> bgPanorama0() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> bgPanorama1() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> bgPanorama2() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> bgPanorama3() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> bgPanorama4() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> bgPanorama5() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> black() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> mclogo() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> mojang() {
+            return null;
+        }
+
+        protected @Nullable Resource<Image> get(@NotNull String path) {
+            return this.nexo.resources().get(Resource.Type.IMAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+        }
+
+    }
+
+    static class ModelsBlockImpl implements ModelsBlock {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public ModelsBlockImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @Nullable Resource<Model> air() {
             return get("models/block/air.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBedrock() {
+        public @Nullable Resource<Model> bedrock() {
             return get("models/block/bedrock.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBlackWool() {
+        public @Nullable Resource<Model> blackWool() {
             return get("models/block/black_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBlueWool() {
+        public @Nullable Resource<Model> blueWool() {
             return get("models/block/blue_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBookshelf() {
+        public @Nullable Resource<Model> bookshelf() {
             return get("models/block/bookshelf.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBrickSlab() {
+        public @Nullable Resource<Model> brickSlab() {
             return get("models/block/brick_slab.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBrickStairs() {
+        public @Nullable Resource<Model> brickStairs() {
             return get("models/block/brick_stairs.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBricks() {
+        public @Nullable Resource<Model> bricks() {
             return get("models/block/bricks.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBrownMushroom() {
+        public @Nullable Resource<Model> brownMushroom() {
             return get("models/block/brown_mushroom.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBrownMushroomBlock() {
+        public @Nullable Resource<Model> brownMushroomBlock() {
             return get("models/block/brown_mushroom_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBrownWool() {
+        public @Nullable Resource<Model> brownWool() {
             return get("models/block/brown_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockCactus() {
+        public @Nullable Resource<Model> cactus() {
             return get("models/block/cactus.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockCake() {
+        public @Nullable Resource<Model> cake() {
             return get("models/block/cake.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockCarvedPumpkin() {
+        public @Nullable Resource<Model> carvedPumpkin() {
             return get("models/block/carved_pumpkin.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockCauldron() {
+        public @Nullable Resource<Model> cauldron() {
             return get("models/block/cauldron.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockChest() {
+        public @Nullable Resource<Model> chest() {
             return get("models/block/chest.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockClay() {
+        public @Nullable Resource<Model> clay() {
             return get("models/block/clay.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockCoalOre() {
+        public @Nullable Resource<Model> coalOre() {
             return get("models/block/coal_ore.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockCobblestone() {
+        public @Nullable Resource<Model> cobblestone() {
             return get("models/block/cobblestone.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockCobblestoneSlab() {
+        public @Nullable Resource<Model> cobblestoneSlab() {
             return get("models/block/cobblestone_slab.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockCobblestoneStairs() {
+        public @Nullable Resource<Model> cobblestoneStairs() {
             return get("models/block/cobblestone_stairs.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockCobweb() {
+        public @Nullable Resource<Model> cobweb() {
             return get("models/block/cobweb.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockCraftingTable() {
+        public @Nullable Resource<Model> craftingTable() {
             return get("models/block/crafting_table.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockCyanWool() {
+        public @Nullable Resource<Model> cyanWool() {
             return get("models/block/cyan_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockDandelion() {
+        public @Nullable Resource<Model> dandelion() {
             return get("models/block/dandelion.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockDeadBush() {
+        public @Nullable Resource<Model> deadBush() {
             return get("models/block/dead_bush.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockDetectorRail() {
+        public @Nullable Resource<Model> detectorRail() {
             return get("models/block/detector_rail.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockDiamondBlock() {
+        public @Nullable Resource<Model> diamondBlock() {
             return get("models/block/diamond_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockDiamondOre() {
+        public @Nullable Resource<Model> diamondOre() {
             return get("models/block/diamond_ore.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockDirt() {
+        public @Nullable Resource<Model> dirt() {
             return get("models/block/dirt.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockDispenser() {
+        public @Nullable Resource<Model> dispenser() {
             return get("models/block/dispenser.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockDragonEgg() {
+        public @Nullable Resource<Model> dragonEgg() {
             return get("models/block/dragon_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockEnchantingTable() {
+        public @Nullable Resource<Model> enchantingTable() {
             return get("models/block/enchanting_table.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockEndStone() {
+        public @Nullable Resource<Model> endStone() {
             return get("models/block/end_stone.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockFarmland() {
+        public @Nullable Resource<Model> farmland() {
             return get("models/block/farmland.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockFern() {
+        public @Nullable Resource<Model> fern() {
             return get("models/block/fern.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockFire() {
+        public @Nullable Resource<Model> fire() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockFurnace() {
+        public @Nullable Resource<Model> furnace() {
             return get("models/block/furnace.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockGlass() {
+        public @Nullable Resource<Model> glass() {
             return get("models/block/glass.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockGlassPane() {
+        public @Nullable Resource<Model> glassPane() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGlowstone() {
+        public @Nullable Resource<Model> glowstone() {
             return get("models/block/glowstone.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockGoldBlock() {
+        public @Nullable Resource<Model> goldBlock() {
             return get("models/block/gold_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockGoldOre() {
+        public @Nullable Resource<Model> goldOre() {
             return get("models/block/gold_ore.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockGrassBlock() {
+        public @Nullable Resource<Model> grassBlock() {
             return get("models/block/grass_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockGravel() {
+        public @Nullable Resource<Model> gravel() {
             return get("models/block/gravel.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockGrayWool() {
+        public @Nullable Resource<Model> grayWool() {
             return get("models/block/gray_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockGreenWool() {
+        public @Nullable Resource<Model> greenWool() {
             return get("models/block/green_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockIce() {
+        public @Nullable Resource<Model> ice() {
             return get("models/block/ice.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockIronBars() {
+        public @Nullable Resource<Model> ironBars() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockIronBlock() {
+        public @Nullable Resource<Model> ironBlock() {
             return get("models/block/iron_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockIronDoor() {
+        public @Nullable Resource<Model> ironDoor() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockIronOre() {
+        public @Nullable Resource<Model> ironOre() {
             return get("models/block/iron_ore.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockJackOLantern() {
+        public @Nullable Resource<Model> jackOLantern() {
             return get("models/block/jack_o_lantern.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockJukebox() {
+        public @Nullable Resource<Model> jukebox() {
             return get("models/block/jukebox.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockLadder() {
+        public @Nullable Resource<Model> ladder() {
             return get("models/block/ladder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockLapisBlock() {
+        public @Nullable Resource<Model> lapisBlock() {
             return get("models/block/lapis_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockLapisOre() {
+        public @Nullable Resource<Model> lapisOre() {
             return get("models/block/lapis_ore.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockLava() {
+        public @Nullable Resource<Model> lava() {
             return get("models/block/lava.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockLever() {
+        public @Nullable Resource<Model> lever() {
             return get("models/block/lever.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockLightBlueWool() {
+        public @Nullable Resource<Model> lightBlueWool() {
             return get("models/block/light_blue_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockLightGrayWool() {
+        public @Nullable Resource<Model> lightGrayWool() {
             return get("models/block/light_gray_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockLilyPad() {
+        public @Nullable Resource<Model> lilyPad() {
             return get("models/block/lily_pad.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockLimeWool() {
+        public @Nullable Resource<Model> limeWool() {
             return get("models/block/lime_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockMagentaWool() {
+        public @Nullable Resource<Model> magentaWool() {
             return get("models/block/magenta_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockMelon() {
+        public @Nullable Resource<Model> melon() {
             return get("models/block/melon.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockMossyCobblestone() {
+        public @Nullable Resource<Model> mossyCobblestone() {
             return get("models/block/mossy_cobblestone.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockMovingPiston() {
+        public @Nullable Resource<Model> movingPiston() {
             return get("models/block/moving_piston.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockMycelium() {
+        public @Nullable Resource<Model> mycelium() {
             return get("models/block/mycelium.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockNetherBrickFence() {
+        public @Nullable Resource<Model> netherBrickFence() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockNetherBrickStairs() {
+        public @Nullable Resource<Model> netherBrickStairs() {
             return get("models/block/nether_brick_stairs.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockNetherBricks() {
+        public @Nullable Resource<Model> netherBricks() {
             return get("models/block/nether_bricks.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockNetherPortal() {
+        public @Nullable Resource<Model> netherPortal() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockNetherWart() {
+        public @Nullable Resource<Model> netherWart() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockNetherrack() {
+        public @Nullable Resource<Model> netherrack() {
             return get("models/block/netherrack.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockNoteBlock() {
+        public @Nullable Resource<Model> noteBlock() {
             return get("models/block/note_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockOakDoor() {
+        public @Nullable Resource<Model> oakDoor() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockOakFence() {
+        public @Nullable Resource<Model> oakFence() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockOakFenceGate() {
+        public @Nullable Resource<Model> oakFenceGate() {
             return get("models/block/oak_fence_gate.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockOakLeaves() {
+        public @Nullable Resource<Model> oakLeaves() {
             return get("models/block/oak_leaves.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockOakLog() {
+        public @Nullable Resource<Model> oakLog() {
             return get("models/block/oak_log.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockOakPlanks() {
+        public @Nullable Resource<Model> oakPlanks() {
             return get("models/block/oak_planks.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockOakPressurePlate() {
+        public @Nullable Resource<Model> oakPressurePlate() {
             return get("models/block/oak_pressure_plate.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockOakSapling() {
+        public @Nullable Resource<Model> oakSapling() {
             return get("models/block/oak_sapling.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockOakSign() {
+        public @Nullable Resource<Model> oakSign() {
             return get("models/block/oak_sign.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockOakStairs() {
+        public @Nullable Resource<Model> oakStairs() {
             return get("models/block/oak_stairs.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockOakTrapdoor() {
+        public @Nullable Resource<Model> oakTrapdoor() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockObsidian() {
+        public @Nullable Resource<Model> obsidian() {
             return get("models/block/obsidian.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockOrangeWool() {
+        public @Nullable Resource<Model> orangeWool() {
             return get("models/block/orange_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockPetrifiedOakSlab() {
+        public @Nullable Resource<Model> petrifiedOakSlab() {
             return get("models/block/petrified_oak_slab.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockPinkWool() {
+        public @Nullable Resource<Model> pinkWool() {
             return get("models/block/pink_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockPiston() {
+        public @Nullable Resource<Model> piston() {
             return get("models/block/piston.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockPistonHead() {
+        public @Nullable Resource<Model> pistonHead() {
             return get("models/block/piston_head.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockPoppy() {
+        public @Nullable Resource<Model> poppy() {
             return get("models/block/poppy.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockPoweredRail() {
+        public @Nullable Resource<Model> poweredRail() {
             return get("models/block/powered_rail.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockPurpleWool() {
+        public @Nullable Resource<Model> purpleWool() {
             return get("models/block/purple_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockRail() {
+        public @Nullable Resource<Model> rail() {
             return get("models/block/rail.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedBed() {
+        public @Nullable Resource<Model> redBed() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedMushroom() {
+        public @Nullable Resource<Model> redMushroom() {
             return get("models/block/red_mushroom.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedMushroomBlock() {
+        public @Nullable Resource<Model> redMushroomBlock() {
             return get("models/block/red_mushroom_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedWool() {
+        public @Nullable Resource<Model> redWool() {
             return get("models/block/red_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedstoneOre() {
+        public @Nullable Resource<Model> redstoneOre() {
             return get("models/block/redstone_ore.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedstoneTorch() {
+        public @Nullable Resource<Model> redstoneTorch() {
             return get("models/block/redstone_torch.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedstoneWire() {
+        public @Nullable Resource<Model> redstoneWire() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockSand() {
+        public @Nullable Resource<Model> sand() {
             return get("models/block/sand.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockSandstone() {
+        public @Nullable Resource<Model> sandstone() {
             return get("models/block/sandstone.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockSandstoneSlab() {
+        public @Nullable Resource<Model> sandstoneSlab() {
             return get("models/block/sandstone_slab.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockShortGrass() {
+        public @Nullable Resource<Model> shortGrass() {
             return get("models/block/short_grass.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockSmoothStoneSlab() {
+        public @Nullable Resource<Model> smoothStoneSlab() {
             return get("models/block/smooth_stone_slab.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockSnow() {
+        public @Nullable Resource<Model> snow() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockSnowBlock() {
+        public @Nullable Resource<Model> snowBlock() {
             return get("models/block/snow_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockSoulSand() {
+        public @Nullable Resource<Model> soulSand() {
             return get("models/block/soul_sand.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockSpawner() {
+        public @Nullable Resource<Model> spawner() {
             return get("models/block/spawner.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockSponge() {
+        public @Nullable Resource<Model> sponge() {
             return get("models/block/sponge.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockStickyPiston() {
+        public @Nullable Resource<Model> stickyPiston() {
             return get("models/block/sticky_piston.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockStone() {
+        public @Nullable Resource<Model> stone() {
             return get("models/block/stone.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockStoneBrickSlab() {
+        public @Nullable Resource<Model> stoneBrickSlab() {
             return get("models/block/stone_brick_slab.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockStoneBrickStairs() {
+        public @Nullable Resource<Model> stoneBrickStairs() {
             return get("models/block/stone_brick_stairs.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockStoneBricks() {
+        public @Nullable Resource<Model> stoneBricks() {
             return get("models/block/stone_bricks.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockStoneButton() {
+        public @Nullable Resource<Model> stoneButton() {
             return get("models/block/stone_button.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockStonePressurePlate() {
+        public @Nullable Resource<Model> stonePressurePlate() {
             return get("models/block/stone_pressure_plate.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockSugarCane() {
+        public @Nullable Resource<Model> sugarCane() {
             return get("models/block/sugar_cane.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockTnt() {
+        public @Nullable Resource<Model> tnt() {
             return get("models/block/tnt.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockTorch() {
+        public @Nullable Resource<Model> torch() {
             return get("models/block/torch.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockVine() {
+        public @Nullable Resource<Model> vine() {
             return get("models/block/vine.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockWater() {
+        public @Nullable Resource<Model> water() {
             return get("models/block/water.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockWheat() {
+        public @Nullable Resource<Model> wheat() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockWhiteWool() {
+        public @Nullable Resource<Model> whiteWool() {
             return get("models/block/white_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockYellowWool() {
+        public @Nullable Resource<Model> yellowWool() {
             return get("models/block/yellow_wool.json");
         }
 
+        protected @Nullable Resource<Model> get(@NotNull String path) {
+            return this.nexo.resources().get(Resource.Type.MODEL, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+        }
+
+    }
+
+    static class ModelsItemImpl implements ModelsItem {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public ModelsItemImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
         @Override
-        public @Nullable Resource<Model> itemApple() {
+        public @Nullable Resource<Model> apple() {
             return get("models/item/apple.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemArrow() {
+        public @Nullable Resource<Model> arrow() {
             return get("models/item/arrow.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBedrock() {
+        public @Nullable Resource<Model> bedrock() {
             return get("models/item/bedrock.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBeef() {
+        public @Nullable Resource<Model> beef() {
             return get("models/item/beef.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBlackWool() {
+        public @Nullable Resource<Model> blackWool() {
             return get("models/item/black_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBlazePowder() {
+        public @Nullable Resource<Model> blazePowder() {
             return get("models/item/blaze_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBlazeRod() {
+        public @Nullable Resource<Model> blazeRod() {
             return get("models/item/blaze_rod.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBlueWool() {
+        public @Nullable Resource<Model> blueWool() {
             return get("models/item/blue_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBone() {
+        public @Nullable Resource<Model> bone() {
             return get("models/item/bone.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBoneMeal() {
+        public @Nullable Resource<Model> boneMeal() {
             return get("models/item/bone_meal.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBook() {
+        public @Nullable Resource<Model> book() {
             return get("models/item/book.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBookshelf() {
+        public @Nullable Resource<Model> bookshelf() {
             return get("models/item/bookshelf.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBow() {
+        public @Nullable Resource<Model> bow() {
             return get("models/item/bow.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBowl() {
+        public @Nullable Resource<Model> bowl() {
             return get("models/item/bowl.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBread() {
+        public @Nullable Resource<Model> bread() {
             return get("models/item/bread.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBrewingStand() {
+        public @Nullable Resource<Model> brewingStand() {
             return get("models/item/brewing_stand.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBrick() {
+        public @Nullable Resource<Model> brick() {
             return get("models/item/brick.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBrickSlab() {
+        public @Nullable Resource<Model> brickSlab() {
             return get("models/item/brick_slab.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBrickStairs() {
+        public @Nullable Resource<Model> brickStairs() {
             return get("models/item/brick_stairs.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBricks() {
+        public @Nullable Resource<Model> bricks() {
             return get("models/item/bricks.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBrownMushroom() {
+        public @Nullable Resource<Model> brownMushroom() {
             return get("models/item/brown_mushroom.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBrownMushroomBlock() {
+        public @Nullable Resource<Model> brownMushroomBlock() {
             return get("models/item/brown_mushroom_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBrownWool() {
+        public @Nullable Resource<Model> brownWool() {
             return get("models/item/brown_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBucket() {
+        public @Nullable Resource<Model> bucket() {
             return get("models/item/bucket.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCactus() {
+        public @Nullable Resource<Model> cactus() {
             return get("models/item/cactus.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCake() {
+        public @Nullable Resource<Model> cake() {
             return get("models/item/cake.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCarvedPumpkin() {
+        public @Nullable Resource<Model> carvedPumpkin() {
             return get("models/item/carved_pumpkin.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCauldron() {
+        public @Nullable Resource<Model> cauldron() {
             return get("models/item/cauldron.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemChainmailBoots() {
+        public @Nullable Resource<Model> chainmailBoots() {
             return get("models/item/chainmail_boots.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemChainmailChestplate() {
+        public @Nullable Resource<Model> chainmailChestplate() {
             return get("models/item/chainmail_chestplate.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemChainmailHelmet() {
+        public @Nullable Resource<Model> chainmailHelmet() {
             return get("models/item/chainmail_helmet.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemChainmailLeggings() {
+        public @Nullable Resource<Model> chainmailLeggings() {
             return get("models/item/chainmail_leggings.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCharcoal() {
+        public @Nullable Resource<Model> charcoal() {
             return get("models/item/charcoal.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemChest() {
+        public @Nullable Resource<Model> chest() {
             return get("models/item/chest.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemChestMinecart() {
+        public @Nullable Resource<Model> chestMinecart() {
             return get("models/item/chest_minecart.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemChicken() {
+        public @Nullable Resource<Model> chicken() {
             return get("models/item/chicken.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemClay() {
+        public @Nullable Resource<Model> clay() {
             return get("models/item/clay.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemClayBall() {
+        public @Nullable Resource<Model> clayBall() {
             return get("models/item/clay_ball.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemClock() {
+        public @Nullable Resource<Model> clock() {
             return get("models/item/clock.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCoal() {
+        public @Nullable Resource<Model> coal() {
             return get("models/item/coal.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCoalOre() {
+        public @Nullable Resource<Model> coalOre() {
             return get("models/item/coal_ore.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCobblestone() {
+        public @Nullable Resource<Model> cobblestone() {
             return get("models/item/cobblestone.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCobblestoneSlab() {
+        public @Nullable Resource<Model> cobblestoneSlab() {
             return get("models/item/cobblestone_slab.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCobblestoneStairs() {
+        public @Nullable Resource<Model> cobblestoneStairs() {
             return get("models/item/cobblestone_stairs.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCobweb() {
+        public @Nullable Resource<Model> cobweb() {
             return get("models/item/cobweb.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCocoaBeans() {
+        public @Nullable Resource<Model> cocoaBeans() {
             return get("models/item/cocoa_beans.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCod() {
+        public @Nullable Resource<Model> cod() {
             return get("models/item/cod.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCompass() {
+        public @Nullable Resource<Model> compass() {
             return get("models/item/compass.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCookedBeef() {
+        public @Nullable Resource<Model> cookedBeef() {
             return get("models/item/cooked_beef.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCookedChicken() {
+        public @Nullable Resource<Model> cookedChicken() {
             return get("models/item/cooked_chicken.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCookedCod() {
+        public @Nullable Resource<Model> cookedCod() {
             return get("models/item/cooked_cod.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCookedPorkchop() {
+        public @Nullable Resource<Model> cookedPorkchop() {
             return get("models/item/cooked_porkchop.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCookie() {
+        public @Nullable Resource<Model> cookie() {
             return get("models/item/cookie.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCraftingTable() {
+        public @Nullable Resource<Model> craftingTable() {
             return get("models/item/crafting_table.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCyanDye() {
+        public @Nullable Resource<Model> cyanDye() {
             return get("models/item/cyan_dye.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCyanWool() {
+        public @Nullable Resource<Model> cyanWool() {
             return get("models/item/cyan_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDandelion() {
+        public @Nullable Resource<Model> dandelion() {
             return get("models/item/dandelion.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDeadBush() {
+        public @Nullable Resource<Model> deadBush() {
             return get("models/item/dead_bush.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDetectorRail() {
+        public @Nullable Resource<Model> detectorRail() {
             return get("models/item/detector_rail.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDiamond() {
+        public @Nullable Resource<Model> diamond() {
             return get("models/item/diamond.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDiamondAxe() {
+        public @Nullable Resource<Model> diamondAxe() {
             return get("models/item/diamond_axe.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDiamondBlock() {
+        public @Nullable Resource<Model> diamondBlock() {
             return get("models/item/diamond_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDiamondBoots() {
+        public @Nullable Resource<Model> diamondBoots() {
             return get("models/item/diamond_boots.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDiamondChestplate() {
+        public @Nullable Resource<Model> diamondChestplate() {
             return get("models/item/diamond_chestplate.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDiamondHelmet() {
+        public @Nullable Resource<Model> diamondHelmet() {
             return get("models/item/diamond_helmet.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDiamondHoe() {
+        public @Nullable Resource<Model> diamondHoe() {
             return get("models/item/diamond_hoe.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDiamondLeggings() {
+        public @Nullable Resource<Model> diamondLeggings() {
             return get("models/item/diamond_leggings.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDiamondOre() {
+        public @Nullable Resource<Model> diamondOre() {
             return get("models/item/diamond_ore.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDiamondPickaxe() {
+        public @Nullable Resource<Model> diamondPickaxe() {
             return get("models/item/diamond_pickaxe.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDiamondShovel() {
+        public @Nullable Resource<Model> diamondShovel() {
             return get("models/item/diamond_shovel.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDiamondSword() {
+        public @Nullable Resource<Model> diamondSword() {
             return get("models/item/diamond_sword.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDirt() {
+        public @Nullable Resource<Model> dirt() {
             return get("models/item/dirt.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDispenser() {
+        public @Nullable Resource<Model> dispenser() {
             return get("models/item/dispenser.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemDragonEgg() {
+        public @Nullable Resource<Model> dragonEgg() {
             return get("models/item/dragon_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemEgg() {
+        public @Nullable Resource<Model> egg() {
             return get("models/item/egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemEnchantingTable() {
+        public @Nullable Resource<Model> enchantingTable() {
             return get("models/item/enchanting_table.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemEndStone() {
+        public @Nullable Resource<Model> endStone() {
             return get("models/item/end_stone.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemEnderEye() {
+        public @Nullable Resource<Model> enderEye() {
             return get("models/item/ender_eye.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemEnderPearl() {
+        public @Nullable Resource<Model> enderPearl() {
             return get("models/item/ender_pearl.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemFarmland() {
+        public @Nullable Resource<Model> farmland() {
             return get("models/item/farmland.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemFeather() {
+        public @Nullable Resource<Model> feather() {
             return get("models/item/feather.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemFermentedSpiderEye() {
+        public @Nullable Resource<Model> fermentedSpiderEye() {
             return get("models/item/fermented_spider_eye.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemFern() {
+        public @Nullable Resource<Model> fern() {
             return get("models/item/fern.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemFilledMap() {
+        public @Nullable Resource<Model> filledMap() {
             return get("models/item/filled_map.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemFishingRod() {
+        public @Nullable Resource<Model> fishingRod() {
             return get("models/item/fishing_rod.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemFlint() {
+        public @Nullable Resource<Model> flint() {
             return get("models/item/flint.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemFlintAndSteel() {
+        public @Nullable Resource<Model> flintAndSteel() {
             return get("models/item/flint_and_steel.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemFurnace() {
+        public @Nullable Resource<Model> furnace() {
             return get("models/item/furnace.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemFurnaceMinecart() {
+        public @Nullable Resource<Model> furnaceMinecart() {
             return get("models/item/furnace_minecart.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGhastTear() {
+        public @Nullable Resource<Model> ghastTear() {
             return get("models/item/ghast_tear.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGlass() {
+        public @Nullable Resource<Model> glass() {
             return get("models/item/glass.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGlassBottle() {
+        public @Nullable Resource<Model> glassBottle() {
             return get("models/item/glass_bottle.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGlassPane() {
+        public @Nullable Resource<Model> glassPane() {
             return get("models/item/glass_pane.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGlisteringMelonSlice() {
+        public @Nullable Resource<Model> glisteringMelonSlice() {
             return get("models/item/glistering_melon_slice.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGlowstone() {
+        public @Nullable Resource<Model> glowstone() {
             return get("models/item/glowstone.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGlowstoneDust() {
+        public @Nullable Resource<Model> glowstoneDust() {
             return get("models/item/glowstone_dust.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGoldBlock() {
+        public @Nullable Resource<Model> goldBlock() {
             return get("models/item/gold_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGoldIngot() {
+        public @Nullable Resource<Model> goldIngot() {
             return get("models/item/gold_ingot.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGoldNugget() {
+        public @Nullable Resource<Model> goldNugget() {
             return get("models/item/gold_nugget.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGoldOre() {
+        public @Nullable Resource<Model> goldOre() {
             return get("models/item/gold_ore.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGoldenApple() {
+        public @Nullable Resource<Model> goldenApple() {
             return get("models/item/golden_apple.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGoldenAxe() {
+        public @Nullable Resource<Model> goldenAxe() {
             return get("models/item/golden_axe.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGoldenBoots() {
+        public @Nullable Resource<Model> goldenBoots() {
             return get("models/item/golden_boots.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGoldenChestplate() {
+        public @Nullable Resource<Model> goldenChestplate() {
             return get("models/item/golden_chestplate.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGoldenHelmet() {
+        public @Nullable Resource<Model> goldenHelmet() {
             return get("models/item/golden_helmet.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGoldenHoe() {
+        public @Nullable Resource<Model> goldenHoe() {
             return get("models/item/golden_hoe.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGoldenLeggings() {
+        public @Nullable Resource<Model> goldenLeggings() {
             return get("models/item/golden_leggings.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGoldenPickaxe() {
+        public @Nullable Resource<Model> goldenPickaxe() {
             return get("models/item/golden_pickaxe.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGoldenShovel() {
+        public @Nullable Resource<Model> goldenShovel() {
             return get("models/item/golden_shovel.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGoldenSword() {
+        public @Nullable Resource<Model> goldenSword() {
             return get("models/item/golden_sword.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGrassBlock() {
+        public @Nullable Resource<Model> grassBlock() {
             return get("models/item/grass_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGravel() {
+        public @Nullable Resource<Model> gravel() {
             return get("models/item/gravel.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGrayDye() {
+        public @Nullable Resource<Model> grayDye() {
             return get("models/item/gray_dye.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGrayWool() {
+        public @Nullable Resource<Model> grayWool() {
             return get("models/item/gray_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGreenDye() {
+        public @Nullable Resource<Model> greenDye() {
             return get("models/item/green_dye.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGreenWool() {
+        public @Nullable Resource<Model> greenWool() {
             return get("models/item/green_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGunpowder() {
+        public @Nullable Resource<Model> gunpowder() {
             return get("models/item/gunpowder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemIce() {
+        public @Nullable Resource<Model> ice() {
             return get("models/item/ice.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemInkSac() {
+        public @Nullable Resource<Model> inkSac() {
             return get("models/item/ink_sac.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemIronAxe() {
+        public @Nullable Resource<Model> ironAxe() {
             return get("models/item/iron_axe.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemIronBars() {
+        public @Nullable Resource<Model> ironBars() {
             return get("models/item/iron_bars.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemIronBlock() {
+        public @Nullable Resource<Model> ironBlock() {
             return get("models/item/iron_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemIronBoots() {
+        public @Nullable Resource<Model> ironBoots() {
             return get("models/item/iron_boots.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemIronChestplate() {
+        public @Nullable Resource<Model> ironChestplate() {
             return get("models/item/iron_chestplate.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemIronDoor() {
+        public @Nullable Resource<Model> ironDoor() {
             return get("models/item/iron_door.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemIronHelmet() {
+        public @Nullable Resource<Model> ironHelmet() {
             return get("models/item/iron_helmet.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemIronHoe() {
+        public @Nullable Resource<Model> ironHoe() {
             return get("models/item/iron_hoe.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemIronIngot() {
+        public @Nullable Resource<Model> ironIngot() {
             return get("models/item/iron_ingot.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemIronLeggings() {
+        public @Nullable Resource<Model> ironLeggings() {
             return get("models/item/iron_leggings.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemIronOre() {
+        public @Nullable Resource<Model> ironOre() {
             return get("models/item/iron_ore.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemIronPickaxe() {
+        public @Nullable Resource<Model> ironPickaxe() {
             return get("models/item/iron_pickaxe.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemIronShovel() {
+        public @Nullable Resource<Model> ironShovel() {
             return get("models/item/iron_shovel.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemIronSword() {
+        public @Nullable Resource<Model> ironSword() {
             return get("models/item/iron_sword.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemJackOLantern() {
+        public @Nullable Resource<Model> jackOLantern() {
             return get("models/item/jack_o_lantern.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemJukebox() {
+        public @Nullable Resource<Model> jukebox() {
             return get("models/item/jukebox.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLadder() {
+        public @Nullable Resource<Model> ladder() {
             return get("models/item/ladder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLapisBlock() {
+        public @Nullable Resource<Model> lapisBlock() {
             return get("models/item/lapis_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLapisLazuli() {
+        public @Nullable Resource<Model> lapisLazuli() {
             return get("models/item/lapis_lazuli.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLapisOre() {
+        public @Nullable Resource<Model> lapisOre() {
             return get("models/item/lapis_ore.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLavaBucket() {
+        public @Nullable Resource<Model> lavaBucket() {
             return get("models/item/lava_bucket.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLeather() {
+        public @Nullable Resource<Model> leather() {
             return get("models/item/leather.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLeatherBoots() {
+        public @Nullable Resource<Model> leatherBoots() {
             return get("models/item/leather_boots.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLeatherChestplate() {
+        public @Nullable Resource<Model> leatherChestplate() {
             return get("models/item/leather_chestplate.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLeatherHelmet() {
+        public @Nullable Resource<Model> leatherHelmet() {
             return get("models/item/leather_helmet.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLeatherLeggings() {
+        public @Nullable Resource<Model> leatherLeggings() {
             return get("models/item/leather_leggings.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLever() {
+        public @Nullable Resource<Model> lever() {
             return get("models/item/lever.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLightBlueDye() {
+        public @Nullable Resource<Model> lightBlueDye() {
             return get("models/item/light_blue_dye.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLightBlueWool() {
+        public @Nullable Resource<Model> lightBlueWool() {
             return get("models/item/light_blue_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLightGrayDye() {
+        public @Nullable Resource<Model> lightGrayDye() {
             return get("models/item/light_gray_dye.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLightGrayWool() {
+        public @Nullable Resource<Model> lightGrayWool() {
             return get("models/item/light_gray_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLilyPad() {
+        public @Nullable Resource<Model> lilyPad() {
             return get("models/item/lily_pad.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLimeDye() {
+        public @Nullable Resource<Model> limeDye() {
             return get("models/item/lime_dye.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLimeWool() {
+        public @Nullable Resource<Model> limeWool() {
             return get("models/item/lime_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMagentaDye() {
+        public @Nullable Resource<Model> magentaDye() {
             return get("models/item/magenta_dye.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMagentaWool() {
+        public @Nullable Resource<Model> magentaWool() {
             return get("models/item/magenta_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMagmaCream() {
+        public @Nullable Resource<Model> magmaCream() {
             return get("models/item/magma_cream.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMelon() {
+        public @Nullable Resource<Model> melon() {
             return get("models/item/melon.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMelonSeeds() {
+        public @Nullable Resource<Model> melonSeeds() {
             return get("models/item/melon_seeds.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMelonSlice() {
+        public @Nullable Resource<Model> melonSlice() {
             return get("models/item/melon_slice.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMilkBucket() {
+        public @Nullable Resource<Model> milkBucket() {
             return get("models/item/milk_bucket.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMinecart() {
+        public @Nullable Resource<Model> minecart() {
             return get("models/item/minecart.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMossyCobblestone() {
+        public @Nullable Resource<Model> mossyCobblestone() {
             return get("models/item/mossy_cobblestone.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMushroomStew() {
+        public @Nullable Resource<Model> mushroomStew() {
             return get("models/item/mushroom_stew.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMusicDisc11() {
+        public @Nullable Resource<Model> musicDisc11() {
             return get("models/item/music_disc_11.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMusicDisc13() {
+        public @Nullable Resource<Model> musicDisc13() {
             return get("models/item/music_disc_13.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMusicDiscBlocks() {
+        public @Nullable Resource<Model> musicDiscBlocks() {
             return get("models/item/music_disc_blocks.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMusicDiscCat() {
+        public @Nullable Resource<Model> musicDiscCat() {
             return get("models/item/music_disc_cat.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMusicDiscChirp() {
+        public @Nullable Resource<Model> musicDiscChirp() {
             return get("models/item/music_disc_chirp.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMusicDiscFar() {
+        public @Nullable Resource<Model> musicDiscFar() {
             return get("models/item/music_disc_far.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMusicDiscMall() {
+        public @Nullable Resource<Model> musicDiscMall() {
             return get("models/item/music_disc_mall.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMusicDiscMellohi() {
+        public @Nullable Resource<Model> musicDiscMellohi() {
             return get("models/item/music_disc_mellohi.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMusicDiscStal() {
+        public @Nullable Resource<Model> musicDiscStal() {
             return get("models/item/music_disc_stal.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMusicDiscStrad() {
+        public @Nullable Resource<Model> musicDiscStrad() {
             return get("models/item/music_disc_strad.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMusicDiscWard() {
+        public @Nullable Resource<Model> musicDiscWard() {
             return get("models/item/music_disc_ward.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMycelium() {
+        public @Nullable Resource<Model> mycelium() {
             return get("models/item/mycelium.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemNetherBrickFence() {
+        public @Nullable Resource<Model> netherBrickFence() {
             return get("models/item/nether_brick_fence.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemNetherBrickStairs() {
+        public @Nullable Resource<Model> netherBrickStairs() {
             return get("models/item/nether_brick_stairs.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemNetherBricks() {
+        public @Nullable Resource<Model> netherBricks() {
             return get("models/item/nether_bricks.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemNetherWart() {
+        public @Nullable Resource<Model> netherWart() {
             return get("models/item/nether_wart.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemNetherrack() {
+        public @Nullable Resource<Model> netherrack() {
             return get("models/item/netherrack.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemNoteBlock() {
+        public @Nullable Resource<Model> noteBlock() {
             return get("models/item/note_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOakBoat() {
+        public @Nullable Resource<Model> oakBoat() {
             return get("models/item/oak_boat.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOakDoor() {
+        public @Nullable Resource<Model> oakDoor() {
             return get("models/item/oak_door.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOakFence() {
+        public @Nullable Resource<Model> oakFence() {
             return get("models/item/oak_fence.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOakFenceGate() {
+        public @Nullable Resource<Model> oakFenceGate() {
             return get("models/item/oak_fence_gate.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOakLeaves() {
+        public @Nullable Resource<Model> oakLeaves() {
             return get("models/item/oak_leaves.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOakLog() {
+        public @Nullable Resource<Model> oakLog() {
             return get("models/item/oak_log.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOakPlanks() {
+        public @Nullable Resource<Model> oakPlanks() {
             return get("models/item/oak_planks.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOakPressurePlate() {
+        public @Nullable Resource<Model> oakPressurePlate() {
             return get("models/item/oak_pressure_plate.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOakSapling() {
+        public @Nullable Resource<Model> oakSapling() {
             return get("models/item/oak_sapling.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOakSign() {
+        public @Nullable Resource<Model> oakSign() {
             return get("models/item/oak_sign.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOakStairs() {
+        public @Nullable Resource<Model> oakStairs() {
             return get("models/item/oak_stairs.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOakTrapdoor() {
+        public @Nullable Resource<Model> oakTrapdoor() {
             return get("models/item/oak_trapdoor.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemObsidian() {
+        public @Nullable Resource<Model> obsidian() {
             return get("models/item/obsidian.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOrangeDye() {
+        public @Nullable Resource<Model> orangeDye() {
             return get("models/item/orange_dye.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOrangeWool() {
+        public @Nullable Resource<Model> orangeWool() {
             return get("models/item/orange_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPainting() {
+        public @Nullable Resource<Model> painting() {
             return get("models/item/painting.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPaper() {
+        public @Nullable Resource<Model> paper() {
             return get("models/item/paper.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPetrifiedOakSlab() {
+        public @Nullable Resource<Model> petrifiedOakSlab() {
             return get("models/item/petrified_oak_slab.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPinkDye() {
+        public @Nullable Resource<Model> pinkDye() {
             return get("models/item/pink_dye.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPinkWool() {
+        public @Nullable Resource<Model> pinkWool() {
             return get("models/item/pink_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPiston() {
+        public @Nullable Resource<Model> piston() {
             return get("models/item/piston.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPoppy() {
+        public @Nullable Resource<Model> poppy() {
             return get("models/item/poppy.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPorkchop() {
+        public @Nullable Resource<Model> porkchop() {
             return get("models/item/porkchop.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPotion() {
+        public @Nullable Resource<Model> potion() {
             return get("models/item/potion.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPoweredRail() {
+        public @Nullable Resource<Model> poweredRail() {
             return get("models/item/powered_rail.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPumpkinSeeds() {
+        public @Nullable Resource<Model> pumpkinSeeds() {
             return get("models/item/pumpkin_seeds.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPurpleDye() {
+        public @Nullable Resource<Model> purpleDye() {
             return get("models/item/purple_dye.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPurpleWool() {
+        public @Nullable Resource<Model> purpleWool() {
             return get("models/item/purple_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemRail() {
+        public @Nullable Resource<Model> rail() {
             return get("models/item/rail.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemRedBed() {
+        public @Nullable Resource<Model> redBed() {
             return get("models/item/red_bed.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemRedDye() {
+        public @Nullable Resource<Model> redDye() {
             return get("models/item/red_dye.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemRedMushroom() {
+        public @Nullable Resource<Model> redMushroom() {
             return get("models/item/red_mushroom.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemRedMushroomBlock() {
+        public @Nullable Resource<Model> redMushroomBlock() {
             return get("models/item/red_mushroom_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemRedWool() {
+        public @Nullable Resource<Model> redWool() {
             return get("models/item/red_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemRedstone() {
+        public @Nullable Resource<Model> redstone() {
             return get("models/item/redstone.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemRedstoneOre() {
+        public @Nullable Resource<Model> redstoneOre() {
             return get("models/item/redstone_ore.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemRedstoneTorch() {
+        public @Nullable Resource<Model> redstoneTorch() {
             return get("models/item/redstone_torch.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemRepeater() {
+        public @Nullable Resource<Model> repeater() {
             return get("models/item/repeater.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemRottenFlesh() {
+        public @Nullable Resource<Model> rottenFlesh() {
             return get("models/item/rotten_flesh.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSaddle() {
+        public @Nullable Resource<Model> saddle() {
             return get("models/item/saddle.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSand() {
+        public @Nullable Resource<Model> sand() {
             return get("models/item/sand.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSandstone() {
+        public @Nullable Resource<Model> sandstone() {
             return get("models/item/sandstone.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSandstoneSlab() {
+        public @Nullable Resource<Model> sandstoneSlab() {
             return get("models/item/sandstone_slab.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemShears() {
+        public @Nullable Resource<Model> shears() {
             return get("models/item/shears.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemShortGrass() {
+        public @Nullable Resource<Model> shortGrass() {
             return get("models/item/short_grass.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSlimeBall() {
+        public @Nullable Resource<Model> slimeBall() {
             return get("models/item/slime_ball.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSmoothStoneSlab() {
+        public @Nullable Resource<Model> smoothStoneSlab() {
             return get("models/item/smooth_stone_slab.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSnow() {
+        public @Nullable Resource<Model> snow() {
             return get("models/item/snow.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSnowBlock() {
+        public @Nullable Resource<Model> snowBlock() {
             return get("models/item/snow_block.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSnowball() {
+        public @Nullable Resource<Model> snowball() {
             return get("models/item/snowball.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSoulSand() {
+        public @Nullable Resource<Model> soulSand() {
             return get("models/item/soul_sand.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSpawner() {
+        public @Nullable Resource<Model> spawner() {
             return get("models/item/spawner.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSpiderEye() {
+        public @Nullable Resource<Model> spiderEye() {
             return get("models/item/spider_eye.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSponge() {
+        public @Nullable Resource<Model> sponge() {
             return get("models/item/sponge.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemStick() {
+        public @Nullable Resource<Model> stick() {
             return get("models/item/stick.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemStickyPiston() {
+        public @Nullable Resource<Model> stickyPiston() {
             return get("models/item/sticky_piston.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemStone() {
+        public @Nullable Resource<Model> stone() {
             return get("models/item/stone.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemStoneAxe() {
+        public @Nullable Resource<Model> stoneAxe() {
             return get("models/item/stone_axe.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemStoneBrickSlab() {
+        public @Nullable Resource<Model> stoneBrickSlab() {
             return get("models/item/stone_brick_slab.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemStoneBrickStairs() {
+        public @Nullable Resource<Model> stoneBrickStairs() {
             return get("models/item/stone_brick_stairs.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemStoneBricks() {
+        public @Nullable Resource<Model> stoneBricks() {
             return get("models/item/stone_bricks.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemStoneButton() {
+        public @Nullable Resource<Model> stoneButton() {
             return get("models/item/stone_button.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemStoneHoe() {
+        public @Nullable Resource<Model> stoneHoe() {
             return get("models/item/stone_hoe.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemStonePickaxe() {
+        public @Nullable Resource<Model> stonePickaxe() {
             return get("models/item/stone_pickaxe.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemStonePressurePlate() {
+        public @Nullable Resource<Model> stonePressurePlate() {
             return get("models/item/stone_pressure_plate.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemStoneShovel() {
+        public @Nullable Resource<Model> stoneShovel() {
             return get("models/item/stone_shovel.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemStoneSword() {
+        public @Nullable Resource<Model> stoneSword() {
             return get("models/item/stone_sword.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemString() {
+        public @Nullable Resource<Model> string() {
             return get("models/item/string.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSugar() {
+        public @Nullable Resource<Model> sugar() {
             return get("models/item/sugar.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSugarCane() {
+        public @Nullable Resource<Model> sugarCane() {
             return get("models/item/sugar_cane.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemTnt() {
+        public @Nullable Resource<Model> tnt() {
             return get("models/item/tnt.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemTorch() {
+        public @Nullable Resource<Model> torch() {
             return get("models/item/torch.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemVine() {
+        public @Nullable Resource<Model> vine() {
             return get("models/item/vine.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemWaterBucket() {
+        public @Nullable Resource<Model> waterBucket() {
             return get("models/item/water_bucket.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemWheat() {
+        public @Nullable Resource<Model> wheat() {
             return get("models/item/wheat.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemWheatSeeds() {
+        public @Nullable Resource<Model> wheatSeeds() {
             return get("models/item/wheat_seeds.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemWhiteWool() {
+        public @Nullable Resource<Model> whiteWool() {
             return get("models/item/white_wool.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemWoodenAxe() {
+        public @Nullable Resource<Model> woodenAxe() {
             return get("models/item/wooden_axe.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemWoodenHoe() {
+        public @Nullable Resource<Model> woodenHoe() {
             return get("models/item/wooden_hoe.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemWoodenPickaxe() {
+        public @Nullable Resource<Model> woodenPickaxe() {
             return get("models/item/wooden_pickaxe.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemWoodenShovel() {
+        public @Nullable Resource<Model> woodenShovel() {
             return get("models/item/wooden_shovel.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemWoodenSword() {
+        public @Nullable Resource<Model> woodenSword() {
             return get("models/item/wooden_sword.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemYellowDye() {
+        public @Nullable Resource<Model> yellowDye() {
             return get("models/item/yellow_dye.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemYellowWool() {
+        public @Nullable Resource<Model> yellowWool() {
             return get("models/item/yellow_wool.json");
         }
 
@@ -8016,231 +8538,239 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
     }
 
-    static class ColorsImpl implements Colors {
+    static class ColorsDyeImpl implements ColorsDye {
 
         @Override
-        public @Nullable Color aquaText() {
-            return MinecraftColors.resolve("aqua_text");
+        public @Nullable Color black() {
+            return MinecraftColors.resolve("dye/black");
         }
 
         @Override
-        public @Nullable Color blackDye() {
-            return MinecraftColors.resolve("black_dye");
+        public @Nullable Color blue() {
+            return MinecraftColors.resolve("dye/blue");
         }
 
         @Override
-        public @Nullable Color blackText() {
-            return MinecraftColors.resolve("black_text");
+        public @Nullable Color brown() {
+            return MinecraftColors.resolve("dye/brown");
         }
 
         @Override
-        public @Nullable Color blueDye() {
-            return MinecraftColors.resolve("blue_dye");
+        public @Nullable Color cyan() {
+            return MinecraftColors.resolve("dye/cyan");
         }
 
         @Override
-        public @Nullable Color blueText() {
-            return MinecraftColors.resolve("blue_text");
+        public @Nullable Color gray() {
+            return MinecraftColors.resolve("dye/gray");
         }
 
         @Override
-        public @Nullable Color brownDye() {
-            return MinecraftColors.resolve("brown_dye");
+        public @Nullable Color green() {
+            return MinecraftColors.resolve("dye/green");
         }
 
         @Override
-        public @Nullable Color clayColorMap() {
-            return MinecraftColors.resolve("clay_map");
+        public @Nullable Color lightBlue() {
+            return MinecraftColors.resolve("dye/light_blue");
         }
 
         @Override
-        public @Nullable Color clothColorMap() {
-            return MinecraftColors.resolve("wool_map");
+        public @Nullable Color lime() {
+            return MinecraftColors.resolve("dye/lime");
         }
 
         @Override
-        public @Nullable Color cyanDye() {
-            return MinecraftColors.resolve("cyan_dye");
+        public @Nullable Color magenta() {
+            return MinecraftColors.resolve("dye/magenta");
         }
 
         @Override
-        public @Nullable Color darkAquaText() {
-            return MinecraftColors.resolve("dark_aqua_text");
+        public @Nullable Color orange() {
+            return MinecraftColors.resolve("dye/orange");
         }
 
         @Override
-        public @Nullable Color darkBlueText() {
-            return MinecraftColors.resolve("dark_blue_text");
+        public @Nullable Color pink() {
+            return MinecraftColors.resolve("dye/pink");
         }
 
         @Override
-        public @Nullable Color darkGrayText() {
-            return MinecraftColors.resolve("dark_gray_text");
+        public @Nullable Color purple() {
+            return MinecraftColors.resolve("dye/purple");
         }
 
         @Override
-        public @Nullable Color darkGreenText() {
-            return MinecraftColors.resolve("dark_green_text");
+        public @Nullable Color red() {
+            return MinecraftColors.resolve("dye/red");
         }
 
         @Override
-        public @Nullable Color darkPurpleText() {
-            return MinecraftColors.resolve("dark_purple_text");
+        public @Nullable Color silver() {
+            return MinecraftColors.resolve("dye/light_gray");
         }
 
         @Override
-        public @Nullable Color darkRedText() {
-            return MinecraftColors.resolve("dark_red_text");
+        public @Nullable Color white() {
+            return MinecraftColors.resolve("dye/white");
         }
 
         @Override
-        public @Nullable Color dirtColorMap() {
-            return MinecraftColors.resolve("dirt_map");
+        public @Nullable Color yellow() {
+            return MinecraftColors.resolve("dye/yellow");
+        }
+
+    }
+
+    static class ColorsMapImpl implements ColorsMap {
+
+        @Override
+        public @Nullable Color clayColor() {
+            return MinecraftColors.resolve("map/clay");
         }
 
         @Override
-        public @Nullable Color foliageColorMap() {
-            return MinecraftColors.resolve("plant_map");
+        public @Nullable Color clothColor() {
+            return MinecraftColors.resolve("map/wool");
         }
 
         @Override
-        public @Nullable Color goldText() {
-            return MinecraftColors.resolve("gold_text");
+        public @Nullable Color dirtColor() {
+            return MinecraftColors.resolve("map/dirt");
         }
 
         @Override
-        public @Nullable Color grassColorMap() {
-            return MinecraftColors.resolve("grass_map");
+        public @Nullable Color foliageColor() {
+            return MinecraftColors.resolve("map/plant");
         }
 
         @Override
-        public @Nullable Color grayDye() {
-            return MinecraftColors.resolve("gray_dye");
+        public @Nullable Color grassColor() {
+            return MinecraftColors.resolve("map/grass");
         }
 
         @Override
-        public @Nullable Color grayText() {
-            return MinecraftColors.resolve("gray_text");
+        public @Nullable Color iceColor() {
+            return MinecraftColors.resolve("map/ice");
         }
 
         @Override
-        public @Nullable Color greenDye() {
-            return MinecraftColors.resolve("green_dye");
+        public @Nullable Color ironColor() {
+            return MinecraftColors.resolve("map/metal");
         }
 
         @Override
-        public @Nullable Color greenText() {
-            return MinecraftColors.resolve("green_text");
+        public @Nullable Color sandColor() {
+            return MinecraftColors.resolve("map/sand");
         }
 
         @Override
-        public @Nullable Color iceColorMap() {
-            return MinecraftColors.resolve("ice_map");
+        public @Nullable Color snowColor() {
+            return MinecraftColors.resolve("map/snow");
         }
 
         @Override
-        public @Nullable Color ironColorMap() {
-            return MinecraftColors.resolve("metal_map");
+        public @Nullable Color stoneColor() {
+            return MinecraftColors.resolve("map/stone");
         }
 
         @Override
-        public @Nullable Color lightBlueDye() {
-            return MinecraftColors.resolve("light_blue_dye");
+        public @Nullable Color tntColor() {
+            return MinecraftColors.resolve("map/fire");
         }
 
         @Override
-        public @Nullable Color lightPurpleText() {
-            return MinecraftColors.resolve("light_purple_text");
+        public @Nullable Color waterColor() {
+            return MinecraftColors.resolve("map/water");
         }
 
         @Override
-        public @Nullable Color limeDye() {
-            return MinecraftColors.resolve("lime_dye");
+        public @Nullable Color woodColor() {
+            return MinecraftColors.resolve("map/wood");
+        }
+
+    }
+
+    static class ColorsTextImpl implements ColorsText {
+
+        @Override
+        public @Nullable Color aqua() {
+            return MinecraftColors.resolve("text/aqua");
         }
 
         @Override
-        public @Nullable Color magentaDye() {
-            return MinecraftColors.resolve("magenta_dye");
+        public @Nullable Color black() {
+            return MinecraftColors.resolve("text/black");
         }
 
         @Override
-        public @Nullable Color orangeDye() {
-            return MinecraftColors.resolve("orange_dye");
+        public @Nullable Color blue() {
+            return MinecraftColors.resolve("text/blue");
         }
 
         @Override
-        public @Nullable Color pinkDye() {
-            return MinecraftColors.resolve("pink_dye");
+        public @Nullable Color darkAqua() {
+            return MinecraftColors.resolve("text/dark_aqua");
         }
 
         @Override
-        public @Nullable Color purpleDye() {
-            return MinecraftColors.resolve("purple_dye");
+        public @Nullable Color darkBlue() {
+            return MinecraftColors.resolve("text/dark_blue");
         }
 
         @Override
-        public @Nullable Color redDye() {
-            return MinecraftColors.resolve("red_dye");
+        public @Nullable Color darkGray() {
+            return MinecraftColors.resolve("text/dark_gray");
         }
 
         @Override
-        public @Nullable Color redText() {
-            return MinecraftColors.resolve("red_text");
+        public @Nullable Color darkGreen() {
+            return MinecraftColors.resolve("text/dark_green");
         }
 
         @Override
-        public @Nullable Color sandColorMap() {
-            return MinecraftColors.resolve("sand_map");
+        public @Nullable Color darkPurple() {
+            return MinecraftColors.resolve("text/dark_purple");
         }
 
         @Override
-        public @Nullable Color silverDye() {
-            return MinecraftColors.resolve("light_gray_dye");
+        public @Nullable Color darkRed() {
+            return MinecraftColors.resolve("text/dark_red");
         }
 
         @Override
-        public @Nullable Color snowColorMap() {
-            return MinecraftColors.resolve("snow_map");
+        public @Nullable Color gold() {
+            return MinecraftColors.resolve("text/gold");
         }
 
         @Override
-        public @Nullable Color stoneColorMap() {
-            return MinecraftColors.resolve("stone_map");
+        public @Nullable Color gray() {
+            return MinecraftColors.resolve("text/gray");
         }
 
         @Override
-        public @Nullable Color tntColorMap() {
-            return MinecraftColors.resolve("fire_map");
+        public @Nullable Color green() {
+            return MinecraftColors.resolve("text/green");
         }
 
         @Override
-        public @Nullable Color waterColorMap() {
-            return MinecraftColors.resolve("water_map");
+        public @Nullable Color lightPurple() {
+            return MinecraftColors.resolve("text/light_purple");
         }
 
         @Override
-        public @Nullable Color whiteDye() {
-            return MinecraftColors.resolve("white_dye");
+        public @Nullable Color red() {
+            return MinecraftColors.resolve("text/red");
         }
 
         @Override
-        public @Nullable Color whiteText() {
-            return MinecraftColors.resolve("white_text");
+        public @Nullable Color white() {
+            return MinecraftColors.resolve("text/white");
         }
 
         @Override
-        public @Nullable Color woodColorMap() {
-            return MinecraftColors.resolve("wood_map");
-        }
-
-        @Override
-        public @Nullable Color yellowDye() {
-            return MinecraftColors.resolve("yellow_dye");
-        }
-
-        @Override
-        public @Nullable Color yellowText() {
-            return MinecraftColors.resolve("yellow_text");
+        public @Nullable Color yellow() {
+            return MinecraftColors.resolve("text/yellow");
         }
 
     }

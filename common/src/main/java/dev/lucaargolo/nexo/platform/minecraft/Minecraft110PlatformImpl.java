@@ -46,29 +46,8 @@ public final class Minecraft110PlatformImpl extends VersionedMinecraftPlatformIm
     private @Nullable Models models;
     private @Nullable Fonts fonts;
     private @Nullable Languages languages;
-    private @Nullable Minecraft100Platform.BlockTags blockTags;
-    private @Nullable Minecraft100Platform.ItemTags itemTags;
-    private @Nullable Minecraft100Platform.FluidTags fluidTags;
-    private @Nullable Minecraft100Platform.EntityTags entityTags;
-    private @Nullable Minecraft100Platform.RecipeTags recipeTags;
-    private @Nullable Minecraft100Platform.BiomeTags biomeTags;
-    private @Nullable Minecraft100Platform.StructureTags structureTags;
-    private @Nullable Minecraft100Platform.BlockShapes blockShapes;
-    private @Nullable Minecraft100Platform.BlockSounds blockSounds;
-    private @Nullable Minecraft100Platform.BlockColors blockColors;
-    private @Nullable Minecraft100Platform.BlockMobilities blockMobilities;
-    private @Nullable Minecraft100Platform.ItemRarities itemRarities;
-    private @Nullable Minecraft100Platform.FluidSounds fluidSounds;
-    private @Nullable Minecraft100Platform.SoundChannels soundChannels;
-    private @Nullable Minecraft100Platform.BiomeColors biomeColors;
-    private @Nullable Minecraft100Platform.BiomeSounds biomeSounds;
-    private @Nullable Minecraft100Platform.BiomePrecipitations biomePrecipitations;
-    private @Nullable Minecraft100Platform.SpawnCategories spawnCategories;
-    private @Nullable Minecraft100Platform.RenderLayers renderLayers;
-    private @Nullable Minecraft100Platform.ModelTransforms modelTransforms;
-    private @Nullable Minecraft100Platform.ModelLights modelLights;
-    private @Nullable Minecraft100Platform.LightLayers lightLayers;
-    private @Nullable Minecraft100Platform.Signals signals;
+    private @Nullable Minecraft100Platform.Tags tags;
+    private @Nullable Minecraft100Platform.Keys keys;
     private @Nullable Minecraft100Platform.Colors colors;
 
     public Minecraft110PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
@@ -213,7 +192,7 @@ public final class Minecraft110PlatformImpl extends VersionedMinecraftPlatformIm
     @Override
     public @NotNull Minecraft100Platform.Properties properties() {
         if (this.properties == null) {
-            this.properties = new Minecraft100PlatformImpl.PropertiesImpl(this.nexo);
+            this.properties = new Minecraft100PlatformImpl.PropertiesImpl();
         }
         return this.properties;
     }
@@ -259,187 +238,19 @@ public final class Minecraft110PlatformImpl extends VersionedMinecraftPlatformIm
     }
 
     @Override
-    public @NotNull Minecraft100Platform.BlockTags blockTags() {
-        if (this.blockTags == null) {
-            this.blockTags = new Minecraft100PlatformImpl.BlockTagsImpl();
+    public @NotNull Minecraft100Platform.Tags tags() {
+        if (this.tags == null) {
+            this.tags = new Minecraft100PlatformImpl.TagsImpl();
         }
-        return this.blockTags;
+        return this.tags;
     }
 
     @Override
-    public @NotNull Minecraft100Platform.ItemTags itemTags() {
-        if (this.itemTags == null) {
-            this.itemTags = new Minecraft100PlatformImpl.ItemTagsImpl();
+    public @NotNull Minecraft100Platform.Keys keys() {
+        if (this.keys == null) {
+            this.keys = new Minecraft100PlatformImpl.KeysImpl(this.nexo);
         }
-        return this.itemTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.FluidTags fluidTags() {
-        if (this.fluidTags == null) {
-            this.fluidTags = new Minecraft100PlatformImpl.FluidTagsImpl();
-        }
-        return this.fluidTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.EntityTags entityTags() {
-        if (this.entityTags == null) {
-            this.entityTags = new Minecraft100PlatformImpl.EntityTagsImpl();
-        }
-        return this.entityTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.RecipeTags recipeTags() {
-        if (this.recipeTags == null) {
-            this.recipeTags = new Minecraft100PlatformImpl.RecipeTagsImpl();
-        }
-        return this.recipeTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BiomeTags biomeTags() {
-        if (this.biomeTags == null) {
-            this.biomeTags = new Minecraft100PlatformImpl.BiomeTagsImpl();
-        }
-        return this.biomeTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.StructureTags structureTags() {
-        if (this.structureTags == null) {
-            this.structureTags = new Minecraft100PlatformImpl.StructureTagsImpl();
-        }
-        return this.structureTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BlockShapes blockShapes() {
-        if (this.blockShapes == null) {
-            this.blockShapes = new Minecraft100PlatformImpl.BlockShapesImpl(this.nexo);
-        }
-        return this.blockShapes;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BlockSounds blockSounds() {
-        if (this.blockSounds == null) {
-            this.blockSounds = new Minecraft100PlatformImpl.BlockSoundsImpl(this.nexo);
-        }
-        return this.blockSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BlockColors blockColors() {
-        if (this.blockColors == null) {
-            this.blockColors = new Minecraft100PlatformImpl.BlockColorsImpl(this.nexo);
-        }
-        return this.blockColors;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BlockMobilities blockMobilities() {
-        if (this.blockMobilities == null) {
-            this.blockMobilities = new Minecraft100PlatformImpl.BlockMobilitiesImpl(this.nexo);
-        }
-        return this.blockMobilities;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.ItemRarities itemRarities() {
-        if (this.itemRarities == null) {
-            this.itemRarities = new Minecraft100PlatformImpl.ItemRaritiesImpl(this.nexo);
-        }
-        return this.itemRarities;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.FluidSounds fluidSounds() {
-        if (this.fluidSounds == null) {
-            this.fluidSounds = new Minecraft100PlatformImpl.FluidSoundsImpl(this.nexo);
-        }
-        return this.fluidSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.SoundChannels soundChannels() {
-        if (this.soundChannels == null) {
-            this.soundChannels = new Minecraft100PlatformImpl.SoundChannelsImpl(this.nexo);
-        }
-        return this.soundChannels;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BiomeColors biomeColors() {
-        if (this.biomeColors == null) {
-            this.biomeColors = new Minecraft100PlatformImpl.BiomeColorsImpl(this.nexo);
-        }
-        return this.biomeColors;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BiomeSounds biomeSounds() {
-        if (this.biomeSounds == null) {
-            this.biomeSounds = new Minecraft100PlatformImpl.BiomeSoundsImpl(this.nexo);
-        }
-        return this.biomeSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations() {
-        if (this.biomePrecipitations == null) {
-            this.biomePrecipitations = new Minecraft100PlatformImpl.BiomePrecipitationsImpl(this.nexo);
-        }
-        return this.biomePrecipitations;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.SpawnCategories spawnCategories() {
-        if (this.spawnCategories == null) {
-            this.spawnCategories = new Minecraft100PlatformImpl.SpawnCategoriesImpl(this.nexo);
-        }
-        return this.spawnCategories;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.RenderLayers renderLayers() {
-        if (this.renderLayers == null) {
-            this.renderLayers = new Minecraft100PlatformImpl.RenderLayersImpl(this.nexo);
-        }
-        return this.renderLayers;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.ModelTransforms modelTransforms() {
-        if (this.modelTransforms == null) {
-            this.modelTransforms = new Minecraft100PlatformImpl.ModelTransformsImpl(this.nexo);
-        }
-        return this.modelTransforms;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.ModelLights modelLights() {
-        if (this.modelLights == null) {
-            this.modelLights = new Minecraft100PlatformImpl.ModelLightsImpl(this.nexo);
-        }
-        return this.modelLights;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.LightLayers lightLayers() {
-        if (this.lightLayers == null) {
-            this.lightLayers = new Minecraft100PlatformImpl.LightLayersImpl(this.nexo);
-        }
-        return this.lightLayers;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.Signals signals() {
-        if (this.signals == null) {
-            this.signals = new Minecraft100PlatformImpl.SignalsImpl(this.nexo);
-        }
-        return this.signals;
+        return this.keys;
     }
 
     @Override
@@ -490,6 +301,199 @@ public final class Minecraft110PlatformImpl extends VersionedMinecraftPlatformIm
         map.put("extreme_hills_edge", "windswept_hills");
         map.put("forest_hills", "forest");
         map.put("taiga_hills", "taiga");
+    }
+
+    static class LootsImpl implements Loots {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable Minecraft100Platform.LootsBlock block;
+        private @Nullable LootsChest chest;
+        private @Nullable Minecraft100Platform.LootsEntity entity;
+
+        public LootsImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.LootsBlock block() {
+            if (this.block == null) {
+                this.block = new Minecraft100PlatformImpl.LootsBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull LootsChest chest() {
+            if (this.chest == null) {
+                this.chest = new LootsChestImpl(this.nexo);
+            }
+            return this.chest;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.LootsEntity entity() {
+            if (this.entity == null) {
+                this.entity = new Minecraft100PlatformImpl.LootsEntityImpl(this.nexo);
+            }
+            return this.entity;
+        }
+
+    }
+
+    static class ImagesImpl implements Images {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable Minecraft100Platform.ImagesAchievement achievement;
+        private @Nullable Minecraft100Platform.ImagesArmor armor;
+        private @Nullable Minecraft100Platform.ImagesArt art;
+        private @Nullable Minecraft100Platform.ImagesEnvironment environment;
+        private @Nullable ImagesFont font;
+        private @Nullable Minecraft100Platform.ImagesGui gui;
+        private @Nullable Minecraft100Platform.ImagesItem item;
+        private @Nullable Minecraft100Platform.ImagesMisc misc;
+        private @Nullable Minecraft100Platform.ImagesMob mob;
+        private @Nullable Minecraft100Platform.ImagesTerrain terrain;
+        private @Nullable Minecraft100Platform.ImagesTitle title;
+
+        public ImagesImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ImagesAchievement achievement() {
+            if (this.achievement == null) {
+                this.achievement = new Minecraft100PlatformImpl.ImagesAchievementImpl(this.nexo);
+            }
+            return this.achievement;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ImagesArmor armor() {
+            if (this.armor == null) {
+                this.armor = new Minecraft100PlatformImpl.ImagesArmorImpl(this.nexo);
+            }
+            return this.armor;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ImagesArt art() {
+            if (this.art == null) {
+                this.art = new Minecraft100PlatformImpl.ImagesArtImpl(this.nexo);
+            }
+            return this.art;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ImagesEnvironment environment() {
+            if (this.environment == null) {
+                this.environment = new Minecraft100PlatformImpl.ImagesEnvironmentImpl(this.nexo);
+            }
+            return this.environment;
+        }
+
+        @Override
+        public @NotNull ImagesFont font() {
+            if (this.font == null) {
+                this.font = new ImagesFontImpl(this.nexo);
+            }
+            return this.font;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ImagesGui gui() {
+            if (this.gui == null) {
+                this.gui = new Minecraft100PlatformImpl.ImagesGuiImpl(this.nexo);
+            }
+            return this.gui;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ImagesItem item() {
+            if (this.item == null) {
+                this.item = new Minecraft100PlatformImpl.ImagesItemImpl(this.nexo);
+            }
+            return this.item;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ImagesMisc misc() {
+            if (this.misc == null) {
+                this.misc = new Minecraft100PlatformImpl.ImagesMiscImpl(this.nexo);
+            }
+            return this.misc;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ImagesMob mob() {
+            if (this.mob == null) {
+                this.mob = new Minecraft100PlatformImpl.ImagesMobImpl(this.nexo);
+            }
+            return this.mob;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ImagesTerrain terrain() {
+            if (this.terrain == null) {
+                this.terrain = new Minecraft100PlatformImpl.ImagesTerrainImpl(this.nexo);
+            }
+            return this.terrain;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ImagesTitle title() {
+            if (this.title == null) {
+                this.title = new Minecraft100PlatformImpl.ImagesTitleImpl(this.nexo);
+            }
+            return this.title;
+        }
+
+        @Override
+        public @Nullable Resource<Image> pack() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> particles() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> terrain2() {
+            return null;
+        }
+
+        protected @Nullable Resource<Image> get(@NotNull String path) {
+            return this.nexo.resources().get(Resource.Type.IMAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+        }
+
+    }
+
+    static class ModelsImpl implements Models {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable Minecraft100Platform.ModelsBlock block;
+        private @Nullable ModelsItem item;
+
+        public ModelsImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ModelsBlock block() {
+            if (this.block == null) {
+                this.block = new Minecraft100PlatformImpl.ModelsBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull ModelsItem item() {
+            if (this.item == null) {
+                this.item = new ModelsItemImpl(this.nexo);
+            }
+            return this.item;
+        }
+
     }
 
     static class ItemsImpl extends Minecraft100PlatformImpl.ItemsImpl implements Items {
@@ -600,14 +604,14 @@ public final class Minecraft110PlatformImpl extends VersionedMinecraftPlatformIm
 
     }
 
-    static class LootsImpl extends Minecraft100PlatformImpl.LootsImpl implements Loots {
+    static class LootsChestImpl extends Minecraft100PlatformImpl.LootsChestImpl implements LootsChest {
 
-        public LootsImpl(@NotNull NexoMinecraft nexo) {
+        public LootsChestImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> chestsVillageVillageWeaponsmith() {
+        public @NotNull Feature.Identity<LootBase> villageVillageWeaponsmith() {
             return get("chests/village/village_weaponsmith");
         }
 
@@ -626,1227 +630,1227 @@ public final class Minecraft110PlatformImpl extends VersionedMinecraftPlatformIm
 
     }
 
-    static class ImagesImpl extends Minecraft100PlatformImpl.ImagesImpl implements Images {
+    static class ImagesFontImpl extends Minecraft100PlatformImpl.ImagesFontImpl implements ImagesFont {
 
-        public ImagesImpl(@NotNull NexoMinecraft nexo) {
+        public ImagesFontImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph00() {
+        public @Nullable Resource<Image> glyph00() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph01() {
+        public @Nullable Resource<Image> glyph01() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph02() {
+        public @Nullable Resource<Image> glyph02() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph03() {
+        public @Nullable Resource<Image> glyph03() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph04() {
+        public @Nullable Resource<Image> glyph04() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph05() {
+        public @Nullable Resource<Image> glyph05() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph06() {
+        public @Nullable Resource<Image> glyph06() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph07() {
+        public @Nullable Resource<Image> glyph07() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph09() {
+        public @Nullable Resource<Image> glyph09() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph0a() {
+        public @Nullable Resource<Image> glyph0a() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph0b() {
+        public @Nullable Resource<Image> glyph0b() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph0c() {
+        public @Nullable Resource<Image> glyph0c() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph0d() {
+        public @Nullable Resource<Image> glyph0d() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph0e() {
+        public @Nullable Resource<Image> glyph0e() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph0f() {
+        public @Nullable Resource<Image> glyph0f() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph10() {
+        public @Nullable Resource<Image> glyph10() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph11() {
+        public @Nullable Resource<Image> glyph11() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph12() {
+        public @Nullable Resource<Image> glyph12() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph13() {
+        public @Nullable Resource<Image> glyph13() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph14() {
+        public @Nullable Resource<Image> glyph14() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph15() {
+        public @Nullable Resource<Image> glyph15() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph16() {
+        public @Nullable Resource<Image> glyph16() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph17() {
+        public @Nullable Resource<Image> glyph17() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph18() {
+        public @Nullable Resource<Image> glyph18() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph19() {
+        public @Nullable Resource<Image> glyph19() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph1a() {
+        public @Nullable Resource<Image> glyph1a() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph1b() {
+        public @Nullable Resource<Image> glyph1b() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph1c() {
+        public @Nullable Resource<Image> glyph1c() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph1d() {
+        public @Nullable Resource<Image> glyph1d() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph1e() {
+        public @Nullable Resource<Image> glyph1e() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph1f() {
+        public @Nullable Resource<Image> glyph1f() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph20() {
+        public @Nullable Resource<Image> glyph20() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph21() {
+        public @Nullable Resource<Image> glyph21() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph22() {
+        public @Nullable Resource<Image> glyph22() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph23() {
+        public @Nullable Resource<Image> glyph23() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph24() {
+        public @Nullable Resource<Image> glyph24() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph25() {
+        public @Nullable Resource<Image> glyph25() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph26() {
+        public @Nullable Resource<Image> glyph26() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph27() {
+        public @Nullable Resource<Image> glyph27() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph28() {
+        public @Nullable Resource<Image> glyph28() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph29() {
+        public @Nullable Resource<Image> glyph29() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph2a() {
+        public @Nullable Resource<Image> glyph2a() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph2b() {
+        public @Nullable Resource<Image> glyph2b() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph2c() {
+        public @Nullable Resource<Image> glyph2c() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph2d() {
+        public @Nullable Resource<Image> glyph2d() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph2e() {
+        public @Nullable Resource<Image> glyph2e() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph2f() {
+        public @Nullable Resource<Image> glyph2f() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph30() {
+        public @Nullable Resource<Image> glyph30() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph31() {
+        public @Nullable Resource<Image> glyph31() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph32() {
+        public @Nullable Resource<Image> glyph32() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph33() {
+        public @Nullable Resource<Image> glyph33() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph34() {
+        public @Nullable Resource<Image> glyph34() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph35() {
+        public @Nullable Resource<Image> glyph35() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph36() {
+        public @Nullable Resource<Image> glyph36() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph37() {
+        public @Nullable Resource<Image> glyph37() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph38() {
+        public @Nullable Resource<Image> glyph38() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph39() {
+        public @Nullable Resource<Image> glyph39() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph3a() {
+        public @Nullable Resource<Image> glyph3a() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph3b() {
+        public @Nullable Resource<Image> glyph3b() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph3c() {
+        public @Nullable Resource<Image> glyph3c() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph3d() {
+        public @Nullable Resource<Image> glyph3d() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph3e() {
+        public @Nullable Resource<Image> glyph3e() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph3f() {
+        public @Nullable Resource<Image> glyph3f() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph40() {
+        public @Nullable Resource<Image> glyph40() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph41() {
+        public @Nullable Resource<Image> glyph41() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph42() {
+        public @Nullable Resource<Image> glyph42() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph43() {
+        public @Nullable Resource<Image> glyph43() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph44() {
+        public @Nullable Resource<Image> glyph44() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph45() {
+        public @Nullable Resource<Image> glyph45() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph46() {
+        public @Nullable Resource<Image> glyph46() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph47() {
+        public @Nullable Resource<Image> glyph47() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph48() {
+        public @Nullable Resource<Image> glyph48() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph49() {
+        public @Nullable Resource<Image> glyph49() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph4a() {
+        public @Nullable Resource<Image> glyph4a() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph4b() {
+        public @Nullable Resource<Image> glyph4b() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph4c() {
+        public @Nullable Resource<Image> glyph4c() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph4d() {
+        public @Nullable Resource<Image> glyph4d() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph4e() {
+        public @Nullable Resource<Image> glyph4e() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph4f() {
+        public @Nullable Resource<Image> glyph4f() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph50() {
+        public @Nullable Resource<Image> glyph50() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph51() {
+        public @Nullable Resource<Image> glyph51() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph52() {
+        public @Nullable Resource<Image> glyph52() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph53() {
+        public @Nullable Resource<Image> glyph53() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph54() {
+        public @Nullable Resource<Image> glyph54() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph55() {
+        public @Nullable Resource<Image> glyph55() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph56() {
+        public @Nullable Resource<Image> glyph56() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph57() {
+        public @Nullable Resource<Image> glyph57() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph58() {
+        public @Nullable Resource<Image> glyph58() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph59() {
+        public @Nullable Resource<Image> glyph59() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph5a() {
+        public @Nullable Resource<Image> glyph5a() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph5b() {
+        public @Nullable Resource<Image> glyph5b() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph5c() {
+        public @Nullable Resource<Image> glyph5c() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph5d() {
+        public @Nullable Resource<Image> glyph5d() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph5e() {
+        public @Nullable Resource<Image> glyph5e() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph5f() {
+        public @Nullable Resource<Image> glyph5f() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph60() {
+        public @Nullable Resource<Image> glyph60() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph61() {
+        public @Nullable Resource<Image> glyph61() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph62() {
+        public @Nullable Resource<Image> glyph62() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph63() {
+        public @Nullable Resource<Image> glyph63() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph64() {
+        public @Nullable Resource<Image> glyph64() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph65() {
+        public @Nullable Resource<Image> glyph65() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph66() {
+        public @Nullable Resource<Image> glyph66() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph67() {
+        public @Nullable Resource<Image> glyph67() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph68() {
+        public @Nullable Resource<Image> glyph68() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph69() {
+        public @Nullable Resource<Image> glyph69() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph6a() {
+        public @Nullable Resource<Image> glyph6a() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph6b() {
+        public @Nullable Resource<Image> glyph6b() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph6c() {
+        public @Nullable Resource<Image> glyph6c() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph6d() {
+        public @Nullable Resource<Image> glyph6d() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph6e() {
+        public @Nullable Resource<Image> glyph6e() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph6f() {
+        public @Nullable Resource<Image> glyph6f() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph70() {
+        public @Nullable Resource<Image> glyph70() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph71() {
+        public @Nullable Resource<Image> glyph71() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph72() {
+        public @Nullable Resource<Image> glyph72() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph73() {
+        public @Nullable Resource<Image> glyph73() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph74() {
+        public @Nullable Resource<Image> glyph74() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph75() {
+        public @Nullable Resource<Image> glyph75() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph76() {
+        public @Nullable Resource<Image> glyph76() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph77() {
+        public @Nullable Resource<Image> glyph77() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph78() {
+        public @Nullable Resource<Image> glyph78() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph79() {
+        public @Nullable Resource<Image> glyph79() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph7a() {
+        public @Nullable Resource<Image> glyph7a() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph7b() {
+        public @Nullable Resource<Image> glyph7b() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph7c() {
+        public @Nullable Resource<Image> glyph7c() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph7d() {
+        public @Nullable Resource<Image> glyph7d() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph7e() {
+        public @Nullable Resource<Image> glyph7e() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph7f() {
+        public @Nullable Resource<Image> glyph7f() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph80() {
+        public @Nullable Resource<Image> glyph80() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph81() {
+        public @Nullable Resource<Image> glyph81() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph82() {
+        public @Nullable Resource<Image> glyph82() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph83() {
+        public @Nullable Resource<Image> glyph83() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph84() {
+        public @Nullable Resource<Image> glyph84() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph85() {
+        public @Nullable Resource<Image> glyph85() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph86() {
+        public @Nullable Resource<Image> glyph86() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph87() {
+        public @Nullable Resource<Image> glyph87() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph88() {
+        public @Nullable Resource<Image> glyph88() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph89() {
+        public @Nullable Resource<Image> glyph89() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph8a() {
+        public @Nullable Resource<Image> glyph8a() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph8b() {
+        public @Nullable Resource<Image> glyph8b() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph8c() {
+        public @Nullable Resource<Image> glyph8c() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph8d() {
+        public @Nullable Resource<Image> glyph8d() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph8e() {
+        public @Nullable Resource<Image> glyph8e() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph8f() {
+        public @Nullable Resource<Image> glyph8f() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph90() {
+        public @Nullable Resource<Image> glyph90() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph91() {
+        public @Nullable Resource<Image> glyph91() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph92() {
+        public @Nullable Resource<Image> glyph92() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph93() {
+        public @Nullable Resource<Image> glyph93() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph94() {
+        public @Nullable Resource<Image> glyph94() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph95() {
+        public @Nullable Resource<Image> glyph95() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph96() {
+        public @Nullable Resource<Image> glyph96() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph97() {
+        public @Nullable Resource<Image> glyph97() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph98() {
+        public @Nullable Resource<Image> glyph98() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph99() {
+        public @Nullable Resource<Image> glyph99() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph9a() {
+        public @Nullable Resource<Image> glyph9a() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph9b() {
+        public @Nullable Resource<Image> glyph9b() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph9c() {
+        public @Nullable Resource<Image> glyph9c() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph9d() {
+        public @Nullable Resource<Image> glyph9d() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph9e() {
+        public @Nullable Resource<Image> glyph9e() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyph9f() {
+        public @Nullable Resource<Image> glyph9f() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphA0() {
+        public @Nullable Resource<Image> glyphA0() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphA1() {
+        public @Nullable Resource<Image> glyphA1() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphA2() {
+        public @Nullable Resource<Image> glyphA2() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphA3() {
+        public @Nullable Resource<Image> glyphA3() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphA4() {
+        public @Nullable Resource<Image> glyphA4() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphA5() {
+        public @Nullable Resource<Image> glyphA5() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphA6() {
+        public @Nullable Resource<Image> glyphA6() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphA7() {
+        public @Nullable Resource<Image> glyphA7() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphA8() {
+        public @Nullable Resource<Image> glyphA8() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphA9() {
+        public @Nullable Resource<Image> glyphA9() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphAa() {
+        public @Nullable Resource<Image> glyphAa() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphAb() {
+        public @Nullable Resource<Image> glyphAb() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphAc() {
+        public @Nullable Resource<Image> glyphAc() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphAd() {
+        public @Nullable Resource<Image> glyphAd() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphAe() {
+        public @Nullable Resource<Image> glyphAe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphAf() {
+        public @Nullable Resource<Image> glyphAf() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphB0() {
+        public @Nullable Resource<Image> glyphB0() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphB1() {
+        public @Nullable Resource<Image> glyphB1() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphB2() {
+        public @Nullable Resource<Image> glyphB2() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphB3() {
+        public @Nullable Resource<Image> glyphB3() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphB4() {
+        public @Nullable Resource<Image> glyphB4() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphB5() {
+        public @Nullable Resource<Image> glyphB5() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphB6() {
+        public @Nullable Resource<Image> glyphB6() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphB7() {
+        public @Nullable Resource<Image> glyphB7() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphB8() {
+        public @Nullable Resource<Image> glyphB8() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphB9() {
+        public @Nullable Resource<Image> glyphB9() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphBa() {
+        public @Nullable Resource<Image> glyphBa() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphBb() {
+        public @Nullable Resource<Image> glyphBb() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphBc() {
+        public @Nullable Resource<Image> glyphBc() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphBd() {
+        public @Nullable Resource<Image> glyphBd() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphBe() {
+        public @Nullable Resource<Image> glyphBe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphBf() {
+        public @Nullable Resource<Image> glyphBf() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphC0() {
+        public @Nullable Resource<Image> glyphC0() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphC1() {
+        public @Nullable Resource<Image> glyphC1() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphC2() {
+        public @Nullable Resource<Image> glyphC2() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphC3() {
+        public @Nullable Resource<Image> glyphC3() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphC4() {
+        public @Nullable Resource<Image> glyphC4() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphC5() {
+        public @Nullable Resource<Image> glyphC5() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphC6() {
+        public @Nullable Resource<Image> glyphC6() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphC7() {
+        public @Nullable Resource<Image> glyphC7() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphC8() {
+        public @Nullable Resource<Image> glyphC8() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphC9() {
+        public @Nullable Resource<Image> glyphC9() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphCa() {
+        public @Nullable Resource<Image> glyphCa() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphCb() {
+        public @Nullable Resource<Image> glyphCb() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphCc() {
+        public @Nullable Resource<Image> glyphCc() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphCd() {
+        public @Nullable Resource<Image> glyphCd() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphCe() {
+        public @Nullable Resource<Image> glyphCe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphCf() {
+        public @Nullable Resource<Image> glyphCf() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphD0() {
+        public @Nullable Resource<Image> glyphD0() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphD1() {
+        public @Nullable Resource<Image> glyphD1() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphD2() {
+        public @Nullable Resource<Image> glyphD2() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphD3() {
+        public @Nullable Resource<Image> glyphD3() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphD4() {
+        public @Nullable Resource<Image> glyphD4() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphD5() {
+        public @Nullable Resource<Image> glyphD5() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphD6() {
+        public @Nullable Resource<Image> glyphD6() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphD7() {
+        public @Nullable Resource<Image> glyphD7() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphF9() {
+        public @Nullable Resource<Image> glyphF9() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphFa() {
+        public @Nullable Resource<Image> glyphFa() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphFb() {
+        public @Nullable Resource<Image> glyphFb() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphFc() {
+        public @Nullable Resource<Image> glyphFc() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphFd() {
+        public @Nullable Resource<Image> glyphFd() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphFe() {
+        public @Nullable Resource<Image> glyphFe() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> fontGlyphFf() {
+        public @Nullable Resource<Image> glyphFf() {
             return null;
         }
 
     }
 
-    static class ModelsImpl extends Minecraft100PlatformImpl.ModelsImpl implements Models {
+    static class ModelsItemImpl extends Minecraft100PlatformImpl.ModelsItemImpl implements ModelsItem {
 
-        public ModelsImpl(@NotNull NexoMinecraft nexo) {
+        public ModelsItemImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
         @Override
-        public @Nullable Resource<Model> itemBlazeSpawnEgg() {
+        public @Nullable Resource<Model> blazeSpawnEgg() {
             return get("models/item/blaze_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCaveSpiderSpawnEgg() {
+        public @Nullable Resource<Model> caveSpiderSpawnEgg() {
             return get("models/item/cave_spider_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemChickenSpawnEgg() {
+        public @Nullable Resource<Model> chickenSpawnEgg() {
             return get("models/item/chicken_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCowSpawnEgg() {
+        public @Nullable Resource<Model> cowSpawnEgg() {
             return get("models/item/cow_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCreeperSpawnEgg() {
+        public @Nullable Resource<Model> creeperSpawnEgg() {
             return get("models/item/creeper_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemEndermanSpawnEgg() {
+        public @Nullable Resource<Model> endermanSpawnEgg() {
             return get("models/item/enderman_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGhastSpawnEgg() {
+        public @Nullable Resource<Model> ghastSpawnEgg() {
             return get("models/item/ghast_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMagmaCubeSpawnEgg() {
+        public @Nullable Resource<Model> magmaCubeSpawnEgg() {
             return get("models/item/magma_cube_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMooshroomSpawnEgg() {
+        public @Nullable Resource<Model> mooshroomSpawnEgg() {
             return get("models/item/mooshroom_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPigSpawnEgg() {
+        public @Nullable Resource<Model> pigSpawnEgg() {
             return get("models/item/pig_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSheepSpawnEgg() {
+        public @Nullable Resource<Model> sheepSpawnEgg() {
             return get("models/item/sheep_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSilverfishSpawnEgg() {
+        public @Nullable Resource<Model> silverfishSpawnEgg() {
             return get("models/item/silverfish_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSkeletonSpawnEgg() {
+        public @Nullable Resource<Model> skeletonSpawnEgg() {
             return get("models/item/skeleton_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSlimeSpawnEgg() {
+        public @Nullable Resource<Model> slimeSpawnEgg() {
             return get("models/item/slime_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSpiderSpawnEgg() {
+        public @Nullable Resource<Model> spiderSpawnEgg() {
             return get("models/item/spider_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSquidSpawnEgg() {
+        public @Nullable Resource<Model> squidSpawnEgg() {
             return get("models/item/squid_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemVillagerSpawnEgg() {
+        public @Nullable Resource<Model> villagerSpawnEgg() {
             return get("models/item/villager_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemWolfSpawnEgg() {
+        public @Nullable Resource<Model> wolfSpawnEgg() {
             return get("models/item/wolf_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemZombieSpawnEgg() {
+        public @Nullable Resource<Model> zombieSpawnEgg() {
             return get("models/item/zombie_spawn_egg.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemZombifiedPiglinSpawnEgg() {
+        public @Nullable Resource<Model> zombifiedPiglinSpawnEgg() {
             return get("models/item/zombified_piglin_spawn_egg.json");
         }
 

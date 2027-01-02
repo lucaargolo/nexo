@@ -56,53 +56,55 @@ public interface Minecraft1122Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft1120Platform.Languages languages();
 
-    @NotNull Minecraft100Platform.BlockTags blockTags();
+    @NotNull Minecraft100Platform.Tags tags();
 
-    @NotNull Minecraft100Platform.ItemTags itemTags();
-
-    @NotNull Minecraft100Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft100Platform.EntityTags entityTags();
-
-    @NotNull Minecraft100Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft100Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft100Platform.StructureTags structureTags();
-
-    @NotNull Minecraft100Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft190Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft1120Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft190Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft190Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft100Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft172Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft142Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft180Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft190Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft150Platform.Signals signals();
+    @NotNull Minecraft1120Platform.Keys keys();
 
     @NotNull Minecraft1120Platform.Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Loots {
+
+        @NotNull LootsBlock block();
+
+        @NotNull Minecraft1110Platform.LootsChest chest();
+
+        @NotNull Minecraft1120Platform.LootsEntity entity();
+
+        @NotNull Minecraft172Platform.LootsGameplay gameplay();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Images {
+
+        @NotNull Minecraft1120Platform.ImagesBlock block();
+
+        @NotNull Minecraft161Platform.ImagesColormap colormap();
+
+        @NotNull Minecraft174Platform.ImagesEffect effect();
+
+        @NotNull Minecraft1120Platform.ImagesEntity entity();
+
+        @NotNull Minecraft161Platform.ImagesEnvironment environment();
+
+        @NotNull Minecraft161Platform.ImagesFont font();
+
+        @NotNull ImagesGui gui();
+
+        @NotNull Minecraft1120Platform.ImagesItem item();
+
+        @NotNull Minecraft161Platform.ImagesMap map();
+
+        @NotNull Minecraft180Platform.ImagesMisc misc();
+
+        @NotNull Minecraft161Platform.ImagesModels models();
+
+        @NotNull Minecraft161Platform.ImagesPainting painting();
+
+        @NotNull Minecraft161Platform.ImagesParticle particle();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft1120Platform.Blocks {
@@ -121,18 +123,18 @@ public interface Minecraft1122Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Loots extends Minecraft1120Platform.Loots {
+    interface LootsBlock extends Minecraft1120Platform.LootsBlock {
 
-        @NotNull Feature.Identity<LootBase> blocksLightGrayGlazedTerracotta();
+        @NotNull Feature.Identity<LootBase> lightGrayGlazedTerracotta();
 
-        @NotNull Feature.Identity<LootBase> blocksLightGrayShulkerBox();
+        @NotNull Feature.Identity<LootBase> lightGrayShulkerBox();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Images extends Minecraft1120Platform.Images {
+    interface ImagesGui extends Minecraft1120Platform.ImagesGui {
 
-        @Nullable Resource<Image> guiTitleEdition();
+        @Nullable Resource<Image> titleEdition();
 
     }
 

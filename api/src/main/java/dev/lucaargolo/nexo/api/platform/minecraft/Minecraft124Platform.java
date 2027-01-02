@@ -56,53 +56,31 @@ public interface Minecraft124Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft121Platform.Languages languages();
 
-    @NotNull Minecraft100Platform.BlockTags blockTags();
+    @NotNull Minecraft100Platform.Tags tags();
 
-    @NotNull Minecraft100Platform.ItemTags itemTags();
-
-    @NotNull Minecraft100Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft100Platform.EntityTags entityTags();
-
-    @NotNull Minecraft100Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft100Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft100Platform.StructureTags structureTags();
-
-    @NotNull Minecraft100Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft100Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft100Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft100Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft100Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft100Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft100Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft100Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft100Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft100Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft100Platform.Signals signals();
+    @NotNull Minecraft100Platform.Keys keys();
 
     @NotNull Minecraft100Platform.Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Loots {
+
+        @NotNull LootsBlock block();
+
+        @NotNull Minecraft110Platform.LootsChest chest();
+
+        @NotNull Minecraft121Platform.LootsEntity entity();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Models {
+
+        @NotNull ModelsBlock block();
+
+        @NotNull ModelsItem item();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft121Platform.Blocks {
@@ -135,42 +113,47 @@ public interface Minecraft124Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Loots extends Minecraft121Platform.Loots {
+    interface LootsBlock extends Minecraft121Platform.LootsBlock {
 
-        @NotNull Feature.Identity<LootBase> blocksBirchPlanks();
+        @NotNull Feature.Identity<LootBase> birchPlanks();
 
-        @NotNull Feature.Identity<LootBase> blocksChiseledSandstone();
+        @NotNull Feature.Identity<LootBase> chiseledSandstone();
 
-        @NotNull Feature.Identity<LootBase> blocksCutSandstone();
+        @NotNull Feature.Identity<LootBase> cutSandstone();
 
-        @NotNull Feature.Identity<LootBase> blocksJunglePlanks();
+        @NotNull Feature.Identity<LootBase> junglePlanks();
 
-        @NotNull Feature.Identity<LootBase> blocksSprucePlanks();
+        @NotNull Feature.Identity<LootBase> sprucePlanks();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Models extends Minecraft121Platform.Models {
+    interface ModelsBlock extends Minecraft121Platform.ModelsBlock {
 
-        @Nullable Resource<Model> blockBirchPlanks();
+        @Nullable Resource<Model> birchPlanks();
 
-        @Nullable Resource<Model> blockChiseledSandstone();
+        @Nullable Resource<Model> chiseledSandstone();
 
-        @Nullable Resource<Model> blockCutSandstone();
+        @Nullable Resource<Model> cutSandstone();
 
-        @Nullable Resource<Model> blockJunglePlanks();
+        @Nullable Resource<Model> junglePlanks();
 
-        @Nullable Resource<Model> blockSprucePlanks();
+        @Nullable Resource<Model> sprucePlanks();
 
-        @Nullable Resource<Model> itemBirchPlanks();
+    }
 
-        @Nullable Resource<Model> itemChiseledSandstone();
+    @ApiStatus.NonExtendable
+    interface ModelsItem extends Minecraft121Platform.ModelsItem {
 
-        @Nullable Resource<Model> itemCutSandstone();
+        @Nullable Resource<Model> birchPlanks();
 
-        @Nullable Resource<Model> itemJunglePlanks();
+        @Nullable Resource<Model> chiseledSandstone();
 
-        @Nullable Resource<Model> itemSprucePlanks();
+        @Nullable Resource<Model> cutSandstone();
+
+        @Nullable Resource<Model> junglePlanks();
+
+        @Nullable Resource<Model> sprucePlanks();
 
     }
 

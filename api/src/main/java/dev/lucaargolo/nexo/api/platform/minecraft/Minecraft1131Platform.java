@@ -59,53 +59,85 @@ public interface Minecraft1131Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Languages languages();
 
-    @NotNull BlockTags blockTags();
+    @NotNull Tags tags();
 
-    @NotNull Minecraft1130Platform.ItemTags itemTags();
-
-    @NotNull Minecraft1130Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft100Platform.EntityTags entityTags();
-
-    @NotNull Minecraft100Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft100Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft100Platform.StructureTags structureTags();
-
-    @NotNull Minecraft1130Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft190Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft1120Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft190Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft190Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft1130Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft172Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft142Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft180Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft190Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft150Platform.Signals signals();
+    @NotNull Minecraft1130Platform.Keys keys();
 
     @NotNull Minecraft1130Platform.Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Loots {
+
+        @NotNull LootsBlock block();
+
+        @NotNull Minecraft1130Platform.LootsChest chest();
+
+        @NotNull Minecraft1130Platform.LootsEntity entity();
+
+        @NotNull Minecraft172Platform.LootsGameplay gameplay();
+
+        @NotNull Feature.Identity<LootBase> empty();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Images {
+
+        @NotNull ImagesBlock block();
+
+        @NotNull Minecraft161Platform.ImagesColormap colormap();
+
+        @NotNull Minecraft174Platform.ImagesEffect effect();
+
+        @NotNull Minecraft1130Platform.ImagesEntity entity();
+
+        @NotNull Minecraft161Platform.ImagesEnvironment environment();
+
+        @NotNull Minecraft1130Platform.ImagesFont font();
+
+        @NotNull Minecraft1130Platform.ImagesGui gui();
+
+        @NotNull Minecraft1130Platform.ImagesItem item();
+
+        @NotNull Minecraft161Platform.ImagesMap map();
+
+        @NotNull Minecraft180Platform.ImagesMisc misc();
+
+        @NotNull Minecraft1130Platform.ImagesModels models();
+
+        @NotNull Minecraft161Platform.ImagesPainting painting();
+
+        @NotNull Minecraft161Platform.ImagesParticle particle();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Models {
+
+        @NotNull ModelsBlock block();
+
+        @NotNull ModelsItem item();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Tags {
+
+        @NotNull BlockTags block();
+
+        @NotNull Minecraft1130Platform.ItemTags item();
+
+        @NotNull Minecraft1130Platform.FluidTags fluid();
+
+        @NotNull Minecraft100Platform.EntityTags entity();
+
+        @NotNull Minecraft100Platform.RecipeTags recipe();
+
+        @NotNull Minecraft100Platform.BiomeTags biome();
+
+        @NotNull Minecraft100Platform.StructureTags structure();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft1130Platform.Blocks {
@@ -138,17 +170,17 @@ public interface Minecraft1131Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Loots extends Minecraft1130Platform.Loots {
+    interface LootsBlock extends Minecraft1130Platform.LootsBlock {
 
-        @NotNull Feature.Identity<LootBase> blocksDeadBrainCoral();
+        @NotNull Feature.Identity<LootBase> deadBrainCoral();
 
-        @NotNull Feature.Identity<LootBase> blocksDeadBubbleCoral();
+        @NotNull Feature.Identity<LootBase> deadBubbleCoral();
 
-        @NotNull Feature.Identity<LootBase> blocksDeadFireCoral();
+        @NotNull Feature.Identity<LootBase> deadFireCoral();
 
-        @NotNull Feature.Identity<LootBase> blocksDeadHornCoral();
+        @NotNull Feature.Identity<LootBase> deadHornCoral();
 
-        @NotNull Feature.Identity<LootBase> blocksDeadTubeCoral();
+        @NotNull Feature.Identity<LootBase> deadTubeCoral();
 
     }
 
@@ -160,42 +192,47 @@ public interface Minecraft1131Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Images extends Minecraft1130Platform.Images {
+    interface ImagesBlock extends Minecraft1130Platform.ImagesBlock {
 
-        @Nullable Resource<Image> blockDeadBrainCoral();
+        @Nullable Resource<Image> deadBrainCoral();
 
-        @Nullable Resource<Image> blockDeadBubbleCoral();
+        @Nullable Resource<Image> deadBubbleCoral();
 
-        @Nullable Resource<Image> blockDeadFireCoral();
+        @Nullable Resource<Image> deadFireCoral();
 
-        @Nullable Resource<Image> blockDeadHornCoral();
+        @Nullable Resource<Image> deadHornCoral();
 
-        @Nullable Resource<Image> blockDeadTubeCoral();
+        @Nullable Resource<Image> deadTubeCoral();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Models extends Minecraft1130Platform.Models {
+    interface ModelsBlock extends Minecraft1130Platform.ModelsBlock {
 
-        @Nullable Resource<Model> blockDeadBrainCoral();
+        @Nullable Resource<Model> deadBrainCoral();
 
-        @Nullable Resource<Model> blockDeadBubbleCoral();
+        @Nullable Resource<Model> deadBubbleCoral();
 
-        @Nullable Resource<Model> blockDeadFireCoral();
+        @Nullable Resource<Model> deadFireCoral();
 
-        @Nullable Resource<Model> blockDeadHornCoral();
+        @Nullable Resource<Model> deadHornCoral();
 
-        @Nullable Resource<Model> blockDeadTubeCoral();
+        @Nullable Resource<Model> deadTubeCoral();
 
-        @Nullable Resource<Model> itemDeadBrainCoral();
+    }
 
-        @Nullable Resource<Model> itemDeadBubbleCoral();
+    @ApiStatus.NonExtendable
+    interface ModelsItem extends Minecraft1130Platform.ModelsItem {
 
-        @Nullable Resource<Model> itemDeadFireCoral();
+        @Nullable Resource<Model> deadBrainCoral();
 
-        @Nullable Resource<Model> itemDeadHornCoral();
+        @Nullable Resource<Model> deadBubbleCoral();
 
-        @Nullable Resource<Model> itemDeadTubeCoral();
+        @Nullable Resource<Model> deadFireCoral();
+
+        @Nullable Resource<Model> deadHornCoral();
+
+        @Nullable Resource<Model> deadTubeCoral();
 
     }
 

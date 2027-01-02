@@ -61,53 +61,79 @@ public interface Minecraft121Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Languages languages();
 
-    @NotNull Minecraft100Platform.BlockTags blockTags();
+    @NotNull Minecraft100Platform.Tags tags();
 
-    @NotNull Minecraft100Platform.ItemTags itemTags();
-
-    @NotNull Minecraft100Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft100Platform.EntityTags entityTags();
-
-    @NotNull Minecraft100Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft100Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft100Platform.StructureTags structureTags();
-
-    @NotNull Minecraft100Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft100Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft100Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft100Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft100Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft100Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft100Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft100Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft100Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft100Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft100Platform.Signals signals();
+    @NotNull Minecraft100Platform.Keys keys();
 
     @NotNull Minecraft100Platform.Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Sounds {
+
+        @NotNull Minecraft100Platform.SoundsAmbient ambient();
+
+        @NotNull SoundsBlock block();
+
+        @NotNull SoundsEntity entity();
+
+        @NotNull Minecraft100Platform.SoundsItem item();
+
+        @NotNull Minecraft100Platform.SoundsWeather weather();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Loots {
+
+        @NotNull LootsBlock block();
+
+        @NotNull Minecraft110Platform.LootsChest chest();
+
+        @NotNull LootsEntity entity();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Images {
+
+        @NotNull Minecraft100Platform.ImagesAchievement achievement();
+
+        @NotNull Minecraft100Platform.ImagesArmor armor();
+
+        @NotNull Minecraft100Platform.ImagesArt art();
+
+        @NotNull Minecraft100Platform.ImagesEnvironment environment();
+
+        @NotNull Minecraft110Platform.ImagesFont font();
+
+        @NotNull Minecraft100Platform.ImagesGui gui();
+
+        @NotNull Minecraft100Platform.ImagesItem item();
+
+        @NotNull Minecraft100Platform.ImagesMisc misc();
+
+        @NotNull ImagesMob mob();
+
+        @NotNull Minecraft100Platform.ImagesTerrain terrain();
+
+        @NotNull Minecraft100Platform.ImagesTitle title();
+
+        @Nullable Resource<Image> pack();
+
+        @Nullable Resource<Image> particles();
+
+        @Nullable Resource<Image> terrain2();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Models {
+
+        @NotNull ModelsBlock block();
+
+        @NotNull ModelsItem item();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft100Platform.Blocks {
@@ -143,44 +169,54 @@ public interface Minecraft121Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Sounds extends Minecraft100Platform.Sounds {
+    interface SoundsBlock extends Minecraft100Platform.SoundsBlock {
 
-        @NotNull Feature.Identity<SoundBase> blockLavaAmbient();
+        @NotNull Feature.Identity<SoundBase> lavaAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockLavaPop();
-
-        @NotNull Feature.Identity<SoundBase> entityCatAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityCatHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityCatPurr();
-
-        @NotNull Feature.Identity<SoundBase> entityCatPurreow();
-
-        @NotNull Feature.Identity<SoundBase> entityIronGolemAttack();
-
-        @NotNull Feature.Identity<SoundBase> entityIronGolemDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityIronGolemHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityIronGolemStep();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieAttackIronDoor();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieAttackWoodenDoor();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieBreakWoodenDoor();
+        @NotNull Feature.Identity<SoundBase> lavaPop();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Loots extends Minecraft110Platform.Loots {
+    interface SoundsEntity extends Minecraft100Platform.SoundsEntity {
 
-        @NotNull Feature.Identity<LootBase> blocksRedstoneLamp();
+        @NotNull Feature.Identity<SoundBase> catAmbient();
 
-        @NotNull Feature.Identity<LootBase> entitiesIronGolem();
+        @NotNull Feature.Identity<SoundBase> catHurt();
 
-        @NotNull Feature.Identity<LootBase> entitiesOcelot();
+        @NotNull Feature.Identity<SoundBase> catPurr();
+
+        @NotNull Feature.Identity<SoundBase> catPurreow();
+
+        @NotNull Feature.Identity<SoundBase> ironGolemAttack();
+
+        @NotNull Feature.Identity<SoundBase> ironGolemDeath();
+
+        @NotNull Feature.Identity<SoundBase> ironGolemHurt();
+
+        @NotNull Feature.Identity<SoundBase> ironGolemStep();
+
+        @NotNull Feature.Identity<SoundBase> zombieAttackIronDoor();
+
+        @NotNull Feature.Identity<SoundBase> zombieAttackWoodenDoor();
+
+        @NotNull Feature.Identity<SoundBase> zombieBreakWoodenDoor();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface LootsBlock extends Minecraft100Platform.LootsBlock {
+
+        @NotNull Feature.Identity<LootBase> redstoneLamp();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface LootsEntity extends Minecraft100Platform.LootsEntity {
+
+        @NotNull Feature.Identity<LootBase> ironGolem();
+
+        @NotNull Feature.Identity<LootBase> ocelot();
 
     }
 
@@ -192,32 +228,37 @@ public interface Minecraft121Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Images extends Minecraft110Platform.Images {
+    interface ImagesMob extends Minecraft100Platform.ImagesMob {
 
-        @Nullable Resource<Image> mobCatBlack();
+        @Nullable Resource<Image> catBlack();
 
-        @Nullable Resource<Image> mobCatRed();
+        @Nullable Resource<Image> catRed();
 
-        @Nullable Resource<Image> mobCatSiamese();
+        @Nullable Resource<Image> catSiamese();
 
-        @Nullable Resource<Image> mobOzelot();
+        @Nullable Resource<Image> ozelot();
 
-        @Nullable Resource<Image> mobVillagerGolem();
+        @Nullable Resource<Image> villagerGolem();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Models extends Minecraft110Platform.Models {
+    interface ModelsBlock extends Minecraft100Platform.ModelsBlock {
 
-        @Nullable Resource<Model> blockRedstoneLamp();
+        @Nullable Resource<Model> redstoneLamp();
 
-        @Nullable Resource<Model> itemExperienceBottle();
+    }
 
-        @Nullable Resource<Model> itemFireCharge();
+    @ApiStatus.NonExtendable
+    interface ModelsItem extends Minecraft110Platform.ModelsItem {
 
-        @Nullable Resource<Model> itemOcelotSpawnEgg();
+        @Nullable Resource<Model> experienceBottle();
 
-        @Nullable Resource<Model> itemRedstoneLamp();
+        @Nullable Resource<Model> fireCharge();
+
+        @Nullable Resource<Model> ocelotSpawnEgg();
+
+        @Nullable Resource<Model> redstoneLamp();
 
     }
 

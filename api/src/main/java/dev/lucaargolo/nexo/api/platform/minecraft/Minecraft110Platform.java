@@ -59,53 +59,64 @@ public interface Minecraft110Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Languages languages();
 
-    @NotNull Minecraft100Platform.BlockTags blockTags();
+    @NotNull Minecraft100Platform.Tags tags();
 
-    @NotNull Minecraft100Platform.ItemTags itemTags();
-
-    @NotNull Minecraft100Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft100Platform.EntityTags entityTags();
-
-    @NotNull Minecraft100Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft100Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft100Platform.StructureTags structureTags();
-
-    @NotNull Minecraft100Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft100Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft100Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft100Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft100Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft100Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft100Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft100Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft100Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft100Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft100Platform.Signals signals();
+    @NotNull Minecraft100Platform.Keys keys();
 
     @NotNull Minecraft100Platform.Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Loots {
+
+        @NotNull Minecraft100Platform.LootsBlock block();
+
+        @NotNull LootsChest chest();
+
+        @NotNull Minecraft100Platform.LootsEntity entity();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Images {
+
+        @NotNull Minecraft100Platform.ImagesAchievement achievement();
+
+        @NotNull Minecraft100Platform.ImagesArmor armor();
+
+        @NotNull Minecraft100Platform.ImagesArt art();
+
+        @NotNull Minecraft100Platform.ImagesEnvironment environment();
+
+        @NotNull ImagesFont font();
+
+        @NotNull Minecraft100Platform.ImagesGui gui();
+
+        @NotNull Minecraft100Platform.ImagesItem item();
+
+        @NotNull Minecraft100Platform.ImagesMisc misc();
+
+        @NotNull Minecraft100Platform.ImagesMob mob();
+
+        @NotNull Minecraft100Platform.ImagesTerrain terrain();
+
+        @NotNull Minecraft100Platform.ImagesTitle title();
+
+        @Nullable Resource<Image> pack();
+
+        @Nullable Resource<Image> particles();
+
+        @Nullable Resource<Image> terrain2();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Models {
+
+        @NotNull Minecraft100Platform.ModelsBlock block();
+
+        @NotNull ModelsItem item();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Items extends Minecraft100Platform.Items {
@@ -153,9 +164,9 @@ public interface Minecraft110Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Loots extends Minecraft100Platform.Loots {
+    interface LootsChest extends Minecraft100Platform.LootsChest {
 
-        @NotNull Feature.Identity<LootBase> chestsVillageVillageWeaponsmith();
+        @NotNull Feature.Identity<LootBase> villageVillageWeaponsmith();
 
     }
 
@@ -167,496 +178,496 @@ public interface Minecraft110Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Images extends Minecraft100Platform.Images {
+    interface ImagesFont extends Minecraft100Platform.ImagesFont {
 
-        @Nullable Resource<Image> fontGlyph00();
+        @Nullable Resource<Image> glyph00();
 
-        @Nullable Resource<Image> fontGlyph01();
+        @Nullable Resource<Image> glyph01();
 
-        @Nullable Resource<Image> fontGlyph02();
+        @Nullable Resource<Image> glyph02();
 
-        @Nullable Resource<Image> fontGlyph03();
+        @Nullable Resource<Image> glyph03();
 
-        @Nullable Resource<Image> fontGlyph04();
+        @Nullable Resource<Image> glyph04();
 
-        @Nullable Resource<Image> fontGlyph05();
+        @Nullable Resource<Image> glyph05();
 
-        @Nullable Resource<Image> fontGlyph06();
+        @Nullable Resource<Image> glyph06();
 
-        @Nullable Resource<Image> fontGlyph07();
+        @Nullable Resource<Image> glyph07();
 
-        @Nullable Resource<Image> fontGlyph09();
+        @Nullable Resource<Image> glyph09();
 
-        @Nullable Resource<Image> fontGlyph0a();
+        @Nullable Resource<Image> glyph0a();
 
-        @Nullable Resource<Image> fontGlyph0b();
+        @Nullable Resource<Image> glyph0b();
 
-        @Nullable Resource<Image> fontGlyph0c();
+        @Nullable Resource<Image> glyph0c();
 
-        @Nullable Resource<Image> fontGlyph0d();
+        @Nullable Resource<Image> glyph0d();
 
-        @Nullable Resource<Image> fontGlyph0e();
+        @Nullable Resource<Image> glyph0e();
 
-        @Nullable Resource<Image> fontGlyph0f();
+        @Nullable Resource<Image> glyph0f();
 
-        @Nullable Resource<Image> fontGlyph10();
+        @Nullable Resource<Image> glyph10();
 
-        @Nullable Resource<Image> fontGlyph11();
+        @Nullable Resource<Image> glyph11();
 
-        @Nullable Resource<Image> fontGlyph12();
+        @Nullable Resource<Image> glyph12();
 
-        @Nullable Resource<Image> fontGlyph13();
+        @Nullable Resource<Image> glyph13();
 
-        @Nullable Resource<Image> fontGlyph14();
+        @Nullable Resource<Image> glyph14();
 
-        @Nullable Resource<Image> fontGlyph15();
+        @Nullable Resource<Image> glyph15();
 
-        @Nullable Resource<Image> fontGlyph16();
+        @Nullable Resource<Image> glyph16();
 
-        @Nullable Resource<Image> fontGlyph17();
+        @Nullable Resource<Image> glyph17();
 
-        @Nullable Resource<Image> fontGlyph18();
+        @Nullable Resource<Image> glyph18();
 
-        @Nullable Resource<Image> fontGlyph19();
+        @Nullable Resource<Image> glyph19();
 
-        @Nullable Resource<Image> fontGlyph1a();
+        @Nullable Resource<Image> glyph1a();
 
-        @Nullable Resource<Image> fontGlyph1b();
+        @Nullable Resource<Image> glyph1b();
 
-        @Nullable Resource<Image> fontGlyph1c();
+        @Nullable Resource<Image> glyph1c();
 
-        @Nullable Resource<Image> fontGlyph1d();
+        @Nullable Resource<Image> glyph1d();
 
-        @Nullable Resource<Image> fontGlyph1e();
+        @Nullable Resource<Image> glyph1e();
 
-        @Nullable Resource<Image> fontGlyph1f();
+        @Nullable Resource<Image> glyph1f();
 
-        @Nullable Resource<Image> fontGlyph20();
+        @Nullable Resource<Image> glyph20();
 
-        @Nullable Resource<Image> fontGlyph21();
+        @Nullable Resource<Image> glyph21();
 
-        @Nullable Resource<Image> fontGlyph22();
+        @Nullable Resource<Image> glyph22();
 
-        @Nullable Resource<Image> fontGlyph23();
+        @Nullable Resource<Image> glyph23();
 
-        @Nullable Resource<Image> fontGlyph24();
+        @Nullable Resource<Image> glyph24();
 
-        @Nullable Resource<Image> fontGlyph25();
+        @Nullable Resource<Image> glyph25();
 
-        @Nullable Resource<Image> fontGlyph26();
+        @Nullable Resource<Image> glyph26();
 
-        @Nullable Resource<Image> fontGlyph27();
+        @Nullable Resource<Image> glyph27();
 
-        @Nullable Resource<Image> fontGlyph28();
+        @Nullable Resource<Image> glyph28();
 
-        @Nullable Resource<Image> fontGlyph29();
+        @Nullable Resource<Image> glyph29();
 
-        @Nullable Resource<Image> fontGlyph2a();
+        @Nullable Resource<Image> glyph2a();
 
-        @Nullable Resource<Image> fontGlyph2b();
+        @Nullable Resource<Image> glyph2b();
 
-        @Nullable Resource<Image> fontGlyph2c();
+        @Nullable Resource<Image> glyph2c();
 
-        @Nullable Resource<Image> fontGlyph2d();
+        @Nullable Resource<Image> glyph2d();
 
-        @Nullable Resource<Image> fontGlyph2e();
+        @Nullable Resource<Image> glyph2e();
 
-        @Nullable Resource<Image> fontGlyph2f();
+        @Nullable Resource<Image> glyph2f();
 
-        @Nullable Resource<Image> fontGlyph30();
+        @Nullable Resource<Image> glyph30();
 
-        @Nullable Resource<Image> fontGlyph31();
+        @Nullable Resource<Image> glyph31();
 
-        @Nullable Resource<Image> fontGlyph32();
+        @Nullable Resource<Image> glyph32();
 
-        @Nullable Resource<Image> fontGlyph33();
+        @Nullable Resource<Image> glyph33();
 
-        @Nullable Resource<Image> fontGlyph34();
+        @Nullable Resource<Image> glyph34();
 
-        @Nullable Resource<Image> fontGlyph35();
+        @Nullable Resource<Image> glyph35();
 
-        @Nullable Resource<Image> fontGlyph36();
+        @Nullable Resource<Image> glyph36();
 
-        @Nullable Resource<Image> fontGlyph37();
+        @Nullable Resource<Image> glyph37();
 
-        @Nullable Resource<Image> fontGlyph38();
+        @Nullable Resource<Image> glyph38();
 
-        @Nullable Resource<Image> fontGlyph39();
+        @Nullable Resource<Image> glyph39();
 
-        @Nullable Resource<Image> fontGlyph3a();
+        @Nullable Resource<Image> glyph3a();
 
-        @Nullable Resource<Image> fontGlyph3b();
+        @Nullable Resource<Image> glyph3b();
 
-        @Nullable Resource<Image> fontGlyph3c();
+        @Nullable Resource<Image> glyph3c();
 
-        @Nullable Resource<Image> fontGlyph3d();
+        @Nullable Resource<Image> glyph3d();
 
-        @Nullable Resource<Image> fontGlyph3e();
+        @Nullable Resource<Image> glyph3e();
 
-        @Nullable Resource<Image> fontGlyph3f();
+        @Nullable Resource<Image> glyph3f();
 
-        @Nullable Resource<Image> fontGlyph40();
+        @Nullable Resource<Image> glyph40();
 
-        @Nullable Resource<Image> fontGlyph41();
+        @Nullable Resource<Image> glyph41();
 
-        @Nullable Resource<Image> fontGlyph42();
+        @Nullable Resource<Image> glyph42();
 
-        @Nullable Resource<Image> fontGlyph43();
+        @Nullable Resource<Image> glyph43();
 
-        @Nullable Resource<Image> fontGlyph44();
+        @Nullable Resource<Image> glyph44();
 
-        @Nullable Resource<Image> fontGlyph45();
+        @Nullable Resource<Image> glyph45();
 
-        @Nullable Resource<Image> fontGlyph46();
+        @Nullable Resource<Image> glyph46();
 
-        @Nullable Resource<Image> fontGlyph47();
+        @Nullable Resource<Image> glyph47();
 
-        @Nullable Resource<Image> fontGlyph48();
+        @Nullable Resource<Image> glyph48();
 
-        @Nullable Resource<Image> fontGlyph49();
+        @Nullable Resource<Image> glyph49();
 
-        @Nullable Resource<Image> fontGlyph4a();
+        @Nullable Resource<Image> glyph4a();
 
-        @Nullable Resource<Image> fontGlyph4b();
+        @Nullable Resource<Image> glyph4b();
 
-        @Nullable Resource<Image> fontGlyph4c();
+        @Nullable Resource<Image> glyph4c();
 
-        @Nullable Resource<Image> fontGlyph4d();
+        @Nullable Resource<Image> glyph4d();
 
-        @Nullable Resource<Image> fontGlyph4e();
+        @Nullable Resource<Image> glyph4e();
 
-        @Nullable Resource<Image> fontGlyph4f();
+        @Nullable Resource<Image> glyph4f();
 
-        @Nullable Resource<Image> fontGlyph50();
+        @Nullable Resource<Image> glyph50();
 
-        @Nullable Resource<Image> fontGlyph51();
+        @Nullable Resource<Image> glyph51();
 
-        @Nullable Resource<Image> fontGlyph52();
+        @Nullable Resource<Image> glyph52();
 
-        @Nullable Resource<Image> fontGlyph53();
+        @Nullable Resource<Image> glyph53();
 
-        @Nullable Resource<Image> fontGlyph54();
+        @Nullable Resource<Image> glyph54();
 
-        @Nullable Resource<Image> fontGlyph55();
+        @Nullable Resource<Image> glyph55();
 
-        @Nullable Resource<Image> fontGlyph56();
+        @Nullable Resource<Image> glyph56();
 
-        @Nullable Resource<Image> fontGlyph57();
+        @Nullable Resource<Image> glyph57();
 
-        @Nullable Resource<Image> fontGlyph58();
+        @Nullable Resource<Image> glyph58();
 
-        @Nullable Resource<Image> fontGlyph59();
+        @Nullable Resource<Image> glyph59();
 
-        @Nullable Resource<Image> fontGlyph5a();
+        @Nullable Resource<Image> glyph5a();
 
-        @Nullable Resource<Image> fontGlyph5b();
+        @Nullable Resource<Image> glyph5b();
 
-        @Nullable Resource<Image> fontGlyph5c();
+        @Nullable Resource<Image> glyph5c();
 
-        @Nullable Resource<Image> fontGlyph5d();
+        @Nullable Resource<Image> glyph5d();
 
-        @Nullable Resource<Image> fontGlyph5e();
+        @Nullable Resource<Image> glyph5e();
 
-        @Nullable Resource<Image> fontGlyph5f();
+        @Nullable Resource<Image> glyph5f();
 
-        @Nullable Resource<Image> fontGlyph60();
+        @Nullable Resource<Image> glyph60();
 
-        @Nullable Resource<Image> fontGlyph61();
+        @Nullable Resource<Image> glyph61();
 
-        @Nullable Resource<Image> fontGlyph62();
+        @Nullable Resource<Image> glyph62();
 
-        @Nullable Resource<Image> fontGlyph63();
+        @Nullable Resource<Image> glyph63();
 
-        @Nullable Resource<Image> fontGlyph64();
+        @Nullable Resource<Image> glyph64();
 
-        @Nullable Resource<Image> fontGlyph65();
+        @Nullable Resource<Image> glyph65();
 
-        @Nullable Resource<Image> fontGlyph66();
+        @Nullable Resource<Image> glyph66();
 
-        @Nullable Resource<Image> fontGlyph67();
+        @Nullable Resource<Image> glyph67();
 
-        @Nullable Resource<Image> fontGlyph68();
+        @Nullable Resource<Image> glyph68();
 
-        @Nullable Resource<Image> fontGlyph69();
+        @Nullable Resource<Image> glyph69();
 
-        @Nullable Resource<Image> fontGlyph6a();
+        @Nullable Resource<Image> glyph6a();
 
-        @Nullable Resource<Image> fontGlyph6b();
+        @Nullable Resource<Image> glyph6b();
 
-        @Nullable Resource<Image> fontGlyph6c();
+        @Nullable Resource<Image> glyph6c();
 
-        @Nullable Resource<Image> fontGlyph6d();
+        @Nullable Resource<Image> glyph6d();
 
-        @Nullable Resource<Image> fontGlyph6e();
+        @Nullable Resource<Image> glyph6e();
 
-        @Nullable Resource<Image> fontGlyph6f();
+        @Nullable Resource<Image> glyph6f();
 
-        @Nullable Resource<Image> fontGlyph70();
+        @Nullable Resource<Image> glyph70();
 
-        @Nullable Resource<Image> fontGlyph71();
+        @Nullable Resource<Image> glyph71();
 
-        @Nullable Resource<Image> fontGlyph72();
+        @Nullable Resource<Image> glyph72();
 
-        @Nullable Resource<Image> fontGlyph73();
+        @Nullable Resource<Image> glyph73();
 
-        @Nullable Resource<Image> fontGlyph74();
+        @Nullable Resource<Image> glyph74();
 
-        @Nullable Resource<Image> fontGlyph75();
+        @Nullable Resource<Image> glyph75();
 
-        @Nullable Resource<Image> fontGlyph76();
+        @Nullable Resource<Image> glyph76();
 
-        @Nullable Resource<Image> fontGlyph77();
+        @Nullable Resource<Image> glyph77();
 
-        @Nullable Resource<Image> fontGlyph78();
+        @Nullable Resource<Image> glyph78();
 
-        @Nullable Resource<Image> fontGlyph79();
+        @Nullable Resource<Image> glyph79();
 
-        @Nullable Resource<Image> fontGlyph7a();
+        @Nullable Resource<Image> glyph7a();
 
-        @Nullable Resource<Image> fontGlyph7b();
+        @Nullable Resource<Image> glyph7b();
 
-        @Nullable Resource<Image> fontGlyph7c();
+        @Nullable Resource<Image> glyph7c();
 
-        @Nullable Resource<Image> fontGlyph7d();
+        @Nullable Resource<Image> glyph7d();
 
-        @Nullable Resource<Image> fontGlyph7e();
+        @Nullable Resource<Image> glyph7e();
 
-        @Nullable Resource<Image> fontGlyph7f();
+        @Nullable Resource<Image> glyph7f();
 
-        @Nullable Resource<Image> fontGlyph80();
+        @Nullable Resource<Image> glyph80();
 
-        @Nullable Resource<Image> fontGlyph81();
+        @Nullable Resource<Image> glyph81();
 
-        @Nullable Resource<Image> fontGlyph82();
+        @Nullable Resource<Image> glyph82();
 
-        @Nullable Resource<Image> fontGlyph83();
+        @Nullable Resource<Image> glyph83();
 
-        @Nullable Resource<Image> fontGlyph84();
+        @Nullable Resource<Image> glyph84();
 
-        @Nullable Resource<Image> fontGlyph85();
+        @Nullable Resource<Image> glyph85();
 
-        @Nullable Resource<Image> fontGlyph86();
+        @Nullable Resource<Image> glyph86();
 
-        @Nullable Resource<Image> fontGlyph87();
+        @Nullable Resource<Image> glyph87();
 
-        @Nullable Resource<Image> fontGlyph88();
+        @Nullable Resource<Image> glyph88();
 
-        @Nullable Resource<Image> fontGlyph89();
+        @Nullable Resource<Image> glyph89();
 
-        @Nullable Resource<Image> fontGlyph8a();
+        @Nullable Resource<Image> glyph8a();
 
-        @Nullable Resource<Image> fontGlyph8b();
+        @Nullable Resource<Image> glyph8b();
 
-        @Nullable Resource<Image> fontGlyph8c();
+        @Nullable Resource<Image> glyph8c();
 
-        @Nullable Resource<Image> fontGlyph8d();
+        @Nullable Resource<Image> glyph8d();
 
-        @Nullable Resource<Image> fontGlyph8e();
+        @Nullable Resource<Image> glyph8e();
 
-        @Nullable Resource<Image> fontGlyph8f();
+        @Nullable Resource<Image> glyph8f();
 
-        @Nullable Resource<Image> fontGlyph90();
+        @Nullable Resource<Image> glyph90();
 
-        @Nullable Resource<Image> fontGlyph91();
+        @Nullable Resource<Image> glyph91();
 
-        @Nullable Resource<Image> fontGlyph92();
+        @Nullable Resource<Image> glyph92();
 
-        @Nullable Resource<Image> fontGlyph93();
+        @Nullable Resource<Image> glyph93();
 
-        @Nullable Resource<Image> fontGlyph94();
+        @Nullable Resource<Image> glyph94();
 
-        @Nullable Resource<Image> fontGlyph95();
+        @Nullable Resource<Image> glyph95();
 
-        @Nullable Resource<Image> fontGlyph96();
+        @Nullable Resource<Image> glyph96();
 
-        @Nullable Resource<Image> fontGlyph97();
+        @Nullable Resource<Image> glyph97();
 
-        @Nullable Resource<Image> fontGlyph98();
+        @Nullable Resource<Image> glyph98();
 
-        @Nullable Resource<Image> fontGlyph99();
+        @Nullable Resource<Image> glyph99();
 
-        @Nullable Resource<Image> fontGlyph9a();
+        @Nullable Resource<Image> glyph9a();
 
-        @Nullable Resource<Image> fontGlyph9b();
+        @Nullable Resource<Image> glyph9b();
 
-        @Nullable Resource<Image> fontGlyph9c();
+        @Nullable Resource<Image> glyph9c();
 
-        @Nullable Resource<Image> fontGlyph9d();
+        @Nullable Resource<Image> glyph9d();
 
-        @Nullable Resource<Image> fontGlyph9e();
+        @Nullable Resource<Image> glyph9e();
 
-        @Nullable Resource<Image> fontGlyph9f();
+        @Nullable Resource<Image> glyph9f();
 
-        @Nullable Resource<Image> fontGlyphA0();
+        @Nullable Resource<Image> glyphA0();
 
-        @Nullable Resource<Image> fontGlyphA1();
+        @Nullable Resource<Image> glyphA1();
 
-        @Nullable Resource<Image> fontGlyphA2();
+        @Nullable Resource<Image> glyphA2();
 
-        @Nullable Resource<Image> fontGlyphA3();
+        @Nullable Resource<Image> glyphA3();
 
-        @Nullable Resource<Image> fontGlyphA4();
+        @Nullable Resource<Image> glyphA4();
 
-        @Nullable Resource<Image> fontGlyphA5();
+        @Nullable Resource<Image> glyphA5();
 
-        @Nullable Resource<Image> fontGlyphA6();
+        @Nullable Resource<Image> glyphA6();
 
-        @Nullable Resource<Image> fontGlyphA7();
+        @Nullable Resource<Image> glyphA7();
 
-        @Nullable Resource<Image> fontGlyphA8();
+        @Nullable Resource<Image> glyphA8();
 
-        @Nullable Resource<Image> fontGlyphA9();
+        @Nullable Resource<Image> glyphA9();
 
-        @Nullable Resource<Image> fontGlyphAa();
+        @Nullable Resource<Image> glyphAa();
 
-        @Nullable Resource<Image> fontGlyphAb();
+        @Nullable Resource<Image> glyphAb();
 
-        @Nullable Resource<Image> fontGlyphAc();
+        @Nullable Resource<Image> glyphAc();
 
-        @Nullable Resource<Image> fontGlyphAd();
+        @Nullable Resource<Image> glyphAd();
 
-        @Nullable Resource<Image> fontGlyphAe();
+        @Nullable Resource<Image> glyphAe();
 
-        @Nullable Resource<Image> fontGlyphAf();
+        @Nullable Resource<Image> glyphAf();
 
-        @Nullable Resource<Image> fontGlyphB0();
+        @Nullable Resource<Image> glyphB0();
 
-        @Nullable Resource<Image> fontGlyphB1();
+        @Nullable Resource<Image> glyphB1();
 
-        @Nullable Resource<Image> fontGlyphB2();
+        @Nullable Resource<Image> glyphB2();
 
-        @Nullable Resource<Image> fontGlyphB3();
+        @Nullable Resource<Image> glyphB3();
 
-        @Nullable Resource<Image> fontGlyphB4();
+        @Nullable Resource<Image> glyphB4();
 
-        @Nullable Resource<Image> fontGlyphB5();
+        @Nullable Resource<Image> glyphB5();
 
-        @Nullable Resource<Image> fontGlyphB6();
+        @Nullable Resource<Image> glyphB6();
 
-        @Nullable Resource<Image> fontGlyphB7();
+        @Nullable Resource<Image> glyphB7();
 
-        @Nullable Resource<Image> fontGlyphB8();
+        @Nullable Resource<Image> glyphB8();
 
-        @Nullable Resource<Image> fontGlyphB9();
+        @Nullable Resource<Image> glyphB9();
 
-        @Nullable Resource<Image> fontGlyphBa();
+        @Nullable Resource<Image> glyphBa();
 
-        @Nullable Resource<Image> fontGlyphBb();
+        @Nullable Resource<Image> glyphBb();
 
-        @Nullable Resource<Image> fontGlyphBc();
+        @Nullable Resource<Image> glyphBc();
 
-        @Nullable Resource<Image> fontGlyphBd();
+        @Nullable Resource<Image> glyphBd();
 
-        @Nullable Resource<Image> fontGlyphBe();
+        @Nullable Resource<Image> glyphBe();
 
-        @Nullable Resource<Image> fontGlyphBf();
+        @Nullable Resource<Image> glyphBf();
 
-        @Nullable Resource<Image> fontGlyphC0();
+        @Nullable Resource<Image> glyphC0();
 
-        @Nullable Resource<Image> fontGlyphC1();
+        @Nullable Resource<Image> glyphC1();
 
-        @Nullable Resource<Image> fontGlyphC2();
+        @Nullable Resource<Image> glyphC2();
 
-        @Nullable Resource<Image> fontGlyphC3();
+        @Nullable Resource<Image> glyphC3();
 
-        @Nullable Resource<Image> fontGlyphC4();
+        @Nullable Resource<Image> glyphC4();
 
-        @Nullable Resource<Image> fontGlyphC5();
+        @Nullable Resource<Image> glyphC5();
 
-        @Nullable Resource<Image> fontGlyphC6();
+        @Nullable Resource<Image> glyphC6();
 
-        @Nullable Resource<Image> fontGlyphC7();
+        @Nullable Resource<Image> glyphC7();
 
-        @Nullable Resource<Image> fontGlyphC8();
+        @Nullable Resource<Image> glyphC8();
 
-        @Nullable Resource<Image> fontGlyphC9();
+        @Nullable Resource<Image> glyphC9();
 
-        @Nullable Resource<Image> fontGlyphCa();
+        @Nullable Resource<Image> glyphCa();
 
-        @Nullable Resource<Image> fontGlyphCb();
+        @Nullable Resource<Image> glyphCb();
 
-        @Nullable Resource<Image> fontGlyphCc();
+        @Nullable Resource<Image> glyphCc();
 
-        @Nullable Resource<Image> fontGlyphCd();
+        @Nullable Resource<Image> glyphCd();
 
-        @Nullable Resource<Image> fontGlyphCe();
+        @Nullable Resource<Image> glyphCe();
 
-        @Nullable Resource<Image> fontGlyphCf();
+        @Nullable Resource<Image> glyphCf();
 
-        @Nullable Resource<Image> fontGlyphD0();
+        @Nullable Resource<Image> glyphD0();
 
-        @Nullable Resource<Image> fontGlyphD1();
+        @Nullable Resource<Image> glyphD1();
 
-        @Nullable Resource<Image> fontGlyphD2();
+        @Nullable Resource<Image> glyphD2();
 
-        @Nullable Resource<Image> fontGlyphD3();
+        @Nullable Resource<Image> glyphD3();
 
-        @Nullable Resource<Image> fontGlyphD4();
+        @Nullable Resource<Image> glyphD4();
 
-        @Nullable Resource<Image> fontGlyphD5();
+        @Nullable Resource<Image> glyphD5();
 
-        @Nullable Resource<Image> fontGlyphD6();
+        @Nullable Resource<Image> glyphD6();
 
-        @Nullable Resource<Image> fontGlyphD7();
+        @Nullable Resource<Image> glyphD7();
 
-        @Nullable Resource<Image> fontGlyphF9();
+        @Nullable Resource<Image> glyphF9();
 
-        @Nullable Resource<Image> fontGlyphFa();
+        @Nullable Resource<Image> glyphFa();
 
-        @Nullable Resource<Image> fontGlyphFb();
+        @Nullable Resource<Image> glyphFb();
 
-        @Nullable Resource<Image> fontGlyphFc();
+        @Nullable Resource<Image> glyphFc();
 
-        @Nullable Resource<Image> fontGlyphFd();
+        @Nullable Resource<Image> glyphFd();
 
-        @Nullable Resource<Image> fontGlyphFe();
+        @Nullable Resource<Image> glyphFe();
 
-        @Nullable Resource<Image> fontGlyphFf();
+        @Nullable Resource<Image> glyphFf();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Models extends Minecraft100Platform.Models {
+    interface ModelsItem extends Minecraft100Platform.ModelsItem {
 
-        @Nullable Resource<Model> itemBlazeSpawnEgg();
+        @Nullable Resource<Model> blazeSpawnEgg();
 
-        @Nullable Resource<Model> itemCaveSpiderSpawnEgg();
+        @Nullable Resource<Model> caveSpiderSpawnEgg();
 
-        @Nullable Resource<Model> itemChickenSpawnEgg();
+        @Nullable Resource<Model> chickenSpawnEgg();
 
-        @Nullable Resource<Model> itemCowSpawnEgg();
+        @Nullable Resource<Model> cowSpawnEgg();
 
-        @Nullable Resource<Model> itemCreeperSpawnEgg();
+        @Nullable Resource<Model> creeperSpawnEgg();
 
-        @Nullable Resource<Model> itemEndermanSpawnEgg();
+        @Nullable Resource<Model> endermanSpawnEgg();
 
-        @Nullable Resource<Model> itemGhastSpawnEgg();
+        @Nullable Resource<Model> ghastSpawnEgg();
 
-        @Nullable Resource<Model> itemMagmaCubeSpawnEgg();
+        @Nullable Resource<Model> magmaCubeSpawnEgg();
 
-        @Nullable Resource<Model> itemMooshroomSpawnEgg();
+        @Nullable Resource<Model> mooshroomSpawnEgg();
 
-        @Nullable Resource<Model> itemPigSpawnEgg();
+        @Nullable Resource<Model> pigSpawnEgg();
 
-        @Nullable Resource<Model> itemSheepSpawnEgg();
+        @Nullable Resource<Model> sheepSpawnEgg();
 
-        @Nullable Resource<Model> itemSilverfishSpawnEgg();
+        @Nullable Resource<Model> silverfishSpawnEgg();
 
-        @Nullable Resource<Model> itemSkeletonSpawnEgg();
+        @Nullable Resource<Model> skeletonSpawnEgg();
 
-        @Nullable Resource<Model> itemSlimeSpawnEgg();
+        @Nullable Resource<Model> slimeSpawnEgg();
 
-        @Nullable Resource<Model> itemSpiderSpawnEgg();
+        @Nullable Resource<Model> spiderSpawnEgg();
 
-        @Nullable Resource<Model> itemSquidSpawnEgg();
+        @Nullable Resource<Model> squidSpawnEgg();
 
-        @Nullable Resource<Model> itemVillagerSpawnEgg();
+        @Nullable Resource<Model> villagerSpawnEgg();
 
-        @Nullable Resource<Model> itemWolfSpawnEgg();
+        @Nullable Resource<Model> wolfSpawnEgg();
 
-        @Nullable Resource<Model> itemZombieSpawnEgg();
+        @Nullable Resource<Model> zombieSpawnEgg();
 
-        @Nullable Resource<Model> itemZombifiedPiglinSpawnEgg();
+        @Nullable Resource<Model> zombifiedPiglinSpawnEgg();
 
     }
 

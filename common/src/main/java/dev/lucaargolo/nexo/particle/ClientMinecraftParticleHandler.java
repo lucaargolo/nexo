@@ -512,7 +512,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         }
 
         Material<?> material = feature.material();
-        Key<Key.RenderLayer> translucentLayer = unit.nexo().minecraft().v1211().renderLayers().translucent();
+        Key<Key.RenderLayer> translucentLayer = unit.nexo().minecraft().v1211().keys().renderLayer().translucent();
         boolean translucent = material == null || material.blendMode() != BlendMode.DISABLED || (translucentLayer != null && translucentLayer.equals(material.layer()));
         boolean textured = material != null && material.location() != null;
 
@@ -526,7 +526,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             graphics.depthMode(translucent ? DepthMode.READ_ONLY : DepthMode.ENABLED);
             graphics.bindMaterial(Objects.requireNonNullElseGet(
                     material,
-                    () -> new Material<>(null, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().v1211().renderLayers().translucent())
+                    () -> new Material<>(null, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().v1211().keys().renderLayer().translucent())
             ));
             graphics.begin(PrimitiveType.QUADS, textured ? VertexLayout.POSITION_COLOR_TEX : VertexLayout.POSITION_COLOR);
             if (textured) {
@@ -648,7 +648,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             graphics.depthMode(DepthMode.READ_ONLY);
             graphics.bindMaterial(Objects.requireNonNullElseGet(
                     material,
-                    () -> new Material<>(null, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().v1211().renderLayers().translucent())
+                    () -> new Material<>(null, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().v1211().keys().renderLayer().translucent())
             ));
             graphics.begin(PrimitiveType.QUADS, textured ? VertexLayout.POSITION_COLOR_TEX : VertexLayout.POSITION_COLOR);
             int count = points.size();

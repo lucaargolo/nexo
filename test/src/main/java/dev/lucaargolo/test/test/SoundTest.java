@@ -49,16 +49,16 @@ public final class SoundTest {
     private SoundTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
-        Key<Key.SoundChannel> BLOCKS_CHANNEL = TestAssertions.assertNotNull(nexo.minecraft().v1211().soundChannels().blocks(), "Missing blocks channel");
-        Key<Key.SoundChannel> NEUTRAL_CHANNEL = TestAssertions.assertNotNull(nexo.minecraft().v1211().soundChannels().neutral(), "Missing neutral channel");
-        Key<Key.SoundChannel> MASTER_CHANNEL = TestAssertions.assertNotNull(nexo.minecraft().v1211().soundChannels().master(), "Missing master channel");
-        Key<Key.SoundChannel> MUSIC_CHANNEL = TestAssertions.assertNotNull(nexo.minecraft().v1211().soundChannels().music(), "Missing music channel");
+        Key<Key.SoundChannel> BLOCKS_CHANNEL = TestAssertions.assertNotNull(nexo.minecraft().v1211().keys().soundChannel().blocks(), "Missing blocks channel");
+        Key<Key.SoundChannel> NEUTRAL_CHANNEL = TestAssertions.assertNotNull(nexo.minecraft().v1211().keys().soundChannel().neutral(), "Missing neutral channel");
+        Key<Key.SoundChannel> MASTER_CHANNEL = TestAssertions.assertNotNull(nexo.minecraft().v1211().keys().soundChannel().master(), "Missing master channel");
+        Key<Key.SoundChannel> MUSIC_CHANNEL = TestAssertions.assertNotNull(nexo.minecraft().v1211().keys().soundChannel().music(), "Missing music channel");
 
-        Key<Key.BlockSound> BREAK_SOUND = TestAssertions.assertNotNull(nexo.minecraft().v1211().blockSounds().breakSound(), "Missing break sound key");
-        Key<Key.BlockSound> PLACE_SOUND = TestAssertions.assertNotNull(nexo.minecraft().v1211().blockSounds().place(), "Missing place sound key");
-        Key<Key.BlockSound> HIT_SOUND = TestAssertions.assertNotNull(nexo.minecraft().v1211().blockSounds().hit(), "Missing hit sound key");
-        Key<Key.BlockSound> STEP_SOUND = TestAssertions.assertNotNull(nexo.minecraft().v1211().blockSounds().step(), "Missing step sound key");
-        Key<Key.BlockSound> FALL_SOUND = TestAssertions.assertNotNull(nexo.minecraft().v1211().blockSounds().fall(), "Missing fall sound key");
+        Key<Key.BlockSound> BREAK_SOUND = TestAssertions.assertNotNull(nexo.minecraft().v1211().keys().blockSound().breakSound(), "Missing break sound key");
+        Key<Key.BlockSound> PLACE_SOUND = TestAssertions.assertNotNull(nexo.minecraft().v1211().keys().blockSound().place(), "Missing place sound key");
+        Key<Key.BlockSound> HIT_SOUND = TestAssertions.assertNotNull(nexo.minecraft().v1211().keys().blockSound().hit(), "Missing hit sound key");
+        Key<Key.BlockSound> STEP_SOUND = TestAssertions.assertNotNull(nexo.minecraft().v1211().keys().blockSound().step(), "Missing step sound key");
+        Key<Key.BlockSound> FALL_SOUND = TestAssertions.assertNotNull(nexo.minecraft().v1211().keys().blockSound().fall(), "Missing fall sound key");
         Resource<Audio> wavResource = nexo.resources().register(Resource.Type.AUDIO, WAV_AUDIO);
         Resource<Audio> oggResource = nexo.resources().register(Resource.Type.AUDIO, OGG_AUDIO);
         Resource<Audio> mp3Resource = nexo.resources().register(Resource.Type.AUDIO, MP3_AUDIO);
@@ -114,7 +114,7 @@ public final class SoundTest {
                     TestAssertions.assertEquals(1.4F, volPitchUnit.pitch(), "Nexo.unit(sound, volume, pitch) must set pitch");
 
                     SoundBase vanillaBreak = TestAssertions.assertNotNull(
-                            nexo.minecraft().v1211().sounds().blockStoneBreak().orElse(null),
+                            nexo.minecraft().v1211().sounds().block().stoneBreak().orElse(null),
                             "Vanilla SoundEvent must be indexed as SoundBase"
                     );
 

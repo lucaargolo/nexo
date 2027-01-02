@@ -63,53 +63,116 @@ public interface Minecraft142Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft131Platform.Languages languages();
 
-    @NotNull Minecraft100Platform.BlockTags blockTags();
+    @NotNull Minecraft100Platform.Tags tags();
 
-    @NotNull Minecraft100Platform.ItemTags itemTags();
-
-    @NotNull Minecraft100Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft100Platform.EntityTags entityTags();
-
-    @NotNull Minecraft100Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft100Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft100Platform.StructureTags structureTags();
-
-    @NotNull Minecraft100Platform.BlockShapes blockShapes();
-
-    @NotNull BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft100Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft100Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft100Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft100Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft100Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull SpawnCategories spawnCategories();
-
-    @NotNull Minecraft100Platform.RenderLayers renderLayers();
-
-    @NotNull ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft100Platform.Signals signals();
+    @NotNull Keys keys();
 
     @NotNull Minecraft100Platform.Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Sounds {
+
+        @NotNull Minecraft100Platform.SoundsAmbient ambient();
+
+        @NotNull SoundsBlock block();
+
+        @NotNull SoundsEntity entity();
+
+        @NotNull Minecraft100Platform.SoundsItem item();
+
+        @NotNull Minecraft100Platform.SoundsWeather weather();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Loots {
+
+        @NotNull LootsBlock block();
+
+        @NotNull Minecraft131Platform.LootsChest chest();
+
+        @NotNull LootsEntity entity();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Images {
+
+        @NotNull Minecraft100Platform.ImagesAchievement achievement();
+
+        @NotNull ImagesArmor armor();
+
+        @NotNull Minecraft100Platform.ImagesArt art();
+
+        @NotNull Minecraft100Platform.ImagesEnvironment environment();
+
+        @NotNull Minecraft110Platform.ImagesFont font();
+
+        @NotNull ImagesGui gui();
+
+        @NotNull Minecraft131Platform.ImagesItem item();
+
+        @NotNull ImagesMisc misc();
+
+        @NotNull ImagesMob mob();
+
+        @NotNull Minecraft100Platform.ImagesTerrain terrain();
+
+        @NotNull Minecraft100Platform.ImagesTitle title();
+
+        @Nullable Resource<Image> pack();
+
+        @Nullable Resource<Image> particles();
+
+        @Nullable Resource<Image> terrain2();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Models {
+
+        @NotNull ModelsBlock block();
+
+        @NotNull ModelsItem item();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Keys {
+
+        @NotNull Minecraft100Platform.BlockShapes blockShape();
+
+        @NotNull BlockSounds blockSound();
+
+        @NotNull Minecraft100Platform.BlockColors blockColor();
+
+        @NotNull Minecraft100Platform.BlockMobilities blockMobility();
+
+        @NotNull Minecraft100Platform.ItemRarities itemRarity();
+
+        @NotNull Minecraft100Platform.FluidSounds fluidSound();
+
+        @NotNull Minecraft100Platform.SoundChannels soundChannel();
+
+        @NotNull Minecraft100Platform.BiomeColors biomeColor();
+
+        @NotNull Minecraft100Platform.BiomeSounds biomeSound();
+
+        @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitation();
+
+        @NotNull SpawnCategories spawnCategory();
+
+        @NotNull Minecraft100Platform.RenderLayers renderLayer();
+
+        @NotNull ModelTransforms modelTransform();
+
+        @NotNull Minecraft100Platform.ModelLights modelLight();
+
+        @NotNull Minecraft100Platform.LightLayers lightLayer();
+
+        @NotNull Minecraft100Platform.Signals signal();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft131Platform.Blocks {
@@ -203,287 +266,248 @@ public interface Minecraft142Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Sounds {
+    interface SoundsBlock extends Minecraft131Platform.SoundsBlock {
 
-        @NotNull Feature.Identity<SoundBase> ambientCave();
+        @NotNull Feature.Identity<SoundBase> anvilDestroy();
 
-        @NotNull Feature.Identity<SoundBase> blockAnvilDestroy();
+        @NotNull Feature.Identity<SoundBase> anvilLand();
 
-        @NotNull Feature.Identity<SoundBase> blockAnvilLand();
+        @NotNull Feature.Identity<SoundBase> anvilUse();
 
-        @NotNull Feature.Identity<SoundBase> blockAnvilUse();
+        @NotNull Feature.Identity<SoundBase> grassBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockDispenserDispense();
+        @NotNull Feature.Identity<SoundBase> gravelBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockEnderChestClose();
+        @NotNull Feature.Identity<SoundBase> sandBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockEnderChestOpen();
+        @NotNull Feature.Identity<SoundBase> sandStep();
 
-        @NotNull Feature.Identity<SoundBase> blockFireAmbient();
+        @NotNull Feature.Identity<SoundBase> snowBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockGrassBreak();
+        @NotNull Feature.Identity<SoundBase> snowStep();
 
-        @NotNull Feature.Identity<SoundBase> blockGrassStep();
+        @NotNull Feature.Identity<SoundBase> stoneBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockGravelBreak();
+        @NotNull Feature.Identity<SoundBase> woodBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockGravelStep();
+        @NotNull Feature.Identity<SoundBase> woolBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockLavaAmbient();
+    }
 
-        @NotNull Feature.Identity<SoundBase> blockLavaExtinguish();
+    @ApiStatus.NonExtendable
+    interface SoundsEntity {
 
-        @NotNull Feature.Identity<SoundBase> blockLavaPop();
+        @NotNull Feature.Identity<SoundBase> arrowHit();
 
-        @NotNull Feature.Identity<SoundBase> blockPistonContract();
+        @NotNull Feature.Identity<SoundBase> arrowShoot();
 
-        @NotNull Feature.Identity<SoundBase> blockPistonExtend();
+        @NotNull Feature.Identity<SoundBase> batAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockPortalAmbient();
+        @NotNull Feature.Identity<SoundBase> batDeath();
 
-        @NotNull Feature.Identity<SoundBase> blockPortalTrigger();
+        @NotNull Feature.Identity<SoundBase> batHurt();
 
-        @NotNull Feature.Identity<SoundBase> blockSandBreak();
+        @NotNull Feature.Identity<SoundBase> batTakeoff();
 
-        @NotNull Feature.Identity<SoundBase> blockSandStep();
+        @NotNull Feature.Identity<SoundBase> blazeAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockSnowBreak();
+        @NotNull Feature.Identity<SoundBase> blazeDeath();
 
-        @NotNull Feature.Identity<SoundBase> blockSnowStep();
+        @NotNull Feature.Identity<SoundBase> blazeHurt();
 
-        @NotNull Feature.Identity<SoundBase> blockStoneBreak();
+        @NotNull Feature.Identity<SoundBase> catAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockStoneStep();
+        @NotNull Feature.Identity<SoundBase> catHurt();
 
-        @NotNull Feature.Identity<SoundBase> blockWaterAmbient();
+        @NotNull Feature.Identity<SoundBase> catPurr();
 
-        @NotNull Feature.Identity<SoundBase> blockWoodBreak();
+        @NotNull Feature.Identity<SoundBase> catPurreow();
 
-        @NotNull Feature.Identity<SoundBase> blockWoodStep();
+        @NotNull Feature.Identity<SoundBase> chickenAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockWoodenDoorClose();
+        @NotNull Feature.Identity<SoundBase> chickenEgg();
 
-        @NotNull Feature.Identity<SoundBase> blockWoodenDoorOpen();
+        @NotNull Feature.Identity<SoundBase> chickenHurt();
 
-        @NotNull Feature.Identity<SoundBase> blockWoolBreak();
+        @NotNull Feature.Identity<SoundBase> chickenStep();
 
-        @NotNull Feature.Identity<SoundBase> blockWoolStep();
+        @NotNull Feature.Identity<SoundBase> cowAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entityArrowHit();
+        @NotNull Feature.Identity<SoundBase> cowHurt();
 
-        @NotNull Feature.Identity<SoundBase> entityArrowShoot();
+        @NotNull Feature.Identity<SoundBase> cowStep();
 
-        @NotNull Feature.Identity<SoundBase> entityBatAmbient();
+        @NotNull Feature.Identity<SoundBase> creeperDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityBatDeath();
+        @NotNull Feature.Identity<SoundBase> creeperHurt();
 
-        @NotNull Feature.Identity<SoundBase> entityBatHurt();
+        @NotNull Feature.Identity<SoundBase> creeperPrimed();
 
-        @NotNull Feature.Identity<SoundBase> entityBatTakeoff();
+        @NotNull Feature.Identity<SoundBase> enderDragonDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityBlazeAmbient();
+        @NotNull Feature.Identity<SoundBase> enderDragonFlap();
 
-        @NotNull Feature.Identity<SoundBase> entityBlazeDeath();
+        @NotNull Feature.Identity<SoundBase> enderDragonGrowl();
 
-        @NotNull Feature.Identity<SoundBase> entityBlazeHurt();
+        @NotNull Feature.Identity<SoundBase> enderDragonHurt();
 
-        @NotNull Feature.Identity<SoundBase> entityCatAmbient();
+        @NotNull Feature.Identity<SoundBase> endermanAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entityCatHurt();
+        @NotNull Feature.Identity<SoundBase> endermanDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityCatPurr();
+        @NotNull Feature.Identity<SoundBase> endermanHurt();
 
-        @NotNull Feature.Identity<SoundBase> entityCatPurreow();
+        @NotNull Feature.Identity<SoundBase> endermanScream();
 
-        @NotNull Feature.Identity<SoundBase> entityChickenAmbient();
+        @NotNull Feature.Identity<SoundBase> endermanStare();
 
-        @NotNull Feature.Identity<SoundBase> entityChickenEgg();
+        @NotNull Feature.Identity<SoundBase> endermanTeleport();
 
-        @NotNull Feature.Identity<SoundBase> entityChickenHurt();
+        @NotNull Feature.Identity<SoundBase> experienceOrbPickup();
 
-        @NotNull Feature.Identity<SoundBase> entityChickenStep();
+        @NotNull Feature.Identity<SoundBase> fishingBobberSplash();
 
-        @NotNull Feature.Identity<SoundBase> entityCowAmbient();
+        @NotNull Feature.Identity<SoundBase> genericBigFall();
 
-        @NotNull Feature.Identity<SoundBase> entityCowHurt();
+        @NotNull Feature.Identity<SoundBase> genericDrink();
 
-        @NotNull Feature.Identity<SoundBase> entityCowStep();
+        @NotNull Feature.Identity<SoundBase> genericEat();
 
-        @NotNull Feature.Identity<SoundBase> entityCreeperDeath();
+        @NotNull Feature.Identity<SoundBase> genericExplode();
 
-        @NotNull Feature.Identity<SoundBase> entityCreeperHurt();
+        @NotNull Feature.Identity<SoundBase> genericHurt();
 
-        @NotNull Feature.Identity<SoundBase> entityCreeperPrimed();
+        @NotNull Feature.Identity<SoundBase> genericSmallFall();
 
-        @NotNull Feature.Identity<SoundBase> entityEnderDragonDeath();
+        @NotNull Feature.Identity<SoundBase> genericSplash();
 
-        @NotNull Feature.Identity<SoundBase> entityEnderDragonFlap();
+        @NotNull Feature.Identity<SoundBase> genericSwim();
 
-        @NotNull Feature.Identity<SoundBase> entityEnderDragonGrowl();
+        @NotNull Feature.Identity<SoundBase> ghastAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entityEnderDragonHurt();
+        @NotNull Feature.Identity<SoundBase> ghastDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityEndermanAmbient();
+        @NotNull Feature.Identity<SoundBase> ghastHurt();
 
-        @NotNull Feature.Identity<SoundBase> entityEndermanDeath();
+        @NotNull Feature.Identity<SoundBase> ghastShoot();
 
-        @NotNull Feature.Identity<SoundBase> entityEndermanHurt();
+        @NotNull Feature.Identity<SoundBase> ghastWarn();
 
-        @NotNull Feature.Identity<SoundBase> entityEndermanScream();
+        @NotNull Feature.Identity<SoundBase> ironGolemAttack();
 
-        @NotNull Feature.Identity<SoundBase> entityEndermanStare();
+        @NotNull Feature.Identity<SoundBase> ironGolemDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityEndermanTeleport();
+        @NotNull Feature.Identity<SoundBase> ironGolemHurt();
 
-        @NotNull Feature.Identity<SoundBase> entityExperienceOrbPickup();
+        @NotNull Feature.Identity<SoundBase> ironGolemStep();
 
-        @NotNull Feature.Identity<SoundBase> entityFishingBobberSplash();
+        @NotNull Feature.Identity<SoundBase> itemBreak();
 
-        @NotNull Feature.Identity<SoundBase> entityGenericBigFall();
+        @NotNull Feature.Identity<SoundBase> itemPickup();
 
-        @NotNull Feature.Identity<SoundBase> entityGenericDrink();
+        @NotNull Feature.Identity<SoundBase> lightningBoltThunder();
 
-        @NotNull Feature.Identity<SoundBase> entityGenericEat();
+        @NotNull Feature.Identity<SoundBase> magmaCubeSquish();
 
-        @NotNull Feature.Identity<SoundBase> entityGenericExplode();
+        @NotNull Feature.Identity<SoundBase> magmaCubeSquishSmall();
 
-        @NotNull Feature.Identity<SoundBase> entityGenericHurt();
+        @NotNull Feature.Identity<SoundBase> minecartInside();
 
-        @NotNull Feature.Identity<SoundBase> entityGenericSmallFall();
+        @NotNull Feature.Identity<SoundBase> minecartRiding();
 
-        @NotNull Feature.Identity<SoundBase> entityGenericSplash();
+        @NotNull Feature.Identity<SoundBase> pigAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entityGenericSwim();
+        @NotNull Feature.Identity<SoundBase> pigDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityGhastAmbient();
+        @NotNull Feature.Identity<SoundBase> pigStep();
 
-        @NotNull Feature.Identity<SoundBase> entityGhastDeath();
+        @NotNull Feature.Identity<SoundBase> playerBurp();
 
-        @NotNull Feature.Identity<SoundBase> entityGhastHurt();
+        @NotNull Feature.Identity<SoundBase> playerLevelup();
 
-        @NotNull Feature.Identity<SoundBase> entityGhastShoot();
+        @NotNull Feature.Identity<SoundBase> sheepAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entityGhastWarn();
+        @NotNull Feature.Identity<SoundBase> sheepShear();
 
-        @NotNull Feature.Identity<SoundBase> entityIronGolemAttack();
+        @NotNull Feature.Identity<SoundBase> sheepStep();
 
-        @NotNull Feature.Identity<SoundBase> entityIronGolemDeath();
+        @NotNull Feature.Identity<SoundBase> silverfishAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entityIronGolemHurt();
+        @NotNull Feature.Identity<SoundBase> silverfishDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityIronGolemStep();
+        @NotNull Feature.Identity<SoundBase> silverfishHurt();
 
-        @NotNull Feature.Identity<SoundBase> entityItemBreak();
+        @NotNull Feature.Identity<SoundBase> silverfishStep();
 
-        @NotNull Feature.Identity<SoundBase> entityItemPickup();
+        @NotNull Feature.Identity<SoundBase> skeletonAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entityLightningBoltThunder();
+        @NotNull Feature.Identity<SoundBase> skeletonDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityMagmaCubeSquish();
+        @NotNull Feature.Identity<SoundBase> skeletonHurt();
 
-        @NotNull Feature.Identity<SoundBase> entityMagmaCubeSquishSmall();
+        @NotNull Feature.Identity<SoundBase> skeletonStep();
 
-        @NotNull Feature.Identity<SoundBase> entityMinecartInside();
+        @NotNull Feature.Identity<SoundBase> spiderAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entityMinecartRiding();
+        @NotNull Feature.Identity<SoundBase> spiderDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityPigAmbient();
+        @NotNull Feature.Identity<SoundBase> spiderStep();
 
-        @NotNull Feature.Identity<SoundBase> entityPigDeath();
+        @NotNull Feature.Identity<SoundBase> splashPotionBreak();
 
-        @NotNull Feature.Identity<SoundBase> entityPigStep();
+        @NotNull Feature.Identity<SoundBase> witherAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entityPlayerBurp();
+        @NotNull Feature.Identity<SoundBase> witherDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityPlayerLevelup();
+        @NotNull Feature.Identity<SoundBase> witherHurt();
 
-        @NotNull Feature.Identity<SoundBase> entitySheepAmbient();
+        @NotNull Feature.Identity<SoundBase> witherShoot();
 
-        @NotNull Feature.Identity<SoundBase> entitySheepShear();
+        @NotNull Feature.Identity<SoundBase> witherSpawn();
 
-        @NotNull Feature.Identity<SoundBase> entitySheepStep();
+        @NotNull Feature.Identity<SoundBase> wolfAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entitySilverfishAmbient();
+        @NotNull Feature.Identity<SoundBase> wolfDeath();
 
-        @NotNull Feature.Identity<SoundBase> entitySilverfishDeath();
+        @NotNull Feature.Identity<SoundBase> wolfGrowl();
 
-        @NotNull Feature.Identity<SoundBase> entitySilverfishHurt();
+        @NotNull Feature.Identity<SoundBase> wolfHurt();
 
-        @NotNull Feature.Identity<SoundBase> entitySilverfishStep();
+        @NotNull Feature.Identity<SoundBase> wolfPant();
 
-        @NotNull Feature.Identity<SoundBase> entitySkeletonAmbient();
+        @NotNull Feature.Identity<SoundBase> wolfShake();
 
-        @NotNull Feature.Identity<SoundBase> entitySkeletonDeath();
+        @NotNull Feature.Identity<SoundBase> wolfStep();
 
-        @NotNull Feature.Identity<SoundBase> entitySkeletonHurt();
+        @NotNull Feature.Identity<SoundBase> wolfWhine();
 
-        @NotNull Feature.Identity<SoundBase> entitySkeletonStep();
+        @NotNull Feature.Identity<SoundBase> zombieAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entitySpiderAmbient();
+        @NotNull Feature.Identity<SoundBase> zombieAttackIronDoor();
 
-        @NotNull Feature.Identity<SoundBase> entitySpiderDeath();
+        @NotNull Feature.Identity<SoundBase> zombieAttackWoodenDoor();
 
-        @NotNull Feature.Identity<SoundBase> entitySpiderStep();
+        @NotNull Feature.Identity<SoundBase> zombieBreakWoodenDoor();
 
-        @NotNull Feature.Identity<SoundBase> entitySplashPotionBreak();
+        @NotNull Feature.Identity<SoundBase> zombieDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityWitherAmbient();
+        @NotNull Feature.Identity<SoundBase> zombieHurt();
 
-        @NotNull Feature.Identity<SoundBase> entityWitherDeath();
+        @NotNull Feature.Identity<SoundBase> zombieInfect();
 
-        @NotNull Feature.Identity<SoundBase> entityWitherHurt();
+        @NotNull Feature.Identity<SoundBase> zombieStep();
 
-        @NotNull Feature.Identity<SoundBase> entityWitherShoot();
+        @NotNull Feature.Identity<SoundBase> zombieVillagerConverted();
 
-        @NotNull Feature.Identity<SoundBase> entityWitherSpawn();
+        @NotNull Feature.Identity<SoundBase> zombieVillagerCure();
 
-        @NotNull Feature.Identity<SoundBase> entityWolfAmbient();
+        @NotNull Feature.Identity<SoundBase> zombifiedPiglinAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entityWolfDeath();
+        @NotNull Feature.Identity<SoundBase> zombifiedPiglinAngry();
 
-        @NotNull Feature.Identity<SoundBase> entityWolfGrowl();
+        @NotNull Feature.Identity<SoundBase> zombifiedPiglinDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityWolfHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfPant();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfShake();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfStep();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfWhine();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieAttackIronDoor();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieAttackWoodenDoor();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieBreakWoodenDoor();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieInfect();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieStep();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieVillagerConverted();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieVillagerCure();
-
-        @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinAngry();
-
-        @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinHurt();
-
-        @NotNull Feature.Identity<SoundBase> itemFlintandsteelUse();
-
-        @NotNull Feature.Identity<SoundBase> weatherRainAbove();
+        @NotNull Feature.Identity<SoundBase> zombifiedPiglinHurt();
 
     }
 
@@ -499,29 +523,34 @@ public interface Minecraft142Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Loots extends Minecraft131Platform.Loots {
+    interface LootsBlock extends Minecraft131Platform.LootsBlock {
 
-        @NotNull Feature.Identity<LootBase> blocksAnvil();
+        @NotNull Feature.Identity<LootBase> anvil();
 
-        @NotNull Feature.Identity<LootBase> blocksBeacon();
+        @NotNull Feature.Identity<LootBase> beacon();
 
-        @NotNull Feature.Identity<LootBase> blocksCarrots();
+        @NotNull Feature.Identity<LootBase> carrots();
 
-        @NotNull Feature.Identity<LootBase> blocksCobblestoneWall();
+        @NotNull Feature.Identity<LootBase> cobblestoneWall();
 
-        @NotNull Feature.Identity<LootBase> blocksFlowerPot();
+        @NotNull Feature.Identity<LootBase> flowerPot();
 
-        @NotNull Feature.Identity<LootBase> blocksMossyCobblestoneWall();
+        @NotNull Feature.Identity<LootBase> mossyCobblestoneWall();
 
-        @NotNull Feature.Identity<LootBase> blocksOakButton();
+        @NotNull Feature.Identity<LootBase> oakButton();
 
-        @NotNull Feature.Identity<LootBase> blocksPotatoes();
+        @NotNull Feature.Identity<LootBase> potatoes();
 
-        @NotNull Feature.Identity<LootBase> entitiesBat();
+    }
 
-        @NotNull Feature.Identity<LootBase> entitiesWitch();
+    @ApiStatus.NonExtendable
+    interface LootsEntity extends Minecraft121Platform.LootsEntity {
 
-        @NotNull Feature.Identity<LootBase> entitiesWither();
+        @NotNull Feature.Identity<LootBase> bat();
+
+        @NotNull Feature.Identity<LootBase> witch();
+
+        @NotNull Feature.Identity<LootBase> wither();
 
     }
 
@@ -548,106 +577,126 @@ public interface Minecraft142Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Images extends Minecraft131Platform.Images {
+    interface ImagesArmor extends Minecraft100Platform.ImagesArmor {
 
-        @Nullable Resource<Image> armorCloth1B();
+        @Nullable Resource<Image> cloth1B();
 
-        @Nullable Resource<Image> armorCloth2B();
+        @Nullable Resource<Image> cloth2B();
 
-        @Nullable Resource<Image> armorWitherarmor();
-
-        @Nullable Resource<Image> guiBeacon();
-
-        @Nullable Resource<Image> guiRepair();
-
-        @Nullable Resource<Image> miscBeacon();
-
-        @Nullable Resource<Image> miscBeam();
-
-        @Nullable Resource<Image> mobBat();
-
-        @Nullable Resource<Image> mobSkeletonWither();
-
-        @Nullable Resource<Image> mobVillagerWitch();
-
-        @Nullable Resource<Image> mobWither();
-
-        @Nullable Resource<Image> mobWitherInvul();
-
-        @Nullable Resource<Image> mobWolfCollar();
-
-        @Nullable Resource<Image> mobZombieVillager();
+        @Nullable Resource<Image> witherarmor();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Models extends Minecraft131Platform.Models {
+    interface ImagesGui extends Minecraft131Platform.ImagesGui {
 
-        @Nullable Resource<Model> blockAnvil();
+        @Nullable Resource<Image> beacon();
 
-        @Nullable Resource<Model> blockBeacon();
+        @Nullable Resource<Image> repair();
 
-        @Nullable Resource<Model> blockCarrots();
+    }
 
-        @Nullable Resource<Model> blockCobblestoneWall();
+    @ApiStatus.NonExtendable
+    interface ImagesMisc extends Minecraft100Platform.ImagesMisc {
 
-        @Nullable Resource<Model> blockCommandBlock();
+        @Nullable Resource<Image> beacon();
 
-        @Nullable Resource<Model> blockFlowerPot();
+        @Nullable Resource<Image> beam();
 
-        @Nullable Resource<Model> blockMossyCobblestoneWall();
+    }
 
-        @Nullable Resource<Model> blockOakButton();
+    @ApiStatus.NonExtendable
+    interface ImagesMob extends Minecraft121Platform.ImagesMob {
 
-        @Nullable Resource<Model> blockPotatoes();
+        @Nullable Resource<Image> bat();
 
-        @Nullable Resource<Model> itemAnvil();
+        @Nullable Resource<Image> skeletonWither();
 
-        @Nullable Resource<Model> itemBakedPotato();
+        @Nullable Resource<Image> villagerWitch();
 
-        @Nullable Resource<Model> itemBatSpawnEgg();
+        @Nullable Resource<Image> wither();
 
-        @Nullable Resource<Model> itemBeacon();
+        @Nullable Resource<Image> witherInvul();
 
-        @Nullable Resource<Model> itemCarrot();
+        @Nullable Resource<Image> wolfCollar();
 
-        @Nullable Resource<Model> itemCarrotOnAStick();
+        @Nullable Resource<Image> zombieVillager();
 
-        @Nullable Resource<Model> itemCobblestoneWall();
+    }
 
-        @Nullable Resource<Model> itemCommandBlock();
+    @ApiStatus.NonExtendable
+    interface ModelsBlock extends Minecraft131Platform.ModelsBlock {
 
-        @Nullable Resource<Model> itemCreeperHead();
+        @Nullable Resource<Model> anvil();
 
-        @Nullable Resource<Model> itemFlowerPot();
+        @Nullable Resource<Model> beacon();
 
-        @Nullable Resource<Model> itemGoldenCarrot();
+        @Nullable Resource<Model> carrots();
 
-        @Nullable Resource<Model> itemItemFrame();
+        @Nullable Resource<Model> cobblestoneWall();
 
-        @Nullable Resource<Model> itemMap();
+        @Nullable Resource<Model> commandBlock();
 
-        @Nullable Resource<Model> itemMossyCobblestoneWall();
+        @Nullable Resource<Model> flowerPot();
 
-        @Nullable Resource<Model> itemNetherStar();
+        @Nullable Resource<Model> mossyCobblestoneWall();
 
-        @Nullable Resource<Model> itemOakButton();
+        @Nullable Resource<Model> oakButton();
 
-        @Nullable Resource<Model> itemPlayerHead();
+        @Nullable Resource<Model> potatoes();
 
-        @Nullable Resource<Model> itemPoisonousPotato();
+    }
 
-        @Nullable Resource<Model> itemPotato();
+    @ApiStatus.NonExtendable
+    interface ModelsItem extends Minecraft131Platform.ModelsItem {
 
-        @Nullable Resource<Model> itemPumpkinPie();
+        @Nullable Resource<Model> anvil();
 
-        @Nullable Resource<Model> itemSkeletonSkull();
+        @Nullable Resource<Model> bakedPotato();
 
-        @Nullable Resource<Model> itemWitchSpawnEgg();
+        @Nullable Resource<Model> batSpawnEgg();
 
-        @Nullable Resource<Model> itemWitherSkeletonSkull();
+        @Nullable Resource<Model> beacon();
 
-        @Nullable Resource<Model> itemZombieHead();
+        @Nullable Resource<Model> carrot();
+
+        @Nullable Resource<Model> carrotOnAStick();
+
+        @Nullable Resource<Model> cobblestoneWall();
+
+        @Nullable Resource<Model> commandBlock();
+
+        @Nullable Resource<Model> creeperHead();
+
+        @Nullable Resource<Model> flowerPot();
+
+        @Nullable Resource<Model> goldenCarrot();
+
+        @Nullable Resource<Model> itemFrame();
+
+        @Nullable Resource<Model> map();
+
+        @Nullable Resource<Model> mossyCobblestoneWall();
+
+        @Nullable Resource<Model> netherStar();
+
+        @Nullable Resource<Model> oakButton();
+
+        @Nullable Resource<Model> playerHead();
+
+        @Nullable Resource<Model> poisonousPotato();
+
+        @Nullable Resource<Model> potato();
+
+        @Nullable Resource<Model> pumpkinPie();
+
+        @Nullable Resource<Model> skeletonSkull();
+
+        @Nullable Resource<Model> witchSpawnEgg();
+
+        @Nullable Resource<Model> witherSkeletonSkull();
+
+        @Nullable Resource<Model> zombieHead();
 
     }
 

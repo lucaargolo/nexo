@@ -164,7 +164,7 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
             @NotNull Function<Key<Key.ModelTransform>, Transform> function,
             @NotNull ItemDisplayContext context
     ) {
-        var transforms = nexo.minecraft().v1211().modelTransforms();
+        var transforms = nexo.minecraft().v1211().keys().modelTransform();
         Key<Key.ModelTransform> key = Objects.requireNonNull(switch (context) {
             case NONE -> transforms.none();
             case THIRD_PERSON_LEFT_HAND -> transforms.thirdpersonLefthand();
@@ -206,7 +206,7 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
         }
 
         private static @Nullable Vector3f guiLight(@NotNull NexoMinecraft nexo, @NotNull Function<Key<Key.ModelLight>, @Nullable Vector3f> light) {
-            Key<Key.ModelLight> gui = nexo.minecraft().v1211().modelLights().gui();
+            Key<Key.ModelLight> gui = nexo.minecraft().v1211().keys().modelLight().gui();
             return gui != null ? light.apply(gui) : null;
         }
 

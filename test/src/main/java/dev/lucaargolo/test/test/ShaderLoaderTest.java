@@ -64,8 +64,8 @@ public final class ShaderLoaderTest {
                             nexo.minecraft().v1211().shaders().rendertypeEndPortal(),
                             "Expected vanilla end portal shader resource"
                     );
-                    var endSky = TestAssertions.assertNotNull(nexo.minecraft().v1211().images().environmentEndSky(), "Expected end_sky image resource");
-                    var endPortal = TestAssertions.assertNotNull(nexo.minecraft().v1211().images().entityEndPortal(), "Expected end_portal image resource");
+                    var endSky = TestAssertions.assertNotNull(nexo.minecraft().v1211().images().environment().endSky(), "Expected end_sky image resource");
+                    var endPortal = TestAssertions.assertNotNull(nexo.minecraft().v1211().images().entity().endPortal(), "Expected end_portal image resource");
 
                     TestAssertions.assertTrue(nexoResource.resolved(), "Expected nexo_tint shader to resolve");
                     TestAssertions.assertTrue(mcFormat1.resolved(), "Expected mc_format1 shader to resolve");

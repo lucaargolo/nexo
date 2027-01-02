@@ -43,9 +43,9 @@ public final class TagTest {
     private TagTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
-        Feature.Tag mineablePickaxe = Objects.requireNonNull(nexo.minecraft().v1211().blockTags().mineablePickaxe());
-        Feature.Tag planks = Objects.requireNonNull(nexo.minecraft().v1211().itemTags().planks());
-        Feature.Tag blasting = Objects.requireNonNull(nexo.minecraft().v1211().recipeTags().blasting());
+        Feature.Tag mineablePickaxe = Objects.requireNonNull(nexo.minecraft().v1211().tags().block().mineablePickaxe());
+        Feature.Tag planks = Objects.requireNonNull(nexo.minecraft().v1211().tags().item().planks());
+        Feature.Tag blasting = Objects.requireNonNull(nexo.minecraft().v1211().tags().recipe().blasting());
 
         Resource<Model> blockModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
         Resource<Model> itemModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom.json"));

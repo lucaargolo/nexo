@@ -291,7 +291,7 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     }
 
     protected void playFluidInteractSound(@NotNull Player player, @NotNull FluidUnit fluid, boolean emptying) {
-        var fluidSounds = this.nexo.minecraft().v1211().fluidSounds();
+        var fluidSounds = this.nexo.minecraft().v1211().keys().fluidSound();
         Key<Key.FluidSound> soundKey = emptying ? fluidSounds.empty() : fluidSounds.fill();
         SoundUnit sound = soundKey != null ? fluid.feature().sound(soundKey, fluid) : null;
         if (sound != null) {

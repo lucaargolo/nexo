@@ -36,11 +36,11 @@ public final class BlockShapeTest {
     private BlockShapeTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
-        Key<Key.BlockShape> OUTLINE = Objects.requireNonNull(nexo.minecraft().v1211().blockShapes().outline());
-        Key<Key.BlockShape> COLLISION = Objects.requireNonNull(nexo.minecraft().v1211().blockShapes().collision());
-        Key<Key.BlockShape> OCCLUSION = Objects.requireNonNull(nexo.minecraft().v1211().blockShapes().occlusion());
-        Key<Key.BlockShape> SUPPORT = Objects.requireNonNull(nexo.minecraft().v1211().blockShapes().support());
-        Key<Key.BlockShape> INTERACTION = Objects.requireNonNull(nexo.minecraft().v1211().blockShapes().interaction());
+        Key<Key.BlockShape> OUTLINE = Objects.requireNonNull(nexo.minecraft().v1211().keys().blockShape().outline());
+        Key<Key.BlockShape> COLLISION = Objects.requireNonNull(nexo.minecraft().v1211().keys().blockShape().collision());
+        Key<Key.BlockShape> OCCLUSION = Objects.requireNonNull(nexo.minecraft().v1211().keys().blockShape().occlusion());
+        Key<Key.BlockShape> SUPPORT = Objects.requireNonNull(nexo.minecraft().v1211().keys().blockShape().support());
+        Key<Key.BlockShape> INTERACTION = Objects.requireNonNull(nexo.minecraft().v1211().keys().blockShape().interaction());
         Location shapedBlockId = NexoTestMod.id("shaped_block");
         Feature.Identity<BlockBase> shapedBlockRef = nexo.features().register(Feature.Type.BLOCK, shapedBlockId, id -> new SimpleBlock(id, null) {
             @Override

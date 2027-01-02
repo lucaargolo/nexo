@@ -8,8 +8,9 @@ import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.world.decoration.DecorationBase;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft100Platform;
-import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1120Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1130Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1140Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1150Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1160Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1170Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1180Platform;
@@ -18,7 +19,8 @@ import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1193Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1194Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1200Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1202Platform;
-import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft150Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft161Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft174Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft190Platform;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.Image;
@@ -57,29 +59,8 @@ public final class Minecraft1202PlatformImpl extends VersionedMinecraftPlatformI
     private @Nullable Minecraft1200Platform.Models models;
     private @Nullable Minecraft1180Platform.Fonts fonts;
     private @Nullable Minecraft1193Platform.Languages languages;
-    private @Nullable BlockTags blockTags;
-    private @Nullable Minecraft1200Platform.ItemTags itemTags;
-    private @Nullable Minecraft1130Platform.FluidTags fluidTags;
-    private @Nullable EntityTags entityTags;
-    private @Nullable Minecraft1160Platform.RecipeTags recipeTags;
-    private @Nullable Minecraft1200Platform.BiomeTags biomeTags;
-    private @Nullable Minecraft1190Platform.StructureTags structureTags;
-    private @Nullable Minecraft1160Platform.BlockShapes blockShapes;
-    private @Nullable Minecraft190Platform.BlockSounds blockSounds;
-    private @Nullable Minecraft100Platform.BlockColors blockColors;
-    private @Nullable Minecraft1120Platform.BlockMobilities blockMobilities;
-    private @Nullable Minecraft100Platform.ItemRarities itemRarities;
-    private @Nullable Minecraft190Platform.FluidSounds fluidSounds;
-    private @Nullable Minecraft190Platform.SoundChannels soundChannels;
-    private @Nullable Minecraft1130Platform.BiomeColors biomeColors;
-    private @Nullable Minecraft1160Platform.BiomeSounds biomeSounds;
-    private @Nullable Minecraft100Platform.BiomePrecipitations biomePrecipitations;
-    private @Nullable Minecraft1180Platform.SpawnCategories spawnCategories;
-    private @Nullable Minecraft1160Platform.RenderLayers renderLayers;
-    private @Nullable Minecraft190Platform.ModelTransforms modelTransforms;
-    private @Nullable Minecraft100Platform.ModelLights modelLights;
-    private @Nullable Minecraft100Platform.LightLayers lightLayers;
-    private @Nullable Minecraft150Platform.Signals signals;
+    private @Nullable Tags tags;
+    private @Nullable Minecraft1180Platform.Keys keys;
     private @Nullable Minecraft1170Platform.Colors colors;
 
     public Minecraft1202PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
@@ -270,187 +251,19 @@ public final class Minecraft1202PlatformImpl extends VersionedMinecraftPlatformI
     }
 
     @Override
-    public @NotNull BlockTags blockTags() {
-        if (this.blockTags == null) {
-            this.blockTags = new BlockTagsImpl();
+    public @NotNull Tags tags() {
+        if (this.tags == null) {
+            this.tags = new TagsImpl();
         }
-        return this.blockTags;
+        return this.tags;
     }
 
     @Override
-    public @NotNull Minecraft1200Platform.ItemTags itemTags() {
-        if (this.itemTags == null) {
-            this.itemTags = new Minecraft1200PlatformImpl.ItemTagsImpl();
+    public @NotNull Minecraft1180Platform.Keys keys() {
+        if (this.keys == null) {
+            this.keys = new Minecraft1180PlatformImpl.KeysImpl(this.nexo);
         }
-        return this.itemTags;
-    }
-
-    @Override
-    public @NotNull Minecraft1130Platform.FluidTags fluidTags() {
-        if (this.fluidTags == null) {
-            this.fluidTags = new Minecraft1130PlatformImpl.FluidTagsImpl();
-        }
-        return this.fluidTags;
-    }
-
-    @Override
-    public @NotNull EntityTags entityTags() {
-        if (this.entityTags == null) {
-            this.entityTags = new EntityTagsImpl();
-        }
-        return this.entityTags;
-    }
-
-    @Override
-    public @NotNull Minecraft1160Platform.RecipeTags recipeTags() {
-        if (this.recipeTags == null) {
-            this.recipeTags = new Minecraft1160PlatformImpl.RecipeTagsImpl();
-        }
-        return this.recipeTags;
-    }
-
-    @Override
-    public @NotNull Minecraft1200Platform.BiomeTags biomeTags() {
-        if (this.biomeTags == null) {
-            this.biomeTags = new Minecraft1200PlatformImpl.BiomeTagsImpl();
-        }
-        return this.biomeTags;
-    }
-
-    @Override
-    public @NotNull Minecraft1190Platform.StructureTags structureTags() {
-        if (this.structureTags == null) {
-            this.structureTags = new Minecraft1190PlatformImpl.StructureTagsImpl();
-        }
-        return this.structureTags;
-    }
-
-    @Override
-    public @NotNull Minecraft1160Platform.BlockShapes blockShapes() {
-        if (this.blockShapes == null) {
-            this.blockShapes = new Minecraft1160PlatformImpl.BlockShapesImpl(this.nexo);
-        }
-        return this.blockShapes;
-    }
-
-    @Override
-    public @NotNull Minecraft190Platform.BlockSounds blockSounds() {
-        if (this.blockSounds == null) {
-            this.blockSounds = new Minecraft190PlatformImpl.BlockSoundsImpl(this.nexo);
-        }
-        return this.blockSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BlockColors blockColors() {
-        if (this.blockColors == null) {
-            this.blockColors = new Minecraft100PlatformImpl.BlockColorsImpl(this.nexo);
-        }
-        return this.blockColors;
-    }
-
-    @Override
-    public @NotNull Minecraft1120Platform.BlockMobilities blockMobilities() {
-        if (this.blockMobilities == null) {
-            this.blockMobilities = new Minecraft1120PlatformImpl.BlockMobilitiesImpl(this.nexo);
-        }
-        return this.blockMobilities;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.ItemRarities itemRarities() {
-        if (this.itemRarities == null) {
-            this.itemRarities = new Minecraft100PlatformImpl.ItemRaritiesImpl(this.nexo);
-        }
-        return this.itemRarities;
-    }
-
-    @Override
-    public @NotNull Minecraft190Platform.FluidSounds fluidSounds() {
-        if (this.fluidSounds == null) {
-            this.fluidSounds = new Minecraft190PlatformImpl.FluidSoundsImpl(this.nexo);
-        }
-        return this.fluidSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft190Platform.SoundChannels soundChannels() {
-        if (this.soundChannels == null) {
-            this.soundChannels = new Minecraft190PlatformImpl.SoundChannelsImpl(this.nexo);
-        }
-        return this.soundChannels;
-    }
-
-    @Override
-    public @NotNull Minecraft1130Platform.BiomeColors biomeColors() {
-        if (this.biomeColors == null) {
-            this.biomeColors = new Minecraft1130PlatformImpl.BiomeColorsImpl(this.nexo);
-        }
-        return this.biomeColors;
-    }
-
-    @Override
-    public @NotNull Minecraft1160Platform.BiomeSounds biomeSounds() {
-        if (this.biomeSounds == null) {
-            this.biomeSounds = new Minecraft1160PlatformImpl.BiomeSoundsImpl(this.nexo);
-        }
-        return this.biomeSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations() {
-        if (this.biomePrecipitations == null) {
-            this.biomePrecipitations = new Minecraft100PlatformImpl.BiomePrecipitationsImpl(this.nexo);
-        }
-        return this.biomePrecipitations;
-    }
-
-    @Override
-    public @NotNull Minecraft1180Platform.SpawnCategories spawnCategories() {
-        if (this.spawnCategories == null) {
-            this.spawnCategories = new Minecraft1180PlatformImpl.SpawnCategoriesImpl(this.nexo);
-        }
-        return this.spawnCategories;
-    }
-
-    @Override
-    public @NotNull Minecraft1160Platform.RenderLayers renderLayers() {
-        if (this.renderLayers == null) {
-            this.renderLayers = new Minecraft1160PlatformImpl.RenderLayersImpl(this.nexo);
-        }
-        return this.renderLayers;
-    }
-
-    @Override
-    public @NotNull Minecraft190Platform.ModelTransforms modelTransforms() {
-        if (this.modelTransforms == null) {
-            this.modelTransforms = new Minecraft190PlatformImpl.ModelTransformsImpl(this.nexo);
-        }
-        return this.modelTransforms;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.ModelLights modelLights() {
-        if (this.modelLights == null) {
-            this.modelLights = new Minecraft100PlatformImpl.ModelLightsImpl(this.nexo);
-        }
-        return this.modelLights;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.LightLayers lightLayers() {
-        if (this.lightLayers == null) {
-            this.lightLayers = new Minecraft100PlatformImpl.LightLayersImpl(this.nexo);
-        }
-        return this.lightLayers;
-    }
-
-    @Override
-    public @NotNull Minecraft150Platform.Signals signals() {
-        if (this.signals == null) {
-            this.signals = new Minecraft150PlatformImpl.SignalsImpl(this.nexo);
-        }
-        return this.signals;
+        return this.keys;
     }
 
     @Override
@@ -516,64 +329,423 @@ public final class Minecraft1202PlatformImpl extends VersionedMinecraftPlatformI
         return Map.copyOf(result);
     }
 
-    static class SoundsImpl extends Minecraft1200PlatformImpl.SoundsImpl implements Sounds {
+    static class SoundsImpl implements Sounds {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable Minecraft1160Platform.SoundsAmbient ambient;
+        private @Nullable SoundsBlock block;
+        private @Nullable Minecraft190Platform.SoundsEnchant enchant;
+        private @Nullable Minecraft1194Platform.SoundsEntity entity;
+        private @Nullable Minecraft1140Platform.SoundsEvent event;
+        private @Nullable Minecraft1200Platform.SoundsItem item;
+        private @Nullable Minecraft1200Platform.SoundsMusic music;
+        private @Nullable Minecraft1200Platform.SoundsMusicDisc musicDisc;
+        private @Nullable Minecraft1160Platform.SoundsParticle particle;
+        private @Nullable Minecraft1140Platform.SoundsUi ui;
+        private @Nullable Minecraft190Platform.SoundsWeather weather;
 
         public SoundsImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull Minecraft1160Platform.SoundsAmbient ambient() {
+            if (this.ambient == null) {
+                this.ambient = new Minecraft1160PlatformImpl.SoundsAmbientImpl(this.nexo);
+            }
+            return this.ambient;
+        }
+
+        @Override
+        public @NotNull SoundsBlock block() {
+            if (this.block == null) {
+                this.block = new SoundsBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull Minecraft190Platform.SoundsEnchant enchant() {
+            if (this.enchant == null) {
+                this.enchant = new Minecraft190PlatformImpl.SoundsEnchantImpl(this.nexo);
+            }
+            return this.enchant;
+        }
+
+        @Override
+        public @NotNull Minecraft1194Platform.SoundsEntity entity() {
+            if (this.entity == null) {
+                this.entity = new Minecraft1194PlatformImpl.SoundsEntityImpl(this.nexo);
+            }
+            return this.entity;
+        }
+
+        @Override
+        public @NotNull Minecraft1140Platform.SoundsEvent event() {
+            if (this.event == null) {
+                this.event = new Minecraft1140PlatformImpl.SoundsEventImpl(this.nexo);
+            }
+            return this.event;
+        }
+
+        @Override
+        public @NotNull Minecraft1200Platform.SoundsItem item() {
+            if (this.item == null) {
+                this.item = new Minecraft1200PlatformImpl.SoundsItemImpl(this.nexo);
+            }
+            return this.item;
+        }
+
+        @Override
+        public @NotNull Minecraft1200Platform.SoundsMusic music() {
+            if (this.music == null) {
+                this.music = new Minecraft1200PlatformImpl.SoundsMusicImpl(this.nexo);
+            }
+            return this.music;
+        }
+
+        @Override
+        public @NotNull Minecraft1200Platform.SoundsMusicDisc musicDisc() {
+            if (this.musicDisc == null) {
+                this.musicDisc = new Minecraft1200PlatformImpl.SoundsMusicDiscImpl(this.nexo);
+            }
+            return this.musicDisc;
+        }
+
+        @Override
+        public @NotNull Minecraft1160Platform.SoundsParticle particle() {
+            if (this.particle == null) {
+                this.particle = new Minecraft1160PlatformImpl.SoundsParticleImpl(this.nexo);
+            }
+            return this.particle;
+        }
+
+        @Override
+        public @NotNull Minecraft1140Platform.SoundsUi ui() {
+            if (this.ui == null) {
+                this.ui = new Minecraft1140PlatformImpl.SoundsUiImpl(this.nexo);
+            }
+            return this.ui;
+        }
+
+        @Override
+        public @NotNull Minecraft190Platform.SoundsWeather weather() {
+            if (this.weather == null) {
+                this.weather = new Minecraft190PlatformImpl.SoundsWeatherImpl(this.nexo);
+            }
+            return this.weather;
+        }
+
+        @Override
+        public @NotNull Feature.Identity<SoundBase> intentionallyEmpty() {
+            return get("intentionally_empty");
+        }
+
+        protected @NotNull Feature.Identity<SoundBase> get(@NotNull String id) {
+            return this.nexo.features().get(Feature.Type.SOUND, Location.of("minecraft", id));
+        }
+
+    }
+
+    static class PropertiesImpl implements Properties {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable PropertiesBlock block;
+        private @Nullable Minecraft1130Platform.PropertiesFluid fluid;
+
+        public PropertiesImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull PropertiesBlock block() {
+            if (this.block == null) {
+                this.block = new PropertiesBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull Minecraft1130Platform.PropertiesFluid fluid() {
+            if (this.fluid == null) {
+                this.fluid = new Minecraft1130PlatformImpl.PropertiesFluidImpl(this.nexo);
+            }
+            return this.fluid;
+        }
+
+    }
+
+    static class ImagesImpl implements Images {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable Minecraft1200Platform.ImagesBlock block;
+        private @Nullable Minecraft161Platform.ImagesColormap colormap;
+        private @Nullable Minecraft174Platform.ImagesEffect effect;
+        private @Nullable Minecraft1200Platform.ImagesEntity entity;
+        private @Nullable Minecraft161Platform.ImagesEnvironment environment;
+        private @Nullable Minecraft1200Platform.ImagesFont font;
+        private @Nullable ImagesGui gui;
+        private @Nullable Minecraft1200Platform.ImagesItem item;
+        private @Nullable Minecraft1150Platform.ImagesMap map;
+        private @Nullable Minecraft1194Platform.ImagesMisc misc;
+        private @Nullable Minecraft1190Platform.ImagesMobEffect mobEffect;
+        private @Nullable Minecraft1170Platform.ImagesModels models;
+        private @Nullable Minecraft1190Platform.ImagesPainting painting;
+        private @Nullable Minecraft1200Platform.ImagesParticle particle;
+        private @Nullable Minecraft1200Platform.ImagesTrims trims;
+
+        public ImagesImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull Minecraft1200Platform.ImagesBlock block() {
+            if (this.block == null) {
+                this.block = new Minecraft1200PlatformImpl.ImagesBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull Minecraft161Platform.ImagesColormap colormap() {
+            if (this.colormap == null) {
+                this.colormap = new Minecraft161PlatformImpl.ImagesColormapImpl(this.nexo);
+            }
+            return this.colormap;
+        }
+
+        @Override
+        public @NotNull Minecraft174Platform.ImagesEffect effect() {
+            if (this.effect == null) {
+                this.effect = new Minecraft174PlatformImpl.ImagesEffectImpl(this.nexo);
+            }
+            return this.effect;
+        }
+
+        @Override
+        public @NotNull Minecraft1200Platform.ImagesEntity entity() {
+            if (this.entity == null) {
+                this.entity = new Minecraft1200PlatformImpl.ImagesEntityImpl(this.nexo);
+            }
+            return this.entity;
+        }
+
+        @Override
+        public @NotNull Minecraft161Platform.ImagesEnvironment environment() {
+            if (this.environment == null) {
+                this.environment = new Minecraft161PlatformImpl.ImagesEnvironmentImpl(this.nexo);
+            }
+            return this.environment;
+        }
+
+        @Override
+        public @NotNull Minecraft1200Platform.ImagesFont font() {
+            if (this.font == null) {
+                this.font = new Minecraft1200PlatformImpl.ImagesFontImpl(this.nexo);
+            }
+            return this.font;
+        }
+
+        @Override
+        public @NotNull ImagesGui gui() {
+            if (this.gui == null) {
+                this.gui = new ImagesGuiImpl(this.nexo);
+            }
+            return this.gui;
+        }
+
+        @Override
+        public @NotNull Minecraft1200Platform.ImagesItem item() {
+            if (this.item == null) {
+                this.item = new Minecraft1200PlatformImpl.ImagesItemImpl(this.nexo);
+            }
+            return this.item;
+        }
+
+        @Override
+        public @NotNull Minecraft1150Platform.ImagesMap map() {
+            if (this.map == null) {
+                this.map = new Minecraft1150PlatformImpl.ImagesMapImpl(this.nexo);
+            }
+            return this.map;
+        }
+
+        @Override
+        public @NotNull Minecraft1194Platform.ImagesMisc misc() {
+            if (this.misc == null) {
+                this.misc = new Minecraft1194PlatformImpl.ImagesMiscImpl(this.nexo);
+            }
+            return this.misc;
+        }
+
+        @Override
+        public @NotNull Minecraft1190Platform.ImagesMobEffect mobEffect() {
+            if (this.mobEffect == null) {
+                this.mobEffect = new Minecraft1190PlatformImpl.ImagesMobEffectImpl(this.nexo);
+            }
+            return this.mobEffect;
+        }
+
+        @Override
+        public @NotNull Minecraft1170Platform.ImagesModels models() {
+            if (this.models == null) {
+                this.models = new Minecraft1170PlatformImpl.ImagesModelsImpl(this.nexo);
+            }
+            return this.models;
+        }
+
+        @Override
+        public @NotNull Minecraft1190Platform.ImagesPainting painting() {
+            if (this.painting == null) {
+                this.painting = new Minecraft1190PlatformImpl.ImagesPaintingImpl(this.nexo);
+            }
+            return this.painting;
+        }
+
+        @Override
+        public @NotNull Minecraft1200Platform.ImagesParticle particle() {
+            if (this.particle == null) {
+                this.particle = new Minecraft1200PlatformImpl.ImagesParticleImpl(this.nexo);
+            }
+            return this.particle;
+        }
+
+        @Override
+        public @NotNull Minecraft1200Platform.ImagesTrims trims() {
+            if (this.trims == null) {
+                this.trims = new Minecraft1200PlatformImpl.ImagesTrimsImpl(this.nexo);
+            }
+            return this.trims;
+        }
+
+    }
+
+    static class TagsImpl implements Tags {
+
+        private @Nullable BlockTags block;
+        private @Nullable Minecraft1200Platform.ItemTags item;
+        private @Nullable Minecraft1130Platform.FluidTags fluid;
+        private @Nullable EntityTags entity;
+        private @Nullable Minecraft1160Platform.RecipeTags recipe;
+        private @Nullable Minecraft1200Platform.BiomeTags biome;
+        private @Nullable Minecraft1190Platform.StructureTags structure;
+
+        @Override
+        public @NotNull BlockTags block() {
+            if (this.block == null) {
+                this.block = new BlockTagsImpl();
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull Minecraft1200Platform.ItemTags item() {
+            if (this.item == null) {
+                this.item = new Minecraft1200PlatformImpl.ItemTagsImpl();
+            }
+            return this.item;
+        }
+
+        @Override
+        public @NotNull Minecraft1130Platform.FluidTags fluid() {
+            if (this.fluid == null) {
+                this.fluid = new Minecraft1130PlatformImpl.FluidTagsImpl();
+            }
+            return this.fluid;
+        }
+
+        @Override
+        public @NotNull EntityTags entity() {
+            if (this.entity == null) {
+                this.entity = new EntityTagsImpl();
+            }
+            return this.entity;
+        }
+
+        @Override
+        public @NotNull Minecraft1160Platform.RecipeTags recipe() {
+            if (this.recipe == null) {
+                this.recipe = new Minecraft1160PlatformImpl.RecipeTagsImpl();
+            }
+            return this.recipe;
+        }
+
+        @Override
+        public @NotNull Minecraft1200Platform.BiomeTags biome() {
+            if (this.biome == null) {
+                this.biome = new Minecraft1200PlatformImpl.BiomeTagsImpl();
+            }
+            return this.biome;
+        }
+
+        @Override
+        public @NotNull Minecraft1190Platform.StructureTags structure() {
+            if (this.structure == null) {
+                this.structure = new Minecraft1190PlatformImpl.StructureTagsImpl();
+            }
+            return this.structure;
+        }
+
+    }
+
+    static class SoundsBlockImpl extends Minecraft1200PlatformImpl.SoundsBlockImpl implements SoundsBlock {
+
+        public SoundsBlockImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockSpongeAbsorb() {
+        public @NotNull Feature.Identity<SoundBase> spongeAbsorb() {
             return get("block.sponge.absorb");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockSpongeBreak() {
+        public @NotNull Feature.Identity<SoundBase> spongeBreak() {
             return get("block.sponge.break");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockSpongeFall() {
+        public @NotNull Feature.Identity<SoundBase> spongeFall() {
             return get("block.sponge.fall");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockSpongeHit() {
+        public @NotNull Feature.Identity<SoundBase> spongeHit() {
             return get("block.sponge.hit");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockSpongePlace() {
+        public @NotNull Feature.Identity<SoundBase> spongePlace() {
             return get("block.sponge.place");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockSpongeStep() {
+        public @NotNull Feature.Identity<SoundBase> spongeStep() {
             return get("block.sponge.step");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockWetSpongeBreak() {
+        public @NotNull Feature.Identity<SoundBase> wetSpongeBreak() {
             return get("block.wet_sponge.break");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockWetSpongeFall() {
+        public @NotNull Feature.Identity<SoundBase> wetSpongeFall() {
             return get("block.wet_sponge.fall");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockWetSpongeHit() {
+        public @NotNull Feature.Identity<SoundBase> wetSpongeHit() {
             return get("block.wet_sponge.hit");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockWetSpongePlace() {
+        public @NotNull Feature.Identity<SoundBase> wetSpongePlace() {
             return get("block.wet_sponge.place");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockWetSpongeStep() {
+        public @NotNull Feature.Identity<SoundBase> wetSpongeStep() {
             return get("block.wet_sponge.step");
         }
 
@@ -618,9 +790,9 @@ public final class Minecraft1202PlatformImpl extends VersionedMinecraftPlatformI
 
     }
 
-    static class PropertiesImpl extends Minecraft1200PlatformImpl.PropertiesImpl implements Properties {
+    static class PropertiesBlockImpl extends Minecraft1200PlatformImpl.PropertiesBlockImpl implements PropertiesBlock {
 
-        public PropertiesImpl(@NotNull NexoMinecraft nexo) {
+        public PropertiesBlockImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
@@ -701,2069 +873,2069 @@ public final class Minecraft1202PlatformImpl extends VersionedMinecraftPlatformI
 
     }
 
-    static class ImagesImpl extends Minecraft1200PlatformImpl.ImagesImpl implements Images {
+    static class ImagesGuiImpl extends Minecraft1200PlatformImpl.ImagesGuiImpl implements ImagesGui {
 
-        public ImagesImpl(@NotNull NexoMinecraft nexo) {
+        public ImagesGuiImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
         @Override
-        public @Nullable Resource<Image> guiRealmsAdventure() {
+        public @Nullable Resource<Image> realmsAdventure() {
             return get("textures/gui/realms/adventure.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiRealmsEmptyFrame() {
+        public @Nullable Resource<Image> realmsEmptyFrame() {
             return get("textures/gui/realms/empty_frame.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiRealmsExperience() {
+        public @Nullable Resource<Image> realmsExperience() {
             return get("textures/gui/realms/experience.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiRealmsInspiration() {
+        public @Nullable Resource<Image> realmsInspiration() {
             return get("textures/gui/realms/inspiration.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiRealmsNewWorld() {
+        public @Nullable Resource<Image> realmsNewWorld() {
             return get("textures/gui/realms/new_world.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiRealmsNoRealms() {
+        public @Nullable Resource<Image> realmsNoRealms() {
             return get("textures/gui/realms/no_realms.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiRealmsSurvivalSpawn() {
+        public @Nullable Resource<Image> realmsSurvivalSpawn() {
             return get("textures/gui/realms/survival_spawn.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiRealmsUpload() {
+        public @Nullable Resource<Image> realmsUpload() {
             return get("textures/gui/realms/upload.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsBoxObtained() {
+        public @Nullable Resource<Image> spritesAdvancementsBoxObtained() {
             return get("textures/gui/sprites/advancements/box_obtained.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsBoxUnobtained() {
+        public @Nullable Resource<Image> spritesAdvancementsBoxUnobtained() {
             return get("textures/gui/sprites/advancements/box_unobtained.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsChallengeFrameObtained() {
+        public @Nullable Resource<Image> spritesAdvancementsChallengeFrameObtained() {
             return get("textures/gui/sprites/advancements/challenge_frame_obtained.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsChallengeFrameUnobtained() {
+        public @Nullable Resource<Image> spritesAdvancementsChallengeFrameUnobtained() {
             return get("textures/gui/sprites/advancements/challenge_frame_unobtained.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsGoalFrameObtained() {
+        public @Nullable Resource<Image> spritesAdvancementsGoalFrameObtained() {
             return get("textures/gui/sprites/advancements/goal_frame_obtained.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsGoalFrameUnobtained() {
+        public @Nullable Resource<Image> spritesAdvancementsGoalFrameUnobtained() {
             return get("textures/gui/sprites/advancements/goal_frame_unobtained.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabAboveLeft() {
+        public @Nullable Resource<Image> spritesAdvancementsTabAboveLeft() {
             return get("textures/gui/sprites/advancements/tab_above_left.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabAboveLeftSelected() {
+        public @Nullable Resource<Image> spritesAdvancementsTabAboveLeftSelected() {
             return get("textures/gui/sprites/advancements/tab_above_left_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabAboveMiddle() {
+        public @Nullable Resource<Image> spritesAdvancementsTabAboveMiddle() {
             return get("textures/gui/sprites/advancements/tab_above_middle.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabAboveMiddleSelected() {
+        public @Nullable Resource<Image> spritesAdvancementsTabAboveMiddleSelected() {
             return get("textures/gui/sprites/advancements/tab_above_middle_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabAboveRight() {
+        public @Nullable Resource<Image> spritesAdvancementsTabAboveRight() {
             return get("textures/gui/sprites/advancements/tab_above_right.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabAboveRightSelected() {
+        public @Nullable Resource<Image> spritesAdvancementsTabAboveRightSelected() {
             return get("textures/gui/sprites/advancements/tab_above_right_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabBelowLeft() {
+        public @Nullable Resource<Image> spritesAdvancementsTabBelowLeft() {
             return get("textures/gui/sprites/advancements/tab_below_left.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabBelowLeftSelected() {
+        public @Nullable Resource<Image> spritesAdvancementsTabBelowLeftSelected() {
             return get("textures/gui/sprites/advancements/tab_below_left_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabBelowMiddle() {
+        public @Nullable Resource<Image> spritesAdvancementsTabBelowMiddle() {
             return get("textures/gui/sprites/advancements/tab_below_middle.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabBelowMiddleSelected() {
+        public @Nullable Resource<Image> spritesAdvancementsTabBelowMiddleSelected() {
             return get("textures/gui/sprites/advancements/tab_below_middle_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabBelowRight() {
+        public @Nullable Resource<Image> spritesAdvancementsTabBelowRight() {
             return get("textures/gui/sprites/advancements/tab_below_right.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabBelowRightSelected() {
+        public @Nullable Resource<Image> spritesAdvancementsTabBelowRightSelected() {
             return get("textures/gui/sprites/advancements/tab_below_right_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabLeftBottom() {
+        public @Nullable Resource<Image> spritesAdvancementsTabLeftBottom() {
             return get("textures/gui/sprites/advancements/tab_left_bottom.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabLeftBottomSelected() {
+        public @Nullable Resource<Image> spritesAdvancementsTabLeftBottomSelected() {
             return get("textures/gui/sprites/advancements/tab_left_bottom_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabLeftMiddle() {
+        public @Nullable Resource<Image> spritesAdvancementsTabLeftMiddle() {
             return get("textures/gui/sprites/advancements/tab_left_middle.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabLeftMiddleSelected() {
+        public @Nullable Resource<Image> spritesAdvancementsTabLeftMiddleSelected() {
             return get("textures/gui/sprites/advancements/tab_left_middle_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabLeftTop() {
+        public @Nullable Resource<Image> spritesAdvancementsTabLeftTop() {
             return get("textures/gui/sprites/advancements/tab_left_top.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabLeftTopSelected() {
+        public @Nullable Resource<Image> spritesAdvancementsTabLeftTopSelected() {
             return get("textures/gui/sprites/advancements/tab_left_top_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabRightBottom() {
+        public @Nullable Resource<Image> spritesAdvancementsTabRightBottom() {
             return get("textures/gui/sprites/advancements/tab_right_bottom.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabRightBottomSelected() {
+        public @Nullable Resource<Image> spritesAdvancementsTabRightBottomSelected() {
             return get("textures/gui/sprites/advancements/tab_right_bottom_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabRightMiddle() {
+        public @Nullable Resource<Image> spritesAdvancementsTabRightMiddle() {
             return get("textures/gui/sprites/advancements/tab_right_middle.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabRightMiddleSelected() {
+        public @Nullable Resource<Image> spritesAdvancementsTabRightMiddleSelected() {
             return get("textures/gui/sprites/advancements/tab_right_middle_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabRightTop() {
+        public @Nullable Resource<Image> spritesAdvancementsTabRightTop() {
             return get("textures/gui/sprites/advancements/tab_right_top.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTabRightTopSelected() {
+        public @Nullable Resource<Image> spritesAdvancementsTabRightTopSelected() {
             return get("textures/gui/sprites/advancements/tab_right_top_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTaskFrameObtained() {
+        public @Nullable Resource<Image> spritesAdvancementsTaskFrameObtained() {
             return get("textures/gui/sprites/advancements/task_frame_obtained.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTaskFrameUnobtained() {
+        public @Nullable Resource<Image> spritesAdvancementsTaskFrameUnobtained() {
             return get("textures/gui/sprites/advancements/task_frame_unobtained.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesAdvancementsTitleBox() {
+        public @Nullable Resource<Image> spritesAdvancementsTitleBox() {
             return get("textures/gui/sprites/advancements/title_box.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBackupChanges() {
+        public @Nullable Resource<Image> spritesBackupChanges() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBackupChangesHighlighted() {
+        public @Nullable Resource<Image> spritesBackupChangesHighlighted() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBackupRestore() {
+        public @Nullable Resource<Image> spritesBackupRestore() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBackupRestoreHighlighted() {
+        public @Nullable Resource<Image> spritesBackupRestoreHighlighted() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarBlueBackground() {
+        public @Nullable Resource<Image> spritesBossBarBlueBackground() {
             return get("textures/gui/sprites/boss_bar/blue_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarBlueProgress() {
+        public @Nullable Resource<Image> spritesBossBarBlueProgress() {
             return get("textures/gui/sprites/boss_bar/blue_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarGreenBackground() {
+        public @Nullable Resource<Image> spritesBossBarGreenBackground() {
             return get("textures/gui/sprites/boss_bar/green_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarGreenProgress() {
+        public @Nullable Resource<Image> spritesBossBarGreenProgress() {
             return get("textures/gui/sprites/boss_bar/green_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarNotched10Background() {
+        public @Nullable Resource<Image> spritesBossBarNotched10Background() {
             return get("textures/gui/sprites/boss_bar/notched_10_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarNotched10Progress() {
+        public @Nullable Resource<Image> spritesBossBarNotched10Progress() {
             return get("textures/gui/sprites/boss_bar/notched_10_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarNotched12Background() {
+        public @Nullable Resource<Image> spritesBossBarNotched12Background() {
             return get("textures/gui/sprites/boss_bar/notched_12_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarNotched12Progress() {
+        public @Nullable Resource<Image> spritesBossBarNotched12Progress() {
             return get("textures/gui/sprites/boss_bar/notched_12_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarNotched20Background() {
+        public @Nullable Resource<Image> spritesBossBarNotched20Background() {
             return get("textures/gui/sprites/boss_bar/notched_20_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarNotched20Progress() {
+        public @Nullable Resource<Image> spritesBossBarNotched20Progress() {
             return get("textures/gui/sprites/boss_bar/notched_20_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarNotched6Background() {
+        public @Nullable Resource<Image> spritesBossBarNotched6Background() {
             return get("textures/gui/sprites/boss_bar/notched_6_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarNotched6Progress() {
+        public @Nullable Resource<Image> spritesBossBarNotched6Progress() {
             return get("textures/gui/sprites/boss_bar/notched_6_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarPinkBackground() {
+        public @Nullable Resource<Image> spritesBossBarPinkBackground() {
             return get("textures/gui/sprites/boss_bar/pink_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarPinkProgress() {
+        public @Nullable Resource<Image> spritesBossBarPinkProgress() {
             return get("textures/gui/sprites/boss_bar/pink_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarPurpleBackground() {
+        public @Nullable Resource<Image> spritesBossBarPurpleBackground() {
             return get("textures/gui/sprites/boss_bar/purple_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarPurpleProgress() {
+        public @Nullable Resource<Image> spritesBossBarPurpleProgress() {
             return get("textures/gui/sprites/boss_bar/purple_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarRedBackground() {
+        public @Nullable Resource<Image> spritesBossBarRedBackground() {
             return get("textures/gui/sprites/boss_bar/red_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarRedProgress() {
+        public @Nullable Resource<Image> spritesBossBarRedProgress() {
             return get("textures/gui/sprites/boss_bar/red_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarWhiteBackground() {
+        public @Nullable Resource<Image> spritesBossBarWhiteBackground() {
             return get("textures/gui/sprites/boss_bar/white_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarWhiteProgress() {
+        public @Nullable Resource<Image> spritesBossBarWhiteProgress() {
             return get("textures/gui/sprites/boss_bar/white_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarYellowBackground() {
+        public @Nullable Resource<Image> spritesBossBarYellowBackground() {
             return get("textures/gui/sprites/boss_bar/yellow_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesBossBarYellowProgress() {
+        public @Nullable Resource<Image> spritesBossBarYellowProgress() {
             return get("textures/gui/sprites/boss_bar/yellow_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerAnvilError() {
+        public @Nullable Resource<Image> spritesContainerAnvilError() {
             return get("textures/gui/sprites/container/anvil/error.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerAnvilTextField() {
+        public @Nullable Resource<Image> spritesContainerAnvilTextField() {
             return get("textures/gui/sprites/container/anvil/text_field.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerAnvilTextFieldDisabled() {
+        public @Nullable Resource<Image> spritesContainerAnvilTextFieldDisabled() {
             return get("textures/gui/sprites/container/anvil/text_field_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerBeaconButton() {
+        public @Nullable Resource<Image> spritesContainerBeaconButton() {
             return get("textures/gui/sprites/container/beacon/button.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerBeaconButtonDisabled() {
+        public @Nullable Resource<Image> spritesContainerBeaconButtonDisabled() {
             return get("textures/gui/sprites/container/beacon/button_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerBeaconButtonHighlighted() {
+        public @Nullable Resource<Image> spritesContainerBeaconButtonHighlighted() {
             return get("textures/gui/sprites/container/beacon/button_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerBeaconButtonSelected() {
+        public @Nullable Resource<Image> spritesContainerBeaconButtonSelected() {
             return get("textures/gui/sprites/container/beacon/button_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerBeaconCancel() {
+        public @Nullable Resource<Image> spritesContainerBeaconCancel() {
             return get("textures/gui/sprites/container/beacon/cancel.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerBeaconConfirm() {
+        public @Nullable Resource<Image> spritesContainerBeaconConfirm() {
             return get("textures/gui/sprites/container/beacon/confirm.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerBlastFurnaceBurnProgress() {
+        public @Nullable Resource<Image> spritesContainerBlastFurnaceBurnProgress() {
             return get("textures/gui/sprites/container/blast_furnace/burn_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerBlastFurnaceLitProgress() {
+        public @Nullable Resource<Image> spritesContainerBlastFurnaceLitProgress() {
             return get("textures/gui/sprites/container/blast_furnace/lit_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerBrewingStandBrewProgress() {
+        public @Nullable Resource<Image> spritesContainerBrewingStandBrewProgress() {
             return get("textures/gui/sprites/container/brewing_stand/brew_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerBrewingStandBubbles() {
+        public @Nullable Resource<Image> spritesContainerBrewingStandBubbles() {
             return get("textures/gui/sprites/container/brewing_stand/bubbles.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerBrewingStandFuelLength() {
+        public @Nullable Resource<Image> spritesContainerBrewingStandFuelLength() {
             return get("textures/gui/sprites/container/brewing_stand/fuel_length.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerBundleBackground() {
+        public @Nullable Resource<Image> spritesContainerBundleBackground() {
             return get("textures/gui/sprites/container/bundle/background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerBundleBlockedSlot() {
+        public @Nullable Resource<Image> spritesContainerBundleBlockedSlot() {
             return get("textures/gui/sprites/container/bundle/blocked_slot.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerBundleSlot() {
+        public @Nullable Resource<Image> spritesContainerBundleSlot() {
             return get("textures/gui/sprites/container/bundle/slot.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCartographyTableDuplicatedMap() {
+        public @Nullable Resource<Image> spritesContainerCartographyTableDuplicatedMap() {
             return get("textures/gui/sprites/container/cartography_table/duplicated_map.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCartographyTableError() {
+        public @Nullable Resource<Image> spritesContainerCartographyTableError() {
             return get("textures/gui/sprites/container/cartography_table/error.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCartographyTableLocked() {
+        public @Nullable Resource<Image> spritesContainerCartographyTableLocked() {
             return get("textures/gui/sprites/container/cartography_table/locked.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCartographyTableMap() {
+        public @Nullable Resource<Image> spritesContainerCartographyTableMap() {
             return get("textures/gui/sprites/container/cartography_table/map.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCartographyTableScaledMap() {
+        public @Nullable Resource<Image> spritesContainerCartographyTableScaledMap() {
             return get("textures/gui/sprites/container/cartography_table/scaled_map.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryScroller() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryScroller() {
             return get("textures/gui/sprites/container/creative_inventory/scroller.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryScrollerDisabled() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryScrollerDisabled() {
             return get("textures/gui/sprites/container/creative_inventory/scroller_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomSelected1() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabBottomSelected1() {
             return get("textures/gui/sprites/container/creative_inventory/tab_bottom_selected_1.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomSelected2() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabBottomSelected2() {
             return get("textures/gui/sprites/container/creative_inventory/tab_bottom_selected_2.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomSelected3() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabBottomSelected3() {
             return get("textures/gui/sprites/container/creative_inventory/tab_bottom_selected_3.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomSelected4() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabBottomSelected4() {
             return get("textures/gui/sprites/container/creative_inventory/tab_bottom_selected_4.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomSelected5() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabBottomSelected5() {
             return get("textures/gui/sprites/container/creative_inventory/tab_bottom_selected_5.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomSelected6() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabBottomSelected6() {
             return get("textures/gui/sprites/container/creative_inventory/tab_bottom_selected_6.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomSelected7() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabBottomSelected7() {
             return get("textures/gui/sprites/container/creative_inventory/tab_bottom_selected_7.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomUnselected1() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabBottomUnselected1() {
             return get("textures/gui/sprites/container/creative_inventory/tab_bottom_unselected_1.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomUnselected2() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabBottomUnselected2() {
             return get("textures/gui/sprites/container/creative_inventory/tab_bottom_unselected_2.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomUnselected3() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabBottomUnselected3() {
             return get("textures/gui/sprites/container/creative_inventory/tab_bottom_unselected_3.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomUnselected4() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabBottomUnselected4() {
             return get("textures/gui/sprites/container/creative_inventory/tab_bottom_unselected_4.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomUnselected5() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabBottomUnselected5() {
             return get("textures/gui/sprites/container/creative_inventory/tab_bottom_unselected_5.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomUnselected6() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabBottomUnselected6() {
             return get("textures/gui/sprites/container/creative_inventory/tab_bottom_unselected_6.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomUnselected7() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabBottomUnselected7() {
             return get("textures/gui/sprites/container/creative_inventory/tab_bottom_unselected_7.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopSelected1() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabTopSelected1() {
             return get("textures/gui/sprites/container/creative_inventory/tab_top_selected_1.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopSelected2() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabTopSelected2() {
             return get("textures/gui/sprites/container/creative_inventory/tab_top_selected_2.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopSelected3() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabTopSelected3() {
             return get("textures/gui/sprites/container/creative_inventory/tab_top_selected_3.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopSelected4() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabTopSelected4() {
             return get("textures/gui/sprites/container/creative_inventory/tab_top_selected_4.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopSelected5() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabTopSelected5() {
             return get("textures/gui/sprites/container/creative_inventory/tab_top_selected_5.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopSelected6() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabTopSelected6() {
             return get("textures/gui/sprites/container/creative_inventory/tab_top_selected_6.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopSelected7() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabTopSelected7() {
             return get("textures/gui/sprites/container/creative_inventory/tab_top_selected_7.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopUnselected1() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabTopUnselected1() {
             return get("textures/gui/sprites/container/creative_inventory/tab_top_unselected_1.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopUnselected2() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabTopUnselected2() {
             return get("textures/gui/sprites/container/creative_inventory/tab_top_unselected_2.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopUnselected3() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabTopUnselected3() {
             return get("textures/gui/sprites/container/creative_inventory/tab_top_unselected_3.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopUnselected4() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabTopUnselected4() {
             return get("textures/gui/sprites/container/creative_inventory/tab_top_unselected_4.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopUnselected5() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabTopUnselected5() {
             return get("textures/gui/sprites/container/creative_inventory/tab_top_unselected_5.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopUnselected6() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabTopUnselected6() {
             return get("textures/gui/sprites/container/creative_inventory/tab_top_unselected_6.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopUnselected7() {
+        public @Nullable Resource<Image> spritesContainerCreativeInventoryTabTopUnselected7() {
             return get("textures/gui/sprites/container/creative_inventory/tab_top_unselected_7.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerEnchantingTableEnchantmentSlot() {
+        public @Nullable Resource<Image> spritesContainerEnchantingTableEnchantmentSlot() {
             return get("textures/gui/sprites/container/enchanting_table/enchantment_slot.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerEnchantingTableEnchantmentSlotDisabled() {
+        public @Nullable Resource<Image> spritesContainerEnchantingTableEnchantmentSlotDisabled() {
             return get("textures/gui/sprites/container/enchanting_table/enchantment_slot_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerEnchantingTableEnchantmentSlotHighlighted() {
+        public @Nullable Resource<Image> spritesContainerEnchantingTableEnchantmentSlotHighlighted() {
             return get("textures/gui/sprites/container/enchanting_table/enchantment_slot_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerEnchantingTableLevel1() {
+        public @Nullable Resource<Image> spritesContainerEnchantingTableLevel1() {
             return get("textures/gui/sprites/container/enchanting_table/level_1.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerEnchantingTableLevel1Disabled() {
+        public @Nullable Resource<Image> spritesContainerEnchantingTableLevel1Disabled() {
             return get("textures/gui/sprites/container/enchanting_table/level_1_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerEnchantingTableLevel2() {
+        public @Nullable Resource<Image> spritesContainerEnchantingTableLevel2() {
             return get("textures/gui/sprites/container/enchanting_table/level_2.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerEnchantingTableLevel2Disabled() {
+        public @Nullable Resource<Image> spritesContainerEnchantingTableLevel2Disabled() {
             return get("textures/gui/sprites/container/enchanting_table/level_2_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerEnchantingTableLevel3() {
+        public @Nullable Resource<Image> spritesContainerEnchantingTableLevel3() {
             return get("textures/gui/sprites/container/enchanting_table/level_3.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerEnchantingTableLevel3Disabled() {
+        public @Nullable Resource<Image> spritesContainerEnchantingTableLevel3Disabled() {
             return get("textures/gui/sprites/container/enchanting_table/level_3_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerFurnaceBurnProgress() {
+        public @Nullable Resource<Image> spritesContainerFurnaceBurnProgress() {
             return get("textures/gui/sprites/container/furnace/burn_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerFurnaceLitProgress() {
+        public @Nullable Resource<Image> spritesContainerFurnaceLitProgress() {
             return get("textures/gui/sprites/container/furnace/lit_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerGrindstoneError() {
+        public @Nullable Resource<Image> spritesContainerGrindstoneError() {
             return get("textures/gui/sprites/container/grindstone/error.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerHorseArmorSlot() {
+        public @Nullable Resource<Image> spritesContainerHorseArmorSlot() {
             return get("textures/gui/sprites/container/horse/armor_slot.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerHorseChestSlots() {
+        public @Nullable Resource<Image> spritesContainerHorseChestSlots() {
             return get("textures/gui/sprites/container/horse/chest_slots.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerHorseLlamaArmorSlot() {
+        public @Nullable Resource<Image> spritesContainerHorseLlamaArmorSlot() {
             return get("textures/gui/sprites/container/horse/llama_armor_slot.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerHorseSaddleSlot() {
+        public @Nullable Resource<Image> spritesContainerHorseSaddleSlot() {
             return get("textures/gui/sprites/container/horse/saddle_slot.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerInventoryEffectBackgroundLarge() {
+        public @Nullable Resource<Image> spritesContainerInventoryEffectBackgroundLarge() {
             return get("textures/gui/sprites/container/inventory/effect_background_large.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerInventoryEffectBackgroundSmall() {
+        public @Nullable Resource<Image> spritesContainerInventoryEffectBackgroundSmall() {
             return get("textures/gui/sprites/container/inventory/effect_background_small.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerLoomBannerSlot() {
+        public @Nullable Resource<Image> spritesContainerLoomBannerSlot() {
             return get("textures/gui/sprites/container/loom/banner_slot.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerLoomDyeSlot() {
+        public @Nullable Resource<Image> spritesContainerLoomDyeSlot() {
             return get("textures/gui/sprites/container/loom/dye_slot.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerLoomError() {
+        public @Nullable Resource<Image> spritesContainerLoomError() {
             return get("textures/gui/sprites/container/loom/error.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerLoomPattern() {
+        public @Nullable Resource<Image> spritesContainerLoomPattern() {
             return get("textures/gui/sprites/container/loom/pattern.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerLoomPatternHighlighted() {
+        public @Nullable Resource<Image> spritesContainerLoomPatternHighlighted() {
             return get("textures/gui/sprites/container/loom/pattern_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerLoomPatternSelected() {
+        public @Nullable Resource<Image> spritesContainerLoomPatternSelected() {
             return get("textures/gui/sprites/container/loom/pattern_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerLoomPatternSlot() {
+        public @Nullable Resource<Image> spritesContainerLoomPatternSlot() {
             return get("textures/gui/sprites/container/loom/pattern_slot.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerLoomScroller() {
+        public @Nullable Resource<Image> spritesContainerLoomScroller() {
             return get("textures/gui/sprites/container/loom/scroller.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerLoomScrollerDisabled() {
+        public @Nullable Resource<Image> spritesContainerLoomScrollerDisabled() {
             return get("textures/gui/sprites/container/loom/scroller_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerSlot() {
+        public @Nullable Resource<Image> spritesContainerSlot() {
             return get("textures/gui/sprites/container/slot.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerSmithingError() {
+        public @Nullable Resource<Image> spritesContainerSmithingError() {
             return get("textures/gui/sprites/container/smithing/error.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerSmokerBurnProgress() {
+        public @Nullable Resource<Image> spritesContainerSmokerBurnProgress() {
             return get("textures/gui/sprites/container/smoker/burn_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerSmokerLitProgress() {
+        public @Nullable Resource<Image> spritesContainerSmokerLitProgress() {
             return get("textures/gui/sprites/container/smoker/lit_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerStonecutterRecipe() {
+        public @Nullable Resource<Image> spritesContainerStonecutterRecipe() {
             return get("textures/gui/sprites/container/stonecutter/recipe.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerStonecutterRecipeHighlighted() {
+        public @Nullable Resource<Image> spritesContainerStonecutterRecipeHighlighted() {
             return get("textures/gui/sprites/container/stonecutter/recipe_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerStonecutterRecipeSelected() {
+        public @Nullable Resource<Image> spritesContainerStonecutterRecipeSelected() {
             return get("textures/gui/sprites/container/stonecutter/recipe_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerStonecutterScroller() {
+        public @Nullable Resource<Image> spritesContainerStonecutterScroller() {
             return get("textures/gui/sprites/container/stonecutter/scroller.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerStonecutterScrollerDisabled() {
+        public @Nullable Resource<Image> spritesContainerStonecutterScrollerDisabled() {
             return get("textures/gui/sprites/container/stonecutter/scroller_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerVillagerDiscountStrikethrough() {
+        public @Nullable Resource<Image> spritesContainerVillagerDiscountStrikethrough() {
             return get("textures/gui/sprites/container/villager/discount_strikethrough.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerVillagerExperienceBarBackground() {
+        public @Nullable Resource<Image> spritesContainerVillagerExperienceBarBackground() {
             return get("textures/gui/sprites/container/villager/experience_bar_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerVillagerExperienceBarCurrent() {
+        public @Nullable Resource<Image> spritesContainerVillagerExperienceBarCurrent() {
             return get("textures/gui/sprites/container/villager/experience_bar_current.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerVillagerExperienceBarResult() {
+        public @Nullable Resource<Image> spritesContainerVillagerExperienceBarResult() {
             return get("textures/gui/sprites/container/villager/experience_bar_result.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerVillagerOutOfStock() {
+        public @Nullable Resource<Image> spritesContainerVillagerOutOfStock() {
             return get("textures/gui/sprites/container/villager/out_of_stock.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerVillagerScroller() {
+        public @Nullable Resource<Image> spritesContainerVillagerScroller() {
             return get("textures/gui/sprites/container/villager/scroller.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerVillagerScrollerDisabled() {
+        public @Nullable Resource<Image> spritesContainerVillagerScrollerDisabled() {
             return get("textures/gui/sprites/container/villager/scroller_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerVillagerTradeArrow() {
+        public @Nullable Resource<Image> spritesContainerVillagerTradeArrow() {
             return get("textures/gui/sprites/container/villager/trade_arrow.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesContainerVillagerTradeArrowOutOfStock() {
+        public @Nullable Resource<Image> spritesContainerVillagerTradeArrowOutOfStock() {
             return get("textures/gui/sprites/container/villager/trade_arrow_out_of_stock.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesGamemodeSwitcherSelection() {
+        public @Nullable Resource<Image> spritesGamemodeSwitcherSelection() {
             return get("textures/gui/sprites/gamemode_switcher/selection.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesGamemodeSwitcherSlot() {
+        public @Nullable Resource<Image> spritesGamemodeSwitcherSlot() {
             return get("textures/gui/sprites/gamemode_switcher/slot.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudAir() {
+        public @Nullable Resource<Image> spritesHudAir() {
             return get("textures/gui/sprites/hud/air.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudAirBursting() {
+        public @Nullable Resource<Image> spritesHudAirBursting() {
             return get("textures/gui/sprites/hud/air_bursting.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudArmorEmpty() {
+        public @Nullable Resource<Image> spritesHudArmorEmpty() {
             return get("textures/gui/sprites/hud/armor_empty.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudArmorFull() {
+        public @Nullable Resource<Image> spritesHudArmorFull() {
             return get("textures/gui/sprites/hud/armor_full.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudArmorHalf() {
+        public @Nullable Resource<Image> spritesHudArmorHalf() {
             return get("textures/gui/sprites/hud/armor_half.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudCrosshair() {
+        public @Nullable Resource<Image> spritesHudCrosshair() {
             return get("textures/gui/sprites/hud/crosshair.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudCrosshairAttackIndicatorBackground() {
+        public @Nullable Resource<Image> spritesHudCrosshairAttackIndicatorBackground() {
             return get("textures/gui/sprites/hud/crosshair_attack_indicator_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudCrosshairAttackIndicatorFull() {
+        public @Nullable Resource<Image> spritesHudCrosshairAttackIndicatorFull() {
             return get("textures/gui/sprites/hud/crosshair_attack_indicator_full.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudCrosshairAttackIndicatorProgress() {
+        public @Nullable Resource<Image> spritesHudCrosshairAttackIndicatorProgress() {
             return get("textures/gui/sprites/hud/crosshair_attack_indicator_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudEffectBackground() {
+        public @Nullable Resource<Image> spritesHudEffectBackground() {
             return get("textures/gui/sprites/hud/effect_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudEffectBackgroundAmbient() {
+        public @Nullable Resource<Image> spritesHudEffectBackgroundAmbient() {
             return get("textures/gui/sprites/hud/effect_background_ambient.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudExperienceBarBackground() {
+        public @Nullable Resource<Image> spritesHudExperienceBarBackground() {
             return get("textures/gui/sprites/hud/experience_bar_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudExperienceBarProgress() {
+        public @Nullable Resource<Image> spritesHudExperienceBarProgress() {
             return get("textures/gui/sprites/hud/experience_bar_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudFoodEmpty() {
+        public @Nullable Resource<Image> spritesHudFoodEmpty() {
             return get("textures/gui/sprites/hud/food_empty.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudFoodEmptyHunger() {
+        public @Nullable Resource<Image> spritesHudFoodEmptyHunger() {
             return get("textures/gui/sprites/hud/food_empty_hunger.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudFoodFull() {
+        public @Nullable Resource<Image> spritesHudFoodFull() {
             return get("textures/gui/sprites/hud/food_full.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudFoodFullHunger() {
+        public @Nullable Resource<Image> spritesHudFoodFullHunger() {
             return get("textures/gui/sprites/hud/food_full_hunger.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudFoodHalf() {
+        public @Nullable Resource<Image> spritesHudFoodHalf() {
             return get("textures/gui/sprites/hud/food_half.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudFoodHalfHunger() {
+        public @Nullable Resource<Image> spritesHudFoodHalfHunger() {
             return get("textures/gui/sprites/hud/food_half_hunger.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartAbsorbingFull() {
+        public @Nullable Resource<Image> spritesHudHeartAbsorbingFull() {
             return get("textures/gui/sprites/hud/heart/absorbing_full.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartAbsorbingFullBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartAbsorbingFullBlinking() {
             return get("textures/gui/sprites/hud/heart/absorbing_full_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartAbsorbingHalf() {
+        public @Nullable Resource<Image> spritesHudHeartAbsorbingHalf() {
             return get("textures/gui/sprites/hud/heart/absorbing_half.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartAbsorbingHalfBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartAbsorbingHalfBlinking() {
             return get("textures/gui/sprites/hud/heart/absorbing_half_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartAbsorbingHardcoreFull() {
+        public @Nullable Resource<Image> spritesHudHeartAbsorbingHardcoreFull() {
             return get("textures/gui/sprites/hud/heart/absorbing_hardcore_full.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartAbsorbingHardcoreFullBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartAbsorbingHardcoreFullBlinking() {
             return get("textures/gui/sprites/hud/heart/absorbing_hardcore_full_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartAbsorbingHardcoreHalf() {
+        public @Nullable Resource<Image> spritesHudHeartAbsorbingHardcoreHalf() {
             return get("textures/gui/sprites/hud/heart/absorbing_hardcore_half.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartAbsorbingHardcoreHalfBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartAbsorbingHardcoreHalfBlinking() {
             return get("textures/gui/sprites/hud/heart/absorbing_hardcore_half_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartContainer() {
+        public @Nullable Resource<Image> spritesHudHeartContainer() {
             return get("textures/gui/sprites/hud/heart/container.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartContainerBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartContainerBlinking() {
             return get("textures/gui/sprites/hud/heart/container_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartContainerHardcore() {
+        public @Nullable Resource<Image> spritesHudHeartContainerHardcore() {
             return get("textures/gui/sprites/hud/heart/container_hardcore.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartContainerHardcoreBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartContainerHardcoreBlinking() {
             return get("textures/gui/sprites/hud/heart/container_hardcore_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartFrozenFull() {
+        public @Nullable Resource<Image> spritesHudHeartFrozenFull() {
             return get("textures/gui/sprites/hud/heart/frozen_full.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartFrozenFullBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartFrozenFullBlinking() {
             return get("textures/gui/sprites/hud/heart/frozen_full_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartFrozenHalf() {
+        public @Nullable Resource<Image> spritesHudHeartFrozenHalf() {
             return get("textures/gui/sprites/hud/heart/frozen_half.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartFrozenHalfBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartFrozenHalfBlinking() {
             return get("textures/gui/sprites/hud/heart/frozen_half_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartFrozenHardcoreFull() {
+        public @Nullable Resource<Image> spritesHudHeartFrozenHardcoreFull() {
             return get("textures/gui/sprites/hud/heart/frozen_hardcore_full.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartFrozenHardcoreFullBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartFrozenHardcoreFullBlinking() {
             return get("textures/gui/sprites/hud/heart/frozen_hardcore_full_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartFrozenHardcoreHalf() {
+        public @Nullable Resource<Image> spritesHudHeartFrozenHardcoreHalf() {
             return get("textures/gui/sprites/hud/heart/frozen_hardcore_half.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartFrozenHardcoreHalfBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartFrozenHardcoreHalfBlinking() {
             return get("textures/gui/sprites/hud/heart/frozen_hardcore_half_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartFull() {
+        public @Nullable Resource<Image> spritesHudHeartFull() {
             return get("textures/gui/sprites/hud/heart/full.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartFullBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartFullBlinking() {
             return get("textures/gui/sprites/hud/heart/full_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartHalf() {
+        public @Nullable Resource<Image> spritesHudHeartHalf() {
             return get("textures/gui/sprites/hud/heart/half.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartHalfBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartHalfBlinking() {
             return get("textures/gui/sprites/hud/heart/half_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartHardcoreFull() {
+        public @Nullable Resource<Image> spritesHudHeartHardcoreFull() {
             return get("textures/gui/sprites/hud/heart/hardcore_full.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartHardcoreFullBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartHardcoreFullBlinking() {
             return get("textures/gui/sprites/hud/heart/hardcore_full_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartHardcoreHalf() {
+        public @Nullable Resource<Image> spritesHudHeartHardcoreHalf() {
             return get("textures/gui/sprites/hud/heart/hardcore_half.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartHardcoreHalfBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartHardcoreHalfBlinking() {
             return get("textures/gui/sprites/hud/heart/hardcore_half_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartPoisonedFull() {
+        public @Nullable Resource<Image> spritesHudHeartPoisonedFull() {
             return get("textures/gui/sprites/hud/heart/poisoned_full.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartPoisonedFullBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartPoisonedFullBlinking() {
             return get("textures/gui/sprites/hud/heart/poisoned_full_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartPoisonedHalf() {
+        public @Nullable Resource<Image> spritesHudHeartPoisonedHalf() {
             return get("textures/gui/sprites/hud/heart/poisoned_half.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartPoisonedHalfBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartPoisonedHalfBlinking() {
             return get("textures/gui/sprites/hud/heart/poisoned_half_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartPoisonedHardcoreFull() {
+        public @Nullable Resource<Image> spritesHudHeartPoisonedHardcoreFull() {
             return get("textures/gui/sprites/hud/heart/poisoned_hardcore_full.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartPoisonedHardcoreFullBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartPoisonedHardcoreFullBlinking() {
             return get("textures/gui/sprites/hud/heart/poisoned_hardcore_full_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartPoisonedHardcoreHalf() {
+        public @Nullable Resource<Image> spritesHudHeartPoisonedHardcoreHalf() {
             return get("textures/gui/sprites/hud/heart/poisoned_hardcore_half.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartPoisonedHardcoreHalfBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartPoisonedHardcoreHalfBlinking() {
             return get("textures/gui/sprites/hud/heart/poisoned_hardcore_half_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartVehicleContainer() {
+        public @Nullable Resource<Image> spritesHudHeartVehicleContainer() {
             return get("textures/gui/sprites/hud/heart/vehicle_container.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartVehicleFull() {
+        public @Nullable Resource<Image> spritesHudHeartVehicleFull() {
             return get("textures/gui/sprites/hud/heart/vehicle_full.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartVehicleHalf() {
+        public @Nullable Resource<Image> spritesHudHeartVehicleHalf() {
             return get("textures/gui/sprites/hud/heart/vehicle_half.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartWitheredFull() {
+        public @Nullable Resource<Image> spritesHudHeartWitheredFull() {
             return get("textures/gui/sprites/hud/heart/withered_full.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartWitheredFullBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartWitheredFullBlinking() {
             return get("textures/gui/sprites/hud/heart/withered_full_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartWitheredHalf() {
+        public @Nullable Resource<Image> spritesHudHeartWitheredHalf() {
             return get("textures/gui/sprites/hud/heart/withered_half.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartWitheredHalfBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartWitheredHalfBlinking() {
             return get("textures/gui/sprites/hud/heart/withered_half_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartWitheredHardcoreFull() {
+        public @Nullable Resource<Image> spritesHudHeartWitheredHardcoreFull() {
             return get("textures/gui/sprites/hud/heart/withered_hardcore_full.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartWitheredHardcoreFullBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartWitheredHardcoreFullBlinking() {
             return get("textures/gui/sprites/hud/heart/withered_hardcore_full_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartWitheredHardcoreHalf() {
+        public @Nullable Resource<Image> spritesHudHeartWitheredHardcoreHalf() {
             return get("textures/gui/sprites/hud/heart/withered_hardcore_half.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHeartWitheredHardcoreHalfBlinking() {
+        public @Nullable Resource<Image> spritesHudHeartWitheredHardcoreHalfBlinking() {
             return get("textures/gui/sprites/hud/heart/withered_hardcore_half_blinking.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHotbar() {
+        public @Nullable Resource<Image> spritesHudHotbar() {
             return get("textures/gui/sprites/hud/hotbar.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHotbarAttackIndicatorBackground() {
+        public @Nullable Resource<Image> spritesHudHotbarAttackIndicatorBackground() {
             return get("textures/gui/sprites/hud/hotbar_attack_indicator_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHotbarAttackIndicatorProgress() {
+        public @Nullable Resource<Image> spritesHudHotbarAttackIndicatorProgress() {
             return get("textures/gui/sprites/hud/hotbar_attack_indicator_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHotbarOffhandLeft() {
+        public @Nullable Resource<Image> spritesHudHotbarOffhandLeft() {
             return get("textures/gui/sprites/hud/hotbar_offhand_left.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHotbarOffhandRight() {
+        public @Nullable Resource<Image> spritesHudHotbarOffhandRight() {
             return get("textures/gui/sprites/hud/hotbar_offhand_right.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudHotbarSelection() {
+        public @Nullable Resource<Image> spritesHudHotbarSelection() {
             return get("textures/gui/sprites/hud/hotbar_selection.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudJumpBarBackground() {
+        public @Nullable Resource<Image> spritesHudJumpBarBackground() {
             return get("textures/gui/sprites/hud/jump_bar_background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudJumpBarCooldown() {
+        public @Nullable Resource<Image> spritesHudJumpBarCooldown() {
             return get("textures/gui/sprites/hud/jump_bar_cooldown.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesHudJumpBarProgress() {
+        public @Nullable Resource<Image> spritesHudJumpBarProgress() {
             return get("textures/gui/sprites/hud/jump_bar_progress.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconAccessibility() {
+        public @Nullable Resource<Image> spritesIconAccessibility() {
             return get("textures/gui/sprites/icon/accessibility.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconChatModified() {
+        public @Nullable Resource<Image> spritesIconChatModified() {
             return get("textures/gui/sprites/icon/chat_modified.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconCheckmark() {
+        public @Nullable Resource<Image> spritesIconCheckmark() {
             return get("textures/gui/sprites/icon/checkmark.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconDraftReport() {
+        public @Nullable Resource<Image> spritesIconDraftReport() {
             return get("textures/gui/sprites/icon/draft_report.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconInfo() {
+        public @Nullable Resource<Image> spritesIconInfo() {
             return get("textures/gui/sprites/icon/info.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconInvite() {
+        public @Nullable Resource<Image> spritesIconInvite() {
             return get("textures/gui/sprites/icon/invite.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconLanguage() {
+        public @Nullable Resource<Image> spritesIconLanguage() {
             return get("textures/gui/sprites/icon/language.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconLink() {
+        public @Nullable Resource<Image> spritesIconLink() {
             return get("textures/gui/sprites/icon/link.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconLinkHighlighted() {
+        public @Nullable Resource<Image> spritesIconLinkHighlighted() {
             return get("textures/gui/sprites/icon/link_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconNewRealm() {
+        public @Nullable Resource<Image> spritesIconNewRealm() {
             return get("textures/gui/sprites/icon/new_realm.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconNews() {
+        public @Nullable Resource<Image> spritesIconNews() {
             return get("textures/gui/sprites/icon/news.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconPing1() {
+        public @Nullable Resource<Image> spritesIconPing1() {
             return get("textures/gui/sprites/icon/ping_1.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconPing2() {
+        public @Nullable Resource<Image> spritesIconPing2() {
             return get("textures/gui/sprites/icon/ping_2.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconPing3() {
+        public @Nullable Resource<Image> spritesIconPing3() {
             return get("textures/gui/sprites/icon/ping_3.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconPing4() {
+        public @Nullable Resource<Image> spritesIconPing4() {
             return get("textures/gui/sprites/icon/ping_4.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconPing5() {
+        public @Nullable Resource<Image> spritesIconPing5() {
             return get("textures/gui/sprites/icon/ping_5.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconPingUnknown() {
+        public @Nullable Resource<Image> spritesIconPingUnknown() {
             return get("textures/gui/sprites/icon/ping_unknown.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconSearch() {
+        public @Nullable Resource<Image> spritesIconSearch() {
             return get("textures/gui/sprites/icon/search.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconTrialAvailable() {
+        public @Nullable Resource<Image> spritesIconTrialAvailable() {
             return get("textures/gui/sprites/icon/trial_available.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconUnseenNotification() {
+        public @Nullable Resource<Image> spritesIconUnseenNotification() {
             return get("textures/gui/sprites/icon/unseen_notification.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconVideoLink() {
+        public @Nullable Resource<Image> spritesIconVideoLink() {
             return get("textures/gui/sprites/icon/video_link.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesIconVideoLinkHighlighted() {
+        public @Nullable Resource<Image> spritesIconVideoLinkHighlighted() {
             return get("textures/gui/sprites/icon/video_link_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesNotification1() {
+        public @Nullable Resource<Image> spritesNotification1() {
             return get("textures/gui/sprites/notification/1.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesNotification2() {
+        public @Nullable Resource<Image> spritesNotification2() {
             return get("textures/gui/sprites/notification/2.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesNotification3() {
+        public @Nullable Resource<Image> spritesNotification3() {
             return get("textures/gui/sprites/notification/3.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesNotification4() {
+        public @Nullable Resource<Image> spritesNotification4() {
             return get("textures/gui/sprites/notification/4.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesNotification5() {
+        public @Nullable Resource<Image> spritesNotification5() {
             return get("textures/gui/sprites/notification/5.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesNotificationMore() {
+        public @Nullable Resource<Image> spritesNotificationMore() {
             return get("textures/gui/sprites/notification/more.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesPendingInviteAccept() {
+        public @Nullable Resource<Image> spritesPendingInviteAccept() {
             return get("textures/gui/sprites/pending_invite/accept.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesPendingInviteAcceptHighlighted() {
+        public @Nullable Resource<Image> spritesPendingInviteAcceptHighlighted() {
             return get("textures/gui/sprites/pending_invite/accept_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesPendingInviteReject() {
+        public @Nullable Resource<Image> spritesPendingInviteReject() {
             return get("textures/gui/sprites/pending_invite/reject.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesPendingInviteRejectHighlighted() {
+        public @Nullable Resource<Image> spritesPendingInviteRejectHighlighted() {
             return get("textures/gui/sprites/pending_invite/reject_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesPlayerListMakeOperator() {
+        public @Nullable Resource<Image> spritesPlayerListMakeOperator() {
             return get("textures/gui/sprites/player_list/make_operator.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesPlayerListMakeOperatorHighlighted() {
+        public @Nullable Resource<Image> spritesPlayerListMakeOperatorHighlighted() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesPlayerListRemoveOperator() {
+        public @Nullable Resource<Image> spritesPlayerListRemoveOperator() {
             return get("textures/gui/sprites/player_list/remove_operator.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesPlayerListRemoveOperatorHighlighted() {
+        public @Nullable Resource<Image> spritesPlayerListRemoveOperatorHighlighted() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesPlayerListRemovePlayer() {
+        public @Nullable Resource<Image> spritesPlayerListRemovePlayer() {
             return get("textures/gui/sprites/player_list/remove_player.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesPlayerListRemovePlayerHighlighted() {
+        public @Nullable Resource<Image> spritesPlayerListRemovePlayerHighlighted() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesPopupBackground() {
+        public @Nullable Resource<Image> spritesPopupBackground() {
             return get("textures/gui/sprites/popup/background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRealmStatusClosed() {
+        public @Nullable Resource<Image> spritesRealmStatusClosed() {
             return get("textures/gui/sprites/realm_status/closed.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRealmStatusExpired() {
+        public @Nullable Resource<Image> spritesRealmStatusExpired() {
             return get("textures/gui/sprites/realm_status/expired.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRealmStatusExpiresSoon() {
+        public @Nullable Resource<Image> spritesRealmStatusExpiresSoon() {
             return get("textures/gui/sprites/realm_status/expires_soon.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRealmStatusOpen() {
+        public @Nullable Resource<Image> spritesRealmStatusOpen() {
             return get("textures/gui/sprites/realm_status/open.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookButton() {
+        public @Nullable Resource<Image> spritesRecipeBookButton() {
             return get("textures/gui/sprites/recipe_book/button.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookButtonHighlighted() {
+        public @Nullable Resource<Image> spritesRecipeBookButtonHighlighted() {
             return get("textures/gui/sprites/recipe_book/button_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookCraftingOverlay() {
+        public @Nullable Resource<Image> spritesRecipeBookCraftingOverlay() {
             return get("textures/gui/sprites/recipe_book/crafting_overlay.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookCraftingOverlayDisabled() {
+        public @Nullable Resource<Image> spritesRecipeBookCraftingOverlayDisabled() {
             return get("textures/gui/sprites/recipe_book/crafting_overlay_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookCraftingOverlayDisabledHighlighted() {
+        public @Nullable Resource<Image> spritesRecipeBookCraftingOverlayDisabledHighlighted() {
             return get("textures/gui/sprites/recipe_book/crafting_overlay_disabled_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookCraftingOverlayHighlighted() {
+        public @Nullable Resource<Image> spritesRecipeBookCraftingOverlayHighlighted() {
             return get("textures/gui/sprites/recipe_book/crafting_overlay_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookFilterDisabled() {
+        public @Nullable Resource<Image> spritesRecipeBookFilterDisabled() {
             return get("textures/gui/sprites/recipe_book/filter_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookFilterDisabledHighlighted() {
+        public @Nullable Resource<Image> spritesRecipeBookFilterDisabledHighlighted() {
             return get("textures/gui/sprites/recipe_book/filter_disabled_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookFilterEnabled() {
+        public @Nullable Resource<Image> spritesRecipeBookFilterEnabled() {
             return get("textures/gui/sprites/recipe_book/filter_enabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookFilterEnabledHighlighted() {
+        public @Nullable Resource<Image> spritesRecipeBookFilterEnabledHighlighted() {
             return get("textures/gui/sprites/recipe_book/filter_enabled_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookFurnaceFilterDisabled() {
+        public @Nullable Resource<Image> spritesRecipeBookFurnaceFilterDisabled() {
             return get("textures/gui/sprites/recipe_book/furnace_filter_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookFurnaceFilterDisabledHighlighted() {
+        public @Nullable Resource<Image> spritesRecipeBookFurnaceFilterDisabledHighlighted() {
             return get("textures/gui/sprites/recipe_book/furnace_filter_disabled_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookFurnaceFilterEnabled() {
+        public @Nullable Resource<Image> spritesRecipeBookFurnaceFilterEnabled() {
             return get("textures/gui/sprites/recipe_book/furnace_filter_enabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookFurnaceFilterEnabledHighlighted() {
+        public @Nullable Resource<Image> spritesRecipeBookFurnaceFilterEnabledHighlighted() {
             return get("textures/gui/sprites/recipe_book/furnace_filter_enabled_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookFurnaceOverlay() {
+        public @Nullable Resource<Image> spritesRecipeBookFurnaceOverlay() {
             return get("textures/gui/sprites/recipe_book/furnace_overlay.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookFurnaceOverlayDisabled() {
+        public @Nullable Resource<Image> spritesRecipeBookFurnaceOverlayDisabled() {
             return get("textures/gui/sprites/recipe_book/furnace_overlay_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookFurnaceOverlayDisabledHighlighted() {
+        public @Nullable Resource<Image> spritesRecipeBookFurnaceOverlayDisabledHighlighted() {
             return get("textures/gui/sprites/recipe_book/furnace_overlay_disabled_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookFurnaceOverlayHighlighted() {
+        public @Nullable Resource<Image> spritesRecipeBookFurnaceOverlayHighlighted() {
             return get("textures/gui/sprites/recipe_book/furnace_overlay_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookOverlayRecipe() {
+        public @Nullable Resource<Image> spritesRecipeBookOverlayRecipe() {
             return get("textures/gui/sprites/recipe_book/overlay_recipe.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookPageBackward() {
+        public @Nullable Resource<Image> spritesRecipeBookPageBackward() {
             return get("textures/gui/sprites/recipe_book/page_backward.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookPageBackwardHighlighted() {
+        public @Nullable Resource<Image> spritesRecipeBookPageBackwardHighlighted() {
             return get("textures/gui/sprites/recipe_book/page_backward_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookPageForward() {
+        public @Nullable Resource<Image> spritesRecipeBookPageForward() {
             return get("textures/gui/sprites/recipe_book/page_forward.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookPageForwardHighlighted() {
+        public @Nullable Resource<Image> spritesRecipeBookPageForwardHighlighted() {
             return get("textures/gui/sprites/recipe_book/page_forward_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookSlotCraftable() {
+        public @Nullable Resource<Image> spritesRecipeBookSlotCraftable() {
             return get("textures/gui/sprites/recipe_book/slot_craftable.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookSlotManyCraftable() {
+        public @Nullable Resource<Image> spritesRecipeBookSlotManyCraftable() {
             return get("textures/gui/sprites/recipe_book/slot_many_craftable.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookSlotManyUncraftable() {
+        public @Nullable Resource<Image> spritesRecipeBookSlotManyUncraftable() {
             return get("textures/gui/sprites/recipe_book/slot_many_uncraftable.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookSlotUncraftable() {
+        public @Nullable Resource<Image> spritesRecipeBookSlotUncraftable() {
             return get("textures/gui/sprites/recipe_book/slot_uncraftable.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookTab() {
+        public @Nullable Resource<Image> spritesRecipeBookTab() {
             return get("textures/gui/sprites/recipe_book/tab.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesRecipeBookTabSelected() {
+        public @Nullable Resource<Image> spritesRecipeBookTabSelected() {
             return get("textures/gui/sprites/recipe_book/tab_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListIncompatible() {
+        public @Nullable Resource<Image> spritesServerListIncompatible() {
             return get("textures/gui/sprites/server_list/incompatible.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListJoin() {
+        public @Nullable Resource<Image> spritesServerListJoin() {
             return get("textures/gui/sprites/server_list/join.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListJoinHighlighted() {
+        public @Nullable Resource<Image> spritesServerListJoinHighlighted() {
             return get("textures/gui/sprites/server_list/join_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListMoveDown() {
+        public @Nullable Resource<Image> spritesServerListMoveDown() {
             return get("textures/gui/sprites/server_list/move_down.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListMoveDownHighlighted() {
+        public @Nullable Resource<Image> spritesServerListMoveDownHighlighted() {
             return get("textures/gui/sprites/server_list/move_down_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListMoveUp() {
+        public @Nullable Resource<Image> spritesServerListMoveUp() {
             return get("textures/gui/sprites/server_list/move_up.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListMoveUpHighlighted() {
+        public @Nullable Resource<Image> spritesServerListMoveUpHighlighted() {
             return get("textures/gui/sprites/server_list/move_up_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListPing1() {
+        public @Nullable Resource<Image> spritesServerListPing1() {
             return get("textures/gui/sprites/server_list/ping_1.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListPing2() {
+        public @Nullable Resource<Image> spritesServerListPing2() {
             return get("textures/gui/sprites/server_list/ping_2.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListPing3() {
+        public @Nullable Resource<Image> spritesServerListPing3() {
             return get("textures/gui/sprites/server_list/ping_3.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListPing4() {
+        public @Nullable Resource<Image> spritesServerListPing4() {
             return get("textures/gui/sprites/server_list/ping_4.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListPing5() {
+        public @Nullable Resource<Image> spritesServerListPing5() {
             return get("textures/gui/sprites/server_list/ping_5.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListPinging1() {
+        public @Nullable Resource<Image> spritesServerListPinging1() {
             return get("textures/gui/sprites/server_list/pinging_1.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListPinging2() {
+        public @Nullable Resource<Image> spritesServerListPinging2() {
             return get("textures/gui/sprites/server_list/pinging_2.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListPinging3() {
+        public @Nullable Resource<Image> spritesServerListPinging3() {
             return get("textures/gui/sprites/server_list/pinging_3.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListPinging4() {
+        public @Nullable Resource<Image> spritesServerListPinging4() {
             return get("textures/gui/sprites/server_list/pinging_4.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListPinging5() {
+        public @Nullable Resource<Image> spritesServerListPinging5() {
             return get("textures/gui/sprites/server_list/pinging_5.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesServerListUnreachable() {
+        public @Nullable Resource<Image> spritesServerListUnreachable() {
             return get("textures/gui/sprites/server_list/unreachable.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesSocialInteractionsBackground() {
+        public @Nullable Resource<Image> spritesSocialInteractionsBackground() {
             return get("textures/gui/sprites/social_interactions/background.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesSocialInteractionsMuteButton() {
+        public @Nullable Resource<Image> spritesSocialInteractionsMuteButton() {
             return get("textures/gui/sprites/social_interactions/mute_button.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesSocialInteractionsMuteButtonHighlighted() {
+        public @Nullable Resource<Image> spritesSocialInteractionsMuteButtonHighlighted() {
             return get("textures/gui/sprites/social_interactions/mute_button_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesSocialInteractionsReportButton() {
+        public @Nullable Resource<Image> spritesSocialInteractionsReportButton() {
             return get("textures/gui/sprites/social_interactions/report_button.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesSocialInteractionsReportButtonDisabled() {
+        public @Nullable Resource<Image> spritesSocialInteractionsReportButtonDisabled() {
             return get("textures/gui/sprites/social_interactions/report_button_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesSocialInteractionsReportButtonHighlighted() {
+        public @Nullable Resource<Image> spritesSocialInteractionsReportButtonHighlighted() {
             return get("textures/gui/sprites/social_interactions/report_button_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesSocialInteractionsUnmuteButton() {
+        public @Nullable Resource<Image> spritesSocialInteractionsUnmuteButton() {
             return get("textures/gui/sprites/social_interactions/unmute_button.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesSocialInteractionsUnmuteButtonHighlighted() {
+        public @Nullable Resource<Image> spritesSocialInteractionsUnmuteButtonHighlighted() {
             return get("textures/gui/sprites/social_interactions/unmute_button_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesSpectatorClose() {
+        public @Nullable Resource<Image> spritesSpectatorClose() {
             return get("textures/gui/sprites/spectator/close.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesSpectatorScrollLeft() {
+        public @Nullable Resource<Image> spritesSpectatorScrollLeft() {
             return get("textures/gui/sprites/spectator/scroll_left.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesSpectatorScrollRight() {
+        public @Nullable Resource<Image> spritesSpectatorScrollRight() {
             return get("textures/gui/sprites/spectator/scroll_right.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesSpectatorTeleportToPlayer() {
+        public @Nullable Resource<Image> spritesSpectatorTeleportToPlayer() {
             return get("textures/gui/sprites/spectator/teleport_to_player.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesSpectatorTeleportToTeam() {
+        public @Nullable Resource<Image> spritesSpectatorTeleportToTeam() {
             return get("textures/gui/sprites/spectator/teleport_to_team.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesStatisticsBlockMined() {
+        public @Nullable Resource<Image> spritesStatisticsBlockMined() {
             return get("textures/gui/sprites/statistics/block_mined.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesStatisticsHeader() {
+        public @Nullable Resource<Image> spritesStatisticsHeader() {
             return get("textures/gui/sprites/statistics/header.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesStatisticsItemBroken() {
+        public @Nullable Resource<Image> spritesStatisticsItemBroken() {
             return get("textures/gui/sprites/statistics/item_broken.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesStatisticsItemCrafted() {
+        public @Nullable Resource<Image> spritesStatisticsItemCrafted() {
             return get("textures/gui/sprites/statistics/item_crafted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesStatisticsItemDropped() {
+        public @Nullable Resource<Image> spritesStatisticsItemDropped() {
             return get("textures/gui/sprites/statistics/item_dropped.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesStatisticsItemPickedUp() {
+        public @Nullable Resource<Image> spritesStatisticsItemPickedUp() {
             return get("textures/gui/sprites/statistics/item_picked_up.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesStatisticsItemUsed() {
+        public @Nullable Resource<Image> spritesStatisticsItemUsed() {
             return get("textures/gui/sprites/statistics/item_used.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesStatisticsSortDown() {
+        public @Nullable Resource<Image> spritesStatisticsSortDown() {
             return get("textures/gui/sprites/statistics/sort_down.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesStatisticsSortUp() {
+        public @Nullable Resource<Image> spritesStatisticsSortUp() {
             return get("textures/gui/sprites/statistics/sort_up.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesToastAdvancement() {
+        public @Nullable Resource<Image> spritesToastAdvancement() {
             return get("textures/gui/sprites/toast/advancement.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesToastMouse() {
+        public @Nullable Resource<Image> spritesToastMouse() {
             return get("textures/gui/sprites/toast/mouse.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesToastMovementKeys() {
+        public @Nullable Resource<Image> spritesToastMovementKeys() {
             return get("textures/gui/sprites/toast/movement_keys.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesToastRecipe() {
+        public @Nullable Resource<Image> spritesToastRecipe() {
             return get("textures/gui/sprites/toast/recipe.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesToastRecipeBook() {
+        public @Nullable Resource<Image> spritesToastRecipeBook() {
             return get("textures/gui/sprites/toast/recipe_book.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesToastRightClick() {
+        public @Nullable Resource<Image> spritesToastRightClick() {
             return get("textures/gui/sprites/toast/right_click.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesToastSocialInteractions() {
+        public @Nullable Resource<Image> spritesToastSocialInteractions() {
             return get("textures/gui/sprites/toast/social_interactions.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesToastSystem() {
+        public @Nullable Resource<Image> spritesToastSystem() {
             return get("textures/gui/sprites/toast/system.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesToastTree() {
+        public @Nullable Resource<Image> spritesToastTree() {
             return get("textures/gui/sprites/toast/tree.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesToastTutorial() {
+        public @Nullable Resource<Image> spritesToastTutorial() {
             return get("textures/gui/sprites/toast/tutorial.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesToastWoodenPlanks() {
+        public @Nullable Resource<Image> spritesToastWoodenPlanks() {
             return get("textures/gui/sprites/toast/wooden_planks.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesTransferableListMoveDown() {
+        public @Nullable Resource<Image> spritesTransferableListMoveDown() {
             return get("textures/gui/sprites/transferable_list/move_down.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesTransferableListMoveDownHighlighted() {
+        public @Nullable Resource<Image> spritesTransferableListMoveDownHighlighted() {
             return get("textures/gui/sprites/transferable_list/move_down_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesTransferableListMoveUp() {
+        public @Nullable Resource<Image> spritesTransferableListMoveUp() {
             return get("textures/gui/sprites/transferable_list/move_up.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesTransferableListMoveUpHighlighted() {
+        public @Nullable Resource<Image> spritesTransferableListMoveUpHighlighted() {
             return get("textures/gui/sprites/transferable_list/move_up_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesTransferableListSelect() {
+        public @Nullable Resource<Image> spritesTransferableListSelect() {
             return get("textures/gui/sprites/transferable_list/select.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesTransferableListSelectHighlighted() {
+        public @Nullable Resource<Image> spritesTransferableListSelectHighlighted() {
             return get("textures/gui/sprites/transferable_list/select_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesTransferableListUnselect() {
+        public @Nullable Resource<Image> spritesTransferableListUnselect() {
             return get("textures/gui/sprites/transferable_list/unselect.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesTransferableListUnselectHighlighted() {
+        public @Nullable Resource<Image> spritesTransferableListUnselectHighlighted() {
             return get("textures/gui/sprites/transferable_list/unselect_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetButton() {
+        public @Nullable Resource<Image> spritesWidgetButton() {
             return get("textures/gui/sprites/widget/button.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetButtonDisabled() {
+        public @Nullable Resource<Image> spritesWidgetButtonDisabled() {
             return get("textures/gui/sprites/widget/button_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetButtonHighlighted() {
+        public @Nullable Resource<Image> spritesWidgetButtonHighlighted() {
             return get("textures/gui/sprites/widget/button_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetCheckbox() {
+        public @Nullable Resource<Image> spritesWidgetCheckbox() {
             return get("textures/gui/sprites/widget/checkbox.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetCheckboxHighlighted() {
+        public @Nullable Resource<Image> spritesWidgetCheckboxHighlighted() {
             return get("textures/gui/sprites/widget/checkbox_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetCheckboxSelected() {
+        public @Nullable Resource<Image> spritesWidgetCheckboxSelected() {
             return get("textures/gui/sprites/widget/checkbox_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetCheckboxSelectedHighlighted() {
+        public @Nullable Resource<Image> spritesWidgetCheckboxSelectedHighlighted() {
             return get("textures/gui/sprites/widget/checkbox_selected_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetCrossButton() {
+        public @Nullable Resource<Image> spritesWidgetCrossButton() {
             return get("textures/gui/sprites/widget/cross_button.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetCrossButtonHighlighted() {
+        public @Nullable Resource<Image> spritesWidgetCrossButtonHighlighted() {
             return get("textures/gui/sprites/widget/cross_button_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetLockedButton() {
+        public @Nullable Resource<Image> spritesWidgetLockedButton() {
             return get("textures/gui/sprites/widget/locked_button.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetLockedButtonDisabled() {
+        public @Nullable Resource<Image> spritesWidgetLockedButtonDisabled() {
             return get("textures/gui/sprites/widget/locked_button_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetLockedButtonHighlighted() {
+        public @Nullable Resource<Image> spritesWidgetLockedButtonHighlighted() {
             return get("textures/gui/sprites/widget/locked_button_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetPageBackward() {
+        public @Nullable Resource<Image> spritesWidgetPageBackward() {
             return get("textures/gui/sprites/widget/page_backward.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetPageBackwardHighlighted() {
+        public @Nullable Resource<Image> spritesWidgetPageBackwardHighlighted() {
             return get("textures/gui/sprites/widget/page_backward_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetPageForward() {
+        public @Nullable Resource<Image> spritesWidgetPageForward() {
             return get("textures/gui/sprites/widget/page_forward.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetPageForwardHighlighted() {
+        public @Nullable Resource<Image> spritesWidgetPageForwardHighlighted() {
             return get("textures/gui/sprites/widget/page_forward_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetScroller() {
+        public @Nullable Resource<Image> spritesWidgetScroller() {
             return get("textures/gui/sprites/widget/scroller.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetSlider() {
+        public @Nullable Resource<Image> spritesWidgetSlider() {
             return get("textures/gui/sprites/widget/slider.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetSliderHandle() {
+        public @Nullable Resource<Image> spritesWidgetSliderHandle() {
             return get("textures/gui/sprites/widget/slider_handle.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetSliderHandleHighlighted() {
+        public @Nullable Resource<Image> spritesWidgetSliderHandleHighlighted() {
             return get("textures/gui/sprites/widget/slider_handle_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetSliderHighlighted() {
+        public @Nullable Resource<Image> spritesWidgetSliderHighlighted() {
             return get("textures/gui/sprites/widget/slider_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetSlotFrame() {
+        public @Nullable Resource<Image> spritesWidgetSlotFrame() {
             return get("textures/gui/sprites/widget/slot_frame.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetTab() {
+        public @Nullable Resource<Image> spritesWidgetTab() {
             return get("textures/gui/sprites/widget/tab.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetTabHighlighted() {
+        public @Nullable Resource<Image> spritesWidgetTabHighlighted() {
             return get("textures/gui/sprites/widget/tab_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetTabSelected() {
+        public @Nullable Resource<Image> spritesWidgetTabSelected() {
             return get("textures/gui/sprites/widget/tab_selected.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetTabSelectedHighlighted() {
+        public @Nullable Resource<Image> spritesWidgetTabSelectedHighlighted() {
             return get("textures/gui/sprites/widget/tab_selected_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetTextField() {
+        public @Nullable Resource<Image> spritesWidgetTextField() {
             return get("textures/gui/sprites/widget/text_field.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetTextFieldHighlighted() {
+        public @Nullable Resource<Image> spritesWidgetTextFieldHighlighted() {
             return get("textures/gui/sprites/widget/text_field_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetUnlockedButton() {
+        public @Nullable Resource<Image> spritesWidgetUnlockedButton() {
             return get("textures/gui/sprites/widget/unlocked_button.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetUnlockedButtonDisabled() {
+        public @Nullable Resource<Image> spritesWidgetUnlockedButtonDisabled() {
             return get("textures/gui/sprites/widget/unlocked_button_disabled.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWidgetUnlockedButtonHighlighted() {
+        public @Nullable Resource<Image> spritesWidgetUnlockedButtonHighlighted() {
             return get("textures/gui/sprites/widget/unlocked_button_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWorldListError() {
+        public @Nullable Resource<Image> spritesWorldListError() {
             return get("textures/gui/sprites/world_list/error.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWorldListErrorHighlighted() {
+        public @Nullable Resource<Image> spritesWorldListErrorHighlighted() {
             return get("textures/gui/sprites/world_list/error_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWorldListJoin() {
+        public @Nullable Resource<Image> spritesWorldListJoin() {
             return get("textures/gui/sprites/world_list/join.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWorldListJoinHighlighted() {
+        public @Nullable Resource<Image> spritesWorldListJoinHighlighted() {
             return get("textures/gui/sprites/world_list/join_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWorldListMarkedJoin() {
+        public @Nullable Resource<Image> spritesWorldListMarkedJoin() {
             return get("textures/gui/sprites/world_list/marked_join.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWorldListMarkedJoinHighlighted() {
+        public @Nullable Resource<Image> spritesWorldListMarkedJoinHighlighted() {
             return get("textures/gui/sprites/world_list/marked_join_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWorldListWarning() {
+        public @Nullable Resource<Image> spritesWorldListWarning() {
             return get("textures/gui/sprites/world_list/warning.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiSpritesWorldListWarningHighlighted() {
+        public @Nullable Resource<Image> spritesWorldListWarningHighlighted() {
             return get("textures/gui/sprites/world_list/warning_highlighted.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiTitleRealms() {
+        public @Nullable Resource<Image> titleRealms() {
             return get("textures/gui/title/realms.png");
         }
 

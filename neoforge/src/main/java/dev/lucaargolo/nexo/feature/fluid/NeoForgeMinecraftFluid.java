@@ -26,7 +26,7 @@ public class NeoForgeMinecraftFluid extends MinecraftFluid {
 
     @Override
     public @Nullable SoundUnit sound(@NotNull Key<Key.FluidSound> type, @NotNull FluidUnit unit) {
-        var fluidSounds = this.nexo().minecraft().v1211().fluidSounds();
+        var fluidSounds = this.nexo().minecraft().v1211().keys().fluidSound();
         if (type.equals(fluidSounds.fill())) {
             return this.wrapSound(this.fluid().getFluidType().getSound(SoundActions.BUCKET_FILL));
         }

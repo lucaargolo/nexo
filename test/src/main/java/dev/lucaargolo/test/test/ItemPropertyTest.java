@@ -25,7 +25,7 @@ public final class ItemPropertyTest {
         Feature.Identity<ItemBase> netheriteIngotRef = nexo.minecraft().v1211().items().netheriteIngot();
         ItemBase netheriteIngot = netheriteIngotRef.get();
         ItemBase bucket = nexo.minecraft().v1211().items().bucket().get();
-        Key<Key.ItemRarity> rare = Objects.requireNonNull(nexo.minecraft().v1211().itemRarities().rare());
+        Key<Key.ItemRarity> rare = Objects.requireNonNull(nexo.minecraft().v1211().keys().itemRarity().rare());
 
         Location copiedItemId = NexoTestMod.id("copied_netherite_item");
         Feature.Identity<ItemBase> copiedItemRef = nexo.features().register(Feature.Type.ITEM, copiedItemId, id -> new SimpleItem(id, (Resource<Model>) null, category, netheriteIngotRef));
@@ -58,7 +58,7 @@ public final class ItemPropertyTest {
         nexo.features().register(Feature.Type.TEST, testId, id -> SimpleTest.server()
                 .onServer(test -> {
                     var items = nexo.minecraft().v1211().items();
-                    var rarities = nexo.minecraft().v1211().itemRarities();
+                    var rarities = nexo.minecraft().v1211().keys().itemRarity();
                     Key<Key.ItemRarity> common = Objects.requireNonNull(rarities.common());
                     Key<Key.ItemRarity> uncommon = Objects.requireNonNull(rarities.uncommon());
                     Key<Key.ItemRarity> epic = Objects.requireNonNull(rarities.epic());

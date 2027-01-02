@@ -17,11 +17,17 @@ import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1160Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1170Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1180Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1193Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1200Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1203Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1205Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1210Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1212Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1214Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1215Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1216Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft150Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft161Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft174Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft190Platform;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.Image;
@@ -60,29 +66,8 @@ public final class Minecraft1216PlatformImpl extends VersionedMinecraftPlatformI
     private @Nullable Models models;
     private @Nullable Minecraft1180Platform.Fonts fonts;
     private @Nullable Minecraft1193Platform.Languages languages;
-    private @Nullable BlockTags blockTags;
-    private @Nullable ItemTags itemTags;
-    private @Nullable Minecraft1130Platform.FluidTags fluidTags;
-    private @Nullable EntityTags entityTags;
-    private @Nullable Minecraft1160Platform.RecipeTags recipeTags;
-    private @Nullable Minecraft1215Platform.BiomeTags biomeTags;
-    private @Nullable Minecraft1215Platform.StructureTags structureTags;
-    private @Nullable Minecraft1160Platform.BlockShapes blockShapes;
-    private @Nullable Minecraft190Platform.BlockSounds blockSounds;
-    private @Nullable Minecraft100Platform.BlockColors blockColors;
-    private @Nullable Minecraft1120Platform.BlockMobilities blockMobilities;
-    private @Nullable Minecraft100Platform.ItemRarities itemRarities;
-    private @Nullable Minecraft190Platform.FluidSounds fluidSounds;
-    private @Nullable SoundChannels soundChannels;
-    private @Nullable Minecraft1215Platform.BiomeColors biomeColors;
-    private @Nullable Minecraft1160Platform.BiomeSounds biomeSounds;
-    private @Nullable Minecraft100Platform.BiomePrecipitations biomePrecipitations;
-    private @Nullable Minecraft1180Platform.SpawnCategories spawnCategories;
-    private @Nullable Minecraft1160Platform.RenderLayers renderLayers;
-    private @Nullable Minecraft190Platform.ModelTransforms modelTransforms;
-    private @Nullable Minecraft100Platform.ModelLights modelLights;
-    private @Nullable Minecraft100Platform.LightLayers lightLayers;
-    private @Nullable Minecraft150Platform.Signals signals;
+    private @Nullable Tags tags;
+    private @Nullable Keys keys;
     private @Nullable Minecraft1170Platform.Colors colors;
 
     public Minecraft1216PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
@@ -273,187 +258,19 @@ public final class Minecraft1216PlatformImpl extends VersionedMinecraftPlatformI
     }
 
     @Override
-    public @NotNull BlockTags blockTags() {
-        if (this.blockTags == null) {
-            this.blockTags = new BlockTagsImpl();
+    public @NotNull Tags tags() {
+        if (this.tags == null) {
+            this.tags = new TagsImpl();
         }
-        return this.blockTags;
+        return this.tags;
     }
 
     @Override
-    public @NotNull ItemTags itemTags() {
-        if (this.itemTags == null) {
-            this.itemTags = new ItemTagsImpl();
+    public @NotNull Keys keys() {
+        if (this.keys == null) {
+            this.keys = new KeysImpl(this.nexo);
         }
-        return this.itemTags;
-    }
-
-    @Override
-    public @NotNull Minecraft1130Platform.FluidTags fluidTags() {
-        if (this.fluidTags == null) {
-            this.fluidTags = new Minecraft1130PlatformImpl.FluidTagsImpl();
-        }
-        return this.fluidTags;
-    }
-
-    @Override
-    public @NotNull EntityTags entityTags() {
-        if (this.entityTags == null) {
-            this.entityTags = new EntityTagsImpl();
-        }
-        return this.entityTags;
-    }
-
-    @Override
-    public @NotNull Minecraft1160Platform.RecipeTags recipeTags() {
-        if (this.recipeTags == null) {
-            this.recipeTags = new Minecraft1160PlatformImpl.RecipeTagsImpl();
-        }
-        return this.recipeTags;
-    }
-
-    @Override
-    public @NotNull Minecraft1215Platform.BiomeTags biomeTags() {
-        if (this.biomeTags == null) {
-            this.biomeTags = new Minecraft1215PlatformImpl.BiomeTagsImpl();
-        }
-        return this.biomeTags;
-    }
-
-    @Override
-    public @NotNull Minecraft1215Platform.StructureTags structureTags() {
-        if (this.structureTags == null) {
-            this.structureTags = new Minecraft1215PlatformImpl.StructureTagsImpl();
-        }
-        return this.structureTags;
-    }
-
-    @Override
-    public @NotNull Minecraft1160Platform.BlockShapes blockShapes() {
-        if (this.blockShapes == null) {
-            this.blockShapes = new Minecraft1160PlatformImpl.BlockShapesImpl(this.nexo);
-        }
-        return this.blockShapes;
-    }
-
-    @Override
-    public @NotNull Minecraft190Platform.BlockSounds blockSounds() {
-        if (this.blockSounds == null) {
-            this.blockSounds = new Minecraft190PlatformImpl.BlockSoundsImpl(this.nexo);
-        }
-        return this.blockSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BlockColors blockColors() {
-        if (this.blockColors == null) {
-            this.blockColors = new Minecraft100PlatformImpl.BlockColorsImpl(this.nexo);
-        }
-        return this.blockColors;
-    }
-
-    @Override
-    public @NotNull Minecraft1120Platform.BlockMobilities blockMobilities() {
-        if (this.blockMobilities == null) {
-            this.blockMobilities = new Minecraft1120PlatformImpl.BlockMobilitiesImpl(this.nexo);
-        }
-        return this.blockMobilities;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.ItemRarities itemRarities() {
-        if (this.itemRarities == null) {
-            this.itemRarities = new Minecraft100PlatformImpl.ItemRaritiesImpl(this.nexo);
-        }
-        return this.itemRarities;
-    }
-
-    @Override
-    public @NotNull Minecraft190Platform.FluidSounds fluidSounds() {
-        if (this.fluidSounds == null) {
-            this.fluidSounds = new Minecraft190PlatformImpl.FluidSoundsImpl(this.nexo);
-        }
-        return this.fluidSounds;
-    }
-
-    @Override
-    public @NotNull SoundChannels soundChannels() {
-        if (this.soundChannels == null) {
-            this.soundChannels = new SoundChannelsImpl(this.nexo);
-        }
-        return this.soundChannels;
-    }
-
-    @Override
-    public @NotNull Minecraft1215Platform.BiomeColors biomeColors() {
-        if (this.biomeColors == null) {
-            this.biomeColors = new Minecraft1215PlatformImpl.BiomeColorsImpl(this.nexo);
-        }
-        return this.biomeColors;
-    }
-
-    @Override
-    public @NotNull Minecraft1160Platform.BiomeSounds biomeSounds() {
-        if (this.biomeSounds == null) {
-            this.biomeSounds = new Minecraft1160PlatformImpl.BiomeSoundsImpl(this.nexo);
-        }
-        return this.biomeSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations() {
-        if (this.biomePrecipitations == null) {
-            this.biomePrecipitations = new Minecraft100PlatformImpl.BiomePrecipitationsImpl(this.nexo);
-        }
-        return this.biomePrecipitations;
-    }
-
-    @Override
-    public @NotNull Minecraft1180Platform.SpawnCategories spawnCategories() {
-        if (this.spawnCategories == null) {
-            this.spawnCategories = new Minecraft1180PlatformImpl.SpawnCategoriesImpl(this.nexo);
-        }
-        return this.spawnCategories;
-    }
-
-    @Override
-    public @NotNull Minecraft1160Platform.RenderLayers renderLayers() {
-        if (this.renderLayers == null) {
-            this.renderLayers = new Minecraft1160PlatformImpl.RenderLayersImpl(this.nexo);
-        }
-        return this.renderLayers;
-    }
-
-    @Override
-    public @NotNull Minecraft190Platform.ModelTransforms modelTransforms() {
-        if (this.modelTransforms == null) {
-            this.modelTransforms = new Minecraft190PlatformImpl.ModelTransformsImpl(this.nexo);
-        }
-        return this.modelTransforms;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.ModelLights modelLights() {
-        if (this.modelLights == null) {
-            this.modelLights = new Minecraft100PlatformImpl.ModelLightsImpl(this.nexo);
-        }
-        return this.modelLights;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.LightLayers lightLayers() {
-        if (this.lightLayers == null) {
-            this.lightLayers = new Minecraft100PlatformImpl.LightLayersImpl(this.nexo);
-        }
-        return this.lightLayers;
-    }
-
-    @Override
-    public @NotNull Minecraft150Platform.Signals signals() {
-        if (this.signals == null) {
-            this.signals = new Minecraft150PlatformImpl.SignalsImpl(this.nexo);
-        }
-        return this.signals;
+        return this.keys;
     }
 
     @Override
@@ -487,6 +304,638 @@ public final class Minecraft1216PlatformImpl extends VersionedMinecraftPlatformI
     static void applySoundsMap(@NotNull Map<@NotNull String, @NotNull String> map) {
         Minecraft1215PlatformImpl.applySoundsMap(map);
         removeAll(map, "entity.leash_knot.break", "entity.leash_knot.place", "entity.puffer_fish.ambient");
+    }
+
+    static class SoundsImpl implements Sounds {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable Minecraft1160Platform.SoundsAmbient ambient;
+        private @Nullable SoundsBlock block;
+        private @Nullable Minecraft190Platform.SoundsEnchant enchant;
+        private @Nullable SoundsEntity entity;
+        private @Nullable Minecraft1205Platform.SoundsEvent event;
+        private @Nullable SoundsItem item;
+        private @Nullable Minecraft1200Platform.SoundsMusic music;
+        private @Nullable SoundsMusicDisc musicDisc;
+        private @Nullable Minecraft1160Platform.SoundsParticle particle;
+        private @Nullable Minecraft1212Platform.SoundsUi ui;
+        private @Nullable Minecraft190Platform.SoundsWeather weather;
+
+        public SoundsImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull Minecraft1160Platform.SoundsAmbient ambient() {
+            if (this.ambient == null) {
+                this.ambient = new Minecraft1160PlatformImpl.SoundsAmbientImpl(this.nexo);
+            }
+            return this.ambient;
+        }
+
+        @Override
+        public @NotNull SoundsBlock block() {
+            if (this.block == null) {
+                this.block = new SoundsBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull Minecraft190Platform.SoundsEnchant enchant() {
+            if (this.enchant == null) {
+                this.enchant = new Minecraft190PlatformImpl.SoundsEnchantImpl(this.nexo);
+            }
+            return this.enchant;
+        }
+
+        @Override
+        public @NotNull SoundsEntity entity() {
+            if (this.entity == null) {
+                this.entity = new SoundsEntityImpl(this.nexo);
+            }
+            return this.entity;
+        }
+
+        @Override
+        public @NotNull Minecraft1205Platform.SoundsEvent event() {
+            if (this.event == null) {
+                this.event = new Minecraft1205PlatformImpl.SoundsEventImpl(this.nexo);
+            }
+            return this.event;
+        }
+
+        @Override
+        public @NotNull SoundsItem item() {
+            if (this.item == null) {
+                this.item = new SoundsItemImpl(this.nexo);
+            }
+            return this.item;
+        }
+
+        @Override
+        public @NotNull Minecraft1200Platform.SoundsMusic music() {
+            if (this.music == null) {
+                this.music = new Minecraft1200PlatformImpl.SoundsMusicImpl(this.nexo);
+            }
+            return this.music;
+        }
+
+        @Override
+        public @NotNull SoundsMusicDisc musicDisc() {
+            if (this.musicDisc == null) {
+                this.musicDisc = new SoundsMusicDiscImpl(this.nexo);
+            }
+            return this.musicDisc;
+        }
+
+        @Override
+        public @NotNull Minecraft1160Platform.SoundsParticle particle() {
+            if (this.particle == null) {
+                this.particle = new Minecraft1160PlatformImpl.SoundsParticleImpl(this.nexo);
+            }
+            return this.particle;
+        }
+
+        @Override
+        public @NotNull Minecraft1212Platform.SoundsUi ui() {
+            if (this.ui == null) {
+                this.ui = new Minecraft1212PlatformImpl.SoundsUiImpl(this.nexo);
+            }
+            return this.ui;
+        }
+
+        @Override
+        public @NotNull Minecraft190Platform.SoundsWeather weather() {
+            if (this.weather == null) {
+                this.weather = new Minecraft190PlatformImpl.SoundsWeatherImpl(this.nexo);
+            }
+            return this.weather;
+        }
+
+        @Override
+        public @NotNull Feature.Identity<SoundBase> intentionallyEmpty() {
+            return get("intentionally_empty");
+        }
+
+        protected @NotNull Feature.Identity<SoundBase> get(@NotNull String id) {
+            return this.nexo.features().get(Feature.Type.SOUND, Location.of("minecraft", id));
+        }
+
+    }
+
+    static class LootsImpl implements Loots {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable Minecraft1200Platform.LootsArchaeology archaeology;
+        private @Nullable LootsBlock block;
+        private @Nullable Minecraft1205Platform.LootsChest chest;
+        private @Nullable Minecraft1203Platform.LootsDispenser dispenser;
+        private @Nullable LootsEntity entity;
+        private @Nullable Minecraft1205Platform.LootsEquipment equipment;
+        private @Nullable Minecraft1212Platform.LootsGameplay gameplay;
+        private @Nullable Minecraft1203Platform.LootsPot pot;
+        private @Nullable Minecraft1212Platform.LootsShearing shearing;
+        private @Nullable Minecraft1205Platform.LootsSpawner spawner;
+
+        public LootsImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull Minecraft1200Platform.LootsArchaeology archaeology() {
+            if (this.archaeology == null) {
+                this.archaeology = new Minecraft1200PlatformImpl.LootsArchaeologyImpl(this.nexo);
+            }
+            return this.archaeology;
+        }
+
+        @Override
+        public @NotNull LootsBlock block() {
+            if (this.block == null) {
+                this.block = new LootsBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull Minecraft1205Platform.LootsChest chest() {
+            if (this.chest == null) {
+                this.chest = new Minecraft1205PlatformImpl.LootsChestImpl(this.nexo);
+            }
+            return this.chest;
+        }
+
+        @Override
+        public @NotNull Minecraft1203Platform.LootsDispenser dispenser() {
+            if (this.dispenser == null) {
+                this.dispenser = new Minecraft1203PlatformImpl.LootsDispenserImpl(this.nexo);
+            }
+            return this.dispenser;
+        }
+
+        @Override
+        public @NotNull LootsEntity entity() {
+            if (this.entity == null) {
+                this.entity = new LootsEntityImpl(this.nexo);
+            }
+            return this.entity;
+        }
+
+        @Override
+        public @NotNull Minecraft1205Platform.LootsEquipment equipment() {
+            if (this.equipment == null) {
+                this.equipment = new Minecraft1205PlatformImpl.LootsEquipmentImpl(this.nexo);
+            }
+            return this.equipment;
+        }
+
+        @Override
+        public @NotNull Minecraft1212Platform.LootsGameplay gameplay() {
+            if (this.gameplay == null) {
+                this.gameplay = new Minecraft1212PlatformImpl.LootsGameplayImpl(this.nexo);
+            }
+            return this.gameplay;
+        }
+
+        @Override
+        public @NotNull Minecraft1203Platform.LootsPot pot() {
+            if (this.pot == null) {
+                this.pot = new Minecraft1203PlatformImpl.LootsPotImpl(this.nexo);
+            }
+            return this.pot;
+        }
+
+        @Override
+        public @NotNull Minecraft1212Platform.LootsShearing shearing() {
+            if (this.shearing == null) {
+                this.shearing = new Minecraft1212PlatformImpl.LootsShearingImpl(this.nexo);
+            }
+            return this.shearing;
+        }
+
+        @Override
+        public @NotNull Minecraft1205Platform.LootsSpawner spawner() {
+            if (this.spawner == null) {
+                this.spawner = new Minecraft1205PlatformImpl.LootsSpawnerImpl(this.nexo);
+            }
+            return this.spawner;
+        }
+
+    }
+
+    static class PropertiesImpl implements Properties {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable PropertiesBlock block;
+        private @Nullable Minecraft1130Platform.PropertiesFluid fluid;
+
+        public PropertiesImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull PropertiesBlock block() {
+            if (this.block == null) {
+                this.block = new PropertiesBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull Minecraft1130Platform.PropertiesFluid fluid() {
+            if (this.fluid == null) {
+                this.fluid = new Minecraft1130PlatformImpl.PropertiesFluidImpl(this.nexo);
+            }
+            return this.fluid;
+        }
+
+    }
+
+    static class ImagesImpl implements Images {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable ImagesBlock block;
+        private @Nullable Minecraft1215Platform.ImagesColormap colormap;
+        private @Nullable Minecraft174Platform.ImagesEffect effect;
+        private @Nullable ImagesEntity entity;
+        private @Nullable Minecraft161Platform.ImagesEnvironment environment;
+        private @Nullable Minecraft1200Platform.ImagesFont font;
+        private @Nullable ImagesGui gui;
+        private @Nullable ImagesItem item;
+        private @Nullable Minecraft1205Platform.ImagesMap map;
+        private @Nullable Minecraft1215Platform.ImagesMisc misc;
+        private @Nullable Minecraft1210Platform.ImagesMobEffect mobEffect;
+        private @Nullable Minecraft1210Platform.ImagesPainting painting;
+        private @Nullable Minecraft1215Platform.ImagesParticle particle;
+        private @Nullable Minecraft1214Platform.ImagesTrims trims;
+
+        public ImagesImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull ImagesBlock block() {
+            if (this.block == null) {
+                this.block = new ImagesBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull Minecraft1215Platform.ImagesColormap colormap() {
+            if (this.colormap == null) {
+                this.colormap = new Minecraft1215PlatformImpl.ImagesColormapImpl(this.nexo);
+            }
+            return this.colormap;
+        }
+
+        @Override
+        public @NotNull Minecraft174Platform.ImagesEffect effect() {
+            if (this.effect == null) {
+                this.effect = new Minecraft174PlatformImpl.ImagesEffectImpl(this.nexo);
+            }
+            return this.effect;
+        }
+
+        @Override
+        public @NotNull ImagesEntity entity() {
+            if (this.entity == null) {
+                this.entity = new ImagesEntityImpl(this.nexo);
+            }
+            return this.entity;
+        }
+
+        @Override
+        public @NotNull Minecraft161Platform.ImagesEnvironment environment() {
+            if (this.environment == null) {
+                this.environment = new Minecraft161PlatformImpl.ImagesEnvironmentImpl(this.nexo);
+            }
+            return this.environment;
+        }
+
+        @Override
+        public @NotNull Minecraft1200Platform.ImagesFont font() {
+            if (this.font == null) {
+                this.font = new Minecraft1200PlatformImpl.ImagesFontImpl(this.nexo);
+            }
+            return this.font;
+        }
+
+        @Override
+        public @NotNull ImagesGui gui() {
+            if (this.gui == null) {
+                this.gui = new ImagesGuiImpl(this.nexo);
+            }
+            return this.gui;
+        }
+
+        @Override
+        public @NotNull ImagesItem item() {
+            if (this.item == null) {
+                this.item = new ImagesItemImpl(this.nexo);
+            }
+            return this.item;
+        }
+
+        @Override
+        public @NotNull Minecraft1205Platform.ImagesMap map() {
+            if (this.map == null) {
+                this.map = new Minecraft1205PlatformImpl.ImagesMapImpl(this.nexo);
+            }
+            return this.map;
+        }
+
+        @Override
+        public @NotNull Minecraft1215Platform.ImagesMisc misc() {
+            if (this.misc == null) {
+                this.misc = new Minecraft1215PlatformImpl.ImagesMiscImpl(this.nexo);
+            }
+            return this.misc;
+        }
+
+        @Override
+        public @NotNull Minecraft1210Platform.ImagesMobEffect mobEffect() {
+            if (this.mobEffect == null) {
+                this.mobEffect = new Minecraft1210PlatformImpl.ImagesMobEffectImpl(this.nexo);
+            }
+            return this.mobEffect;
+        }
+
+        @Override
+        public @NotNull Minecraft1210Platform.ImagesPainting painting() {
+            if (this.painting == null) {
+                this.painting = new Minecraft1210PlatformImpl.ImagesPaintingImpl(this.nexo);
+            }
+            return this.painting;
+        }
+
+        @Override
+        public @NotNull Minecraft1215Platform.ImagesParticle particle() {
+            if (this.particle == null) {
+                this.particle = new Minecraft1215PlatformImpl.ImagesParticleImpl(this.nexo);
+            }
+            return this.particle;
+        }
+
+        @Override
+        public @NotNull Minecraft1214Platform.ImagesTrims trims() {
+            if (this.trims == null) {
+                this.trims = new Minecraft1214PlatformImpl.ImagesTrimsImpl(this.nexo);
+            }
+            return this.trims;
+        }
+
+    }
+
+    static class ModelsImpl implements Models {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable ModelsBlock block;
+        private @Nullable ModelsItem item;
+
+        public ModelsImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull ModelsBlock block() {
+            if (this.block == null) {
+                this.block = new ModelsBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull ModelsItem item() {
+            if (this.item == null) {
+                this.item = new ModelsItemImpl(this.nexo);
+            }
+            return this.item;
+        }
+
+    }
+
+    static class TagsImpl implements Tags {
+
+        private @Nullable BlockTags block;
+        private @Nullable ItemTags item;
+        private @Nullable Minecraft1130Platform.FluidTags fluid;
+        private @Nullable EntityTags entity;
+        private @Nullable Minecraft1160Platform.RecipeTags recipe;
+        private @Nullable Minecraft1215Platform.BiomeTags biome;
+        private @Nullable Minecraft1215Platform.StructureTags structure;
+
+        @Override
+        public @NotNull BlockTags block() {
+            if (this.block == null) {
+                this.block = new BlockTagsImpl();
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull ItemTags item() {
+            if (this.item == null) {
+                this.item = new ItemTagsImpl();
+            }
+            return this.item;
+        }
+
+        @Override
+        public @NotNull Minecraft1130Platform.FluidTags fluid() {
+            if (this.fluid == null) {
+                this.fluid = new Minecraft1130PlatformImpl.FluidTagsImpl();
+            }
+            return this.fluid;
+        }
+
+        @Override
+        public @NotNull EntityTags entity() {
+            if (this.entity == null) {
+                this.entity = new EntityTagsImpl();
+            }
+            return this.entity;
+        }
+
+        @Override
+        public @NotNull Minecraft1160Platform.RecipeTags recipe() {
+            if (this.recipe == null) {
+                this.recipe = new Minecraft1160PlatformImpl.RecipeTagsImpl();
+            }
+            return this.recipe;
+        }
+
+        @Override
+        public @NotNull Minecraft1215Platform.BiomeTags biome() {
+            if (this.biome == null) {
+                this.biome = new Minecraft1215PlatformImpl.BiomeTagsImpl();
+            }
+            return this.biome;
+        }
+
+        @Override
+        public @NotNull Minecraft1215Platform.StructureTags structure() {
+            if (this.structure == null) {
+                this.structure = new Minecraft1215PlatformImpl.StructureTagsImpl();
+            }
+            return this.structure;
+        }
+
+    }
+
+    static class KeysImpl implements Keys {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable Minecraft1160Platform.BlockShapes blockShape;
+        private @Nullable Minecraft190Platform.BlockSounds blockSound;
+        private @Nullable Minecraft100Platform.BlockColors blockColor;
+        private @Nullable Minecraft1120Platform.BlockMobilities blockMobility;
+        private @Nullable Minecraft100Platform.ItemRarities itemRarity;
+        private @Nullable Minecraft190Platform.FluidSounds fluidSound;
+        private @Nullable SoundChannels soundChannel;
+        private @Nullable Minecraft1215Platform.BiomeColors biomeColor;
+        private @Nullable Minecraft1160Platform.BiomeSounds biomeSound;
+        private @Nullable Minecraft100Platform.BiomePrecipitations biomePrecipitation;
+        private @Nullable Minecraft1180Platform.SpawnCategories spawnCategory;
+        private @Nullable Minecraft1160Platform.RenderLayers renderLayer;
+        private @Nullable Minecraft190Platform.ModelTransforms modelTransform;
+        private @Nullable Minecraft100Platform.ModelLights modelLight;
+        private @Nullable Minecraft100Platform.LightLayers lightLayer;
+        private @Nullable Minecraft150Platform.Signals signal;
+
+        public KeysImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull Minecraft1160Platform.BlockShapes blockShape() {
+            if (this.blockShape == null) {
+                this.blockShape = new Minecraft1160PlatformImpl.BlockShapesImpl(this.nexo);
+            }
+            return this.blockShape;
+        }
+
+        @Override
+        public @NotNull Minecraft190Platform.BlockSounds blockSound() {
+            if (this.blockSound == null) {
+                this.blockSound = new Minecraft190PlatformImpl.BlockSoundsImpl(this.nexo);
+            }
+            return this.blockSound;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.BlockColors blockColor() {
+            if (this.blockColor == null) {
+                this.blockColor = new Minecraft100PlatformImpl.BlockColorsImpl(this.nexo);
+            }
+            return this.blockColor;
+        }
+
+        @Override
+        public @NotNull Minecraft1120Platform.BlockMobilities blockMobility() {
+            if (this.blockMobility == null) {
+                this.blockMobility = new Minecraft1120PlatformImpl.BlockMobilitiesImpl(this.nexo);
+            }
+            return this.blockMobility;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ItemRarities itemRarity() {
+            if (this.itemRarity == null) {
+                this.itemRarity = new Minecraft100PlatformImpl.ItemRaritiesImpl(this.nexo);
+            }
+            return this.itemRarity;
+        }
+
+        @Override
+        public @NotNull Minecraft190Platform.FluidSounds fluidSound() {
+            if (this.fluidSound == null) {
+                this.fluidSound = new Minecraft190PlatformImpl.FluidSoundsImpl(this.nexo);
+            }
+            return this.fluidSound;
+        }
+
+        @Override
+        public @NotNull SoundChannels soundChannel() {
+            if (this.soundChannel == null) {
+                this.soundChannel = new SoundChannelsImpl(this.nexo);
+            }
+            return this.soundChannel;
+        }
+
+        @Override
+        public @NotNull Minecraft1215Platform.BiomeColors biomeColor() {
+            if (this.biomeColor == null) {
+                this.biomeColor = new Minecraft1215PlatformImpl.BiomeColorsImpl(this.nexo);
+            }
+            return this.biomeColor;
+        }
+
+        @Override
+        public @NotNull Minecraft1160Platform.BiomeSounds biomeSound() {
+            if (this.biomeSound == null) {
+                this.biomeSound = new Minecraft1160PlatformImpl.BiomeSoundsImpl(this.nexo);
+            }
+            return this.biomeSound;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitation() {
+            if (this.biomePrecipitation == null) {
+                this.biomePrecipitation = new Minecraft100PlatformImpl.BiomePrecipitationsImpl(this.nexo);
+            }
+            return this.biomePrecipitation;
+        }
+
+        @Override
+        public @NotNull Minecraft1180Platform.SpawnCategories spawnCategory() {
+            if (this.spawnCategory == null) {
+                this.spawnCategory = new Minecraft1180PlatformImpl.SpawnCategoriesImpl(this.nexo);
+            }
+            return this.spawnCategory;
+        }
+
+        @Override
+        public @NotNull Minecraft1160Platform.RenderLayers renderLayer() {
+            if (this.renderLayer == null) {
+                this.renderLayer = new Minecraft1160PlatformImpl.RenderLayersImpl(this.nexo);
+            }
+            return this.renderLayer;
+        }
+
+        @Override
+        public @NotNull Minecraft190Platform.ModelTransforms modelTransform() {
+            if (this.modelTransform == null) {
+                this.modelTransform = new Minecraft190PlatformImpl.ModelTransformsImpl(this.nexo);
+            }
+            return this.modelTransform;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ModelLights modelLight() {
+            if (this.modelLight == null) {
+                this.modelLight = new Minecraft100PlatformImpl.ModelLightsImpl(this.nexo);
+            }
+            return this.modelLight;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.LightLayers lightLayer() {
+            if (this.lightLayer == null) {
+                this.lightLayer = new Minecraft100PlatformImpl.LightLayersImpl(this.nexo);
+            }
+            return this.lightLayer;
+        }
+
+        @Override
+        public @NotNull Minecraft150Platform.Signals signal() {
+            if (this.signal == null) {
+                this.signal = new Minecraft150PlatformImpl.SignalsImpl(this.nexo);
+            }
+            return this.signal;
+        }
+
     }
 
     static class BlocksImpl extends Minecraft1215PlatformImpl.BlocksImpl implements Blocks {
@@ -618,172 +1067,204 @@ public final class Minecraft1216PlatformImpl extends VersionedMinecraftPlatformI
 
     }
 
-    static class SoundsImpl extends Minecraft1215PlatformImpl.SoundsImpl implements Sounds {
+    static class SoundsBlockImpl extends Minecraft1215PlatformImpl.SoundsBlockImpl implements SoundsBlock {
 
-        public SoundsImpl(@NotNull NexoMinecraft nexo) {
+        public SoundsBlockImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockDriedGhastAmbient() {
+        public @NotNull Feature.Identity<SoundBase> driedGhastAmbient() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block.dried_ghast.ambient"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockDriedGhastAmbientWater() {
+        public @NotNull Feature.Identity<SoundBase> driedGhastAmbientWater() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block.dried_ghast.ambient_water"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockDriedGhastBreak() {
+        public @NotNull Feature.Identity<SoundBase> driedGhastBreak() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block.dried_ghast.break"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockDriedGhastFall() {
+        public @NotNull Feature.Identity<SoundBase> driedGhastFall() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block.dried_ghast.fall"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockDriedGhastPlace() {
+        public @NotNull Feature.Identity<SoundBase> driedGhastPlace() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block.dried_ghast.place"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockDriedGhastPlaceInWater() {
+        public @NotNull Feature.Identity<SoundBase> driedGhastPlaceInWater() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block.dried_ghast.place_in_water"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockDriedGhastStep() {
+        public @NotNull Feature.Identity<SoundBase> driedGhastStep() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block.dried_ghast.step"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockDriedGhastTransition() {
+        public @NotNull Feature.Identity<SoundBase> driedGhastTransition() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block.dried_ghast.transition"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockDryGrassAmbient() {
+        public @NotNull Feature.Identity<SoundBase> dryGrassAmbient() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block.dry_grass.ambient"));
         }
 
+    }
+
+    static class SoundsEntityImpl extends Minecraft1215PlatformImpl.SoundsEntityImpl implements SoundsEntity {
+
+        public SoundsEntityImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityGhastlingAmbient() {
+        public @NotNull Feature.Identity<SoundBase> ghastlingAmbient() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity.ghastling.ambient"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityGhastlingDeath() {
+        public @NotNull Feature.Identity<SoundBase> ghastlingDeath() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity.ghastling.death"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityGhastlingHurt() {
+        public @NotNull Feature.Identity<SoundBase> ghastlingHurt() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity.ghastling.hurt"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityGhastlingSpawn() {
+        public @NotNull Feature.Identity<SoundBase> ghastlingSpawn() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity.ghastling.spawn"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityHappyGhastAmbient() {
+        public @NotNull Feature.Identity<SoundBase> happyGhastAmbient() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity.happy_ghast.ambient"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityHappyGhastDeath() {
+        public @NotNull Feature.Identity<SoundBase> happyGhastDeath() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity.happy_ghast.death"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityHappyGhastEquip() {
+        public @NotNull Feature.Identity<SoundBase> happyGhastEquip() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity.happy_ghast.equip"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityHappyGhastHarnessGogglesDown() {
+        public @NotNull Feature.Identity<SoundBase> happyGhastHarnessGogglesDown() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity.happy_ghast.harness_goggles_down"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityHappyGhastHarnessGogglesUp() {
+        public @NotNull Feature.Identity<SoundBase> happyGhastHarnessGogglesUp() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity.happy_ghast.harness_goggles_up"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityHappyGhastHurt() {
+        public @NotNull Feature.Identity<SoundBase> happyGhastHurt() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity.happy_ghast.hurt"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityHappyGhastRiding() {
+        public @NotNull Feature.Identity<SoundBase> happyGhastRiding() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity.happy_ghast.riding"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityHappyGhastUnequip() {
+        public @NotNull Feature.Identity<SoundBase> happyGhastUnequip() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity.happy_ghast.unequip"));
         }
 
+    }
+
+    static class SoundsItemImpl extends Minecraft1212PlatformImpl.SoundsItemImpl implements SoundsItem {
+
+        public SoundsItemImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
         @Override
-        public @NotNull Feature.Identity<SoundBase> itemHorseArmorUnequip() {
+        public @NotNull Feature.Identity<SoundBase> horseArmorUnequip() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item.horse_armor.unequip"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> itemLeadBreak() {
+        public @NotNull Feature.Identity<SoundBase> leadBreak() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item.lead.break"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> itemLeadTied() {
+        public @NotNull Feature.Identity<SoundBase> leadTied() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item.lead.tied"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> itemLeadUntied() {
+        public @NotNull Feature.Identity<SoundBase> leadUntied() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item.lead.untied"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> itemLlamaCarpetUnequip() {
+        public @NotNull Feature.Identity<SoundBase> llamaCarpetUnequip() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item.llama_carpet.unequip"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> itemSaddleUnequip() {
+        public @NotNull Feature.Identity<SoundBase> saddleUnequip() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item.saddle.unequip"));
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> itemShearsSnip() {
+        public @NotNull Feature.Identity<SoundBase> shearsSnip() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item.shears.snip"));
         }
 
+    }
+
+    static class SoundsMusicDiscImpl extends Minecraft1210PlatformImpl.SoundsMusicDiscImpl implements SoundsMusicDisc {
+
+        public SoundsMusicDiscImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
         @Override
-        public @NotNull Feature.Identity<SoundBase> musicDiscTears() {
+        public @NotNull Feature.Identity<SoundBase> tears() {
             return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc.tears"));
         }
 
     }
 
-    static class LootsImpl extends Minecraft1215PlatformImpl.LootsImpl implements Loots {
+    static class LootsBlockImpl extends Minecraft1215PlatformImpl.LootsBlockImpl implements LootsBlock {
 
-        public LootsImpl(@NotNull NexoMinecraft nexo) {
+        public LootsBlockImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksDriedGhast() {
+        public @NotNull Feature.Identity<LootBase> driedGhast() {
             return Feature.Identity.unbound(Feature.Type.LOOT, Location.of("minecraft", "blocks/dried_ghast"));
         }
 
+    }
+
+    static class LootsEntityImpl extends Minecraft1214PlatformImpl.LootsEntityImpl implements LootsEntity {
+
+        public LootsEntityImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesHappyGhast() {
+        public @NotNull Feature.Identity<LootBase> happyGhast() {
             return Feature.Identity.unbound(Feature.Type.LOOT, Location.of("minecraft", "entities/happy_ghast"));
         }
 
@@ -835,9 +1316,9 @@ public final class Minecraft1216PlatformImpl extends VersionedMinecraftPlatformI
 
     }
 
-    static class PropertiesImpl extends Minecraft1215PlatformImpl.PropertiesImpl implements Properties {
+    static class PropertiesBlockImpl extends Minecraft1215PlatformImpl.PropertiesBlockImpl implements PropertiesBlock {
 
-        public PropertiesImpl(@NotNull NexoMinecraft nexo) {
+        public PropertiesBlockImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
@@ -881,522 +1362,554 @@ public final class Minecraft1216PlatformImpl extends VersionedMinecraftPlatformI
 
     }
 
-    static class ImagesImpl extends Minecraft1215PlatformImpl.ImagesImpl implements Images {
+    static class ImagesBlockImpl extends Minecraft1215PlatformImpl.ImagesBlockImpl implements ImagesBlock {
 
-        public ImagesImpl(@NotNull NexoMinecraft nexo) {
+        public ImagesBlockImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration0Bottom() {
+        public @Nullable Resource<Image> driedGhastHydration0Bottom() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration0East() {
+        public @Nullable Resource<Image> driedGhastHydration0East() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration0North() {
+        public @Nullable Resource<Image> driedGhastHydration0North() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration0South() {
+        public @Nullable Resource<Image> driedGhastHydration0South() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration0Tentacles() {
+        public @Nullable Resource<Image> driedGhastHydration0Tentacles() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration0Top() {
+        public @Nullable Resource<Image> driedGhastHydration0Top() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration0West() {
+        public @Nullable Resource<Image> driedGhastHydration0West() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration1Bottom() {
+        public @Nullable Resource<Image> driedGhastHydration1Bottom() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration1East() {
+        public @Nullable Resource<Image> driedGhastHydration1East() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration1North() {
+        public @Nullable Resource<Image> driedGhastHydration1North() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration1South() {
+        public @Nullable Resource<Image> driedGhastHydration1South() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration1Tentacles() {
+        public @Nullable Resource<Image> driedGhastHydration1Tentacles() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration1Top() {
+        public @Nullable Resource<Image> driedGhastHydration1Top() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration1West() {
+        public @Nullable Resource<Image> driedGhastHydration1West() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration2Bottom() {
+        public @Nullable Resource<Image> driedGhastHydration2Bottom() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration2East() {
+        public @Nullable Resource<Image> driedGhastHydration2East() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration2North() {
+        public @Nullable Resource<Image> driedGhastHydration2North() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration2South() {
+        public @Nullable Resource<Image> driedGhastHydration2South() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration2Tentacles() {
+        public @Nullable Resource<Image> driedGhastHydration2Tentacles() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration2Top() {
+        public @Nullable Resource<Image> driedGhastHydration2Top() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration2West() {
+        public @Nullable Resource<Image> driedGhastHydration2West() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration3Bottom() {
+        public @Nullable Resource<Image> driedGhastHydration3Bottom() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration3East() {
+        public @Nullable Resource<Image> driedGhastHydration3East() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration3North() {
+        public @Nullable Resource<Image> driedGhastHydration3North() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration3South() {
+        public @Nullable Resource<Image> driedGhastHydration3South() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration3Tentacles() {
+        public @Nullable Resource<Image> driedGhastHydration3Tentacles() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration3Top() {
+        public @Nullable Resource<Image> driedGhastHydration3Top() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockDriedGhastHydration3West() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyBlackHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyBlueHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyBrownHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyCyanHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyGrayHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyGreenHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyLightBlueHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyLightGrayHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyLimeHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyMagentaHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyOrangeHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyPinkHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyPurpleHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyRedHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyWhiteHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityEquipmentHappyGhastBodyYellowHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityGhastHappyGhast() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityGhastHappyGhastBaby() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> entityGhastHappyGhastRopes() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiSpritesDialogWarningButton() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiSpritesDialogWarningButtonDisabled() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiSpritesDialogWarningButtonHighlighted() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiSpritesHudLocatorBarArrowDown() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiSpritesHudLocatorBarArrowUp() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiSpritesHudLocatorBarBackground() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiSpritesHudLocatorBarDotBowtie() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiSpritesHudLocatorBarDotDefault0() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiSpritesHudLocatorBarDotDefault1() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiSpritesHudLocatorBarDotDefault2() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiSpritesHudLocatorBarDotDefault3() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiSpritesIconMusicNotes() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> guiSpritesToastNowPlaying() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemBlackHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemBlueHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemBrownHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemCyanHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemGrayHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemGreenHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemHappyGhastSpawnEgg() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemLightBlueHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemLightGrayHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemLimeHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemMagentaHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemMusicDiscTears() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemOrangeHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemPinkHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemPurpleHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemRedHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemWhiteHarness() {
-            return null;
-        }
-
-        @Override
-        public @Nullable Resource<Image> itemYellowHarness() {
+        public @Nullable Resource<Image> driedGhastHydration3West() {
             return null;
         }
 
     }
 
-    static class ModelsImpl extends Minecraft1215PlatformImpl.ModelsImpl implements Models {
+    static class ImagesEntityImpl extends Minecraft1215PlatformImpl.ImagesEntityImpl implements ImagesEntity {
 
-        public ModelsImpl(@NotNull NexoMinecraft nexo) {
+        public ImagesEntityImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
         @Override
-        public @Nullable Resource<Model> blockDriedGhast() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyBlackHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockDriedGhastHydration0() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyBlueHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockDriedGhastHydration1() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyBrownHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockDriedGhastHydration2() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyCyanHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockDriedGhastHydration3() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyGrayHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemBlackHarness() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyGreenHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemBlueHarness() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyLightBlueHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemBrownHarness() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyLightGrayHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemCyanHarness() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyLimeHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemGrayHarness() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyMagentaHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemGreenHarness() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyOrangeHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemHappyGhastSpawnEgg() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyPinkHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemLightBlueHarness() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyPurpleHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemLightGrayHarness() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyRedHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemLimeHarness() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyWhiteHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemMagentaHarness() {
+        public @Nullable Resource<Image> equipmentHappyGhastBodyYellowHarness() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemMusicDiscTears() {
+        public @Nullable Resource<Image> ghastHappyGhast() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemOrangeHarness() {
+        public @Nullable Resource<Image> ghastHappyGhastBaby() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemPinkHarness() {
+        public @Nullable Resource<Image> ghastHappyGhastRopes() {
+            return null;
+        }
+
+    }
+
+    static class ImagesGuiImpl extends Minecraft1214PlatformImpl.ImagesGuiImpl implements ImagesGui {
+
+        public ImagesGuiImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
+        @Override
+        public @Nullable Resource<Image> spritesDialogWarningButton() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemPurpleHarness() {
+        public @Nullable Resource<Image> spritesDialogWarningButtonDisabled() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemRedHarness() {
+        public @Nullable Resource<Image> spritesDialogWarningButtonHighlighted() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemWhiteHarness() {
+        public @Nullable Resource<Image> spritesHudLocatorBarArrowDown() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemYellowHarness() {
+        public @Nullable Resource<Image> spritesHudLocatorBarArrowUp() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> spritesHudLocatorBarBackground() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> spritesHudLocatorBarDotBowtie() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> spritesHudLocatorBarDotDefault0() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> spritesHudLocatorBarDotDefault1() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> spritesHudLocatorBarDotDefault2() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> spritesHudLocatorBarDotDefault3() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> spritesIconMusicNotes() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> spritesToastNowPlaying() {
+            return null;
+        }
+
+    }
+
+    static class ImagesItemImpl extends Minecraft1215PlatformImpl.ImagesItemImpl implements ImagesItem {
+
+        public ImagesItemImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
+        @Override
+        public @Nullable Resource<Image> blackHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> blueHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> brownHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> cyanHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> grayHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> greenHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> happyGhastSpawnEgg() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> lightBlueHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> lightGrayHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> limeHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> magentaHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> musicDiscTears() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> orangeHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> pinkHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> purpleHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> redHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> whiteHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Image> yellowHarness() {
+            return null;
+        }
+
+    }
+
+    static class ModelsBlockImpl extends Minecraft1215PlatformImpl.ModelsBlockImpl implements ModelsBlock {
+
+        public ModelsBlockImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
+        @Override
+        public @Nullable Resource<Model> driedGhast() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> driedGhastHydration0() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> driedGhastHydration1() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> driedGhastHydration2() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> driedGhastHydration3() {
+            return null;
+        }
+
+    }
+
+    static class ModelsItemImpl extends Minecraft1215PlatformImpl.ModelsItemImpl implements ModelsItem {
+
+        public ModelsItemImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
+        @Override
+        public @Nullable Resource<Model> blackHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> blueHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> brownHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> cyanHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> grayHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> greenHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> happyGhastSpawnEgg() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> lightBlueHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> lightGrayHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> limeHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> magentaHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> musicDiscTears() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> orangeHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> pinkHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> purpleHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> redHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> whiteHarness() {
+            return null;
+        }
+
+        @Override
+        public @Nullable Resource<Model> yellowHarness() {
             return null;
         }
 

@@ -56,6 +56,7 @@ public final class ColorCatalogs {
     private static final List<String> MAP_COLOR_CLASSES = List.of(
             "net.minecraft.world.level.material.MapColor",
             "net.minecraft.world.level.material.MaterialColor",
+            "net.minecraft.block.material.MaterialColor",
             "net.minecraft.block.material.MapColor"
     );
 
@@ -97,7 +98,9 @@ public final class ColorCatalogs {
         idsByRelease.forEach((ver, ids) -> {
             List<ColorEntry> colors = new ArrayList<>();
             for (String id : new TreeSet<>(ids)) {
-                String method = MinecraftNaming.toMethodName(id);
+                int slash = id.indexOf('/');
+                String leaf = slash >= 0 ? id.substring(slash + 1) : id;
+                String method = MinecraftNaming.toMethodName(leaf);
                 String target = canonicalTargetId(id, currentIds);
                 colors.add(new ColorEntry(method, id, target));
             }
@@ -130,13 +133,13 @@ public final class ColorCatalogs {
         if (!enumColors.isEmpty()) {
             for (String c : enumColors) {
                 if (!NON_COLOR_FORMATTING.contains(c)) {
-                    out.add(c + "_text");
+                    out.add("text/" + c);
                 }
             }
             return;
         }
         if (hasClass(idx, "net.minecraft.client.gui.FontRenderer", "net.minecraft.client.gui.Font")) {
-            LEGACY_TEXT_COLORS.forEach(c -> out.add(c + "_text"));
+            LEGACY_TEXT_COLORS.forEach(c -> out.add("text/" + c));
         }
     }
 
@@ -146,21 +149,21 @@ public final class ColorCatalogs {
         boolean hasSignText = hasMethod(idx, DYE_COLOR_CLASSES, "getTextColor");
         if (!enumColors.isEmpty()) {
             for (String c : enumColors) {
-                out.add(c + "_dye");
+                out.add("dye/" + c);
                 if (hasFirework) {
-                    out.add(c + "_firework");
+                    out.add("firework/" + c);
                 }
                 if (hasSignText) {
-                    out.add(c + "_sign");
+                    out.add("sign/" + c);
                 }
             }
             return;
         }
         if (hasClass(idx, "net.minecraft.item.ItemDye")) {
             for (String c : LEGACY_DYE_COLORS) {
-                out.add(c + "_dye");
+                out.add("dye/" + c);
                 if (hasFirework) {
-                    out.add(c + "_firework");
+                    out.add("firework/" + c);
                 }
             }
         }
@@ -180,7 +183,7 @@ public final class ColorCatalogs {
                 if (IGNORED_MAP_FIELDS.contains(snake)) {
                     continue;
                 }
-                out.add(snake + "_map");
+                out.add("map/" + snake);
             }
         }
     }
@@ -189,17 +192,17 @@ public final class ColorCatalogs {
         if (currentIds.contains(id)) {
             return id;
         }
-        if ("silver_dye".equals(id)) {
-            return "light_gray_dye";
+        if ("dye/silver".equals(id)) {
+            return "dye/light_gray";
         }
-        if ("silver_firework".equals(id)) {
-            return "light_gray_firework";
+        if ("firework/silver".equals(id)) {
+            return "firework/light_gray";
         }
-        if ("silver_sign".equals(id)) {
-            return "light_gray_sign";
+        if ("sign/silver".equals(id)) {
+            return "sign/light_gray";
         }
-        if (id.endsWith("_map")) {
-            String base = id.substring(0, id.length() - 4);
+        if (id.startsWith("map/")) {
+            String base = id.substring(4);
             if (base.endsWith("_color")) {
                 base = base.substring(0, base.length() - 6);
             }
@@ -210,17 +213,17 @@ public final class ColorCatalogs {
                     case "silver" -> "light_gray";
                     default -> clayColor;
                 };
-                String mapped = "terracotta_" + clayColor + "_map";
+                String mapped = "map/terracotta_" + clayColor;
                 if (currentIds.contains(mapped)) {
                     return mapped;
                 }
             }
             String alias = LEGACY_MAP_COLOR_ALIASES.get(base);
-            if (alias != null && currentIds.contains(alias + "_map")) {
-                return alias + "_map";
+            if (alias != null && currentIds.contains("map/" + alias)) {
+                return "map/" + alias;
             }
-            if (currentIds.contains(base + "_map")) {
-                return base + "_map";
+            if (currentIds.contains("map/" + base)) {
+                return "map/" + base;
             }
         }
         return id;

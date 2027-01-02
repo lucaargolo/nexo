@@ -99,7 +99,7 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
     }
 
     public final @Nullable Vector3f guiLight() {
-        Key<Key.ModelLight> gui = model.nexo.minecraft().v1211().modelLights().gui();
+        Key<Key.ModelLight> gui = model.nexo.minecraft().v1211().keys().modelLight().gui();
         return gui != null ? model.renderer.light(gui) : null;
     }
 
@@ -111,7 +111,7 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
     }
 
     private @NotNull BakedMinecraftGraphics3D bakeUncached(@NotNull M value) {
-        Key<Key.ModelLight> blockKey = model.nexo.minecraft().v1211().modelLights().block();
+        Key<Key.ModelLight> blockKey = model.nexo.minecraft().v1211().keys().modelLight().block();
         Vector3f blockLight = model.type == BlockState.class && blockKey != null ? model.renderer.light(blockKey) : null;
         return BakedMinecraftGraphics3D.bake(model.nexo, model.renderer, model.factory.apply(value), textureGetter, modelTransform, blockLight);
     }

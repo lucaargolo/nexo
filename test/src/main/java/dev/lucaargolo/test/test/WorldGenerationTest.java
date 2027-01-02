@@ -78,13 +78,13 @@ public final class WorldGenerationTest {
                 (id, policy) -> SimpleLoot.builder(BlockLootRole::new).pool(LootPool.builder().rolls(1).entry(LootEntry.item("drops", ruby, 1)).build()).build(id)
         );
         nexo.features().register(Feature.Type.DECORATION, rubyVeinsId, (id, policy) -> OreDecoration.builder()
-                .target(requireNonNull(nexo.minecraft().v1211().blockTags().stoneOreReplaceables()), ore)
-                .target(requireNonNull(nexo.minecraft().v1211().blockTags().deepslateOreReplaceables()), ore)
+                .target(requireNonNull(nexo.minecraft().v1211().tags().block().stoneOreReplaceables()), ore)
+                .target(requireNonNull(nexo.minecraft().v1211().tags().block().deepslateOreReplaceables()), ore)
                 .veinSize(7)
                 .airExposureDiscard(0.25F)
                 .placement(DecorationBase.Placement.uniform(12))
                 .biome(GROVE)
-                .biomeTag(requireNonNull(nexo.minecraft().v1211().biomeTags().isOverworld()))
+                .biomeTag(requireNonNull(nexo.minecraft().v1211().tags().biome().isOverworld()))
                 .build(id));
 
         Location forest = nexo.minecraft().v1211().biomes().forest().location();
@@ -102,14 +102,14 @@ public final class WorldGenerationTest {
         Feature.Identity<SimpleBlock> leaves = nexo.features().register(Feature.Type.BLOCK, rubyLeavesId, (id, policy) -> new SimpleBlock(id, ModelTestHelper.model(nexo, id("models/ruby_leaves.json"))));
         nexo.features().register(Feature.Type.ITEM, trunk.location(), (id, policy) -> new BlockItem(id, trunk, category));
         nexo.features().register(Feature.Type.ITEM, leaves.location(), (id, policy) -> new BlockItem(id, leaves, category));
-        nexo.features().tag(trunk, requireNonNull(nexo.minecraft().v1211().blockTags().logs()));
-        nexo.features().tag(leaves, requireNonNull(nexo.minecraft().v1211().blockTags().leaves()));
+        nexo.features().tag(trunk, requireNonNull(nexo.minecraft().v1211().tags().block().logs()));
+        nexo.features().tag(leaves, requireNonNull(nexo.minecraft().v1211().tags().block().leaves()));
         Feature.Identity<SimpleBiome> grove = nexo.features().register(Feature.Type.BIOME, GROVE, (id, policy) -> SimpleBiome.builder()
                 .climate(15.0F, 0.8F)
-                .color(requireNonNull(nexo.minecraft().v1211().biomeColors().foliage()), Color.ofRgb(0xD15A73))
-                .color(requireNonNull(nexo.minecraft().v1211().biomeColors().grass()), Color.ofRgb(0x87DBAC))
+                .color(requireNonNull(nexo.minecraft().v1211().keys().biomeColor().foliage()), Color.ofRgb(0xD15A73))
+                .color(requireNonNull(nexo.minecraft().v1211().keys().biomeColor().grass()), Color.ofRgb(0x87DBAC))
                 .surface(grass, dirt, 3)
-                .spawn(nexo.minecraft().v1211().entities().sheep().location(), requireNonNull(nexo.minecraft().v1211().spawnCategories().creature()), 12, 2, 4)
+                .spawn(nexo.minecraft().v1211().entities().sheep().location(), requireNonNull(nexo.minecraft().v1211().keys().spawnCategory().creature()), 12, 2, 4)
                 .inject(new BiomeBase.Placement.Replace(overworld, forest, 0.15))
                 .build(id));
         Location rubyTreeId = id("ruby_tree");
@@ -127,7 +127,7 @@ public final class WorldGenerationTest {
         nexo.features().register(Feature.Type.DECORATION, rubyFlowersId, (id, policy) -> PatchDecoration.builder(poppy)
                 .tries(16)
                 .spread(4, 2)
-                .groundTag(requireNonNull(nexo.minecraft().v1211().blockTags().dirt()))
+                .groundTag(requireNonNull(nexo.minecraft().v1211().tags().block().dirt()))
                 .placement(DecorationBase.Placement.surface(1))
                 .biome(GROVE)
                 .build(id));
@@ -135,7 +135,7 @@ public final class WorldGenerationTest {
         nexo.features().register(
                 Feature.Type.DECORATION,
                 rubySpringsId,
-                (id, policy) -> SpringDecoration.builder(water, requireNonNull(nexo.minecraft().v1211().blockTags().stoneOreReplaceables()))
+                (id, policy) -> SpringDecoration.builder(water, requireNonNull(nexo.minecraft().v1211().tags().block().stoneOreReplaceables()))
                         .placement(DecorationBase.Placement.triangle(2, -16, 16))
                         .biome(GROVE)
                         .build(id)

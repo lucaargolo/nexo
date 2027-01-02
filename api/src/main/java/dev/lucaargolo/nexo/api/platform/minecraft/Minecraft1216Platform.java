@@ -63,53 +63,172 @@ public interface Minecraft1216Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft1193Platform.Languages languages();
 
-    @NotNull BlockTags blockTags();
+    @NotNull Tags tags();
 
-    @NotNull ItemTags itemTags();
-
-    @NotNull Minecraft1130Platform.FluidTags fluidTags();
-
-    @NotNull EntityTags entityTags();
-
-    @NotNull Minecraft1160Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft1215Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft1215Platform.StructureTags structureTags();
-
-    @NotNull Minecraft1160Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft190Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft1120Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft190Platform.FluidSounds fluidSounds();
-
-    @NotNull SoundChannels soundChannels();
-
-    @NotNull Minecraft1215Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft1160Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft1180Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft1160Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft190Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft150Platform.Signals signals();
+    @NotNull Keys keys();
 
     @NotNull Minecraft1170Platform.Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Sounds {
+
+        @NotNull Minecraft1160Platform.SoundsAmbient ambient();
+
+        @NotNull SoundsBlock block();
+
+        @NotNull Minecraft190Platform.SoundsEnchant enchant();
+
+        @NotNull SoundsEntity entity();
+
+        @NotNull Minecraft1205Platform.SoundsEvent event();
+
+        @NotNull SoundsItem item();
+
+        @NotNull Minecraft1200Platform.SoundsMusic music();
+
+        @NotNull SoundsMusicDisc musicDisc();
+
+        @NotNull Minecraft1160Platform.SoundsParticle particle();
+
+        @NotNull Minecraft1212Platform.SoundsUi ui();
+
+        @NotNull Minecraft190Platform.SoundsWeather weather();
+
+        @NotNull Feature.Identity<SoundBase> intentionallyEmpty();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Loots {
+
+        @NotNull Minecraft1200Platform.LootsArchaeology archaeology();
+
+        @NotNull LootsBlock block();
+
+        @NotNull Minecraft1205Platform.LootsChest chest();
+
+        @NotNull Minecraft1203Platform.LootsDispenser dispenser();
+
+        @NotNull LootsEntity entity();
+
+        @NotNull Minecraft1205Platform.LootsEquipment equipment();
+
+        @NotNull Minecraft1212Platform.LootsGameplay gameplay();
+
+        @NotNull Minecraft1203Platform.LootsPot pot();
+
+        @NotNull Minecraft1212Platform.LootsShearing shearing();
+
+        @NotNull Minecraft1205Platform.LootsSpawner spawner();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Properties {
+
+        @NotNull PropertiesBlock block();
+
+        @NotNull Minecraft1130Platform.PropertiesFluid fluid();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Images {
+
+        @NotNull ImagesBlock block();
+
+        @NotNull Minecraft1215Platform.ImagesColormap colormap();
+
+        @NotNull Minecraft174Platform.ImagesEffect effect();
+
+        @NotNull ImagesEntity entity();
+
+        @NotNull Minecraft161Platform.ImagesEnvironment environment();
+
+        @NotNull Minecraft1200Platform.ImagesFont font();
+
+        @NotNull ImagesGui gui();
+
+        @NotNull ImagesItem item();
+
+        @NotNull Minecraft1205Platform.ImagesMap map();
+
+        @NotNull Minecraft1215Platform.ImagesMisc misc();
+
+        @NotNull Minecraft1210Platform.ImagesMobEffect mobEffect();
+
+        @NotNull Minecraft1210Platform.ImagesPainting painting();
+
+        @NotNull Minecraft1215Platform.ImagesParticle particle();
+
+        @NotNull Minecraft1214Platform.ImagesTrims trims();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Models {
+
+        @NotNull ModelsBlock block();
+
+        @NotNull ModelsItem item();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Tags {
+
+        @NotNull BlockTags block();
+
+        @NotNull ItemTags item();
+
+        @NotNull Minecraft1130Platform.FluidTags fluid();
+
+        @NotNull EntityTags entity();
+
+        @NotNull Minecraft1160Platform.RecipeTags recipe();
+
+        @NotNull Minecraft1215Platform.BiomeTags biome();
+
+        @NotNull Minecraft1215Platform.StructureTags structure();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Keys {
+
+        @NotNull Minecraft1160Platform.BlockShapes blockShape();
+
+        @NotNull Minecraft190Platform.BlockSounds blockSound();
+
+        @NotNull Minecraft100Platform.BlockColors blockColor();
+
+        @NotNull Minecraft1120Platform.BlockMobilities blockMobility();
+
+        @NotNull Minecraft100Platform.ItemRarities itemRarity();
+
+        @NotNull Minecraft190Platform.FluidSounds fluidSound();
+
+        @NotNull SoundChannels soundChannel();
+
+        @NotNull Minecraft1215Platform.BiomeColors biomeColor();
+
+        @NotNull Minecraft1160Platform.BiomeSounds biomeSound();
+
+        @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitation();
+
+        @NotNull Minecraft1180Platform.SpawnCategories spawnCategory();
+
+        @NotNull Minecraft1160Platform.RenderLayers renderLayer();
+
+        @NotNull Minecraft190Platform.ModelTransforms modelTransform();
+
+        @NotNull Minecraft100Platform.ModelLights modelLight();
+
+        @NotNull Minecraft100Platform.LightLayers lightLayer();
+
+        @NotNull Minecraft150Platform.Signals signal();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft1215Platform.Blocks {
@@ -169,3470 +288,3124 @@ public interface Minecraft1216Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Sounds {
+    interface SoundsBlock {
 
-        @NotNull Feature.Identity<SoundBase> ambientBasaltDeltasAdditions();
+        @NotNull Feature.Identity<SoundBase> amethystBlockBreak();
 
-        @NotNull Feature.Identity<SoundBase> ambientBasaltDeltasLoop();
+        @NotNull Feature.Identity<SoundBase> amethystBlockChime();
 
-        @NotNull Feature.Identity<SoundBase> ambientBasaltDeltasMood();
+        @NotNull Feature.Identity<SoundBase> amethystBlockFall();
 
-        @NotNull Feature.Identity<SoundBase> ambientCave();
+        @NotNull Feature.Identity<SoundBase> amethystBlockHit();
 
-        @NotNull Feature.Identity<SoundBase> ambientCrimsonForestAdditions();
+        @NotNull Feature.Identity<SoundBase> amethystBlockPlace();
 
-        @NotNull Feature.Identity<SoundBase> ambientCrimsonForestLoop();
+        @NotNull Feature.Identity<SoundBase> amethystBlockResonate();
 
-        @NotNull Feature.Identity<SoundBase> ambientCrimsonForestMood();
+        @NotNull Feature.Identity<SoundBase> amethystBlockStep();
 
-        @NotNull Feature.Identity<SoundBase> ambientNetherWastesAdditions();
+        @NotNull Feature.Identity<SoundBase> amethystClusterBreak();
 
-        @NotNull Feature.Identity<SoundBase> ambientNetherWastesLoop();
+        @NotNull Feature.Identity<SoundBase> amethystClusterFall();
 
-        @NotNull Feature.Identity<SoundBase> ambientNetherWastesMood();
+        @NotNull Feature.Identity<SoundBase> amethystClusterHit();
 
-        @NotNull Feature.Identity<SoundBase> ambientSoulSandValleyAdditions();
+        @NotNull Feature.Identity<SoundBase> amethystClusterPlace();
 
-        @NotNull Feature.Identity<SoundBase> ambientSoulSandValleyLoop();
+        @NotNull Feature.Identity<SoundBase> amethystClusterStep();
 
-        @NotNull Feature.Identity<SoundBase> ambientSoulSandValleyMood();
+        @NotNull Feature.Identity<SoundBase> ancientDebrisBreak();
 
-        @NotNull Feature.Identity<SoundBase> ambientUnderwaterEnter();
+        @NotNull Feature.Identity<SoundBase> ancientDebrisFall();
 
-        @NotNull Feature.Identity<SoundBase> ambientUnderwaterExit();
+        @NotNull Feature.Identity<SoundBase> ancientDebrisHit();
 
-        @NotNull Feature.Identity<SoundBase> ambientUnderwaterLoop();
+        @NotNull Feature.Identity<SoundBase> ancientDebrisPlace();
 
-        @NotNull Feature.Identity<SoundBase> ambientUnderwaterLoopAdditions();
+        @NotNull Feature.Identity<SoundBase> ancientDebrisStep();
 
-        @NotNull Feature.Identity<SoundBase> ambientUnderwaterLoopAdditionsRare();
+        @NotNull Feature.Identity<SoundBase> anvilBreak();
 
-        @NotNull Feature.Identity<SoundBase> ambientUnderwaterLoopAdditionsUltraRare();
+        @NotNull Feature.Identity<SoundBase> anvilDestroy();
 
-        @NotNull Feature.Identity<SoundBase> ambientWarpedForestAdditions();
+        @NotNull Feature.Identity<SoundBase> anvilFall();
 
-        @NotNull Feature.Identity<SoundBase> ambientWarpedForestLoop();
+        @NotNull Feature.Identity<SoundBase> anvilHit();
 
-        @NotNull Feature.Identity<SoundBase> ambientWarpedForestMood();
+        @NotNull Feature.Identity<SoundBase> anvilLand();
 
-        @NotNull Feature.Identity<SoundBase> blockAmethystBlockBreak();
+        @NotNull Feature.Identity<SoundBase> anvilPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockAmethystBlockChime();
+        @NotNull Feature.Identity<SoundBase> anvilStep();
 
-        @NotNull Feature.Identity<SoundBase> blockAmethystBlockFall();
+        @NotNull Feature.Identity<SoundBase> anvilUse();
 
-        @NotNull Feature.Identity<SoundBase> blockAmethystBlockHit();
+        @NotNull Feature.Identity<SoundBase> azaleaBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockAmethystBlockPlace();
+        @NotNull Feature.Identity<SoundBase> azaleaFall();
 
-        @NotNull Feature.Identity<SoundBase> blockAmethystBlockResonate();
+        @NotNull Feature.Identity<SoundBase> azaleaHit();
 
-        @NotNull Feature.Identity<SoundBase> blockAmethystBlockStep();
+        @NotNull Feature.Identity<SoundBase> azaleaPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockAmethystClusterBreak();
+        @NotNull Feature.Identity<SoundBase> azaleaStep();
 
-        @NotNull Feature.Identity<SoundBase> blockAmethystClusterFall();
+        @NotNull Feature.Identity<SoundBase> azaleaLeavesBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockAmethystClusterHit();
+        @NotNull Feature.Identity<SoundBase> azaleaLeavesFall();
 
-        @NotNull Feature.Identity<SoundBase> blockAmethystClusterPlace();
+        @NotNull Feature.Identity<SoundBase> azaleaLeavesHit();
 
-        @NotNull Feature.Identity<SoundBase> blockAmethystClusterStep();
+        @NotNull Feature.Identity<SoundBase> azaleaLeavesPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockAncientDebrisBreak();
+        @NotNull Feature.Identity<SoundBase> azaleaLeavesStep();
 
-        @NotNull Feature.Identity<SoundBase> blockAncientDebrisFall();
+        @NotNull Feature.Identity<SoundBase> bambooBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockAncientDebrisHit();
+        @NotNull Feature.Identity<SoundBase> bambooFall();
 
-        @NotNull Feature.Identity<SoundBase> blockAncientDebrisPlace();
+        @NotNull Feature.Identity<SoundBase> bambooHit();
 
-        @NotNull Feature.Identity<SoundBase> blockAncientDebrisStep();
+        @NotNull Feature.Identity<SoundBase> bambooPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockAnvilBreak();
+        @NotNull Feature.Identity<SoundBase> bambooStep();
 
-        @NotNull Feature.Identity<SoundBase> blockAnvilDestroy();
+        @NotNull Feature.Identity<SoundBase> bambooSaplingBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockAnvilFall();
+        @NotNull Feature.Identity<SoundBase> bambooSaplingHit();
 
-        @NotNull Feature.Identity<SoundBase> blockAnvilHit();
+        @NotNull Feature.Identity<SoundBase> bambooSaplingPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockAnvilLand();
+        @NotNull Feature.Identity<SoundBase> bambooWoodBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockAnvilPlace();
+        @NotNull Feature.Identity<SoundBase> bambooWoodFall();
 
-        @NotNull Feature.Identity<SoundBase> blockAnvilStep();
+        @NotNull Feature.Identity<SoundBase> bambooWoodHit();
 
-        @NotNull Feature.Identity<SoundBase> blockAnvilUse();
+        @NotNull Feature.Identity<SoundBase> bambooWoodPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockAzaleaBreak();
+        @NotNull Feature.Identity<SoundBase> bambooWoodStep();
 
-        @NotNull Feature.Identity<SoundBase> blockAzaleaFall();
+        @NotNull Feature.Identity<SoundBase> bambooWoodButtonClickOff();
 
-        @NotNull Feature.Identity<SoundBase> blockAzaleaHit();
+        @NotNull Feature.Identity<SoundBase> bambooWoodButtonClickOn();
 
-        @NotNull Feature.Identity<SoundBase> blockAzaleaPlace();
+        @NotNull Feature.Identity<SoundBase> bambooWoodDoorClose();
 
-        @NotNull Feature.Identity<SoundBase> blockAzaleaStep();
+        @NotNull Feature.Identity<SoundBase> bambooWoodDoorOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockAzaleaLeavesBreak();
+        @NotNull Feature.Identity<SoundBase> bambooWoodFenceGateClose();
 
-        @NotNull Feature.Identity<SoundBase> blockAzaleaLeavesFall();
+        @NotNull Feature.Identity<SoundBase> bambooWoodFenceGateOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockAzaleaLeavesHit();
+        @NotNull Feature.Identity<SoundBase> bambooWoodHangingSignBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockAzaleaLeavesPlace();
+        @NotNull Feature.Identity<SoundBase> bambooWoodHangingSignFall();
 
-        @NotNull Feature.Identity<SoundBase> blockAzaleaLeavesStep();
+        @NotNull Feature.Identity<SoundBase> bambooWoodHangingSignHit();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooBreak();
+        @NotNull Feature.Identity<SoundBase> bambooWoodHangingSignPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooFall();
+        @NotNull Feature.Identity<SoundBase> bambooWoodHangingSignStep();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooHit();
+        @NotNull Feature.Identity<SoundBase> bambooWoodPressurePlateClickOff();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooPlace();
+        @NotNull Feature.Identity<SoundBase> bambooWoodPressurePlateClickOn();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooStep();
+        @NotNull Feature.Identity<SoundBase> bambooWoodTrapdoorClose();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooSaplingBreak();
+        @NotNull Feature.Identity<SoundBase> bambooWoodTrapdoorOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooSaplingHit();
+        @NotNull Feature.Identity<SoundBase> barrelClose();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooSaplingPlace();
+        @NotNull Feature.Identity<SoundBase> barrelOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodBreak();
+        @NotNull Feature.Identity<SoundBase> basaltBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodFall();
+        @NotNull Feature.Identity<SoundBase> basaltFall();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodHit();
+        @NotNull Feature.Identity<SoundBase> basaltHit();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodPlace();
+        @NotNull Feature.Identity<SoundBase> basaltPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodStep();
+        @NotNull Feature.Identity<SoundBase> basaltStep();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodButtonClickOff();
+        @NotNull Feature.Identity<SoundBase> beaconActivate();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodButtonClickOn();
+        @NotNull Feature.Identity<SoundBase> beaconAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodDoorClose();
+        @NotNull Feature.Identity<SoundBase> beaconDeactivate();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodDoorOpen();
+        @NotNull Feature.Identity<SoundBase> beaconPowerSelect();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodFenceGateClose();
+        @NotNull Feature.Identity<SoundBase> beehiveDrip();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodFenceGateOpen();
+        @NotNull Feature.Identity<SoundBase> beehiveEnter();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodHangingSignBreak();
+        @NotNull Feature.Identity<SoundBase> beehiveExit();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodHangingSignFall();
+        @NotNull Feature.Identity<SoundBase> beehiveShear();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodHangingSignHit();
+        @NotNull Feature.Identity<SoundBase> beehiveWork();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodHangingSignPlace();
+        @NotNull Feature.Identity<SoundBase> bellResonate();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodHangingSignStep();
+        @NotNull Feature.Identity<SoundBase> bellUse();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodPressurePlateClickOff();
+        @NotNull Feature.Identity<SoundBase> bigDripleafBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodPressurePlateClickOn();
+        @NotNull Feature.Identity<SoundBase> bigDripleafFall();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodTrapdoorClose();
+        @NotNull Feature.Identity<SoundBase> bigDripleafHit();
 
-        @NotNull Feature.Identity<SoundBase> blockBambooWoodTrapdoorOpen();
+        @NotNull Feature.Identity<SoundBase> bigDripleafPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockBarrelClose();
+        @NotNull Feature.Identity<SoundBase> bigDripleafStep();
 
-        @NotNull Feature.Identity<SoundBase> blockBarrelOpen();
+        @NotNull Feature.Identity<SoundBase> bigDripleafTiltDown();
 
-        @NotNull Feature.Identity<SoundBase> blockBasaltBreak();
+        @NotNull Feature.Identity<SoundBase> bigDripleafTiltUp();
 
-        @NotNull Feature.Identity<SoundBase> blockBasaltFall();
+        @NotNull Feature.Identity<SoundBase> blastfurnaceFireCrackle();
 
-        @NotNull Feature.Identity<SoundBase> blockBasaltHit();
+        @NotNull Feature.Identity<SoundBase> boneBlockBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockBasaltPlace();
+        @NotNull Feature.Identity<SoundBase> boneBlockFall();
 
-        @NotNull Feature.Identity<SoundBase> blockBasaltStep();
+        @NotNull Feature.Identity<SoundBase> boneBlockHit();
 
-        @NotNull Feature.Identity<SoundBase> blockBeaconActivate();
+        @NotNull Feature.Identity<SoundBase> boneBlockPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockBeaconAmbient();
+        @NotNull Feature.Identity<SoundBase> boneBlockStep();
 
-        @NotNull Feature.Identity<SoundBase> blockBeaconDeactivate();
+        @NotNull Feature.Identity<SoundBase> brewingStandBrew();
 
-        @NotNull Feature.Identity<SoundBase> blockBeaconPowerSelect();
+        @NotNull Feature.Identity<SoundBase> bubbleColumnBubblePop();
 
-        @NotNull Feature.Identity<SoundBase> blockBeehiveDrip();
+        @NotNull Feature.Identity<SoundBase> bubbleColumnUpwardsAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockBeehiveEnter();
+        @NotNull Feature.Identity<SoundBase> bubbleColumnUpwardsInside();
 
-        @NotNull Feature.Identity<SoundBase> blockBeehiveExit();
+        @NotNull Feature.Identity<SoundBase> bubbleColumnWhirlpoolAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockBeehiveShear();
+        @NotNull Feature.Identity<SoundBase> bubbleColumnWhirlpoolInside();
 
-        @NotNull Feature.Identity<SoundBase> blockBeehiveWork();
+        @NotNull Feature.Identity<SoundBase> cactusFlowerBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockBellResonate();
+        @NotNull Feature.Identity<SoundBase> cactusFlowerPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockBellUse();
+        @NotNull Feature.Identity<SoundBase> cakeAddCandle();
 
-        @NotNull Feature.Identity<SoundBase> blockBigDripleafBreak();
+        @NotNull Feature.Identity<SoundBase> calciteBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockBigDripleafFall();
+        @NotNull Feature.Identity<SoundBase> calciteFall();
 
-        @NotNull Feature.Identity<SoundBase> blockBigDripleafHit();
+        @NotNull Feature.Identity<SoundBase> calciteHit();
 
-        @NotNull Feature.Identity<SoundBase> blockBigDripleafPlace();
+        @NotNull Feature.Identity<SoundBase> calcitePlace();
 
-        @NotNull Feature.Identity<SoundBase> blockBigDripleafStep();
+        @NotNull Feature.Identity<SoundBase> calciteStep();
 
-        @NotNull Feature.Identity<SoundBase> blockBigDripleafTiltDown();
+        @NotNull Feature.Identity<SoundBase> campfireCrackle();
 
-        @NotNull Feature.Identity<SoundBase> blockBigDripleafTiltUp();
+        @NotNull Feature.Identity<SoundBase> candleAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockBlastfurnaceFireCrackle();
+        @NotNull Feature.Identity<SoundBase> candleBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockBoneBlockBreak();
+        @NotNull Feature.Identity<SoundBase> candleExtinguish();
 
-        @NotNull Feature.Identity<SoundBase> blockBoneBlockFall();
+        @NotNull Feature.Identity<SoundBase> candleFall();
 
-        @NotNull Feature.Identity<SoundBase> blockBoneBlockHit();
+        @NotNull Feature.Identity<SoundBase> candleHit();
 
-        @NotNull Feature.Identity<SoundBase> blockBoneBlockPlace();
+        @NotNull Feature.Identity<SoundBase> candlePlace();
 
-        @NotNull Feature.Identity<SoundBase> blockBoneBlockStep();
+        @NotNull Feature.Identity<SoundBase> candleStep();
 
-        @NotNull Feature.Identity<SoundBase> blockBrewingStandBrew();
+        @NotNull Feature.Identity<SoundBase> caveVinesBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockBubbleColumnBubblePop();
+        @NotNull Feature.Identity<SoundBase> caveVinesFall();
 
-        @NotNull Feature.Identity<SoundBase> blockBubbleColumnUpwardsAmbient();
+        @NotNull Feature.Identity<SoundBase> caveVinesHit();
 
-        @NotNull Feature.Identity<SoundBase> blockBubbleColumnUpwardsInside();
+        @NotNull Feature.Identity<SoundBase> caveVinesPickBerries();
 
-        @NotNull Feature.Identity<SoundBase> blockBubbleColumnWhirlpoolAmbient();
+        @NotNull Feature.Identity<SoundBase> caveVinesPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockBubbleColumnWhirlpoolInside();
+        @NotNull Feature.Identity<SoundBase> caveVinesStep();
 
-        @NotNull Feature.Identity<SoundBase> blockCactusFlowerBreak();
+        @NotNull Feature.Identity<SoundBase> chainBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockCactusFlowerPlace();
+        @NotNull Feature.Identity<SoundBase> chainFall();
 
-        @NotNull Feature.Identity<SoundBase> blockCakeAddCandle();
+        @NotNull Feature.Identity<SoundBase> chainHit();
 
-        @NotNull Feature.Identity<SoundBase> blockCalciteBreak();
+        @NotNull Feature.Identity<SoundBase> chainPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockCalciteFall();
+        @NotNull Feature.Identity<SoundBase> chainStep();
 
-        @NotNull Feature.Identity<SoundBase> blockCalciteHit();
+        @NotNull Feature.Identity<SoundBase> cherryLeavesBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockCalcitePlace();
+        @NotNull Feature.Identity<SoundBase> cherryLeavesFall();
 
-        @NotNull Feature.Identity<SoundBase> blockCalciteStep();
+        @NotNull Feature.Identity<SoundBase> cherryLeavesHit();
 
-        @NotNull Feature.Identity<SoundBase> blockCampfireCrackle();
+        @NotNull Feature.Identity<SoundBase> cherryLeavesPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockCandleAmbient();
+        @NotNull Feature.Identity<SoundBase> cherryLeavesStep();
 
-        @NotNull Feature.Identity<SoundBase> blockCandleBreak();
+        @NotNull Feature.Identity<SoundBase> cherrySaplingBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockCandleExtinguish();
+        @NotNull Feature.Identity<SoundBase> cherrySaplingFall();
 
-        @NotNull Feature.Identity<SoundBase> blockCandleFall();
+        @NotNull Feature.Identity<SoundBase> cherrySaplingHit();
 
-        @NotNull Feature.Identity<SoundBase> blockCandleHit();
+        @NotNull Feature.Identity<SoundBase> cherrySaplingPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockCandlePlace();
+        @NotNull Feature.Identity<SoundBase> cherrySaplingStep();
 
-        @NotNull Feature.Identity<SoundBase> blockCandleStep();
+        @NotNull Feature.Identity<SoundBase> cherryWoodBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockCaveVinesBreak();
+        @NotNull Feature.Identity<SoundBase> cherryWoodFall();
 
-        @NotNull Feature.Identity<SoundBase> blockCaveVinesFall();
+        @NotNull Feature.Identity<SoundBase> cherryWoodHit();
 
-        @NotNull Feature.Identity<SoundBase> blockCaveVinesHit();
+        @NotNull Feature.Identity<SoundBase> cherryWoodPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockCaveVinesPickBerries();
+        @NotNull Feature.Identity<SoundBase> cherryWoodStep();
 
-        @NotNull Feature.Identity<SoundBase> blockCaveVinesPlace();
+        @NotNull Feature.Identity<SoundBase> cherryWoodButtonClickOff();
 
-        @NotNull Feature.Identity<SoundBase> blockCaveVinesStep();
+        @NotNull Feature.Identity<SoundBase> cherryWoodButtonClickOn();
 
-        @NotNull Feature.Identity<SoundBase> blockChainBreak();
+        @NotNull Feature.Identity<SoundBase> cherryWoodDoorClose();
 
-        @NotNull Feature.Identity<SoundBase> blockChainFall();
+        @NotNull Feature.Identity<SoundBase> cherryWoodDoorOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockChainHit();
+        @NotNull Feature.Identity<SoundBase> cherryWoodFenceGateClose();
 
-        @NotNull Feature.Identity<SoundBase> blockChainPlace();
+        @NotNull Feature.Identity<SoundBase> cherryWoodFenceGateOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockChainStep();
+        @NotNull Feature.Identity<SoundBase> cherryWoodHangingSignBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryLeavesBreak();
+        @NotNull Feature.Identity<SoundBase> cherryWoodHangingSignFall();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryLeavesFall();
+        @NotNull Feature.Identity<SoundBase> cherryWoodHangingSignHit();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryLeavesHit();
+        @NotNull Feature.Identity<SoundBase> cherryWoodHangingSignPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryLeavesPlace();
+        @NotNull Feature.Identity<SoundBase> cherryWoodHangingSignStep();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryLeavesStep();
+        @NotNull Feature.Identity<SoundBase> cherryWoodPressurePlateClickOff();
 
-        @NotNull Feature.Identity<SoundBase> blockCherrySaplingBreak();
+        @NotNull Feature.Identity<SoundBase> cherryWoodPressurePlateClickOn();
 
-        @NotNull Feature.Identity<SoundBase> blockCherrySaplingFall();
+        @NotNull Feature.Identity<SoundBase> cherryWoodTrapdoorClose();
 
-        @NotNull Feature.Identity<SoundBase> blockCherrySaplingHit();
+        @NotNull Feature.Identity<SoundBase> cherryWoodTrapdoorOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockCherrySaplingPlace();
+        @NotNull Feature.Identity<SoundBase> chestClose();
 
-        @NotNull Feature.Identity<SoundBase> blockCherrySaplingStep();
+        @NotNull Feature.Identity<SoundBase> chestLocked();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodBreak();
+        @NotNull Feature.Identity<SoundBase> chestOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodFall();
+        @NotNull Feature.Identity<SoundBase> chiseledBookshelfBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodHit();
+        @NotNull Feature.Identity<SoundBase> chiseledBookshelfFall();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodPlace();
+        @NotNull Feature.Identity<SoundBase> chiseledBookshelfHit();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodStep();
+        @NotNull Feature.Identity<SoundBase> chiseledBookshelfInsert();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodButtonClickOff();
+        @NotNull Feature.Identity<SoundBase> chiseledBookshelfInsertEnchanted();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodButtonClickOn();
+        @NotNull Feature.Identity<SoundBase> chiseledBookshelfPickup();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodDoorClose();
+        @NotNull Feature.Identity<SoundBase> chiseledBookshelfPickupEnchanted();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodDoorOpen();
+        @NotNull Feature.Identity<SoundBase> chiseledBookshelfPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodFenceGateClose();
+        @NotNull Feature.Identity<SoundBase> chiseledBookshelfStep();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodFenceGateOpen();
+        @NotNull Feature.Identity<SoundBase> chorusFlowerDeath();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodHangingSignBreak();
+        @NotNull Feature.Identity<SoundBase> chorusFlowerGrow();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodHangingSignFall();
+        @NotNull Feature.Identity<SoundBase> cobwebBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodHangingSignHit();
+        @NotNull Feature.Identity<SoundBase> cobwebFall();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodHangingSignPlace();
+        @NotNull Feature.Identity<SoundBase> cobwebHit();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodHangingSignStep();
+        @NotNull Feature.Identity<SoundBase> cobwebPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodPressurePlateClickOff();
+        @NotNull Feature.Identity<SoundBase> cobwebStep();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodPressurePlateClickOn();
+        @NotNull Feature.Identity<SoundBase> comparatorClick();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodTrapdoorClose();
+        @NotNull Feature.Identity<SoundBase> composterEmpty();
 
-        @NotNull Feature.Identity<SoundBase> blockCherryWoodTrapdoorOpen();
+        @NotNull Feature.Identity<SoundBase> composterFill();
 
-        @NotNull Feature.Identity<SoundBase> blockChestClose();
+        @NotNull Feature.Identity<SoundBase> composterFillSuccess();
 
-        @NotNull Feature.Identity<SoundBase> blockChestLocked();
+        @NotNull Feature.Identity<SoundBase> composterReady();
 
-        @NotNull Feature.Identity<SoundBase> blockChestOpen();
+        @NotNull Feature.Identity<SoundBase> conduitActivate();
 
-        @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfBreak();
+        @NotNull Feature.Identity<SoundBase> conduitAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfFall();
+        @NotNull Feature.Identity<SoundBase> conduitAmbientShort();
 
-        @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfHit();
+        @NotNull Feature.Identity<SoundBase> conduitAttackTarget();
 
-        @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfInsert();
+        @NotNull Feature.Identity<SoundBase> conduitDeactivate();
 
-        @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfInsertEnchanted();
+        @NotNull Feature.Identity<SoundBase> copperBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfPickup();
+        @NotNull Feature.Identity<SoundBase> copperFall();
 
-        @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfPickupEnchanted();
+        @NotNull Feature.Identity<SoundBase> copperHit();
 
-        @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfPlace();
+        @NotNull Feature.Identity<SoundBase> copperPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfStep();
+        @NotNull Feature.Identity<SoundBase> copperStep();
 
-        @NotNull Feature.Identity<SoundBase> blockChorusFlowerDeath();
+        @NotNull Feature.Identity<SoundBase> copperBulbBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockChorusFlowerGrow();
+        @NotNull Feature.Identity<SoundBase> copperBulbFall();
 
-        @NotNull Feature.Identity<SoundBase> blockCobwebBreak();
+        @NotNull Feature.Identity<SoundBase> copperBulbHit();
 
-        @NotNull Feature.Identity<SoundBase> blockCobwebFall();
+        @NotNull Feature.Identity<SoundBase> copperBulbPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockCobwebHit();
+        @NotNull Feature.Identity<SoundBase> copperBulbStep();
 
-        @NotNull Feature.Identity<SoundBase> blockCobwebPlace();
+        @NotNull Feature.Identity<SoundBase> copperBulbTurnOff();
 
-        @NotNull Feature.Identity<SoundBase> blockCobwebStep();
+        @NotNull Feature.Identity<SoundBase> copperBulbTurnOn();
 
-        @NotNull Feature.Identity<SoundBase> blockComparatorClick();
+        @NotNull Feature.Identity<SoundBase> copperDoorClose();
 
-        @NotNull Feature.Identity<SoundBase> blockComposterEmpty();
+        @NotNull Feature.Identity<SoundBase> copperDoorOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockComposterFill();
+        @NotNull Feature.Identity<SoundBase> copperGrateBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockComposterFillSuccess();
+        @NotNull Feature.Identity<SoundBase> copperGrateFall();
 
-        @NotNull Feature.Identity<SoundBase> blockComposterReady();
+        @NotNull Feature.Identity<SoundBase> copperGrateHit();
 
-        @NotNull Feature.Identity<SoundBase> blockConduitActivate();
+        @NotNull Feature.Identity<SoundBase> copperGratePlace();
 
-        @NotNull Feature.Identity<SoundBase> blockConduitAmbient();
+        @NotNull Feature.Identity<SoundBase> copperGrateStep();
 
-        @NotNull Feature.Identity<SoundBase> blockConduitAmbientShort();
+        @NotNull Feature.Identity<SoundBase> copperTrapdoorClose();
 
-        @NotNull Feature.Identity<SoundBase> blockConduitAttackTarget();
+        @NotNull Feature.Identity<SoundBase> copperTrapdoorOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockConduitDeactivate();
+        @NotNull Feature.Identity<SoundBase> coralBlockBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperBreak();
+        @NotNull Feature.Identity<SoundBase> coralBlockFall();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperFall();
+        @NotNull Feature.Identity<SoundBase> coralBlockHit();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperHit();
+        @NotNull Feature.Identity<SoundBase> coralBlockPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperPlace();
+        @NotNull Feature.Identity<SoundBase> coralBlockStep();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperStep();
+        @NotNull Feature.Identity<SoundBase> crafterCraft();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperBulbBreak();
+        @NotNull Feature.Identity<SoundBase> crafterFail();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperBulbFall();
+        @NotNull Feature.Identity<SoundBase> creakingHeartBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperBulbHit();
+        @NotNull Feature.Identity<SoundBase> creakingHeartFall();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperBulbPlace();
+        @NotNull Feature.Identity<SoundBase> creakingHeartHit();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperBulbStep();
+        @NotNull Feature.Identity<SoundBase> creakingHeartHurt();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperBulbTurnOff();
+        @NotNull Feature.Identity<SoundBase> creakingHeartIdle();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperBulbTurnOn();
+        @NotNull Feature.Identity<SoundBase> creakingHeartPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperDoorClose();
+        @NotNull Feature.Identity<SoundBase> creakingHeartSpawn();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperDoorOpen();
+        @NotNull Feature.Identity<SoundBase> creakingHeartStep();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperGrateBreak();
+        @NotNull Feature.Identity<SoundBase> cropBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperGrateFall();
+        @NotNull Feature.Identity<SoundBase> deadbushIdle();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperGrateHit();
+        @NotNull Feature.Identity<SoundBase> decoratedPotBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperGratePlace();
+        @NotNull Feature.Identity<SoundBase> decoratedPotFall();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperGrateStep();
+        @NotNull Feature.Identity<SoundBase> decoratedPotHit();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperTrapdoorClose();
+        @NotNull Feature.Identity<SoundBase> decoratedPotInsert();
 
-        @NotNull Feature.Identity<SoundBase> blockCopperTrapdoorOpen();
+        @NotNull Feature.Identity<SoundBase> decoratedPotInsertFail();
 
-        @NotNull Feature.Identity<SoundBase> blockCoralBlockBreak();
+        @NotNull Feature.Identity<SoundBase> decoratedPotPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockCoralBlockFall();
+        @NotNull Feature.Identity<SoundBase> decoratedPotShatter();
 
-        @NotNull Feature.Identity<SoundBase> blockCoralBlockHit();
+        @NotNull Feature.Identity<SoundBase> decoratedPotStep();
 
-        @NotNull Feature.Identity<SoundBase> blockCoralBlockPlace();
+        @NotNull Feature.Identity<SoundBase> deepslateBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockCoralBlockStep();
+        @NotNull Feature.Identity<SoundBase> deepslateFall();
 
-        @NotNull Feature.Identity<SoundBase> blockCrafterCraft();
+        @NotNull Feature.Identity<SoundBase> deepslateHit();
 
-        @NotNull Feature.Identity<SoundBase> blockCrafterFail();
+        @NotNull Feature.Identity<SoundBase> deepslatePlace();
 
-        @NotNull Feature.Identity<SoundBase> blockCreakingHeartBreak();
+        @NotNull Feature.Identity<SoundBase> deepslateStep();
 
-        @NotNull Feature.Identity<SoundBase> blockCreakingHeartFall();
+        @NotNull Feature.Identity<SoundBase> deepslateBricksBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockCreakingHeartHit();
+        @NotNull Feature.Identity<SoundBase> deepslateBricksFall();
 
-        @NotNull Feature.Identity<SoundBase> blockCreakingHeartHurt();
+        @NotNull Feature.Identity<SoundBase> deepslateBricksHit();
 
-        @NotNull Feature.Identity<SoundBase> blockCreakingHeartIdle();
+        @NotNull Feature.Identity<SoundBase> deepslateBricksPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockCreakingHeartPlace();
+        @NotNull Feature.Identity<SoundBase> deepslateBricksStep();
 
-        @NotNull Feature.Identity<SoundBase> blockCreakingHeartSpawn();
+        @NotNull Feature.Identity<SoundBase> deepslateTilesBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockCreakingHeartStep();
+        @NotNull Feature.Identity<SoundBase> deepslateTilesFall();
 
-        @NotNull Feature.Identity<SoundBase> blockCropBreak();
+        @NotNull Feature.Identity<SoundBase> deepslateTilesHit();
 
-        @NotNull Feature.Identity<SoundBase> blockDeadbushIdle();
+        @NotNull Feature.Identity<SoundBase> deepslateTilesPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockDecoratedPotBreak();
+        @NotNull Feature.Identity<SoundBase> deepslateTilesStep();
 
-        @NotNull Feature.Identity<SoundBase> blockDecoratedPotFall();
+        @NotNull Feature.Identity<SoundBase> dispenserDispense();
 
-        @NotNull Feature.Identity<SoundBase> blockDecoratedPotHit();
+        @NotNull Feature.Identity<SoundBase> dispenserFail();
 
-        @NotNull Feature.Identity<SoundBase> blockDecoratedPotInsert();
+        @NotNull Feature.Identity<SoundBase> dispenserLaunch();
 
-        @NotNull Feature.Identity<SoundBase> blockDecoratedPotInsertFail();
+        @NotNull Feature.Identity<SoundBase> driedGhastAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockDecoratedPotPlace();
+        @NotNull Feature.Identity<SoundBase> driedGhastAmbientWater();
 
-        @NotNull Feature.Identity<SoundBase> blockDecoratedPotShatter();
+        @NotNull Feature.Identity<SoundBase> driedGhastBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockDecoratedPotStep();
+        @NotNull Feature.Identity<SoundBase> driedGhastFall();
 
-        @NotNull Feature.Identity<SoundBase> blockDeepslateBreak();
+        @NotNull Feature.Identity<SoundBase> driedGhastPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockDeepslateFall();
+        @NotNull Feature.Identity<SoundBase> driedGhastPlaceInWater();
 
-        @NotNull Feature.Identity<SoundBase> blockDeepslateHit();
+        @NotNull Feature.Identity<SoundBase> driedGhastStep();
 
-        @NotNull Feature.Identity<SoundBase> blockDeepslatePlace();
+        @NotNull Feature.Identity<SoundBase> driedGhastTransition();
 
-        @NotNull Feature.Identity<SoundBase> blockDeepslateStep();
+        @NotNull Feature.Identity<SoundBase> dripstoneBlockBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockDeepslateBricksBreak();
+        @NotNull Feature.Identity<SoundBase> dripstoneBlockFall();
 
-        @NotNull Feature.Identity<SoundBase> blockDeepslateBricksFall();
+        @NotNull Feature.Identity<SoundBase> dripstoneBlockHit();
 
-        @NotNull Feature.Identity<SoundBase> blockDeepslateBricksHit();
+        @NotNull Feature.Identity<SoundBase> dripstoneBlockPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockDeepslateBricksPlace();
+        @NotNull Feature.Identity<SoundBase> dripstoneBlockStep();
 
-        @NotNull Feature.Identity<SoundBase> blockDeepslateBricksStep();
+        @NotNull Feature.Identity<SoundBase> dryGrassAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockDeepslateTilesBreak();
+        @NotNull Feature.Identity<SoundBase> enchantmentTableUse();
 
-        @NotNull Feature.Identity<SoundBase> blockDeepslateTilesFall();
+        @NotNull Feature.Identity<SoundBase> endGatewaySpawn();
 
-        @NotNull Feature.Identity<SoundBase> blockDeepslateTilesHit();
+        @NotNull Feature.Identity<SoundBase> endPortalSpawn();
 
-        @NotNull Feature.Identity<SoundBase> blockDeepslateTilesPlace();
+        @NotNull Feature.Identity<SoundBase> endPortalFrameFill();
 
-        @NotNull Feature.Identity<SoundBase> blockDeepslateTilesStep();
+        @NotNull Feature.Identity<SoundBase> enderChestClose();
 
-        @NotNull Feature.Identity<SoundBase> blockDispenserDispense();
+        @NotNull Feature.Identity<SoundBase> enderChestOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockDispenserFail();
+        @NotNull Feature.Identity<SoundBase> eyeblossomClose();
 
-        @NotNull Feature.Identity<SoundBase> blockDispenserLaunch();
+        @NotNull Feature.Identity<SoundBase> eyeblossomCloseLong();
 
-        @NotNull Feature.Identity<SoundBase> blockDriedGhastAmbient();
+        @NotNull Feature.Identity<SoundBase> eyeblossomIdle();
 
-        @NotNull Feature.Identity<SoundBase> blockDriedGhastAmbientWater();
+        @NotNull Feature.Identity<SoundBase> eyeblossomOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockDriedGhastBreak();
+        @NotNull Feature.Identity<SoundBase> eyeblossomOpenLong();
 
-        @NotNull Feature.Identity<SoundBase> blockDriedGhastFall();
+        @NotNull Feature.Identity<SoundBase> fenceGateClose();
 
-        @NotNull Feature.Identity<SoundBase> blockDriedGhastPlace();
+        @NotNull Feature.Identity<SoundBase> fenceGateOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockDriedGhastPlaceInWater();
+        @NotNull Feature.Identity<SoundBase> fireAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockDriedGhastStep();
+        @NotNull Feature.Identity<SoundBase> fireExtinguish();
 
-        @NotNull Feature.Identity<SoundBase> blockDriedGhastTransition();
+        @NotNull Feature.Identity<SoundBase> fireflyBushIdle();
 
-        @NotNull Feature.Identity<SoundBase> blockDripstoneBlockBreak();
+        @NotNull Feature.Identity<SoundBase> floweringAzaleaBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockDripstoneBlockFall();
+        @NotNull Feature.Identity<SoundBase> floweringAzaleaFall();
 
-        @NotNull Feature.Identity<SoundBase> blockDripstoneBlockHit();
+        @NotNull Feature.Identity<SoundBase> floweringAzaleaHit();
 
-        @NotNull Feature.Identity<SoundBase> blockDripstoneBlockPlace();
+        @NotNull Feature.Identity<SoundBase> floweringAzaleaPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockDripstoneBlockStep();
+        @NotNull Feature.Identity<SoundBase> floweringAzaleaStep();
 
-        @NotNull Feature.Identity<SoundBase> blockDryGrassAmbient();
+        @NotNull Feature.Identity<SoundBase> froglightBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockEnchantmentTableUse();
+        @NotNull Feature.Identity<SoundBase> froglightFall();
 
-        @NotNull Feature.Identity<SoundBase> blockEndGatewaySpawn();
+        @NotNull Feature.Identity<SoundBase> froglightHit();
 
-        @NotNull Feature.Identity<SoundBase> blockEndPortalSpawn();
+        @NotNull Feature.Identity<SoundBase> froglightPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockEndPortalFrameFill();
+        @NotNull Feature.Identity<SoundBase> froglightStep();
 
-        @NotNull Feature.Identity<SoundBase> blockEnderChestClose();
+        @NotNull Feature.Identity<SoundBase> frogspawnBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockEnderChestOpen();
+        @NotNull Feature.Identity<SoundBase> frogspawnFall();
 
-        @NotNull Feature.Identity<SoundBase> blockEyeblossomClose();
+        @NotNull Feature.Identity<SoundBase> frogspawnHatch();
 
-        @NotNull Feature.Identity<SoundBase> blockEyeblossomCloseLong();
+        @NotNull Feature.Identity<SoundBase> frogspawnHit();
 
-        @NotNull Feature.Identity<SoundBase> blockEyeblossomIdle();
+        @NotNull Feature.Identity<SoundBase> frogspawnPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockEyeblossomOpen();
+        @NotNull Feature.Identity<SoundBase> frogspawnStep();
 
-        @NotNull Feature.Identity<SoundBase> blockEyeblossomOpenLong();
+        @NotNull Feature.Identity<SoundBase> fungusBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockFenceGateClose();
+        @NotNull Feature.Identity<SoundBase> fungusFall();
 
-        @NotNull Feature.Identity<SoundBase> blockFenceGateOpen();
+        @NotNull Feature.Identity<SoundBase> fungusHit();
 
-        @NotNull Feature.Identity<SoundBase> blockFireAmbient();
+        @NotNull Feature.Identity<SoundBase> fungusPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockFireExtinguish();
+        @NotNull Feature.Identity<SoundBase> fungusStep();
 
-        @NotNull Feature.Identity<SoundBase> blockFireflyBushIdle();
+        @NotNull Feature.Identity<SoundBase> furnaceFireCrackle();
 
-        @NotNull Feature.Identity<SoundBase> blockFloweringAzaleaBreak();
+        @NotNull Feature.Identity<SoundBase> gildedBlackstoneBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockFloweringAzaleaFall();
+        @NotNull Feature.Identity<SoundBase> gildedBlackstoneFall();
 
-        @NotNull Feature.Identity<SoundBase> blockFloweringAzaleaHit();
+        @NotNull Feature.Identity<SoundBase> gildedBlackstoneHit();
 
-        @NotNull Feature.Identity<SoundBase> blockFloweringAzaleaPlace();
+        @NotNull Feature.Identity<SoundBase> gildedBlackstonePlace();
 
-        @NotNull Feature.Identity<SoundBase> blockFloweringAzaleaStep();
+        @NotNull Feature.Identity<SoundBase> gildedBlackstoneStep();
 
-        @NotNull Feature.Identity<SoundBase> blockFroglightBreak();
+        @NotNull Feature.Identity<SoundBase> glassBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockFroglightFall();
+        @NotNull Feature.Identity<SoundBase> glassFall();
 
-        @NotNull Feature.Identity<SoundBase> blockFroglightHit();
+        @NotNull Feature.Identity<SoundBase> glassHit();
 
-        @NotNull Feature.Identity<SoundBase> blockFroglightPlace();
+        @NotNull Feature.Identity<SoundBase> glassPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockFroglightStep();
+        @NotNull Feature.Identity<SoundBase> glassStep();
 
-        @NotNull Feature.Identity<SoundBase> blockFrogspawnBreak();
+        @NotNull Feature.Identity<SoundBase> grassBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockFrogspawnFall();
+        @NotNull Feature.Identity<SoundBase> grassFall();
 
-        @NotNull Feature.Identity<SoundBase> blockFrogspawnHatch();
+        @NotNull Feature.Identity<SoundBase> grassHit();
 
-        @NotNull Feature.Identity<SoundBase> blockFrogspawnHit();
+        @NotNull Feature.Identity<SoundBase> grassPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockFrogspawnPlace();
+        @NotNull Feature.Identity<SoundBase> grassStep();
 
-        @NotNull Feature.Identity<SoundBase> blockFrogspawnStep();
+        @NotNull Feature.Identity<SoundBase> gravelBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockFungusBreak();
+        @NotNull Feature.Identity<SoundBase> gravelFall();
 
-        @NotNull Feature.Identity<SoundBase> blockFungusFall();
+        @NotNull Feature.Identity<SoundBase> gravelHit();
 
-        @NotNull Feature.Identity<SoundBase> blockFungusHit();
+        @NotNull Feature.Identity<SoundBase> gravelPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockFungusPlace();
+        @NotNull Feature.Identity<SoundBase> gravelStep();
 
-        @NotNull Feature.Identity<SoundBase> blockFungusStep();
+        @NotNull Feature.Identity<SoundBase> grindstoneUse();
 
-        @NotNull Feature.Identity<SoundBase> blockFurnaceFireCrackle();
+        @NotNull Feature.Identity<SoundBase> growingPlantCrop();
 
-        @NotNull Feature.Identity<SoundBase> blockGildedBlackstoneBreak();
+        @NotNull Feature.Identity<SoundBase> hangingRootsBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockGildedBlackstoneFall();
+        @NotNull Feature.Identity<SoundBase> hangingRootsFall();
 
-        @NotNull Feature.Identity<SoundBase> blockGildedBlackstoneHit();
+        @NotNull Feature.Identity<SoundBase> hangingRootsHit();
 
-        @NotNull Feature.Identity<SoundBase> blockGildedBlackstonePlace();
+        @NotNull Feature.Identity<SoundBase> hangingRootsPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockGildedBlackstoneStep();
+        @NotNull Feature.Identity<SoundBase> hangingRootsStep();
 
-        @NotNull Feature.Identity<SoundBase> blockGlassBreak();
+        @NotNull Feature.Identity<SoundBase> hangingSignBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockGlassFall();
+        @NotNull Feature.Identity<SoundBase> hangingSignFall();
 
-        @NotNull Feature.Identity<SoundBase> blockGlassHit();
+        @NotNull Feature.Identity<SoundBase> hangingSignHit();
 
-        @NotNull Feature.Identity<SoundBase> blockGlassPlace();
+        @NotNull Feature.Identity<SoundBase> hangingSignPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockGlassStep();
+        @NotNull Feature.Identity<SoundBase> hangingSignStep();
 
-        @NotNull Feature.Identity<SoundBase> blockGrassBreak();
+        @NotNull Feature.Identity<SoundBase> hangingSignWaxedInteractFail();
 
-        @NotNull Feature.Identity<SoundBase> blockGrassFall();
+        @NotNull Feature.Identity<SoundBase> heavyCoreBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockGrassHit();
+        @NotNull Feature.Identity<SoundBase> heavyCoreFall();
 
-        @NotNull Feature.Identity<SoundBase> blockGrassPlace();
+        @NotNull Feature.Identity<SoundBase> heavyCoreHit();
 
-        @NotNull Feature.Identity<SoundBase> blockGrassStep();
+        @NotNull Feature.Identity<SoundBase> heavyCorePlace();
 
-        @NotNull Feature.Identity<SoundBase> blockGravelBreak();
+        @NotNull Feature.Identity<SoundBase> heavyCoreStep();
 
-        @NotNull Feature.Identity<SoundBase> blockGravelFall();
+        @NotNull Feature.Identity<SoundBase> honeyBlockBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockGravelHit();
+        @NotNull Feature.Identity<SoundBase> honeyBlockFall();
 
-        @NotNull Feature.Identity<SoundBase> blockGravelPlace();
+        @NotNull Feature.Identity<SoundBase> honeyBlockHit();
 
-        @NotNull Feature.Identity<SoundBase> blockGravelStep();
+        @NotNull Feature.Identity<SoundBase> honeyBlockPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockGrindstoneUse();
+        @NotNull Feature.Identity<SoundBase> honeyBlockSlide();
 
-        @NotNull Feature.Identity<SoundBase> blockGrowingPlantCrop();
+        @NotNull Feature.Identity<SoundBase> honeyBlockStep();
 
-        @NotNull Feature.Identity<SoundBase> blockHangingRootsBreak();
+        @NotNull Feature.Identity<SoundBase> ironBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockHangingRootsFall();
+        @NotNull Feature.Identity<SoundBase> ironFall();
 
-        @NotNull Feature.Identity<SoundBase> blockHangingRootsHit();
+        @NotNull Feature.Identity<SoundBase> ironHit();
 
-        @NotNull Feature.Identity<SoundBase> blockHangingRootsPlace();
+        @NotNull Feature.Identity<SoundBase> ironPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockHangingRootsStep();
+        @NotNull Feature.Identity<SoundBase> ironStep();
 
-        @NotNull Feature.Identity<SoundBase> blockHangingSignBreak();
+        @NotNull Feature.Identity<SoundBase> ironDoorClose();
 
-        @NotNull Feature.Identity<SoundBase> blockHangingSignFall();
+        @NotNull Feature.Identity<SoundBase> ironDoorOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockHangingSignHit();
+        @NotNull Feature.Identity<SoundBase> ironTrapdoorClose();
 
-        @NotNull Feature.Identity<SoundBase> blockHangingSignPlace();
+        @NotNull Feature.Identity<SoundBase> ironTrapdoorOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockHangingSignStep();
+        @NotNull Feature.Identity<SoundBase> ladderBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockHangingSignWaxedInteractFail();
+        @NotNull Feature.Identity<SoundBase> ladderFall();
 
-        @NotNull Feature.Identity<SoundBase> blockHeavyCoreBreak();
+        @NotNull Feature.Identity<SoundBase> ladderHit();
 
-        @NotNull Feature.Identity<SoundBase> blockHeavyCoreFall();
+        @NotNull Feature.Identity<SoundBase> ladderPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockHeavyCoreHit();
+        @NotNull Feature.Identity<SoundBase> ladderStep();
 
-        @NotNull Feature.Identity<SoundBase> blockHeavyCorePlace();
+        @NotNull Feature.Identity<SoundBase> lanternBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockHeavyCoreStep();
+        @NotNull Feature.Identity<SoundBase> lanternFall();
 
-        @NotNull Feature.Identity<SoundBase> blockHoneyBlockBreak();
+        @NotNull Feature.Identity<SoundBase> lanternHit();
 
-        @NotNull Feature.Identity<SoundBase> blockHoneyBlockFall();
+        @NotNull Feature.Identity<SoundBase> lanternPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockHoneyBlockHit();
+        @NotNull Feature.Identity<SoundBase> lanternStep();
 
-        @NotNull Feature.Identity<SoundBase> blockHoneyBlockPlace();
+        @NotNull Feature.Identity<SoundBase> largeAmethystBudBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockHoneyBlockSlide();
+        @NotNull Feature.Identity<SoundBase> largeAmethystBudPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockHoneyBlockStep();
+        @NotNull Feature.Identity<SoundBase> lavaAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockIronBreak();
+        @NotNull Feature.Identity<SoundBase> lavaExtinguish();
 
-        @NotNull Feature.Identity<SoundBase> blockIronFall();
+        @NotNull Feature.Identity<SoundBase> lavaPop();
 
-        @NotNull Feature.Identity<SoundBase> blockIronHit();
+        @NotNull Feature.Identity<SoundBase> leafLitterBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockIronPlace();
+        @NotNull Feature.Identity<SoundBase> leafLitterFall();
 
-        @NotNull Feature.Identity<SoundBase> blockIronStep();
+        @NotNull Feature.Identity<SoundBase> leafLitterHit();
 
-        @NotNull Feature.Identity<SoundBase> blockIronDoorClose();
+        @NotNull Feature.Identity<SoundBase> leafLitterPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockIronDoorOpen();
+        @NotNull Feature.Identity<SoundBase> leafLitterStep();
 
-        @NotNull Feature.Identity<SoundBase> blockIronTrapdoorClose();
+        @NotNull Feature.Identity<SoundBase> leverClick();
 
-        @NotNull Feature.Identity<SoundBase> blockIronTrapdoorOpen();
+        @NotNull Feature.Identity<SoundBase> lilyPadPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockLadderBreak();
+        @NotNull Feature.Identity<SoundBase> lodestoneBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockLadderFall();
+        @NotNull Feature.Identity<SoundBase> lodestoneFall();
 
-        @NotNull Feature.Identity<SoundBase> blockLadderHit();
+        @NotNull Feature.Identity<SoundBase> lodestoneHit();
 
-        @NotNull Feature.Identity<SoundBase> blockLadderPlace();
+        @NotNull Feature.Identity<SoundBase> lodestonePlace();
 
-        @NotNull Feature.Identity<SoundBase> blockLadderStep();
+        @NotNull Feature.Identity<SoundBase> lodestoneStep();
 
-        @NotNull Feature.Identity<SoundBase> blockLanternBreak();
+        @NotNull Feature.Identity<SoundBase> mangroveRootsBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockLanternFall();
+        @NotNull Feature.Identity<SoundBase> mangroveRootsFall();
 
-        @NotNull Feature.Identity<SoundBase> blockLanternHit();
+        @NotNull Feature.Identity<SoundBase> mangroveRootsHit();
 
-        @NotNull Feature.Identity<SoundBase> blockLanternPlace();
+        @NotNull Feature.Identity<SoundBase> mangroveRootsPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockLanternStep();
+        @NotNull Feature.Identity<SoundBase> mangroveRootsStep();
 
-        @NotNull Feature.Identity<SoundBase> blockLargeAmethystBudBreak();
+        @NotNull Feature.Identity<SoundBase> mediumAmethystBudBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockLargeAmethystBudPlace();
+        @NotNull Feature.Identity<SoundBase> mediumAmethystBudPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockLavaAmbient();
+        @NotNull Feature.Identity<SoundBase> metalBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockLavaExtinguish();
+        @NotNull Feature.Identity<SoundBase> metalFall();
 
-        @NotNull Feature.Identity<SoundBase> blockLavaPop();
+        @NotNull Feature.Identity<SoundBase> metalHit();
 
-        @NotNull Feature.Identity<SoundBase> blockLeafLitterBreak();
+        @NotNull Feature.Identity<SoundBase> metalPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockLeafLitterFall();
+        @NotNull Feature.Identity<SoundBase> metalStep();
 
-        @NotNull Feature.Identity<SoundBase> blockLeafLitterHit();
+        @NotNull Feature.Identity<SoundBase> metalPressurePlateClickOff();
 
-        @NotNull Feature.Identity<SoundBase> blockLeafLitterPlace();
+        @NotNull Feature.Identity<SoundBase> metalPressurePlateClickOn();
 
-        @NotNull Feature.Identity<SoundBase> blockLeafLitterStep();
+        @NotNull Feature.Identity<SoundBase> mossBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockLeverClick();
+        @NotNull Feature.Identity<SoundBase> mossFall();
 
-        @NotNull Feature.Identity<SoundBase> blockLilyPadPlace();
+        @NotNull Feature.Identity<SoundBase> mossHit();
 
-        @NotNull Feature.Identity<SoundBase> blockLodestoneBreak();
+        @NotNull Feature.Identity<SoundBase> mossPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockLodestoneFall();
+        @NotNull Feature.Identity<SoundBase> mossStep();
 
-        @NotNull Feature.Identity<SoundBase> blockLodestoneHit();
+        @NotNull Feature.Identity<SoundBase> mossCarpetBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockLodestonePlace();
+        @NotNull Feature.Identity<SoundBase> mossCarpetFall();
 
-        @NotNull Feature.Identity<SoundBase> blockLodestoneStep();
+        @NotNull Feature.Identity<SoundBase> mossCarpetHit();
 
-        @NotNull Feature.Identity<SoundBase> blockMangroveRootsBreak();
+        @NotNull Feature.Identity<SoundBase> mossCarpetPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockMangroveRootsFall();
+        @NotNull Feature.Identity<SoundBase> mossCarpetStep();
 
-        @NotNull Feature.Identity<SoundBase> blockMangroveRootsHit();
+        @NotNull Feature.Identity<SoundBase> mudBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockMangroveRootsPlace();
+        @NotNull Feature.Identity<SoundBase> mudFall();
 
-        @NotNull Feature.Identity<SoundBase> blockMangroveRootsStep();
+        @NotNull Feature.Identity<SoundBase> mudHit();
 
-        @NotNull Feature.Identity<SoundBase> blockMediumAmethystBudBreak();
+        @NotNull Feature.Identity<SoundBase> mudPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockMediumAmethystBudPlace();
+        @NotNull Feature.Identity<SoundBase> mudStep();
 
-        @NotNull Feature.Identity<SoundBase> blockMetalBreak();
+        @NotNull Feature.Identity<SoundBase> mudBricksBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockMetalFall();
+        @NotNull Feature.Identity<SoundBase> mudBricksFall();
 
-        @NotNull Feature.Identity<SoundBase> blockMetalHit();
+        @NotNull Feature.Identity<SoundBase> mudBricksHit();
 
-        @NotNull Feature.Identity<SoundBase> blockMetalPlace();
+        @NotNull Feature.Identity<SoundBase> mudBricksPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockMetalStep();
+        @NotNull Feature.Identity<SoundBase> mudBricksStep();
 
-        @NotNull Feature.Identity<SoundBase> blockMetalPressurePlateClickOff();
+        @NotNull Feature.Identity<SoundBase> muddyMangroveRootsBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockMetalPressurePlateClickOn();
+        @NotNull Feature.Identity<SoundBase> muddyMangroveRootsFall();
 
-        @NotNull Feature.Identity<SoundBase> blockMossBreak();
+        @NotNull Feature.Identity<SoundBase> muddyMangroveRootsHit();
 
-        @NotNull Feature.Identity<SoundBase> blockMossFall();
+        @NotNull Feature.Identity<SoundBase> muddyMangroveRootsPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockMossHit();
+        @NotNull Feature.Identity<SoundBase> muddyMangroveRootsStep();
 
-        @NotNull Feature.Identity<SoundBase> blockMossPlace();
+        @NotNull Feature.Identity<SoundBase> netherBricksBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockMossStep();
+        @NotNull Feature.Identity<SoundBase> netherBricksFall();
 
-        @NotNull Feature.Identity<SoundBase> blockMossCarpetBreak();
+        @NotNull Feature.Identity<SoundBase> netherBricksHit();
 
-        @NotNull Feature.Identity<SoundBase> blockMossCarpetFall();
+        @NotNull Feature.Identity<SoundBase> netherBricksPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockMossCarpetHit();
+        @NotNull Feature.Identity<SoundBase> netherBricksStep();
 
-        @NotNull Feature.Identity<SoundBase> blockMossCarpetPlace();
+        @NotNull Feature.Identity<SoundBase> netherGoldOreBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockMossCarpetStep();
+        @NotNull Feature.Identity<SoundBase> netherGoldOreFall();
 
-        @NotNull Feature.Identity<SoundBase> blockMudBreak();
+        @NotNull Feature.Identity<SoundBase> netherGoldOreHit();
 
-        @NotNull Feature.Identity<SoundBase> blockMudFall();
+        @NotNull Feature.Identity<SoundBase> netherGoldOrePlace();
 
-        @NotNull Feature.Identity<SoundBase> blockMudHit();
+        @NotNull Feature.Identity<SoundBase> netherGoldOreStep();
 
-        @NotNull Feature.Identity<SoundBase> blockMudPlace();
+        @NotNull Feature.Identity<SoundBase> netherOreBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockMudStep();
+        @NotNull Feature.Identity<SoundBase> netherOreFall();
 
-        @NotNull Feature.Identity<SoundBase> blockMudBricksBreak();
+        @NotNull Feature.Identity<SoundBase> netherOreHit();
 
-        @NotNull Feature.Identity<SoundBase> blockMudBricksFall();
+        @NotNull Feature.Identity<SoundBase> netherOrePlace();
 
-        @NotNull Feature.Identity<SoundBase> blockMudBricksHit();
+        @NotNull Feature.Identity<SoundBase> netherOreStep();
 
-        @NotNull Feature.Identity<SoundBase> blockMudBricksPlace();
+        @NotNull Feature.Identity<SoundBase> netherSproutsBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockMudBricksStep();
+        @NotNull Feature.Identity<SoundBase> netherSproutsFall();
 
-        @NotNull Feature.Identity<SoundBase> blockMuddyMangroveRootsBreak();
+        @NotNull Feature.Identity<SoundBase> netherSproutsHit();
 
-        @NotNull Feature.Identity<SoundBase> blockMuddyMangroveRootsFall();
+        @NotNull Feature.Identity<SoundBase> netherSproutsPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockMuddyMangroveRootsHit();
+        @NotNull Feature.Identity<SoundBase> netherSproutsStep();
 
-        @NotNull Feature.Identity<SoundBase> blockMuddyMangroveRootsPlace();
+        @NotNull Feature.Identity<SoundBase> netherWartBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockMuddyMangroveRootsStep();
+        @NotNull Feature.Identity<SoundBase> netherWoodBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherBricksBreak();
+        @NotNull Feature.Identity<SoundBase> netherWoodFall();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherBricksFall();
+        @NotNull Feature.Identity<SoundBase> netherWoodHit();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherBricksHit();
+        @NotNull Feature.Identity<SoundBase> netherWoodPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherBricksPlace();
+        @NotNull Feature.Identity<SoundBase> netherWoodStep();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherBricksStep();
+        @NotNull Feature.Identity<SoundBase> netherWoodButtonClickOff();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherGoldOreBreak();
+        @NotNull Feature.Identity<SoundBase> netherWoodButtonClickOn();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherGoldOreFall();
+        @NotNull Feature.Identity<SoundBase> netherWoodDoorClose();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherGoldOreHit();
+        @NotNull Feature.Identity<SoundBase> netherWoodDoorOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherGoldOrePlace();
+        @NotNull Feature.Identity<SoundBase> netherWoodFenceGateClose();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherGoldOreStep();
+        @NotNull Feature.Identity<SoundBase> netherWoodFenceGateOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherOreBreak();
+        @NotNull Feature.Identity<SoundBase> netherWoodHangingSignBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherOreFall();
+        @NotNull Feature.Identity<SoundBase> netherWoodHangingSignFall();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherOreHit();
+        @NotNull Feature.Identity<SoundBase> netherWoodHangingSignHit();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherOrePlace();
+        @NotNull Feature.Identity<SoundBase> netherWoodHangingSignPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherOreStep();
+        @NotNull Feature.Identity<SoundBase> netherWoodHangingSignStep();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherSproutsBreak();
+        @NotNull Feature.Identity<SoundBase> netherWoodPressurePlateClickOff();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherSproutsFall();
+        @NotNull Feature.Identity<SoundBase> netherWoodPressurePlateClickOn();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherSproutsHit();
+        @NotNull Feature.Identity<SoundBase> netherWoodTrapdoorClose();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherSproutsPlace();
+        @NotNull Feature.Identity<SoundBase> netherWoodTrapdoorOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherSproutsStep();
+        @NotNull Feature.Identity<SoundBase> netheriteBlockBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWartBreak();
+        @NotNull Feature.Identity<SoundBase> netheriteBlockFall();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodBreak();
+        @NotNull Feature.Identity<SoundBase> netheriteBlockHit();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodFall();
+        @NotNull Feature.Identity<SoundBase> netheriteBlockPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodHit();
+        @NotNull Feature.Identity<SoundBase> netheriteBlockStep();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodPlace();
+        @NotNull Feature.Identity<SoundBase> netherrackBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodStep();
+        @NotNull Feature.Identity<SoundBase> netherrackFall();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodButtonClickOff();
+        @NotNull Feature.Identity<SoundBase> netherrackHit();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodButtonClickOn();
+        @NotNull Feature.Identity<SoundBase> netherrackPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodDoorClose();
+        @NotNull Feature.Identity<SoundBase> netherrackStep();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodDoorOpen();
+        @NotNull Feature.Identity<SoundBase> noteBlockBanjo();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodFenceGateClose();
+        @NotNull Feature.Identity<SoundBase> noteBlockBasedrum();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodFenceGateOpen();
+        @NotNull Feature.Identity<SoundBase> noteBlockBass();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodHangingSignBreak();
+        @NotNull Feature.Identity<SoundBase> noteBlockBell();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodHangingSignFall();
+        @NotNull Feature.Identity<SoundBase> noteBlockBit();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodHangingSignHit();
+        @NotNull Feature.Identity<SoundBase> noteBlockChime();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodHangingSignPlace();
+        @NotNull Feature.Identity<SoundBase> noteBlockCowBell();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodHangingSignStep();
+        @NotNull Feature.Identity<SoundBase> noteBlockDidgeridoo();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodPressurePlateClickOff();
+        @NotNull Feature.Identity<SoundBase> noteBlockFlute();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodPressurePlateClickOn();
+        @NotNull Feature.Identity<SoundBase> noteBlockGuitar();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodTrapdoorClose();
+        @NotNull Feature.Identity<SoundBase> noteBlockHarp();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherWoodTrapdoorOpen();
+        @NotNull Feature.Identity<SoundBase> noteBlockHat();
 
-        @NotNull Feature.Identity<SoundBase> blockNetheriteBlockBreak();
+        @NotNull Feature.Identity<SoundBase> noteBlockImitateCreeper();
 
-        @NotNull Feature.Identity<SoundBase> blockNetheriteBlockFall();
+        @NotNull Feature.Identity<SoundBase> noteBlockImitateEnderDragon();
 
-        @NotNull Feature.Identity<SoundBase> blockNetheriteBlockHit();
+        @NotNull Feature.Identity<SoundBase> noteBlockImitatePiglin();
 
-        @NotNull Feature.Identity<SoundBase> blockNetheriteBlockPlace();
+        @NotNull Feature.Identity<SoundBase> noteBlockImitateSkeleton();
 
-        @NotNull Feature.Identity<SoundBase> blockNetheriteBlockStep();
+        @NotNull Feature.Identity<SoundBase> noteBlockImitateWitherSkeleton();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherrackBreak();
+        @NotNull Feature.Identity<SoundBase> noteBlockImitateZombie();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherrackFall();
+        @NotNull Feature.Identity<SoundBase> noteBlockIronXylophone();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherrackHit();
+        @NotNull Feature.Identity<SoundBase> noteBlockPling();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherrackPlace();
+        @NotNull Feature.Identity<SoundBase> noteBlockSnare();
 
-        @NotNull Feature.Identity<SoundBase> blockNetherrackStep();
+        @NotNull Feature.Identity<SoundBase> noteBlockXylophone();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockBanjo();
+        @NotNull Feature.Identity<SoundBase> nyliumBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockBasedrum();
+        @NotNull Feature.Identity<SoundBase> nyliumFall();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockBass();
+        @NotNull Feature.Identity<SoundBase> nyliumHit();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockBell();
+        @NotNull Feature.Identity<SoundBase> nyliumPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockBit();
+        @NotNull Feature.Identity<SoundBase> nyliumStep();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockChime();
+        @NotNull Feature.Identity<SoundBase> packedMudBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockCowBell();
+        @NotNull Feature.Identity<SoundBase> packedMudFall();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockDidgeridoo();
+        @NotNull Feature.Identity<SoundBase> packedMudHit();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockFlute();
+        @NotNull Feature.Identity<SoundBase> packedMudPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockGuitar();
+        @NotNull Feature.Identity<SoundBase> packedMudStep();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockHarp();
+        @NotNull Feature.Identity<SoundBase> paleHangingMossIdle();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockHat();
+        @NotNull Feature.Identity<SoundBase> pinkPetalsBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockImitateCreeper();
+        @NotNull Feature.Identity<SoundBase> pinkPetalsFall();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockImitateEnderDragon();
+        @NotNull Feature.Identity<SoundBase> pinkPetalsHit();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockImitatePiglin();
+        @NotNull Feature.Identity<SoundBase> pinkPetalsPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockImitateSkeleton();
+        @NotNull Feature.Identity<SoundBase> pinkPetalsStep();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockImitateWitherSkeleton();
+        @NotNull Feature.Identity<SoundBase> pistonContract();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockImitateZombie();
+        @NotNull Feature.Identity<SoundBase> pistonExtend();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockIronXylophone();
+        @NotNull Feature.Identity<SoundBase> pointedDripstoneBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockPling();
+        @NotNull Feature.Identity<SoundBase> pointedDripstoneDripLava();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockSnare();
+        @NotNull Feature.Identity<SoundBase> pointedDripstoneDripLavaIntoCauldron();
 
-        @NotNull Feature.Identity<SoundBase> blockNoteBlockXylophone();
+        @NotNull Feature.Identity<SoundBase> pointedDripstoneDripWater();
 
-        @NotNull Feature.Identity<SoundBase> blockNyliumBreak();
+        @NotNull Feature.Identity<SoundBase> pointedDripstoneDripWaterIntoCauldron();
 
-        @NotNull Feature.Identity<SoundBase> blockNyliumFall();
+        @NotNull Feature.Identity<SoundBase> pointedDripstoneFall();
 
-        @NotNull Feature.Identity<SoundBase> blockNyliumHit();
+        @NotNull Feature.Identity<SoundBase> pointedDripstoneHit();
 
-        @NotNull Feature.Identity<SoundBase> blockNyliumPlace();
+        @NotNull Feature.Identity<SoundBase> pointedDripstoneLand();
 
-        @NotNull Feature.Identity<SoundBase> blockNyliumStep();
+        @NotNull Feature.Identity<SoundBase> pointedDripstonePlace();
 
-        @NotNull Feature.Identity<SoundBase> blockPackedMudBreak();
+        @NotNull Feature.Identity<SoundBase> pointedDripstoneStep();
 
-        @NotNull Feature.Identity<SoundBase> blockPackedMudFall();
+        @NotNull Feature.Identity<SoundBase> polishedDeepslateBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockPackedMudHit();
+        @NotNull Feature.Identity<SoundBase> polishedDeepslateFall();
 
-        @NotNull Feature.Identity<SoundBase> blockPackedMudPlace();
+        @NotNull Feature.Identity<SoundBase> polishedDeepslateHit();
 
-        @NotNull Feature.Identity<SoundBase> blockPackedMudStep();
+        @NotNull Feature.Identity<SoundBase> polishedDeepslatePlace();
 
-        @NotNull Feature.Identity<SoundBase> blockPaleHangingMossIdle();
+        @NotNull Feature.Identity<SoundBase> polishedDeepslateStep();
 
-        @NotNull Feature.Identity<SoundBase> blockPinkPetalsBreak();
+        @NotNull Feature.Identity<SoundBase> polishedTuffBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockPinkPetalsFall();
+        @NotNull Feature.Identity<SoundBase> polishedTuffFall();
 
-        @NotNull Feature.Identity<SoundBase> blockPinkPetalsHit();
+        @NotNull Feature.Identity<SoundBase> polishedTuffHit();
 
-        @NotNull Feature.Identity<SoundBase> blockPinkPetalsPlace();
+        @NotNull Feature.Identity<SoundBase> polishedTuffPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockPinkPetalsStep();
+        @NotNull Feature.Identity<SoundBase> polishedTuffStep();
 
-        @NotNull Feature.Identity<SoundBase> blockPistonContract();
+        @NotNull Feature.Identity<SoundBase> portalAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockPistonExtend();
+        @NotNull Feature.Identity<SoundBase> portalTravel();
 
-        @NotNull Feature.Identity<SoundBase> blockPointedDripstoneBreak();
+        @NotNull Feature.Identity<SoundBase> portalTrigger();
 
-        @NotNull Feature.Identity<SoundBase> blockPointedDripstoneDripLava();
+        @NotNull Feature.Identity<SoundBase> powderSnowBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockPointedDripstoneDripLavaIntoCauldron();
+        @NotNull Feature.Identity<SoundBase> powderSnowFall();
 
-        @NotNull Feature.Identity<SoundBase> blockPointedDripstoneDripWater();
+        @NotNull Feature.Identity<SoundBase> powderSnowHit();
 
-        @NotNull Feature.Identity<SoundBase> blockPointedDripstoneDripWaterIntoCauldron();
+        @NotNull Feature.Identity<SoundBase> powderSnowPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockPointedDripstoneFall();
+        @NotNull Feature.Identity<SoundBase> powderSnowStep();
 
-        @NotNull Feature.Identity<SoundBase> blockPointedDripstoneHit();
+        @NotNull Feature.Identity<SoundBase> pumpkinCarve();
 
-        @NotNull Feature.Identity<SoundBase> blockPointedDripstoneLand();
+        @NotNull Feature.Identity<SoundBase> redstoneTorchBurnout();
 
-        @NotNull Feature.Identity<SoundBase> blockPointedDripstonePlace();
+        @NotNull Feature.Identity<SoundBase> resinBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockPointedDripstoneStep();
+        @NotNull Feature.Identity<SoundBase> resinFall();
 
-        @NotNull Feature.Identity<SoundBase> blockPolishedDeepslateBreak();
+        @NotNull Feature.Identity<SoundBase> resinPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockPolishedDeepslateFall();
+        @NotNull Feature.Identity<SoundBase> resinStep();
 
-        @NotNull Feature.Identity<SoundBase> blockPolishedDeepslateHit();
+        @NotNull Feature.Identity<SoundBase> resinBricksBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockPolishedDeepslatePlace();
+        @NotNull Feature.Identity<SoundBase> resinBricksFall();
 
-        @NotNull Feature.Identity<SoundBase> blockPolishedDeepslateStep();
+        @NotNull Feature.Identity<SoundBase> resinBricksHit();
 
-        @NotNull Feature.Identity<SoundBase> blockPolishedTuffBreak();
+        @NotNull Feature.Identity<SoundBase> resinBricksPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockPolishedTuffFall();
+        @NotNull Feature.Identity<SoundBase> resinBricksStep();
 
-        @NotNull Feature.Identity<SoundBase> blockPolishedTuffHit();
+        @NotNull Feature.Identity<SoundBase> respawnAnchorAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockPolishedTuffPlace();
+        @NotNull Feature.Identity<SoundBase> respawnAnchorCharge();
 
-        @NotNull Feature.Identity<SoundBase> blockPolishedTuffStep();
+        @NotNull Feature.Identity<SoundBase> respawnAnchorDeplete();
 
-        @NotNull Feature.Identity<SoundBase> blockPortalAmbient();
+        @NotNull Feature.Identity<SoundBase> respawnAnchorSetSpawn();
 
-        @NotNull Feature.Identity<SoundBase> blockPortalTravel();
+        @NotNull Feature.Identity<SoundBase> rootedDirtBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockPortalTrigger();
+        @NotNull Feature.Identity<SoundBase> rootedDirtFall();
 
-        @NotNull Feature.Identity<SoundBase> blockPowderSnowBreak();
+        @NotNull Feature.Identity<SoundBase> rootedDirtHit();
 
-        @NotNull Feature.Identity<SoundBase> blockPowderSnowFall();
+        @NotNull Feature.Identity<SoundBase> rootedDirtPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockPowderSnowHit();
+        @NotNull Feature.Identity<SoundBase> rootedDirtStep();
 
-        @NotNull Feature.Identity<SoundBase> blockPowderSnowPlace();
+        @NotNull Feature.Identity<SoundBase> rootsBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockPowderSnowStep();
+        @NotNull Feature.Identity<SoundBase> rootsFall();
 
-        @NotNull Feature.Identity<SoundBase> blockPumpkinCarve();
+        @NotNull Feature.Identity<SoundBase> rootsHit();
 
-        @NotNull Feature.Identity<SoundBase> blockRedstoneTorchBurnout();
+        @NotNull Feature.Identity<SoundBase> rootsPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockResinBreak();
+        @NotNull Feature.Identity<SoundBase> rootsStep();
 
-        @NotNull Feature.Identity<SoundBase> blockResinFall();
+        @NotNull Feature.Identity<SoundBase> sandBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockResinPlace();
+        @NotNull Feature.Identity<SoundBase> sandFall();
 
-        @NotNull Feature.Identity<SoundBase> blockResinStep();
+        @NotNull Feature.Identity<SoundBase> sandHit();
 
-        @NotNull Feature.Identity<SoundBase> blockResinBricksBreak();
+        @NotNull Feature.Identity<SoundBase> sandIdle();
 
-        @NotNull Feature.Identity<SoundBase> blockResinBricksFall();
+        @NotNull Feature.Identity<SoundBase> sandPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockResinBricksHit();
+        @NotNull Feature.Identity<SoundBase> sandStep();
 
-        @NotNull Feature.Identity<SoundBase> blockResinBricksPlace();
+        @NotNull Feature.Identity<SoundBase> scaffoldingBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockResinBricksStep();
+        @NotNull Feature.Identity<SoundBase> scaffoldingFall();
 
-        @NotNull Feature.Identity<SoundBase> blockRespawnAnchorAmbient();
+        @NotNull Feature.Identity<SoundBase> scaffoldingHit();
 
-        @NotNull Feature.Identity<SoundBase> blockRespawnAnchorCharge();
+        @NotNull Feature.Identity<SoundBase> scaffoldingPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockRespawnAnchorDeplete();
+        @NotNull Feature.Identity<SoundBase> scaffoldingStep();
 
-        @NotNull Feature.Identity<SoundBase> blockRespawnAnchorSetSpawn();
+        @NotNull Feature.Identity<SoundBase> sculkBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockRootedDirtBreak();
+        @NotNull Feature.Identity<SoundBase> sculkCharge();
 
-        @NotNull Feature.Identity<SoundBase> blockRootedDirtFall();
+        @NotNull Feature.Identity<SoundBase> sculkFall();
 
-        @NotNull Feature.Identity<SoundBase> blockRootedDirtHit();
+        @NotNull Feature.Identity<SoundBase> sculkHit();
 
-        @NotNull Feature.Identity<SoundBase> blockRootedDirtPlace();
+        @NotNull Feature.Identity<SoundBase> sculkPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockRootedDirtStep();
+        @NotNull Feature.Identity<SoundBase> sculkSpread();
 
-        @NotNull Feature.Identity<SoundBase> blockRootsBreak();
+        @NotNull Feature.Identity<SoundBase> sculkStep();
 
-        @NotNull Feature.Identity<SoundBase> blockRootsFall();
+        @NotNull Feature.Identity<SoundBase> sculkCatalystBloom();
 
-        @NotNull Feature.Identity<SoundBase> blockRootsHit();
+        @NotNull Feature.Identity<SoundBase> sculkCatalystBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockRootsPlace();
+        @NotNull Feature.Identity<SoundBase> sculkCatalystFall();
 
-        @NotNull Feature.Identity<SoundBase> blockRootsStep();
+        @NotNull Feature.Identity<SoundBase> sculkCatalystHit();
 
-        @NotNull Feature.Identity<SoundBase> blockSandBreak();
+        @NotNull Feature.Identity<SoundBase> sculkCatalystPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSandFall();
+        @NotNull Feature.Identity<SoundBase> sculkCatalystStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSandHit();
+        @NotNull Feature.Identity<SoundBase> sculkSensorBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSandIdle();
+        @NotNull Feature.Identity<SoundBase> sculkSensorClicking();
 
-        @NotNull Feature.Identity<SoundBase> blockSandPlace();
+        @NotNull Feature.Identity<SoundBase> sculkSensorClickingStop();
 
-        @NotNull Feature.Identity<SoundBase> blockSandStep();
+        @NotNull Feature.Identity<SoundBase> sculkSensorFall();
 
-        @NotNull Feature.Identity<SoundBase> blockScaffoldingBreak();
+        @NotNull Feature.Identity<SoundBase> sculkSensorHit();
 
-        @NotNull Feature.Identity<SoundBase> blockScaffoldingFall();
+        @NotNull Feature.Identity<SoundBase> sculkSensorPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockScaffoldingHit();
+        @NotNull Feature.Identity<SoundBase> sculkSensorStep();
 
-        @NotNull Feature.Identity<SoundBase> blockScaffoldingPlace();
+        @NotNull Feature.Identity<SoundBase> sculkShriekerBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockScaffoldingStep();
+        @NotNull Feature.Identity<SoundBase> sculkShriekerFall();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkBreak();
+        @NotNull Feature.Identity<SoundBase> sculkShriekerHit();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkCharge();
+        @NotNull Feature.Identity<SoundBase> sculkShriekerPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkFall();
+        @NotNull Feature.Identity<SoundBase> sculkShriekerShriek();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkHit();
+        @NotNull Feature.Identity<SoundBase> sculkShriekerStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkPlace();
+        @NotNull Feature.Identity<SoundBase> sculkVeinBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkSpread();
+        @NotNull Feature.Identity<SoundBase> sculkVeinFall();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkStep();
+        @NotNull Feature.Identity<SoundBase> sculkVeinHit();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkCatalystBloom();
+        @NotNull Feature.Identity<SoundBase> sculkVeinPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkCatalystBreak();
+        @NotNull Feature.Identity<SoundBase> sculkVeinStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkCatalystFall();
+        @NotNull Feature.Identity<SoundBase> shroomlightBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkCatalystHit();
+        @NotNull Feature.Identity<SoundBase> shroomlightFall();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkCatalystPlace();
+        @NotNull Feature.Identity<SoundBase> shroomlightHit();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkCatalystStep();
+        @NotNull Feature.Identity<SoundBase> shroomlightPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkSensorBreak();
+        @NotNull Feature.Identity<SoundBase> shroomlightStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkSensorClicking();
+        @NotNull Feature.Identity<SoundBase> shulkerBoxClose();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkSensorClickingStop();
+        @NotNull Feature.Identity<SoundBase> shulkerBoxOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkSensorFall();
+        @NotNull Feature.Identity<SoundBase> signWaxedInteractFail();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkSensorHit();
+        @NotNull Feature.Identity<SoundBase> slimeBlockBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkSensorPlace();
+        @NotNull Feature.Identity<SoundBase> slimeBlockFall();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkSensorStep();
+        @NotNull Feature.Identity<SoundBase> slimeBlockHit();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkShriekerBreak();
+        @NotNull Feature.Identity<SoundBase> slimeBlockPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkShriekerFall();
+        @NotNull Feature.Identity<SoundBase> slimeBlockStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkShriekerHit();
+        @NotNull Feature.Identity<SoundBase> smallAmethystBudBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkShriekerPlace();
+        @NotNull Feature.Identity<SoundBase> smallAmethystBudPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkShriekerShriek();
+        @NotNull Feature.Identity<SoundBase> smallDripleafBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkShriekerStep();
+        @NotNull Feature.Identity<SoundBase> smallDripleafFall();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkVeinBreak();
+        @NotNull Feature.Identity<SoundBase> smallDripleafHit();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkVeinFall();
+        @NotNull Feature.Identity<SoundBase> smallDripleafPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkVeinHit();
+        @NotNull Feature.Identity<SoundBase> smallDripleafStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkVeinPlace();
+        @NotNull Feature.Identity<SoundBase> smithingTableUse();
 
-        @NotNull Feature.Identity<SoundBase> blockSculkVeinStep();
+        @NotNull Feature.Identity<SoundBase> smokerSmoke();
 
-        @NotNull Feature.Identity<SoundBase> blockShroomlightBreak();
+        @NotNull Feature.Identity<SoundBase> snifferEggCrack();
 
-        @NotNull Feature.Identity<SoundBase> blockShroomlightFall();
+        @NotNull Feature.Identity<SoundBase> snifferEggHatch();
 
-        @NotNull Feature.Identity<SoundBase> blockShroomlightHit();
+        @NotNull Feature.Identity<SoundBase> snifferEggPlop();
 
-        @NotNull Feature.Identity<SoundBase> blockShroomlightPlace();
+        @NotNull Feature.Identity<SoundBase> snowBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockShroomlightStep();
+        @NotNull Feature.Identity<SoundBase> snowFall();
 
-        @NotNull Feature.Identity<SoundBase> blockShulkerBoxClose();
+        @NotNull Feature.Identity<SoundBase> snowHit();
 
-        @NotNull Feature.Identity<SoundBase> blockShulkerBoxOpen();
+        @NotNull Feature.Identity<SoundBase> snowPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSignWaxedInteractFail();
+        @NotNull Feature.Identity<SoundBase> snowStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSlimeBlockBreak();
+        @NotNull Feature.Identity<SoundBase> soulSandBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSlimeBlockFall();
+        @NotNull Feature.Identity<SoundBase> soulSandFall();
 
-        @NotNull Feature.Identity<SoundBase> blockSlimeBlockHit();
+        @NotNull Feature.Identity<SoundBase> soulSandHit();
 
-        @NotNull Feature.Identity<SoundBase> blockSlimeBlockPlace();
+        @NotNull Feature.Identity<SoundBase> soulSandPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSlimeBlockStep();
+        @NotNull Feature.Identity<SoundBase> soulSandStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSmallAmethystBudBreak();
+        @NotNull Feature.Identity<SoundBase> soulSoilBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSmallAmethystBudPlace();
+        @NotNull Feature.Identity<SoundBase> soulSoilFall();
 
-        @NotNull Feature.Identity<SoundBase> blockSmallDripleafBreak();
+        @NotNull Feature.Identity<SoundBase> soulSoilHit();
 
-        @NotNull Feature.Identity<SoundBase> blockSmallDripleafFall();
+        @NotNull Feature.Identity<SoundBase> soulSoilPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSmallDripleafHit();
+        @NotNull Feature.Identity<SoundBase> soulSoilStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSmallDripleafPlace();
+        @NotNull Feature.Identity<SoundBase> spawnerBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSmallDripleafStep();
+        @NotNull Feature.Identity<SoundBase> spawnerFall();
 
-        @NotNull Feature.Identity<SoundBase> blockSmithingTableUse();
+        @NotNull Feature.Identity<SoundBase> spawnerHit();
 
-        @NotNull Feature.Identity<SoundBase> blockSmokerSmoke();
+        @NotNull Feature.Identity<SoundBase> spawnerPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSnifferEggCrack();
+        @NotNull Feature.Identity<SoundBase> spawnerStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSnifferEggHatch();
+        @NotNull Feature.Identity<SoundBase> spongeAbsorb();
 
-        @NotNull Feature.Identity<SoundBase> blockSnifferEggPlop();
+        @NotNull Feature.Identity<SoundBase> spongeBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSnowBreak();
+        @NotNull Feature.Identity<SoundBase> spongeFall();
 
-        @NotNull Feature.Identity<SoundBase> blockSnowFall();
+        @NotNull Feature.Identity<SoundBase> spongeHit();
 
-        @NotNull Feature.Identity<SoundBase> blockSnowHit();
+        @NotNull Feature.Identity<SoundBase> spongePlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSnowPlace();
+        @NotNull Feature.Identity<SoundBase> spongeStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSnowStep();
+        @NotNull Feature.Identity<SoundBase> sporeBlossomBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSoulSandBreak();
+        @NotNull Feature.Identity<SoundBase> sporeBlossomFall();
 
-        @NotNull Feature.Identity<SoundBase> blockSoulSandFall();
+        @NotNull Feature.Identity<SoundBase> sporeBlossomHit();
 
-        @NotNull Feature.Identity<SoundBase> blockSoulSandHit();
+        @NotNull Feature.Identity<SoundBase> sporeBlossomPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSoulSandPlace();
+        @NotNull Feature.Identity<SoundBase> sporeBlossomStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSoulSandStep();
+        @NotNull Feature.Identity<SoundBase> stemBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSoulSoilBreak();
+        @NotNull Feature.Identity<SoundBase> stemFall();
 
-        @NotNull Feature.Identity<SoundBase> blockSoulSoilFall();
+        @NotNull Feature.Identity<SoundBase> stemHit();
 
-        @NotNull Feature.Identity<SoundBase> blockSoulSoilHit();
+        @NotNull Feature.Identity<SoundBase> stemPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSoulSoilPlace();
+        @NotNull Feature.Identity<SoundBase> stemStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSoulSoilStep();
+        @NotNull Feature.Identity<SoundBase> stoneBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSpawnerBreak();
+        @NotNull Feature.Identity<SoundBase> stoneFall();
 
-        @NotNull Feature.Identity<SoundBase> blockSpawnerFall();
+        @NotNull Feature.Identity<SoundBase> stoneHit();
 
-        @NotNull Feature.Identity<SoundBase> blockSpawnerHit();
+        @NotNull Feature.Identity<SoundBase> stonePlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSpawnerPlace();
+        @NotNull Feature.Identity<SoundBase> stoneStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSpawnerStep();
+        @NotNull Feature.Identity<SoundBase> stoneButtonClickOff();
 
-        @NotNull Feature.Identity<SoundBase> blockSpongeAbsorb();
+        @NotNull Feature.Identity<SoundBase> stoneButtonClickOn();
 
-        @NotNull Feature.Identity<SoundBase> blockSpongeBreak();
+        @NotNull Feature.Identity<SoundBase> stonePressurePlateClickOff();
 
-        @NotNull Feature.Identity<SoundBase> blockSpongeFall();
+        @NotNull Feature.Identity<SoundBase> stonePressurePlateClickOn();
 
-        @NotNull Feature.Identity<SoundBase> blockSpongeHit();
+        @NotNull Feature.Identity<SoundBase> suspiciousGravelBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSpongePlace();
+        @NotNull Feature.Identity<SoundBase> suspiciousGravelFall();
 
-        @NotNull Feature.Identity<SoundBase> blockSpongeStep();
+        @NotNull Feature.Identity<SoundBase> suspiciousGravelHit();
 
-        @NotNull Feature.Identity<SoundBase> blockSporeBlossomBreak();
+        @NotNull Feature.Identity<SoundBase> suspiciousGravelPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSporeBlossomFall();
+        @NotNull Feature.Identity<SoundBase> suspiciousGravelStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSporeBlossomHit();
+        @NotNull Feature.Identity<SoundBase> suspiciousSandBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSporeBlossomPlace();
+        @NotNull Feature.Identity<SoundBase> suspiciousSandFall();
 
-        @NotNull Feature.Identity<SoundBase> blockSporeBlossomStep();
+        @NotNull Feature.Identity<SoundBase> suspiciousSandHit();
 
-        @NotNull Feature.Identity<SoundBase> blockStemBreak();
+        @NotNull Feature.Identity<SoundBase> suspiciousSandPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockStemFall();
+        @NotNull Feature.Identity<SoundBase> suspiciousSandStep();
 
-        @NotNull Feature.Identity<SoundBase> blockStemHit();
+        @NotNull Feature.Identity<SoundBase> sweetBerryBushBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockStemPlace();
+        @NotNull Feature.Identity<SoundBase> sweetBerryBushPickBerries();
 
-        @NotNull Feature.Identity<SoundBase> blockStemStep();
+        @NotNull Feature.Identity<SoundBase> sweetBerryBushPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockStoneBreak();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerAboutToSpawnItem();
 
-        @NotNull Feature.Identity<SoundBase> blockStoneFall();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockStoneHit();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerAmbientOminous();
 
-        @NotNull Feature.Identity<SoundBase> blockStonePlace();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockStoneStep();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerCloseShutter();
 
-        @NotNull Feature.Identity<SoundBase> blockStoneButtonClickOff();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerDetectPlayer();
 
-        @NotNull Feature.Identity<SoundBase> blockStoneButtonClickOn();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerEjectItem();
 
-        @NotNull Feature.Identity<SoundBase> blockStonePressurePlateClickOff();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerFall();
 
-        @NotNull Feature.Identity<SoundBase> blockStonePressurePlateClickOn();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerHit();
 
-        @NotNull Feature.Identity<SoundBase> blockSuspiciousGravelBreak();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerOminousActivate();
 
-        @NotNull Feature.Identity<SoundBase> blockSuspiciousGravelFall();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerOpenShutter();
 
-        @NotNull Feature.Identity<SoundBase> blockSuspiciousGravelHit();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockSuspiciousGravelPlace();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerSpawnItem();
 
-        @NotNull Feature.Identity<SoundBase> blockSuspiciousGravelStep();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerSpawnItemBegin();
 
-        @NotNull Feature.Identity<SoundBase> blockSuspiciousSandBreak();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerSpawnMob();
 
-        @NotNull Feature.Identity<SoundBase> blockSuspiciousSandFall();
+        @NotNull Feature.Identity<SoundBase> trialSpawnerStep();
 
-        @NotNull Feature.Identity<SoundBase> blockSuspiciousSandHit();
+        @NotNull Feature.Identity<SoundBase> tripwireAttach();
 
-        @NotNull Feature.Identity<SoundBase> blockSuspiciousSandPlace();
+        @NotNull Feature.Identity<SoundBase> tripwireClickOff();
 
-        @NotNull Feature.Identity<SoundBase> blockSuspiciousSandStep();
+        @NotNull Feature.Identity<SoundBase> tripwireClickOn();
 
-        @NotNull Feature.Identity<SoundBase> blockSweetBerryBushBreak();
+        @NotNull Feature.Identity<SoundBase> tripwireDetach();
 
-        @NotNull Feature.Identity<SoundBase> blockSweetBerryBushPickBerries();
+        @NotNull Feature.Identity<SoundBase> tuffBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockSweetBerryBushPlace();
+        @NotNull Feature.Identity<SoundBase> tuffFall();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerAboutToSpawnItem();
+        @NotNull Feature.Identity<SoundBase> tuffHit();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerAmbient();
+        @NotNull Feature.Identity<SoundBase> tuffPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerAmbientOminous();
+        @NotNull Feature.Identity<SoundBase> tuffStep();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerBreak();
+        @NotNull Feature.Identity<SoundBase> tuffBricksBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerCloseShutter();
+        @NotNull Feature.Identity<SoundBase> tuffBricksFall();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerDetectPlayer();
+        @NotNull Feature.Identity<SoundBase> tuffBricksHit();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerEjectItem();
+        @NotNull Feature.Identity<SoundBase> tuffBricksPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerFall();
+        @NotNull Feature.Identity<SoundBase> tuffBricksStep();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerHit();
+        @NotNull Feature.Identity<SoundBase> vaultActivate();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerOminousActivate();
+        @NotNull Feature.Identity<SoundBase> vaultAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerOpenShutter();
+        @NotNull Feature.Identity<SoundBase> vaultBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerPlace();
+        @NotNull Feature.Identity<SoundBase> vaultCloseShutter();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerSpawnItem();
+        @NotNull Feature.Identity<SoundBase> vaultDeactivate();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerSpawnItemBegin();
+        @NotNull Feature.Identity<SoundBase> vaultEjectItem();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerSpawnMob();
+        @NotNull Feature.Identity<SoundBase> vaultFall();
 
-        @NotNull Feature.Identity<SoundBase> blockTrialSpawnerStep();
+        @NotNull Feature.Identity<SoundBase> vaultHit();
 
-        @NotNull Feature.Identity<SoundBase> blockTripwireAttach();
+        @NotNull Feature.Identity<SoundBase> vaultInsertItem();
 
-        @NotNull Feature.Identity<SoundBase> blockTripwireClickOff();
+        @NotNull Feature.Identity<SoundBase> vaultInsertItemFail();
 
-        @NotNull Feature.Identity<SoundBase> blockTripwireClickOn();
+        @NotNull Feature.Identity<SoundBase> vaultOpenShutter();
 
-        @NotNull Feature.Identity<SoundBase> blockTripwireDetach();
+        @NotNull Feature.Identity<SoundBase> vaultPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockTuffBreak();
+        @NotNull Feature.Identity<SoundBase> vaultRejectRewardedPlayer();
 
-        @NotNull Feature.Identity<SoundBase> blockTuffFall();
+        @NotNull Feature.Identity<SoundBase> vaultStep();
 
-        @NotNull Feature.Identity<SoundBase> blockTuffHit();
+        @NotNull Feature.Identity<SoundBase> vineBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockTuffPlace();
+        @NotNull Feature.Identity<SoundBase> vineFall();
 
-        @NotNull Feature.Identity<SoundBase> blockTuffStep();
+        @NotNull Feature.Identity<SoundBase> vineHit();
 
-        @NotNull Feature.Identity<SoundBase> blockTuffBricksBreak();
+        @NotNull Feature.Identity<SoundBase> vinePlace();
 
-        @NotNull Feature.Identity<SoundBase> blockTuffBricksFall();
+        @NotNull Feature.Identity<SoundBase> vineStep();
 
-        @NotNull Feature.Identity<SoundBase> blockTuffBricksHit();
+        @NotNull Feature.Identity<SoundBase> wartBlockBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockTuffBricksPlace();
+        @NotNull Feature.Identity<SoundBase> wartBlockFall();
 
-        @NotNull Feature.Identity<SoundBase> blockTuffBricksStep();
+        @NotNull Feature.Identity<SoundBase> wartBlockHit();
 
-        @NotNull Feature.Identity<SoundBase> blockVaultActivate();
+        @NotNull Feature.Identity<SoundBase> wartBlockPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockVaultAmbient();
+        @NotNull Feature.Identity<SoundBase> wartBlockStep();
 
-        @NotNull Feature.Identity<SoundBase> blockVaultBreak();
+        @NotNull Feature.Identity<SoundBase> waterAmbient();
 
-        @NotNull Feature.Identity<SoundBase> blockVaultCloseShutter();
+        @NotNull Feature.Identity<SoundBase> weepingVinesBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockVaultDeactivate();
+        @NotNull Feature.Identity<SoundBase> weepingVinesFall();
 
-        @NotNull Feature.Identity<SoundBase> blockVaultEjectItem();
+        @NotNull Feature.Identity<SoundBase> weepingVinesHit();
 
-        @NotNull Feature.Identity<SoundBase> blockVaultFall();
+        @NotNull Feature.Identity<SoundBase> weepingVinesPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockVaultHit();
+        @NotNull Feature.Identity<SoundBase> weepingVinesStep();
 
-        @NotNull Feature.Identity<SoundBase> blockVaultInsertItem();
+        @NotNull Feature.Identity<SoundBase> wetGrassBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockVaultInsertItemFail();
+        @NotNull Feature.Identity<SoundBase> wetGrassFall();
 
-        @NotNull Feature.Identity<SoundBase> blockVaultOpenShutter();
+        @NotNull Feature.Identity<SoundBase> wetGrassHit();
 
-        @NotNull Feature.Identity<SoundBase> blockVaultPlace();
+        @NotNull Feature.Identity<SoundBase> wetGrassPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockVaultRejectRewardedPlayer();
+        @NotNull Feature.Identity<SoundBase> wetGrassStep();
 
-        @NotNull Feature.Identity<SoundBase> blockVaultStep();
+        @NotNull Feature.Identity<SoundBase> wetSpongeBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockVineBreak();
+        @NotNull Feature.Identity<SoundBase> wetSpongeDries();
 
-        @NotNull Feature.Identity<SoundBase> blockVineFall();
+        @NotNull Feature.Identity<SoundBase> wetSpongeFall();
 
-        @NotNull Feature.Identity<SoundBase> blockVineHit();
+        @NotNull Feature.Identity<SoundBase> wetSpongeHit();
 
-        @NotNull Feature.Identity<SoundBase> blockVinePlace();
+        @NotNull Feature.Identity<SoundBase> wetSpongePlace();
 
-        @NotNull Feature.Identity<SoundBase> blockVineStep();
+        @NotNull Feature.Identity<SoundBase> wetSpongeStep();
 
-        @NotNull Feature.Identity<SoundBase> blockWartBlockBreak();
+        @NotNull Feature.Identity<SoundBase> woodBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockWartBlockFall();
+        @NotNull Feature.Identity<SoundBase> woodFall();
 
-        @NotNull Feature.Identity<SoundBase> blockWartBlockHit();
+        @NotNull Feature.Identity<SoundBase> woodHit();
 
-        @NotNull Feature.Identity<SoundBase> blockWartBlockPlace();
+        @NotNull Feature.Identity<SoundBase> woodPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockWartBlockStep();
+        @NotNull Feature.Identity<SoundBase> woodStep();
 
-        @NotNull Feature.Identity<SoundBase> blockWaterAmbient();
+        @NotNull Feature.Identity<SoundBase> woodenButtonClickOff();
 
-        @NotNull Feature.Identity<SoundBase> blockWeepingVinesBreak();
+        @NotNull Feature.Identity<SoundBase> woodenButtonClickOn();
 
-        @NotNull Feature.Identity<SoundBase> blockWeepingVinesFall();
+        @NotNull Feature.Identity<SoundBase> woodenDoorClose();
 
-        @NotNull Feature.Identity<SoundBase> blockWeepingVinesHit();
+        @NotNull Feature.Identity<SoundBase> woodenDoorOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockWeepingVinesPlace();
+        @NotNull Feature.Identity<SoundBase> woodenPressurePlateClickOff();
 
-        @NotNull Feature.Identity<SoundBase> blockWeepingVinesStep();
+        @NotNull Feature.Identity<SoundBase> woodenPressurePlateClickOn();
 
-        @NotNull Feature.Identity<SoundBase> blockWetGrassBreak();
+        @NotNull Feature.Identity<SoundBase> woodenTrapdoorClose();
 
-        @NotNull Feature.Identity<SoundBase> blockWetGrassFall();
+        @NotNull Feature.Identity<SoundBase> woodenTrapdoorOpen();
 
-        @NotNull Feature.Identity<SoundBase> blockWetGrassHit();
+        @NotNull Feature.Identity<SoundBase> woolBreak();
 
-        @NotNull Feature.Identity<SoundBase> blockWetGrassPlace();
+        @NotNull Feature.Identity<SoundBase> woolFall();
 
-        @NotNull Feature.Identity<SoundBase> blockWetGrassStep();
+        @NotNull Feature.Identity<SoundBase> woolHit();
 
-        @NotNull Feature.Identity<SoundBase> blockWetSpongeBreak();
+        @NotNull Feature.Identity<SoundBase> woolPlace();
 
-        @NotNull Feature.Identity<SoundBase> blockWetSpongeDries();
-
-        @NotNull Feature.Identity<SoundBase> blockWetSpongeFall();
-
-        @NotNull Feature.Identity<SoundBase> blockWetSpongeHit();
-
-        @NotNull Feature.Identity<SoundBase> blockWetSpongePlace();
-
-        @NotNull Feature.Identity<SoundBase> blockWetSpongeStep();
-
-        @NotNull Feature.Identity<SoundBase> blockWoodBreak();
-
-        @NotNull Feature.Identity<SoundBase> blockWoodFall();
-
-        @NotNull Feature.Identity<SoundBase> blockWoodHit();
-
-        @NotNull Feature.Identity<SoundBase> blockWoodPlace();
-
-        @NotNull Feature.Identity<SoundBase> blockWoodStep();
-
-        @NotNull Feature.Identity<SoundBase> blockWoodenButtonClickOff();
-
-        @NotNull Feature.Identity<SoundBase> blockWoodenButtonClickOn();
-
-        @NotNull Feature.Identity<SoundBase> blockWoodenDoorClose();
-
-        @NotNull Feature.Identity<SoundBase> blockWoodenDoorOpen();
-
-        @NotNull Feature.Identity<SoundBase> blockWoodenPressurePlateClickOff();
-
-        @NotNull Feature.Identity<SoundBase> blockWoodenPressurePlateClickOn();
-
-        @NotNull Feature.Identity<SoundBase> blockWoodenTrapdoorClose();
-
-        @NotNull Feature.Identity<SoundBase> blockWoodenTrapdoorOpen();
-
-        @NotNull Feature.Identity<SoundBase> blockWoolBreak();
-
-        @NotNull Feature.Identity<SoundBase> blockWoolFall();
-
-        @NotNull Feature.Identity<SoundBase> blockWoolHit();
-
-        @NotNull Feature.Identity<SoundBase> blockWoolPlace();
-
-        @NotNull Feature.Identity<SoundBase> blockWoolStep();
-
-        @NotNull Feature.Identity<SoundBase> enchantThornsHit();
-
-        @NotNull Feature.Identity<SoundBase> entityAllayAmbientWithItem();
-
-        @NotNull Feature.Identity<SoundBase> entityAllayAmbientWithoutItem();
-
-        @NotNull Feature.Identity<SoundBase> entityAllayDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityAllayHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityAllayItemGiven();
-
-        @NotNull Feature.Identity<SoundBase> entityAllayItemTaken();
-
-        @NotNull Feature.Identity<SoundBase> entityAllayItemThrown();
-
-        @NotNull Feature.Identity<SoundBase> entityArmadilloAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityArmadilloBrush();
-
-        @NotNull Feature.Identity<SoundBase> entityArmadilloDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityArmadilloEat();
-
-        @NotNull Feature.Identity<SoundBase> entityArmadilloHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityArmadilloHurtReduced();
-
-        @NotNull Feature.Identity<SoundBase> entityArmadilloLand();
-
-        @NotNull Feature.Identity<SoundBase> entityArmadilloPeek();
-
-        @NotNull Feature.Identity<SoundBase> entityArmadilloRoll();
-
-        @NotNull Feature.Identity<SoundBase> entityArmadilloScuteDrop();
-
-        @NotNull Feature.Identity<SoundBase> entityArmadilloStep();
-
-        @NotNull Feature.Identity<SoundBase> entityArmadilloUnrollFinish();
-
-        @NotNull Feature.Identity<SoundBase> entityArmadilloUnrollStart();
-
-        @NotNull Feature.Identity<SoundBase> entityArmorStandBreak();
-
-        @NotNull Feature.Identity<SoundBase> entityArmorStandFall();
-
-        @NotNull Feature.Identity<SoundBase> entityArmorStandHit();
-
-        @NotNull Feature.Identity<SoundBase> entityArmorStandPlace();
-
-        @NotNull Feature.Identity<SoundBase> entityArrowHit();
-
-        @NotNull Feature.Identity<SoundBase> entityArrowHitPlayer();
-
-        @NotNull Feature.Identity<SoundBase> entityArrowShoot();
-
-        @NotNull Feature.Identity<SoundBase> entityAxolotlAttack();
-
-        @NotNull Feature.Identity<SoundBase> entityAxolotlDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityAxolotlHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityAxolotlIdleAir();
-
-        @NotNull Feature.Identity<SoundBase> entityAxolotlIdleWater();
-
-        @NotNull Feature.Identity<SoundBase> entityAxolotlSplash();
-
-        @NotNull Feature.Identity<SoundBase> entityAxolotlSwim();
-
-        @NotNull Feature.Identity<SoundBase> entityBatAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityBatDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityBatHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityBatLoop();
-
-        @NotNull Feature.Identity<SoundBase> entityBatTakeoff();
-
-        @NotNull Feature.Identity<SoundBase> entityBeeDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityBeeHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityBeeLoop();
-
-        @NotNull Feature.Identity<SoundBase> entityBeeLoopAggressive();
-
-        @NotNull Feature.Identity<SoundBase> entityBeePollinate();
-
-        @NotNull Feature.Identity<SoundBase> entityBeeSting();
-
-        @NotNull Feature.Identity<SoundBase> entityBlazeAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityBlazeBurn();
-
-        @NotNull Feature.Identity<SoundBase> entityBlazeDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityBlazeHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityBlazeShoot();
-
-        @NotNull Feature.Identity<SoundBase> entityBoatPaddleLand();
-
-        @NotNull Feature.Identity<SoundBase> entityBoatPaddleWater();
-
-        @NotNull Feature.Identity<SoundBase> entityBoggedAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityBoggedDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityBoggedHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityBoggedShear();
-
-        @NotNull Feature.Identity<SoundBase> entityBoggedStep();
-
-        @NotNull Feature.Identity<SoundBase> entityBreezeCharge();
-
-        @NotNull Feature.Identity<SoundBase> entityBreezeDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityBreezeDeflect();
-
-        @NotNull Feature.Identity<SoundBase> entityBreezeHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityBreezeIdleAir();
-
-        @NotNull Feature.Identity<SoundBase> entityBreezeIdleGround();
-
-        @NotNull Feature.Identity<SoundBase> entityBreezeInhale();
-
-        @NotNull Feature.Identity<SoundBase> entityBreezeJump();
-
-        @NotNull Feature.Identity<SoundBase> entityBreezeLand();
-
-        @NotNull Feature.Identity<SoundBase> entityBreezeShoot();
-
-        @NotNull Feature.Identity<SoundBase> entityBreezeSlide();
-
-        @NotNull Feature.Identity<SoundBase> entityBreezeWhirl();
-
-        @NotNull Feature.Identity<SoundBase> entityBreezeWindBurst();
-
-        @NotNull Feature.Identity<SoundBase> entityCamelAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityCamelDash();
-
-        @NotNull Feature.Identity<SoundBase> entityCamelDashReady();
-
-        @NotNull Feature.Identity<SoundBase> entityCamelDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityCamelEat();
-
-        @NotNull Feature.Identity<SoundBase> entityCamelHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityCamelSaddle();
-
-        @NotNull Feature.Identity<SoundBase> entityCamelSit();
-
-        @NotNull Feature.Identity<SoundBase> entityCamelStand();
-
-        @NotNull Feature.Identity<SoundBase> entityCamelStep();
-
-        @NotNull Feature.Identity<SoundBase> entityCamelStepSand();
-
-        @NotNull Feature.Identity<SoundBase> entityCatAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityCatBegForFood();
-
-        @NotNull Feature.Identity<SoundBase> entityCatDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityCatEat();
-
-        @NotNull Feature.Identity<SoundBase> entityCatHiss();
-
-        @NotNull Feature.Identity<SoundBase> entityCatHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityCatPurr();
-
-        @NotNull Feature.Identity<SoundBase> entityCatPurreow();
-
-        @NotNull Feature.Identity<SoundBase> entityCatStrayAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityChickenAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityChickenDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityChickenEgg();
-
-        @NotNull Feature.Identity<SoundBase> entityChickenHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityChickenStep();
-
-        @NotNull Feature.Identity<SoundBase> entityCodAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityCodDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityCodFlop();
-
-        @NotNull Feature.Identity<SoundBase> entityCodHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityCowAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityCowDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityCowHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityCowMilk();
-
-        @NotNull Feature.Identity<SoundBase> entityCowStep();
-
-        @NotNull Feature.Identity<SoundBase> entityCreakingActivate();
-
-        @NotNull Feature.Identity<SoundBase> entityCreakingAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityCreakingAttack();
-
-        @NotNull Feature.Identity<SoundBase> entityCreakingDeactivate();
-
-        @NotNull Feature.Identity<SoundBase> entityCreakingDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityCreakingFreeze();
-
-        @NotNull Feature.Identity<SoundBase> entityCreakingSpawn();
-
-        @NotNull Feature.Identity<SoundBase> entityCreakingStep();
-
-        @NotNull Feature.Identity<SoundBase> entityCreakingSway();
-
-        @NotNull Feature.Identity<SoundBase> entityCreakingTwitch();
-
-        @NotNull Feature.Identity<SoundBase> entityCreakingUnfreeze();
-
-        @NotNull Feature.Identity<SoundBase> entityCreeperDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityCreeperHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityCreeperPrimed();
-
-        @NotNull Feature.Identity<SoundBase> entityDolphinAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityDolphinAmbientWater();
-
-        @NotNull Feature.Identity<SoundBase> entityDolphinAttack();
-
-        @NotNull Feature.Identity<SoundBase> entityDolphinDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityDolphinEat();
-
-        @NotNull Feature.Identity<SoundBase> entityDolphinHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityDolphinJump();
-
-        @NotNull Feature.Identity<SoundBase> entityDolphinPlay();
-
-        @NotNull Feature.Identity<SoundBase> entityDolphinSplash();
-
-        @NotNull Feature.Identity<SoundBase> entityDolphinSwim();
-
-        @NotNull Feature.Identity<SoundBase> entityDonkeyAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityDonkeyAngry();
-
-        @NotNull Feature.Identity<SoundBase> entityDonkeyChest();
-
-        @NotNull Feature.Identity<SoundBase> entityDonkeyDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityDonkeyEat();
-
-        @NotNull Feature.Identity<SoundBase> entityDonkeyHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityDonkeyJump();
-
-        @NotNull Feature.Identity<SoundBase> entityDragonFireballExplode();
-
-        @NotNull Feature.Identity<SoundBase> entityDrownedAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityDrownedAmbientWater();
-
-        @NotNull Feature.Identity<SoundBase> entityDrownedDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityDrownedDeathWater();
-
-        @NotNull Feature.Identity<SoundBase> entityDrownedHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityDrownedHurtWater();
-
-        @NotNull Feature.Identity<SoundBase> entityDrownedShoot();
-
-        @NotNull Feature.Identity<SoundBase> entityDrownedStep();
-
-        @NotNull Feature.Identity<SoundBase> entityDrownedSwim();
-
-        @NotNull Feature.Identity<SoundBase> entityEggThrow();
-
-        @NotNull Feature.Identity<SoundBase> entityElderGuardianAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityElderGuardianAmbientLand();
-
-        @NotNull Feature.Identity<SoundBase> entityElderGuardianCurse();
-
-        @NotNull Feature.Identity<SoundBase> entityElderGuardianDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityElderGuardianDeathLand();
-
-        @NotNull Feature.Identity<SoundBase> entityElderGuardianFlop();
-
-        @NotNull Feature.Identity<SoundBase> entityElderGuardianHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityElderGuardianHurtLand();
-
-        @NotNull Feature.Identity<SoundBase> entityEnderDragonAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityEnderDragonDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityEnderDragonFlap();
-
-        @NotNull Feature.Identity<SoundBase> entityEnderDragonGrowl();
-
-        @NotNull Feature.Identity<SoundBase> entityEnderDragonHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityEnderDragonShoot();
-
-        @NotNull Feature.Identity<SoundBase> entityEnderEyeDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityEnderEyeLaunch();
-
-        @NotNull Feature.Identity<SoundBase> entityEnderPearlThrow();
-
-        @NotNull Feature.Identity<SoundBase> entityEndermanAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityEndermanDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityEndermanHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityEndermanScream();
-
-        @NotNull Feature.Identity<SoundBase> entityEndermanStare();
-
-        @NotNull Feature.Identity<SoundBase> entityEndermanTeleport();
-
-        @NotNull Feature.Identity<SoundBase> entityEndermiteAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityEndermiteDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityEndermiteHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityEndermiteStep();
-
-        @NotNull Feature.Identity<SoundBase> entityEvokerAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityEvokerCastSpell();
-
-        @NotNull Feature.Identity<SoundBase> entityEvokerCelebrate();
-
-        @NotNull Feature.Identity<SoundBase> entityEvokerDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityEvokerHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityEvokerPrepareAttack();
-
-        @NotNull Feature.Identity<SoundBase> entityEvokerPrepareSummon();
-
-        @NotNull Feature.Identity<SoundBase> entityEvokerPrepareWololo();
-
-        @NotNull Feature.Identity<SoundBase> entityEvokerFangsAttack();
-
-        @NotNull Feature.Identity<SoundBase> entityExperienceBottleThrow();
-
-        @NotNull Feature.Identity<SoundBase> entityExperienceOrbPickup();
-
-        @NotNull Feature.Identity<SoundBase> entityFireworkRocketBlast();
-
-        @NotNull Feature.Identity<SoundBase> entityFireworkRocketBlastFar();
-
-        @NotNull Feature.Identity<SoundBase> entityFireworkRocketLargeBlast();
-
-        @NotNull Feature.Identity<SoundBase> entityFireworkRocketLargeBlastFar();
-
-        @NotNull Feature.Identity<SoundBase> entityFireworkRocketLaunch();
-
-        @NotNull Feature.Identity<SoundBase> entityFireworkRocketShoot();
-
-        @NotNull Feature.Identity<SoundBase> entityFireworkRocketTwinkle();
-
-        @NotNull Feature.Identity<SoundBase> entityFireworkRocketTwinkleFar();
-
-        @NotNull Feature.Identity<SoundBase> entityFishSwim();
-
-        @NotNull Feature.Identity<SoundBase> entityFishingBobberRetrieve();
-
-        @NotNull Feature.Identity<SoundBase> entityFishingBobberSplash();
-
-        @NotNull Feature.Identity<SoundBase> entityFishingBobberThrow();
-
-        @NotNull Feature.Identity<SoundBase> entityFoxAggro();
-
-        @NotNull Feature.Identity<SoundBase> entityFoxAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityFoxBite();
-
-        @NotNull Feature.Identity<SoundBase> entityFoxDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityFoxEat();
-
-        @NotNull Feature.Identity<SoundBase> entityFoxHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityFoxScreech();
-
-        @NotNull Feature.Identity<SoundBase> entityFoxSleep();
-
-        @NotNull Feature.Identity<SoundBase> entityFoxSniff();
-
-        @NotNull Feature.Identity<SoundBase> entityFoxSpit();
-
-        @NotNull Feature.Identity<SoundBase> entityFoxTeleport();
-
-        @NotNull Feature.Identity<SoundBase> entityFrogAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityFrogDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityFrogEat();
-
-        @NotNull Feature.Identity<SoundBase> entityFrogHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityFrogLaySpawn();
-
-        @NotNull Feature.Identity<SoundBase> entityFrogLongJump();
-
-        @NotNull Feature.Identity<SoundBase> entityFrogStep();
-
-        @NotNull Feature.Identity<SoundBase> entityFrogTongue();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericBigFall();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericBurn();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericDrink();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericEat();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericExplode();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericExtinguishFire();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericSmallFall();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericSplash();
-
-        @NotNull Feature.Identity<SoundBase> entityGenericSwim();
-
-        @NotNull Feature.Identity<SoundBase> entityGhastAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityGhastDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityGhastHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityGhastScream();
-
-        @NotNull Feature.Identity<SoundBase> entityGhastShoot();
-
-        @NotNull Feature.Identity<SoundBase> entityGhastWarn();
-
-        @NotNull Feature.Identity<SoundBase> entityGhastlingAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityGhastlingDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityGhastlingHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityGhastlingSpawn();
-
-        @NotNull Feature.Identity<SoundBase> entityGlowItemFrameAddItem();
-
-        @NotNull Feature.Identity<SoundBase> entityGlowItemFrameBreak();
-
-        @NotNull Feature.Identity<SoundBase> entityGlowItemFramePlace();
-
-        @NotNull Feature.Identity<SoundBase> entityGlowItemFrameRemoveItem();
-
-        @NotNull Feature.Identity<SoundBase> entityGlowItemFrameRotateItem();
-
-        @NotNull Feature.Identity<SoundBase> entityGlowSquidAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityGlowSquidDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityGlowSquidHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityGlowSquidSquirt();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatEat();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatHornBreak();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatLongJump();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatMilk();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatPrepareRam();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatRamImpact();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatScreamingAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatScreamingDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatScreamingEat();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatScreamingHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatScreamingLongJump();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatScreamingMilk();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatScreamingPrepareRam();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatScreamingRamImpact();
-
-        @NotNull Feature.Identity<SoundBase> entityGoatStep();
-
-        @NotNull Feature.Identity<SoundBase> entityGuardianAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityGuardianAmbientLand();
-
-        @NotNull Feature.Identity<SoundBase> entityGuardianAttack();
-
-        @NotNull Feature.Identity<SoundBase> entityGuardianDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityGuardianDeathLand();
-
-        @NotNull Feature.Identity<SoundBase> entityGuardianFlop();
-
-        @NotNull Feature.Identity<SoundBase> entityGuardianHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityGuardianHurtLand();
-
-        @NotNull Feature.Identity<SoundBase> entityHappyGhastAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityHappyGhastDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityHappyGhastEquip();
-
-        @NotNull Feature.Identity<SoundBase> entityHappyGhastHarnessGogglesDown();
-
-        @NotNull Feature.Identity<SoundBase> entityHappyGhastHarnessGogglesUp();
-
-        @NotNull Feature.Identity<SoundBase> entityHappyGhastHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityHappyGhastRiding();
-
-        @NotNull Feature.Identity<SoundBase> entityHappyGhastUnequip();
-
-        @NotNull Feature.Identity<SoundBase> entityHoglinAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityHoglinAngry();
-
-        @NotNull Feature.Identity<SoundBase> entityHoglinAttack();
-
-        @NotNull Feature.Identity<SoundBase> entityHoglinConvertedToZombified();
-
-        @NotNull Feature.Identity<SoundBase> entityHoglinDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityHoglinHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityHoglinRetreat();
-
-        @NotNull Feature.Identity<SoundBase> entityHoglinStep();
-
-        @NotNull Feature.Identity<SoundBase> entityHorseAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityHorseAngry();
-
-        @NotNull Feature.Identity<SoundBase> entityHorseArmor();
-
-        @NotNull Feature.Identity<SoundBase> entityHorseBreathe();
-
-        @NotNull Feature.Identity<SoundBase> entityHorseDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityHorseEat();
-
-        @NotNull Feature.Identity<SoundBase> entityHorseGallop();
-
-        @NotNull Feature.Identity<SoundBase> entityHorseHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityHorseJump();
-
-        @NotNull Feature.Identity<SoundBase> entityHorseLand();
-
-        @NotNull Feature.Identity<SoundBase> entityHorseSaddle();
-
-        @NotNull Feature.Identity<SoundBase> entityHorseStep();
-
-        @NotNull Feature.Identity<SoundBase> entityHorseStepWood();
-
-        @NotNull Feature.Identity<SoundBase> entityHostileBigFall();
-
-        @NotNull Feature.Identity<SoundBase> entityHostileDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityHostileHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityHostileSmallFall();
-
-        @NotNull Feature.Identity<SoundBase> entityHostileSplash();
-
-        @NotNull Feature.Identity<SoundBase> entityHostileSwim();
-
-        @NotNull Feature.Identity<SoundBase> entityHuskAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityHuskConvertedToZombie();
-
-        @NotNull Feature.Identity<SoundBase> entityHuskDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityHuskHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityHuskStep();
-
-        @NotNull Feature.Identity<SoundBase> entityIllusionerAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityIllusionerCastSpell();
-
-        @NotNull Feature.Identity<SoundBase> entityIllusionerDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityIllusionerHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityIllusionerMirrorMove();
-
-        @NotNull Feature.Identity<SoundBase> entityIllusionerPrepareBlindness();
-
-        @NotNull Feature.Identity<SoundBase> entityIllusionerPrepareMirror();
-
-        @NotNull Feature.Identity<SoundBase> entityIronGolemAttack();
-
-        @NotNull Feature.Identity<SoundBase> entityIronGolemDamage();
-
-        @NotNull Feature.Identity<SoundBase> entityIronGolemDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityIronGolemHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityIronGolemRepair();
-
-        @NotNull Feature.Identity<SoundBase> entityIronGolemStep();
-
-        @NotNull Feature.Identity<SoundBase> entityItemBreak();
-
-        @NotNull Feature.Identity<SoundBase> entityItemPickup();
-
-        @NotNull Feature.Identity<SoundBase> entityItemFrameAddItem();
-
-        @NotNull Feature.Identity<SoundBase> entityItemFrameBreak();
-
-        @NotNull Feature.Identity<SoundBase> entityItemFramePlace();
-
-        @NotNull Feature.Identity<SoundBase> entityItemFrameRemoveItem();
-
-        @NotNull Feature.Identity<SoundBase> entityItemFrameRotateItem();
-
-        @NotNull Feature.Identity<SoundBase> entityLightningBoltImpact();
-
-        @NotNull Feature.Identity<SoundBase> entityLightningBoltThunder();
-
-        @NotNull Feature.Identity<SoundBase> entityLingeringPotionThrow();
-
-        @NotNull Feature.Identity<SoundBase> entityLlamaAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityLlamaAngry();
-
-        @NotNull Feature.Identity<SoundBase> entityLlamaChest();
-
-        @NotNull Feature.Identity<SoundBase> entityLlamaDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityLlamaEat();
-
-        @NotNull Feature.Identity<SoundBase> entityLlamaHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityLlamaSpit();
-
-        @NotNull Feature.Identity<SoundBase> entityLlamaStep();
-
-        @NotNull Feature.Identity<SoundBase> entityLlamaSwag();
-
-        @NotNull Feature.Identity<SoundBase> entityMagmaCubeDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityMagmaCubeDeathSmall();
-
-        @NotNull Feature.Identity<SoundBase> entityMagmaCubeHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityMagmaCubeHurtSmall();
-
-        @NotNull Feature.Identity<SoundBase> entityMagmaCubeJump();
-
-        @NotNull Feature.Identity<SoundBase> entityMagmaCubeSquish();
-
-        @NotNull Feature.Identity<SoundBase> entityMagmaCubeSquishSmall();
-
-        @NotNull Feature.Identity<SoundBase> entityMinecartInside();
-
-        @NotNull Feature.Identity<SoundBase> entityMinecartInsideUnderwater();
-
-        @NotNull Feature.Identity<SoundBase> entityMinecartRiding();
-
-        @NotNull Feature.Identity<SoundBase> entityMooshroomConvert();
-
-        @NotNull Feature.Identity<SoundBase> entityMooshroomEat();
-
-        @NotNull Feature.Identity<SoundBase> entityMooshroomMilk();
-
-        @NotNull Feature.Identity<SoundBase> entityMooshroomShear();
-
-        @NotNull Feature.Identity<SoundBase> entityMooshroomSuspiciousMilk();
-
-        @NotNull Feature.Identity<SoundBase> entityMuleAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityMuleAngry();
-
-        @NotNull Feature.Identity<SoundBase> entityMuleChest();
-
-        @NotNull Feature.Identity<SoundBase> entityMuleDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityMuleEat();
-
-        @NotNull Feature.Identity<SoundBase> entityMuleHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityMuleJump();
-
-        @NotNull Feature.Identity<SoundBase> entityOcelotAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityOcelotDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityOcelotHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityPaintingBreak();
-
-        @NotNull Feature.Identity<SoundBase> entityPaintingPlace();
-
-        @NotNull Feature.Identity<SoundBase> entityPandaAggressiveAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityPandaAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityPandaBite();
-
-        @NotNull Feature.Identity<SoundBase> entityPandaCantBreed();
-
-        @NotNull Feature.Identity<SoundBase> entityPandaDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityPandaEat();
-
-        @NotNull Feature.Identity<SoundBase> entityPandaHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityPandaPreSneeze();
-
-        @NotNull Feature.Identity<SoundBase> entityPandaSneeze();
-
-        @NotNull Feature.Identity<SoundBase> entityPandaStep();
-
-        @NotNull Feature.Identity<SoundBase> entityPandaWorriedAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotEat();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotFly();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateBlaze();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateBogged();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateBreeze();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateCreaking();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateCreeper();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateDrowned();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateElderGuardian();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateEnderDragon();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateEndermite();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateEvoker();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateGhast();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateGuardian();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateHoglin();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateHusk();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateIllusioner();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateMagmaCube();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitatePhantom();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitatePiglin();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitatePiglinBrute();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitatePillager();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateRavager();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateShulker();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateSilverfish();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateSkeleton();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateSlime();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateSpider();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateStray();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateVex();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateVindicator();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateWarden();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateWitch();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateWither();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateWitherSkeleton();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateZoglin();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateZombie();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotImitateZombieVillager();
-
-        @NotNull Feature.Identity<SoundBase> entityParrotStep();
-
-        @NotNull Feature.Identity<SoundBase> entityPhantomAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityPhantomBite();
-
-        @NotNull Feature.Identity<SoundBase> entityPhantomDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityPhantomFlap();
-
-        @NotNull Feature.Identity<SoundBase> entityPhantomHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityPhantomSwoop();
-
-        @NotNull Feature.Identity<SoundBase> entityPigAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityPigDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityPigHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityPigSaddle();
-
-        @NotNull Feature.Identity<SoundBase> entityPigStep();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinAdmiringItem();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinAngry();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinCelebrate();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinConvertedToZombified();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinJealous();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinRetreat();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinStep();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinBruteAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinBruteAngry();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinBruteConvertedToZombified();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinBruteDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinBruteHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityPiglinBruteStep();
-
-        @NotNull Feature.Identity<SoundBase> entityPillagerAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityPillagerCelebrate();
-
-        @NotNull Feature.Identity<SoundBase> entityPillagerDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityPillagerHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerAttackCrit();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerAttackKnockback();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerAttackNodamage();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerAttackStrong();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerAttackSweep();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerAttackWeak();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerBigFall();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerBreath();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerBurp();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerHurtDrown();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerHurtFreeze();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerHurtOnFire();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerHurtSweetBerryBush();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerLevelup();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerSmallFall();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerSplash();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerSplashHighSpeed();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerSwim();
-
-        @NotNull Feature.Identity<SoundBase> entityPlayerTeleport();
-
-        @NotNull Feature.Identity<SoundBase> entityPolarBearAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityPolarBearAmbientBaby();
-
-        @NotNull Feature.Identity<SoundBase> entityPolarBearDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityPolarBearHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityPolarBearStep();
-
-        @NotNull Feature.Identity<SoundBase> entityPolarBearWarning();
-
-        @NotNull Feature.Identity<SoundBase> entityPufferFishBlowOut();
-
-        @NotNull Feature.Identity<SoundBase> entityPufferFishBlowUp();
-
-        @NotNull Feature.Identity<SoundBase> entityPufferFishDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityPufferFishFlop();
-
-        @NotNull Feature.Identity<SoundBase> entityPufferFishHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityPufferFishSting();
-
-        @NotNull Feature.Identity<SoundBase> entityRabbitAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityRabbitAttack();
-
-        @NotNull Feature.Identity<SoundBase> entityRabbitDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityRabbitHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityRabbitJump();
-
-        @NotNull Feature.Identity<SoundBase> entityRavagerAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityRavagerAttack();
-
-        @NotNull Feature.Identity<SoundBase> entityRavagerCelebrate();
-
-        @NotNull Feature.Identity<SoundBase> entityRavagerDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityRavagerHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityRavagerRoar();
-
-        @NotNull Feature.Identity<SoundBase> entityRavagerStep();
-
-        @NotNull Feature.Identity<SoundBase> entityRavagerStunned();
-
-        @NotNull Feature.Identity<SoundBase> entitySalmonAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entitySalmonDeath();
-
-        @NotNull Feature.Identity<SoundBase> entitySalmonFlop();
-
-        @NotNull Feature.Identity<SoundBase> entitySalmonHurt();
-
-        @NotNull Feature.Identity<SoundBase> entitySheepAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entitySheepDeath();
-
-        @NotNull Feature.Identity<SoundBase> entitySheepHurt();
-
-        @NotNull Feature.Identity<SoundBase> entitySheepShear();
-
-        @NotNull Feature.Identity<SoundBase> entitySheepStep();
-
-        @NotNull Feature.Identity<SoundBase> entityShulkerAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityShulkerClose();
-
-        @NotNull Feature.Identity<SoundBase> entityShulkerDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityShulkerHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityShulkerHurtClosed();
-
-        @NotNull Feature.Identity<SoundBase> entityShulkerOpen();
-
-        @NotNull Feature.Identity<SoundBase> entityShulkerShoot();
-
-        @NotNull Feature.Identity<SoundBase> entityShulkerTeleport();
-
-        @NotNull Feature.Identity<SoundBase> entityShulkerBulletHit();
-
-        @NotNull Feature.Identity<SoundBase> entityShulkerBulletHurt();
-
-        @NotNull Feature.Identity<SoundBase> entitySilverfishAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entitySilverfishDeath();
-
-        @NotNull Feature.Identity<SoundBase> entitySilverfishHurt();
-
-        @NotNull Feature.Identity<SoundBase> entitySilverfishStep();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonConvertedToStray();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonDeath();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonHurt();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonShoot();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonStep();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonHorseAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonHorseAmbientWater();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonHorseDeath();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonHorseGallopWater();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonHorseHurt();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonHorseJumpWater();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonHorseStepWater();
-
-        @NotNull Feature.Identity<SoundBase> entitySkeletonHorseSwim();
-
-        @NotNull Feature.Identity<SoundBase> entitySlimeAttack();
-
-        @NotNull Feature.Identity<SoundBase> entitySlimeDeath();
-
-        @NotNull Feature.Identity<SoundBase> entitySlimeDeathSmall();
-
-        @NotNull Feature.Identity<SoundBase> entitySlimeHurt();
-
-        @NotNull Feature.Identity<SoundBase> entitySlimeHurtSmall();
-
-        @NotNull Feature.Identity<SoundBase> entitySlimeJump();
-
-        @NotNull Feature.Identity<SoundBase> entitySlimeJumpSmall();
-
-        @NotNull Feature.Identity<SoundBase> entitySlimeSquish();
-
-        @NotNull Feature.Identity<SoundBase> entitySlimeSquishSmall();
-
-        @NotNull Feature.Identity<SoundBase> entitySnifferDeath();
-
-        @NotNull Feature.Identity<SoundBase> entitySnifferDigging();
-
-        @NotNull Feature.Identity<SoundBase> entitySnifferDiggingStop();
-
-        @NotNull Feature.Identity<SoundBase> entitySnifferDropSeed();
-
-        @NotNull Feature.Identity<SoundBase> entitySnifferEat();
-
-        @NotNull Feature.Identity<SoundBase> entitySnifferHappy();
-
-        @NotNull Feature.Identity<SoundBase> entitySnifferHurt();
-
-        @NotNull Feature.Identity<SoundBase> entitySnifferIdle();
-
-        @NotNull Feature.Identity<SoundBase> entitySnifferScenting();
-
-        @NotNull Feature.Identity<SoundBase> entitySnifferSearching();
-
-        @NotNull Feature.Identity<SoundBase> entitySnifferSniffing();
-
-        @NotNull Feature.Identity<SoundBase> entitySnifferStep();
-
-        @NotNull Feature.Identity<SoundBase> entitySnowGolemAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entitySnowGolemDeath();
-
-        @NotNull Feature.Identity<SoundBase> entitySnowGolemHurt();
-
-        @NotNull Feature.Identity<SoundBase> entitySnowGolemShear();
-
-        @NotNull Feature.Identity<SoundBase> entitySnowGolemShoot();
-
-        @NotNull Feature.Identity<SoundBase> entitySnowballThrow();
-
-        @NotNull Feature.Identity<SoundBase> entitySpiderAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entitySpiderDeath();
-
-        @NotNull Feature.Identity<SoundBase> entitySpiderHurt();
-
-        @NotNull Feature.Identity<SoundBase> entitySpiderStep();
-
-        @NotNull Feature.Identity<SoundBase> entitySplashPotionBreak();
-
-        @NotNull Feature.Identity<SoundBase> entitySplashPotionThrow();
-
-        @NotNull Feature.Identity<SoundBase> entitySquidAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entitySquidDeath();
-
-        @NotNull Feature.Identity<SoundBase> entitySquidHurt();
-
-        @NotNull Feature.Identity<SoundBase> entitySquidSquirt();
-
-        @NotNull Feature.Identity<SoundBase> entityStrayAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityStrayDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityStrayHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityStrayStep();
-
-        @NotNull Feature.Identity<SoundBase> entityStriderAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityStriderDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityStriderEat();
-
-        @NotNull Feature.Identity<SoundBase> entityStriderHappy();
-
-        @NotNull Feature.Identity<SoundBase> entityStriderHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityStriderRetreat();
-
-        @NotNull Feature.Identity<SoundBase> entityStriderSaddle();
-
-        @NotNull Feature.Identity<SoundBase> entityStriderStep();
-
-        @NotNull Feature.Identity<SoundBase> entityStriderStepLava();
-
-        @NotNull Feature.Identity<SoundBase> entityTadpoleDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityTadpoleFlop();
-
-        @NotNull Feature.Identity<SoundBase> entityTadpoleGrowUp();
-
-        @NotNull Feature.Identity<SoundBase> entityTadpoleHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityTntPrimed();
-
-        @NotNull Feature.Identity<SoundBase> entityTropicalFishAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityTropicalFishDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityTropicalFishFlop();
-
-        @NotNull Feature.Identity<SoundBase> entityTropicalFishHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityTurtleAmbientLand();
-
-        @NotNull Feature.Identity<SoundBase> entityTurtleDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityTurtleDeathBaby();
-
-        @NotNull Feature.Identity<SoundBase> entityTurtleEggBreak();
-
-        @NotNull Feature.Identity<SoundBase> entityTurtleEggCrack();
-
-        @NotNull Feature.Identity<SoundBase> entityTurtleEggHatch();
-
-        @NotNull Feature.Identity<SoundBase> entityTurtleHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityTurtleHurtBaby();
-
-        @NotNull Feature.Identity<SoundBase> entityTurtleLayEgg();
-
-        @NotNull Feature.Identity<SoundBase> entityTurtleShamble();
-
-        @NotNull Feature.Identity<SoundBase> entityTurtleShambleBaby();
-
-        @NotNull Feature.Identity<SoundBase> entityTurtleSwim();
-
-        @NotNull Feature.Identity<SoundBase> entityVexAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityVexCharge();
-
-        @NotNull Feature.Identity<SoundBase> entityVexDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityVexHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerCelebrate();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerNo();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerTrade();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerWorkArmorer();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerWorkButcher();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerWorkCartographer();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerWorkCleric();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerWorkFarmer();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerWorkFisherman();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerWorkFletcher();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerWorkLeatherworker();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerWorkLibrarian();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerWorkMason();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerWorkShepherd();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerWorkToolsmith();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerWorkWeaponsmith();
-
-        @NotNull Feature.Identity<SoundBase> entityVillagerYes();
-
-        @NotNull Feature.Identity<SoundBase> entityVindicatorAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityVindicatorCelebrate();
-
-        @NotNull Feature.Identity<SoundBase> entityVindicatorDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityVindicatorHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityWanderingTraderAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityWanderingTraderDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityWanderingTraderDisappeared();
-
-        @NotNull Feature.Identity<SoundBase> entityWanderingTraderDrinkMilk();
-
-        @NotNull Feature.Identity<SoundBase> entityWanderingTraderDrinkPotion();
-
-        @NotNull Feature.Identity<SoundBase> entityWanderingTraderHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityWanderingTraderNo();
-
-        @NotNull Feature.Identity<SoundBase> entityWanderingTraderReappeared();
-
-        @NotNull Feature.Identity<SoundBase> entityWanderingTraderTrade();
-
-        @NotNull Feature.Identity<SoundBase> entityWanderingTraderYes();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenAgitated();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenAngry();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenAttackImpact();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenDig();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenEmerge();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenHeartbeat();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenListening();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenListeningAngry();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenNearbyClose();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenNearbyCloser();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenNearbyClosest();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenRoar();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenSniff();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenSonicBoom();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenSonicCharge();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenStep();
-
-        @NotNull Feature.Identity<SoundBase> entityWardenTendrilClicks();
-
-        @NotNull Feature.Identity<SoundBase> entityWindChargeThrow();
-
-        @NotNull Feature.Identity<SoundBase> entityWindChargeWindBurst();
-
-        @NotNull Feature.Identity<SoundBase> entityWitchAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityWitchCelebrate();
-
-        @NotNull Feature.Identity<SoundBase> entityWitchDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityWitchDrink();
-
-        @NotNull Feature.Identity<SoundBase> entityWitchHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityWitchThrow();
-
-        @NotNull Feature.Identity<SoundBase> entityWitherAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityWitherBreakBlock();
-
-        @NotNull Feature.Identity<SoundBase> entityWitherDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityWitherHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityWitherShoot();
-
-        @NotNull Feature.Identity<SoundBase> entityWitherSpawn();
-
-        @NotNull Feature.Identity<SoundBase> entityWitherSkeletonAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityWitherSkeletonDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityWitherSkeletonHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityWitherSkeletonStep();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfGrowl();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfPant();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfShake();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfStep();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfWhine();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfAngryAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfAngryDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfAngryGrowl();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfAngryHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfAngryPant();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfAngryWhine();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfBigAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfBigDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfBigGrowl();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfBigHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfBigPant();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfBigWhine();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfCuteAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfCuteDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfCuteGrowl();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfCuteHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfCutePant();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfCuteWhine();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfGrumpyAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfGrumpyDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfGrumpyGrowl();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfGrumpyHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfGrumpyPant();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfGrumpyWhine();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfPuglinAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfPuglinDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfPuglinGrowl();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfPuglinHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfPuglinPant();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfPuglinWhine();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfSadAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfSadDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfSadGrowl();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfSadHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfSadPant();
-
-        @NotNull Feature.Identity<SoundBase> entityWolfSadWhine();
-
-        @NotNull Feature.Identity<SoundBase> entityZoglinAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityZoglinAngry();
-
-        @NotNull Feature.Identity<SoundBase> entityZoglinAttack();
-
-        @NotNull Feature.Identity<SoundBase> entityZoglinDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityZoglinHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityZoglinStep();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieAttackIronDoor();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieAttackWoodenDoor();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieBreakWoodenDoor();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieConvertedToDrowned();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieDestroyEgg();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieInfect();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieStep();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieHorseAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieHorseDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieHorseHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieVillagerAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieVillagerConverted();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieVillagerCure();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieVillagerDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieVillagerHurt();
-
-        @NotNull Feature.Identity<SoundBase> entityZombieVillagerStep();
-
-        @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinAmbient();
-
-        @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinAngry();
-
-        @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinDeath();
-
-        @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinHurt();
-
-        @NotNull Feature.Identity<SoundBase> eventMobEffectBadOmen();
-
-        @NotNull Feature.Identity<SoundBase> eventMobEffectRaidOmen();
-
-        @NotNull Feature.Identity<SoundBase> eventMobEffectTrialOmen();
-
-        @NotNull Feature.Identity<SoundBase> eventRaidHorn();
-
-        @NotNull Feature.Identity<SoundBase> intentionallyEmpty();
-
-        @NotNull Feature.Identity<SoundBase> itemArmorEquipChain();
-
-        @NotNull Feature.Identity<SoundBase> itemArmorEquipDiamond();
-
-        @NotNull Feature.Identity<SoundBase> itemArmorEquipElytra();
-
-        @NotNull Feature.Identity<SoundBase> itemArmorEquipGeneric();
-
-        @NotNull Feature.Identity<SoundBase> itemArmorEquipGold();
-
-        @NotNull Feature.Identity<SoundBase> itemArmorEquipIron();
-
-        @NotNull Feature.Identity<SoundBase> itemArmorEquipLeather();
-
-        @NotNull Feature.Identity<SoundBase> itemArmorEquipNetherite();
-
-        @NotNull Feature.Identity<SoundBase> itemArmorEquipTurtle();
-
-        @NotNull Feature.Identity<SoundBase> itemArmorEquipWolf();
-
-        @NotNull Feature.Identity<SoundBase> itemArmorUnequipWolf();
-
-        @NotNull Feature.Identity<SoundBase> itemAxeScrape();
-
-        @NotNull Feature.Identity<SoundBase> itemAxeStrip();
-
-        @NotNull Feature.Identity<SoundBase> itemAxeWaxOff();
-
-        @NotNull Feature.Identity<SoundBase> itemBoneMealUse();
-
-        @NotNull Feature.Identity<SoundBase> itemBookPageTurn();
-
-        @NotNull Feature.Identity<SoundBase> itemBookPut();
-
-        @NotNull Feature.Identity<SoundBase> itemBottleEmpty();
-
-        @NotNull Feature.Identity<SoundBase> itemBottleFill();
-
-        @NotNull Feature.Identity<SoundBase> itemBottleFillDragonbreath();
-
-        @NotNull Feature.Identity<SoundBase> itemBrushBrushingGeneric();
-
-        @NotNull Feature.Identity<SoundBase> itemBrushBrushingGravel();
-
-        @NotNull Feature.Identity<SoundBase> itemBrushBrushingGravelComplete();
-
-        @NotNull Feature.Identity<SoundBase> itemBrushBrushingSand();
-
-        @NotNull Feature.Identity<SoundBase> itemBrushBrushingSandComplete();
-
-        @NotNull Feature.Identity<SoundBase> itemBucketEmpty();
-
-        @NotNull Feature.Identity<SoundBase> itemBucketEmptyAxolotl();
-
-        @NotNull Feature.Identity<SoundBase> itemBucketEmptyFish();
-
-        @NotNull Feature.Identity<SoundBase> itemBucketEmptyLava();
-
-        @NotNull Feature.Identity<SoundBase> itemBucketEmptyPowderSnow();
-
-        @NotNull Feature.Identity<SoundBase> itemBucketEmptyTadpole();
-
-        @NotNull Feature.Identity<SoundBase> itemBucketFill();
-
-        @NotNull Feature.Identity<SoundBase> itemBucketFillAxolotl();
-
-        @NotNull Feature.Identity<SoundBase> itemBucketFillFish();
-
-        @NotNull Feature.Identity<SoundBase> itemBucketFillLava();
-
-        @NotNull Feature.Identity<SoundBase> itemBucketFillPowderSnow();
-
-        @NotNull Feature.Identity<SoundBase> itemBucketFillTadpole();
-
-        @NotNull Feature.Identity<SoundBase> itemBundleDropContents();
-
-        @NotNull Feature.Identity<SoundBase> itemBundleInsert();
-
-        @NotNull Feature.Identity<SoundBase> itemBundleInsertFail();
-
-        @NotNull Feature.Identity<SoundBase> itemBundleRemoveOne();
-
-        @NotNull Feature.Identity<SoundBase> itemChorusFruitTeleport();
-
-        @NotNull Feature.Identity<SoundBase> itemCropPlant();
-
-        @NotNull Feature.Identity<SoundBase> itemCrossbowHit();
-
-        @NotNull Feature.Identity<SoundBase> itemCrossbowLoadingEnd();
-
-        @NotNull Feature.Identity<SoundBase> itemCrossbowLoadingMiddle();
-
-        @NotNull Feature.Identity<SoundBase> itemCrossbowLoadingStart();
-
-        @NotNull Feature.Identity<SoundBase> itemCrossbowQuickCharge1();
-
-        @NotNull Feature.Identity<SoundBase> itemCrossbowQuickCharge2();
-
-        @NotNull Feature.Identity<SoundBase> itemCrossbowQuickCharge3();
-
-        @NotNull Feature.Identity<SoundBase> itemCrossbowShoot();
-
-        @NotNull Feature.Identity<SoundBase> itemDyeUse();
-
-        @NotNull Feature.Identity<SoundBase> itemElytraFlying();
-
-        @NotNull Feature.Identity<SoundBase> itemFirechargeUse();
-
-        @NotNull Feature.Identity<SoundBase> itemFlintandsteelUse();
-
-        @NotNull Feature.Identity<SoundBase> itemGlowInkSacUse();
-
-        @NotNull Feature.Identity<SoundBase> itemGoatHornSound0();
-
-        @NotNull Feature.Identity<SoundBase> itemGoatHornSound1();
-
-        @NotNull Feature.Identity<SoundBase> itemGoatHornSound2();
-
-        @NotNull Feature.Identity<SoundBase> itemGoatHornSound3();
-
-        @NotNull Feature.Identity<SoundBase> itemGoatHornSound4();
-
-        @NotNull Feature.Identity<SoundBase> itemGoatHornSound5();
-
-        @NotNull Feature.Identity<SoundBase> itemGoatHornSound6();
-
-        @NotNull Feature.Identity<SoundBase> itemGoatHornSound7();
-
-        @NotNull Feature.Identity<SoundBase> itemHoeTill();
-
-        @NotNull Feature.Identity<SoundBase> itemHoneyBottleDrink();
-
-        @NotNull Feature.Identity<SoundBase> itemHoneycombWaxOn();
-
-        @NotNull Feature.Identity<SoundBase> itemHorseArmorUnequip();
-
-        @NotNull Feature.Identity<SoundBase> itemInkSacUse();
-
-        @NotNull Feature.Identity<SoundBase> itemLeadBreak();
-
-        @NotNull Feature.Identity<SoundBase> itemLeadTied();
-
-        @NotNull Feature.Identity<SoundBase> itemLeadUntied();
-
-        @NotNull Feature.Identity<SoundBase> itemLlamaCarpetUnequip();
-
-        @NotNull Feature.Identity<SoundBase> itemLodestoneCompassLock();
-
-        @NotNull Feature.Identity<SoundBase> itemMaceSmashAir();
-
-        @NotNull Feature.Identity<SoundBase> itemMaceSmashGround();
-
-        @NotNull Feature.Identity<SoundBase> itemMaceSmashGroundHeavy();
-
-        @NotNull Feature.Identity<SoundBase> itemNetherWartPlant();
-
-        @NotNull Feature.Identity<SoundBase> itemOminousBottleDispose();
-
-        @NotNull Feature.Identity<SoundBase> itemSaddleUnequip();
-
-        @NotNull Feature.Identity<SoundBase> itemShearsSnip();
-
-        @NotNull Feature.Identity<SoundBase> itemShieldBlock();
-
-        @NotNull Feature.Identity<SoundBase> itemShieldBreak();
-
-        @NotNull Feature.Identity<SoundBase> itemShovelFlatten();
-
-        @NotNull Feature.Identity<SoundBase> itemSpyglassStopUsing();
-
-        @NotNull Feature.Identity<SoundBase> itemSpyglassUse();
-
-        @NotNull Feature.Identity<SoundBase> itemTotemUse();
-
-        @NotNull Feature.Identity<SoundBase> itemTridentHit();
-
-        @NotNull Feature.Identity<SoundBase> itemTridentHitGround();
-
-        @NotNull Feature.Identity<SoundBase> itemTridentReturn();
-
-        @NotNull Feature.Identity<SoundBase> itemTridentRiptide1();
-
-        @NotNull Feature.Identity<SoundBase> itemTridentRiptide2();
-
-        @NotNull Feature.Identity<SoundBase> itemTridentRiptide3();
-
-        @NotNull Feature.Identity<SoundBase> itemTridentThrow();
-
-        @NotNull Feature.Identity<SoundBase> itemTridentThunder();
-
-        @NotNull Feature.Identity<SoundBase> itemWolfArmorBreak();
-
-        @NotNull Feature.Identity<SoundBase> itemWolfArmorCrack();
-
-        @NotNull Feature.Identity<SoundBase> itemWolfArmorDamage();
-
-        @NotNull Feature.Identity<SoundBase> itemWolfArmorRepair();
-
-        @NotNull Feature.Identity<SoundBase> musicCreative();
-
-        @NotNull Feature.Identity<SoundBase> musicCredits();
-
-        @NotNull Feature.Identity<SoundBase> musicDragon();
-
-        @NotNull Feature.Identity<SoundBase> musicEnd();
-
-        @NotNull Feature.Identity<SoundBase> musicGame();
-
-        @NotNull Feature.Identity<SoundBase> musicMenu();
-
-        @NotNull Feature.Identity<SoundBase> musicNetherBasaltDeltas();
-
-        @NotNull Feature.Identity<SoundBase> musicNetherCrimsonForest();
-
-        @NotNull Feature.Identity<SoundBase> musicNetherNetherWastes();
-
-        @NotNull Feature.Identity<SoundBase> musicNetherSoulSandValley();
-
-        @NotNull Feature.Identity<SoundBase> musicNetherWarpedForest();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldBadlands();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldBambooJungle();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldCherryGrove();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldDeepDark();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldDesert();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldDripstoneCaves();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldFlowerForest();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldForest();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldFrozenPeaks();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldGrove();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldJaggedPeaks();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldJungle();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldLushCaves();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldMeadow();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldOldGrowthTaiga();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldSnowySlopes();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldSparseJungle();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldStonyPeaks();
-
-        @NotNull Feature.Identity<SoundBase> musicOverworldSwamp();
-
-        @NotNull Feature.Identity<SoundBase> musicUnderWater();
-
-        @NotNull Feature.Identity<SoundBase> musicDisc11();
-
-        @NotNull Feature.Identity<SoundBase> musicDisc13();
-
-        @NotNull Feature.Identity<SoundBase> musicDisc5();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscBlocks();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscCat();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscChirp();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscCreator();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscCreatorMusicBox();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscFar();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscMall();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscMellohi();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscOtherside();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscPigstep();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscPrecipice();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscRelic();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscStal();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscStrad();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscTears();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscWait();
-
-        @NotNull Feature.Identity<SoundBase> musicDiscWard();
-
-        @NotNull Feature.Identity<SoundBase> particleSoulEscape();
-
-        @NotNull Feature.Identity<SoundBase> uiButtonClick();
-
-        @NotNull Feature.Identity<SoundBase> uiCartographyTableTakeResult();
-
-        @NotNull Feature.Identity<SoundBase> uiHudBubblePop();
-
-        @NotNull Feature.Identity<SoundBase> uiLoomSelectPattern();
-
-        @NotNull Feature.Identity<SoundBase> uiLoomTakeResult();
-
-        @NotNull Feature.Identity<SoundBase> uiStonecutterSelectRecipe();
-
-        @NotNull Feature.Identity<SoundBase> uiStonecutterTakeResult();
-
-        @NotNull Feature.Identity<SoundBase> uiToastChallengeComplete();
-
-        @NotNull Feature.Identity<SoundBase> uiToastIn();
-
-        @NotNull Feature.Identity<SoundBase> uiToastOut();
-
-        @NotNull Feature.Identity<SoundBase> weatherRain();
-
-        @NotNull Feature.Identity<SoundBase> weatherRainAbove();
+        @NotNull Feature.Identity<SoundBase> woolStep();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Loots extends Minecraft1215Platform.Loots {
+    interface SoundsEntity {
 
-        @NotNull Feature.Identity<LootBase> blocksDriedGhast();
+        @NotNull Feature.Identity<SoundBase> allayAmbientWithItem();
 
-        @NotNull Feature.Identity<LootBase> entitiesHappyGhast();
+        @NotNull Feature.Identity<SoundBase> allayAmbientWithoutItem();
+
+        @NotNull Feature.Identity<SoundBase> allayDeath();
+
+        @NotNull Feature.Identity<SoundBase> allayHurt();
+
+        @NotNull Feature.Identity<SoundBase> allayItemGiven();
+
+        @NotNull Feature.Identity<SoundBase> allayItemTaken();
+
+        @NotNull Feature.Identity<SoundBase> allayItemThrown();
+
+        @NotNull Feature.Identity<SoundBase> armadilloAmbient();
+
+        @NotNull Feature.Identity<SoundBase> armadilloBrush();
+
+        @NotNull Feature.Identity<SoundBase> armadilloDeath();
+
+        @NotNull Feature.Identity<SoundBase> armadilloEat();
+
+        @NotNull Feature.Identity<SoundBase> armadilloHurt();
+
+        @NotNull Feature.Identity<SoundBase> armadilloHurtReduced();
+
+        @NotNull Feature.Identity<SoundBase> armadilloLand();
+
+        @NotNull Feature.Identity<SoundBase> armadilloPeek();
+
+        @NotNull Feature.Identity<SoundBase> armadilloRoll();
+
+        @NotNull Feature.Identity<SoundBase> armadilloScuteDrop();
+
+        @NotNull Feature.Identity<SoundBase> armadilloStep();
+
+        @NotNull Feature.Identity<SoundBase> armadilloUnrollFinish();
+
+        @NotNull Feature.Identity<SoundBase> armadilloUnrollStart();
+
+        @NotNull Feature.Identity<SoundBase> armorStandBreak();
+
+        @NotNull Feature.Identity<SoundBase> armorStandFall();
+
+        @NotNull Feature.Identity<SoundBase> armorStandHit();
+
+        @NotNull Feature.Identity<SoundBase> armorStandPlace();
+
+        @NotNull Feature.Identity<SoundBase> arrowHit();
+
+        @NotNull Feature.Identity<SoundBase> arrowHitPlayer();
+
+        @NotNull Feature.Identity<SoundBase> arrowShoot();
+
+        @NotNull Feature.Identity<SoundBase> axolotlAttack();
+
+        @NotNull Feature.Identity<SoundBase> axolotlDeath();
+
+        @NotNull Feature.Identity<SoundBase> axolotlHurt();
+
+        @NotNull Feature.Identity<SoundBase> axolotlIdleAir();
+
+        @NotNull Feature.Identity<SoundBase> axolotlIdleWater();
+
+        @NotNull Feature.Identity<SoundBase> axolotlSplash();
+
+        @NotNull Feature.Identity<SoundBase> axolotlSwim();
+
+        @NotNull Feature.Identity<SoundBase> batAmbient();
+
+        @NotNull Feature.Identity<SoundBase> batDeath();
+
+        @NotNull Feature.Identity<SoundBase> batHurt();
+
+        @NotNull Feature.Identity<SoundBase> batLoop();
+
+        @NotNull Feature.Identity<SoundBase> batTakeoff();
+
+        @NotNull Feature.Identity<SoundBase> beeDeath();
+
+        @NotNull Feature.Identity<SoundBase> beeHurt();
+
+        @NotNull Feature.Identity<SoundBase> beeLoop();
+
+        @NotNull Feature.Identity<SoundBase> beeLoopAggressive();
+
+        @NotNull Feature.Identity<SoundBase> beePollinate();
+
+        @NotNull Feature.Identity<SoundBase> beeSting();
+
+        @NotNull Feature.Identity<SoundBase> blazeAmbient();
+
+        @NotNull Feature.Identity<SoundBase> blazeBurn();
+
+        @NotNull Feature.Identity<SoundBase> blazeDeath();
+
+        @NotNull Feature.Identity<SoundBase> blazeHurt();
+
+        @NotNull Feature.Identity<SoundBase> blazeShoot();
+
+        @NotNull Feature.Identity<SoundBase> boatPaddleLand();
+
+        @NotNull Feature.Identity<SoundBase> boatPaddleWater();
+
+        @NotNull Feature.Identity<SoundBase> boggedAmbient();
+
+        @NotNull Feature.Identity<SoundBase> boggedDeath();
+
+        @NotNull Feature.Identity<SoundBase> boggedHurt();
+
+        @NotNull Feature.Identity<SoundBase> boggedShear();
+
+        @NotNull Feature.Identity<SoundBase> boggedStep();
+
+        @NotNull Feature.Identity<SoundBase> breezeCharge();
+
+        @NotNull Feature.Identity<SoundBase> breezeDeath();
+
+        @NotNull Feature.Identity<SoundBase> breezeDeflect();
+
+        @NotNull Feature.Identity<SoundBase> breezeHurt();
+
+        @NotNull Feature.Identity<SoundBase> breezeIdleAir();
+
+        @NotNull Feature.Identity<SoundBase> breezeIdleGround();
+
+        @NotNull Feature.Identity<SoundBase> breezeInhale();
+
+        @NotNull Feature.Identity<SoundBase> breezeJump();
+
+        @NotNull Feature.Identity<SoundBase> breezeLand();
+
+        @NotNull Feature.Identity<SoundBase> breezeShoot();
+
+        @NotNull Feature.Identity<SoundBase> breezeSlide();
+
+        @NotNull Feature.Identity<SoundBase> breezeWhirl();
+
+        @NotNull Feature.Identity<SoundBase> breezeWindBurst();
+
+        @NotNull Feature.Identity<SoundBase> camelAmbient();
+
+        @NotNull Feature.Identity<SoundBase> camelDash();
+
+        @NotNull Feature.Identity<SoundBase> camelDashReady();
+
+        @NotNull Feature.Identity<SoundBase> camelDeath();
+
+        @NotNull Feature.Identity<SoundBase> camelEat();
+
+        @NotNull Feature.Identity<SoundBase> camelHurt();
+
+        @NotNull Feature.Identity<SoundBase> camelSaddle();
+
+        @NotNull Feature.Identity<SoundBase> camelSit();
+
+        @NotNull Feature.Identity<SoundBase> camelStand();
+
+        @NotNull Feature.Identity<SoundBase> camelStep();
+
+        @NotNull Feature.Identity<SoundBase> camelStepSand();
+
+        @NotNull Feature.Identity<SoundBase> catAmbient();
+
+        @NotNull Feature.Identity<SoundBase> catBegForFood();
+
+        @NotNull Feature.Identity<SoundBase> catDeath();
+
+        @NotNull Feature.Identity<SoundBase> catEat();
+
+        @NotNull Feature.Identity<SoundBase> catHiss();
+
+        @NotNull Feature.Identity<SoundBase> catHurt();
+
+        @NotNull Feature.Identity<SoundBase> catPurr();
+
+        @NotNull Feature.Identity<SoundBase> catPurreow();
+
+        @NotNull Feature.Identity<SoundBase> catStrayAmbient();
+
+        @NotNull Feature.Identity<SoundBase> chickenAmbient();
+
+        @NotNull Feature.Identity<SoundBase> chickenDeath();
+
+        @NotNull Feature.Identity<SoundBase> chickenEgg();
+
+        @NotNull Feature.Identity<SoundBase> chickenHurt();
+
+        @NotNull Feature.Identity<SoundBase> chickenStep();
+
+        @NotNull Feature.Identity<SoundBase> codAmbient();
+
+        @NotNull Feature.Identity<SoundBase> codDeath();
+
+        @NotNull Feature.Identity<SoundBase> codFlop();
+
+        @NotNull Feature.Identity<SoundBase> codHurt();
+
+        @NotNull Feature.Identity<SoundBase> cowAmbient();
+
+        @NotNull Feature.Identity<SoundBase> cowDeath();
+
+        @NotNull Feature.Identity<SoundBase> cowHurt();
+
+        @NotNull Feature.Identity<SoundBase> cowMilk();
+
+        @NotNull Feature.Identity<SoundBase> cowStep();
+
+        @NotNull Feature.Identity<SoundBase> creakingActivate();
+
+        @NotNull Feature.Identity<SoundBase> creakingAmbient();
+
+        @NotNull Feature.Identity<SoundBase> creakingAttack();
+
+        @NotNull Feature.Identity<SoundBase> creakingDeactivate();
+
+        @NotNull Feature.Identity<SoundBase> creakingDeath();
+
+        @NotNull Feature.Identity<SoundBase> creakingFreeze();
+
+        @NotNull Feature.Identity<SoundBase> creakingSpawn();
+
+        @NotNull Feature.Identity<SoundBase> creakingStep();
+
+        @NotNull Feature.Identity<SoundBase> creakingSway();
+
+        @NotNull Feature.Identity<SoundBase> creakingTwitch();
+
+        @NotNull Feature.Identity<SoundBase> creakingUnfreeze();
+
+        @NotNull Feature.Identity<SoundBase> creeperDeath();
+
+        @NotNull Feature.Identity<SoundBase> creeperHurt();
+
+        @NotNull Feature.Identity<SoundBase> creeperPrimed();
+
+        @NotNull Feature.Identity<SoundBase> dolphinAmbient();
+
+        @NotNull Feature.Identity<SoundBase> dolphinAmbientWater();
+
+        @NotNull Feature.Identity<SoundBase> dolphinAttack();
+
+        @NotNull Feature.Identity<SoundBase> dolphinDeath();
+
+        @NotNull Feature.Identity<SoundBase> dolphinEat();
+
+        @NotNull Feature.Identity<SoundBase> dolphinHurt();
+
+        @NotNull Feature.Identity<SoundBase> dolphinJump();
+
+        @NotNull Feature.Identity<SoundBase> dolphinPlay();
+
+        @NotNull Feature.Identity<SoundBase> dolphinSplash();
+
+        @NotNull Feature.Identity<SoundBase> dolphinSwim();
+
+        @NotNull Feature.Identity<SoundBase> donkeyAmbient();
+
+        @NotNull Feature.Identity<SoundBase> donkeyAngry();
+
+        @NotNull Feature.Identity<SoundBase> donkeyChest();
+
+        @NotNull Feature.Identity<SoundBase> donkeyDeath();
+
+        @NotNull Feature.Identity<SoundBase> donkeyEat();
+
+        @NotNull Feature.Identity<SoundBase> donkeyHurt();
+
+        @NotNull Feature.Identity<SoundBase> donkeyJump();
+
+        @NotNull Feature.Identity<SoundBase> dragonFireballExplode();
+
+        @NotNull Feature.Identity<SoundBase> drownedAmbient();
+
+        @NotNull Feature.Identity<SoundBase> drownedAmbientWater();
+
+        @NotNull Feature.Identity<SoundBase> drownedDeath();
+
+        @NotNull Feature.Identity<SoundBase> drownedDeathWater();
+
+        @NotNull Feature.Identity<SoundBase> drownedHurt();
+
+        @NotNull Feature.Identity<SoundBase> drownedHurtWater();
+
+        @NotNull Feature.Identity<SoundBase> drownedShoot();
+
+        @NotNull Feature.Identity<SoundBase> drownedStep();
+
+        @NotNull Feature.Identity<SoundBase> drownedSwim();
+
+        @NotNull Feature.Identity<SoundBase> eggThrow();
+
+        @NotNull Feature.Identity<SoundBase> elderGuardianAmbient();
+
+        @NotNull Feature.Identity<SoundBase> elderGuardianAmbientLand();
+
+        @NotNull Feature.Identity<SoundBase> elderGuardianCurse();
+
+        @NotNull Feature.Identity<SoundBase> elderGuardianDeath();
+
+        @NotNull Feature.Identity<SoundBase> elderGuardianDeathLand();
+
+        @NotNull Feature.Identity<SoundBase> elderGuardianFlop();
+
+        @NotNull Feature.Identity<SoundBase> elderGuardianHurt();
+
+        @NotNull Feature.Identity<SoundBase> elderGuardianHurtLand();
+
+        @NotNull Feature.Identity<SoundBase> enderDragonAmbient();
+
+        @NotNull Feature.Identity<SoundBase> enderDragonDeath();
+
+        @NotNull Feature.Identity<SoundBase> enderDragonFlap();
+
+        @NotNull Feature.Identity<SoundBase> enderDragonGrowl();
+
+        @NotNull Feature.Identity<SoundBase> enderDragonHurt();
+
+        @NotNull Feature.Identity<SoundBase> enderDragonShoot();
+
+        @NotNull Feature.Identity<SoundBase> enderEyeDeath();
+
+        @NotNull Feature.Identity<SoundBase> enderEyeLaunch();
+
+        @NotNull Feature.Identity<SoundBase> enderPearlThrow();
+
+        @NotNull Feature.Identity<SoundBase> endermanAmbient();
+
+        @NotNull Feature.Identity<SoundBase> endermanDeath();
+
+        @NotNull Feature.Identity<SoundBase> endermanHurt();
+
+        @NotNull Feature.Identity<SoundBase> endermanScream();
+
+        @NotNull Feature.Identity<SoundBase> endermanStare();
+
+        @NotNull Feature.Identity<SoundBase> endermanTeleport();
+
+        @NotNull Feature.Identity<SoundBase> endermiteAmbient();
+
+        @NotNull Feature.Identity<SoundBase> endermiteDeath();
+
+        @NotNull Feature.Identity<SoundBase> endermiteHurt();
+
+        @NotNull Feature.Identity<SoundBase> endermiteStep();
+
+        @NotNull Feature.Identity<SoundBase> evokerAmbient();
+
+        @NotNull Feature.Identity<SoundBase> evokerCastSpell();
+
+        @NotNull Feature.Identity<SoundBase> evokerCelebrate();
+
+        @NotNull Feature.Identity<SoundBase> evokerDeath();
+
+        @NotNull Feature.Identity<SoundBase> evokerHurt();
+
+        @NotNull Feature.Identity<SoundBase> evokerPrepareAttack();
+
+        @NotNull Feature.Identity<SoundBase> evokerPrepareSummon();
+
+        @NotNull Feature.Identity<SoundBase> evokerPrepareWololo();
+
+        @NotNull Feature.Identity<SoundBase> evokerFangsAttack();
+
+        @NotNull Feature.Identity<SoundBase> experienceBottleThrow();
+
+        @NotNull Feature.Identity<SoundBase> experienceOrbPickup();
+
+        @NotNull Feature.Identity<SoundBase> fireworkRocketBlast();
+
+        @NotNull Feature.Identity<SoundBase> fireworkRocketBlastFar();
+
+        @NotNull Feature.Identity<SoundBase> fireworkRocketLargeBlast();
+
+        @NotNull Feature.Identity<SoundBase> fireworkRocketLargeBlastFar();
+
+        @NotNull Feature.Identity<SoundBase> fireworkRocketLaunch();
+
+        @NotNull Feature.Identity<SoundBase> fireworkRocketShoot();
+
+        @NotNull Feature.Identity<SoundBase> fireworkRocketTwinkle();
+
+        @NotNull Feature.Identity<SoundBase> fireworkRocketTwinkleFar();
+
+        @NotNull Feature.Identity<SoundBase> fishSwim();
+
+        @NotNull Feature.Identity<SoundBase> fishingBobberRetrieve();
+
+        @NotNull Feature.Identity<SoundBase> fishingBobberSplash();
+
+        @NotNull Feature.Identity<SoundBase> fishingBobberThrow();
+
+        @NotNull Feature.Identity<SoundBase> foxAggro();
+
+        @NotNull Feature.Identity<SoundBase> foxAmbient();
+
+        @NotNull Feature.Identity<SoundBase> foxBite();
+
+        @NotNull Feature.Identity<SoundBase> foxDeath();
+
+        @NotNull Feature.Identity<SoundBase> foxEat();
+
+        @NotNull Feature.Identity<SoundBase> foxHurt();
+
+        @NotNull Feature.Identity<SoundBase> foxScreech();
+
+        @NotNull Feature.Identity<SoundBase> foxSleep();
+
+        @NotNull Feature.Identity<SoundBase> foxSniff();
+
+        @NotNull Feature.Identity<SoundBase> foxSpit();
+
+        @NotNull Feature.Identity<SoundBase> foxTeleport();
+
+        @NotNull Feature.Identity<SoundBase> frogAmbient();
+
+        @NotNull Feature.Identity<SoundBase> frogDeath();
+
+        @NotNull Feature.Identity<SoundBase> frogEat();
+
+        @NotNull Feature.Identity<SoundBase> frogHurt();
+
+        @NotNull Feature.Identity<SoundBase> frogLaySpawn();
+
+        @NotNull Feature.Identity<SoundBase> frogLongJump();
+
+        @NotNull Feature.Identity<SoundBase> frogStep();
+
+        @NotNull Feature.Identity<SoundBase> frogTongue();
+
+        @NotNull Feature.Identity<SoundBase> genericBigFall();
+
+        @NotNull Feature.Identity<SoundBase> genericBurn();
+
+        @NotNull Feature.Identity<SoundBase> genericDeath();
+
+        @NotNull Feature.Identity<SoundBase> genericDrink();
+
+        @NotNull Feature.Identity<SoundBase> genericEat();
+
+        @NotNull Feature.Identity<SoundBase> genericExplode();
+
+        @NotNull Feature.Identity<SoundBase> genericExtinguishFire();
+
+        @NotNull Feature.Identity<SoundBase> genericHurt();
+
+        @NotNull Feature.Identity<SoundBase> genericSmallFall();
+
+        @NotNull Feature.Identity<SoundBase> genericSplash();
+
+        @NotNull Feature.Identity<SoundBase> genericSwim();
+
+        @NotNull Feature.Identity<SoundBase> ghastAmbient();
+
+        @NotNull Feature.Identity<SoundBase> ghastDeath();
+
+        @NotNull Feature.Identity<SoundBase> ghastHurt();
+
+        @NotNull Feature.Identity<SoundBase> ghastScream();
+
+        @NotNull Feature.Identity<SoundBase> ghastShoot();
+
+        @NotNull Feature.Identity<SoundBase> ghastWarn();
+
+        @NotNull Feature.Identity<SoundBase> ghastlingAmbient();
+
+        @NotNull Feature.Identity<SoundBase> ghastlingDeath();
+
+        @NotNull Feature.Identity<SoundBase> ghastlingHurt();
+
+        @NotNull Feature.Identity<SoundBase> ghastlingSpawn();
+
+        @NotNull Feature.Identity<SoundBase> glowItemFrameAddItem();
+
+        @NotNull Feature.Identity<SoundBase> glowItemFrameBreak();
+
+        @NotNull Feature.Identity<SoundBase> glowItemFramePlace();
+
+        @NotNull Feature.Identity<SoundBase> glowItemFrameRemoveItem();
+
+        @NotNull Feature.Identity<SoundBase> glowItemFrameRotateItem();
+
+        @NotNull Feature.Identity<SoundBase> glowSquidAmbient();
+
+        @NotNull Feature.Identity<SoundBase> glowSquidDeath();
+
+        @NotNull Feature.Identity<SoundBase> glowSquidHurt();
+
+        @NotNull Feature.Identity<SoundBase> glowSquidSquirt();
+
+        @NotNull Feature.Identity<SoundBase> goatAmbient();
+
+        @NotNull Feature.Identity<SoundBase> goatDeath();
+
+        @NotNull Feature.Identity<SoundBase> goatEat();
+
+        @NotNull Feature.Identity<SoundBase> goatHornBreak();
+
+        @NotNull Feature.Identity<SoundBase> goatHurt();
+
+        @NotNull Feature.Identity<SoundBase> goatLongJump();
+
+        @NotNull Feature.Identity<SoundBase> goatMilk();
+
+        @NotNull Feature.Identity<SoundBase> goatPrepareRam();
+
+        @NotNull Feature.Identity<SoundBase> goatRamImpact();
+
+        @NotNull Feature.Identity<SoundBase> goatScreamingAmbient();
+
+        @NotNull Feature.Identity<SoundBase> goatScreamingDeath();
+
+        @NotNull Feature.Identity<SoundBase> goatScreamingEat();
+
+        @NotNull Feature.Identity<SoundBase> goatScreamingHurt();
+
+        @NotNull Feature.Identity<SoundBase> goatScreamingLongJump();
+
+        @NotNull Feature.Identity<SoundBase> goatScreamingMilk();
+
+        @NotNull Feature.Identity<SoundBase> goatScreamingPrepareRam();
+
+        @NotNull Feature.Identity<SoundBase> goatScreamingRamImpact();
+
+        @NotNull Feature.Identity<SoundBase> goatStep();
+
+        @NotNull Feature.Identity<SoundBase> guardianAmbient();
+
+        @NotNull Feature.Identity<SoundBase> guardianAmbientLand();
+
+        @NotNull Feature.Identity<SoundBase> guardianAttack();
+
+        @NotNull Feature.Identity<SoundBase> guardianDeath();
+
+        @NotNull Feature.Identity<SoundBase> guardianDeathLand();
+
+        @NotNull Feature.Identity<SoundBase> guardianFlop();
+
+        @NotNull Feature.Identity<SoundBase> guardianHurt();
+
+        @NotNull Feature.Identity<SoundBase> guardianHurtLand();
+
+        @NotNull Feature.Identity<SoundBase> happyGhastAmbient();
+
+        @NotNull Feature.Identity<SoundBase> happyGhastDeath();
+
+        @NotNull Feature.Identity<SoundBase> happyGhastEquip();
+
+        @NotNull Feature.Identity<SoundBase> happyGhastHarnessGogglesDown();
+
+        @NotNull Feature.Identity<SoundBase> happyGhastHarnessGogglesUp();
+
+        @NotNull Feature.Identity<SoundBase> happyGhastHurt();
+
+        @NotNull Feature.Identity<SoundBase> happyGhastRiding();
+
+        @NotNull Feature.Identity<SoundBase> happyGhastUnequip();
+
+        @NotNull Feature.Identity<SoundBase> hoglinAmbient();
+
+        @NotNull Feature.Identity<SoundBase> hoglinAngry();
+
+        @NotNull Feature.Identity<SoundBase> hoglinAttack();
+
+        @NotNull Feature.Identity<SoundBase> hoglinConvertedToZombified();
+
+        @NotNull Feature.Identity<SoundBase> hoglinDeath();
+
+        @NotNull Feature.Identity<SoundBase> hoglinHurt();
+
+        @NotNull Feature.Identity<SoundBase> hoglinRetreat();
+
+        @NotNull Feature.Identity<SoundBase> hoglinStep();
+
+        @NotNull Feature.Identity<SoundBase> horseAmbient();
+
+        @NotNull Feature.Identity<SoundBase> horseAngry();
+
+        @NotNull Feature.Identity<SoundBase> horseArmor();
+
+        @NotNull Feature.Identity<SoundBase> horseBreathe();
+
+        @NotNull Feature.Identity<SoundBase> horseDeath();
+
+        @NotNull Feature.Identity<SoundBase> horseEat();
+
+        @NotNull Feature.Identity<SoundBase> horseGallop();
+
+        @NotNull Feature.Identity<SoundBase> horseHurt();
+
+        @NotNull Feature.Identity<SoundBase> horseJump();
+
+        @NotNull Feature.Identity<SoundBase> horseLand();
+
+        @NotNull Feature.Identity<SoundBase> horseSaddle();
+
+        @NotNull Feature.Identity<SoundBase> horseStep();
+
+        @NotNull Feature.Identity<SoundBase> horseStepWood();
+
+        @NotNull Feature.Identity<SoundBase> hostileBigFall();
+
+        @NotNull Feature.Identity<SoundBase> hostileDeath();
+
+        @NotNull Feature.Identity<SoundBase> hostileHurt();
+
+        @NotNull Feature.Identity<SoundBase> hostileSmallFall();
+
+        @NotNull Feature.Identity<SoundBase> hostileSplash();
+
+        @NotNull Feature.Identity<SoundBase> hostileSwim();
+
+        @NotNull Feature.Identity<SoundBase> huskAmbient();
+
+        @NotNull Feature.Identity<SoundBase> huskConvertedToZombie();
+
+        @NotNull Feature.Identity<SoundBase> huskDeath();
+
+        @NotNull Feature.Identity<SoundBase> huskHurt();
+
+        @NotNull Feature.Identity<SoundBase> huskStep();
+
+        @NotNull Feature.Identity<SoundBase> illusionerAmbient();
+
+        @NotNull Feature.Identity<SoundBase> illusionerCastSpell();
+
+        @NotNull Feature.Identity<SoundBase> illusionerDeath();
+
+        @NotNull Feature.Identity<SoundBase> illusionerHurt();
+
+        @NotNull Feature.Identity<SoundBase> illusionerMirrorMove();
+
+        @NotNull Feature.Identity<SoundBase> illusionerPrepareBlindness();
+
+        @NotNull Feature.Identity<SoundBase> illusionerPrepareMirror();
+
+        @NotNull Feature.Identity<SoundBase> ironGolemAttack();
+
+        @NotNull Feature.Identity<SoundBase> ironGolemDamage();
+
+        @NotNull Feature.Identity<SoundBase> ironGolemDeath();
+
+        @NotNull Feature.Identity<SoundBase> ironGolemHurt();
+
+        @NotNull Feature.Identity<SoundBase> ironGolemRepair();
+
+        @NotNull Feature.Identity<SoundBase> ironGolemStep();
+
+        @NotNull Feature.Identity<SoundBase> itemBreak();
+
+        @NotNull Feature.Identity<SoundBase> itemPickup();
+
+        @NotNull Feature.Identity<SoundBase> itemFrameAddItem();
+
+        @NotNull Feature.Identity<SoundBase> itemFrameBreak();
+
+        @NotNull Feature.Identity<SoundBase> itemFramePlace();
+
+        @NotNull Feature.Identity<SoundBase> itemFrameRemoveItem();
+
+        @NotNull Feature.Identity<SoundBase> itemFrameRotateItem();
+
+        @NotNull Feature.Identity<SoundBase> lightningBoltImpact();
+
+        @NotNull Feature.Identity<SoundBase> lightningBoltThunder();
+
+        @NotNull Feature.Identity<SoundBase> lingeringPotionThrow();
+
+        @NotNull Feature.Identity<SoundBase> llamaAmbient();
+
+        @NotNull Feature.Identity<SoundBase> llamaAngry();
+
+        @NotNull Feature.Identity<SoundBase> llamaChest();
+
+        @NotNull Feature.Identity<SoundBase> llamaDeath();
+
+        @NotNull Feature.Identity<SoundBase> llamaEat();
+
+        @NotNull Feature.Identity<SoundBase> llamaHurt();
+
+        @NotNull Feature.Identity<SoundBase> llamaSpit();
+
+        @NotNull Feature.Identity<SoundBase> llamaStep();
+
+        @NotNull Feature.Identity<SoundBase> llamaSwag();
+
+        @NotNull Feature.Identity<SoundBase> magmaCubeDeath();
+
+        @NotNull Feature.Identity<SoundBase> magmaCubeDeathSmall();
+
+        @NotNull Feature.Identity<SoundBase> magmaCubeHurt();
+
+        @NotNull Feature.Identity<SoundBase> magmaCubeHurtSmall();
+
+        @NotNull Feature.Identity<SoundBase> magmaCubeJump();
+
+        @NotNull Feature.Identity<SoundBase> magmaCubeSquish();
+
+        @NotNull Feature.Identity<SoundBase> magmaCubeSquishSmall();
+
+        @NotNull Feature.Identity<SoundBase> minecartInside();
+
+        @NotNull Feature.Identity<SoundBase> minecartInsideUnderwater();
+
+        @NotNull Feature.Identity<SoundBase> minecartRiding();
+
+        @NotNull Feature.Identity<SoundBase> mooshroomConvert();
+
+        @NotNull Feature.Identity<SoundBase> mooshroomEat();
+
+        @NotNull Feature.Identity<SoundBase> mooshroomMilk();
+
+        @NotNull Feature.Identity<SoundBase> mooshroomShear();
+
+        @NotNull Feature.Identity<SoundBase> mooshroomSuspiciousMilk();
+
+        @NotNull Feature.Identity<SoundBase> muleAmbient();
+
+        @NotNull Feature.Identity<SoundBase> muleAngry();
+
+        @NotNull Feature.Identity<SoundBase> muleChest();
+
+        @NotNull Feature.Identity<SoundBase> muleDeath();
+
+        @NotNull Feature.Identity<SoundBase> muleEat();
+
+        @NotNull Feature.Identity<SoundBase> muleHurt();
+
+        @NotNull Feature.Identity<SoundBase> muleJump();
+
+        @NotNull Feature.Identity<SoundBase> ocelotAmbient();
+
+        @NotNull Feature.Identity<SoundBase> ocelotDeath();
+
+        @NotNull Feature.Identity<SoundBase> ocelotHurt();
+
+        @NotNull Feature.Identity<SoundBase> paintingBreak();
+
+        @NotNull Feature.Identity<SoundBase> paintingPlace();
+
+        @NotNull Feature.Identity<SoundBase> pandaAggressiveAmbient();
+
+        @NotNull Feature.Identity<SoundBase> pandaAmbient();
+
+        @NotNull Feature.Identity<SoundBase> pandaBite();
+
+        @NotNull Feature.Identity<SoundBase> pandaCantBreed();
+
+        @NotNull Feature.Identity<SoundBase> pandaDeath();
+
+        @NotNull Feature.Identity<SoundBase> pandaEat();
+
+        @NotNull Feature.Identity<SoundBase> pandaHurt();
+
+        @NotNull Feature.Identity<SoundBase> pandaPreSneeze();
+
+        @NotNull Feature.Identity<SoundBase> pandaSneeze();
+
+        @NotNull Feature.Identity<SoundBase> pandaStep();
+
+        @NotNull Feature.Identity<SoundBase> pandaWorriedAmbient();
+
+        @NotNull Feature.Identity<SoundBase> parrotAmbient();
+
+        @NotNull Feature.Identity<SoundBase> parrotDeath();
+
+        @NotNull Feature.Identity<SoundBase> parrotEat();
+
+        @NotNull Feature.Identity<SoundBase> parrotFly();
+
+        @NotNull Feature.Identity<SoundBase> parrotHurt();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateBlaze();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateBogged();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateBreeze();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateCreaking();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateCreeper();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateDrowned();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateElderGuardian();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateEnderDragon();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateEndermite();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateEvoker();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateGhast();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateGuardian();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateHoglin();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateHusk();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateIllusioner();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateMagmaCube();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitatePhantom();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitatePiglin();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitatePiglinBrute();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitatePillager();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateRavager();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateShulker();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateSilverfish();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateSkeleton();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateSlime();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateSpider();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateStray();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateVex();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateVindicator();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateWarden();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateWitch();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateWither();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateWitherSkeleton();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateZoglin();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateZombie();
+
+        @NotNull Feature.Identity<SoundBase> parrotImitateZombieVillager();
+
+        @NotNull Feature.Identity<SoundBase> parrotStep();
+
+        @NotNull Feature.Identity<SoundBase> phantomAmbient();
+
+        @NotNull Feature.Identity<SoundBase> phantomBite();
+
+        @NotNull Feature.Identity<SoundBase> phantomDeath();
+
+        @NotNull Feature.Identity<SoundBase> phantomFlap();
+
+        @NotNull Feature.Identity<SoundBase> phantomHurt();
+
+        @NotNull Feature.Identity<SoundBase> phantomSwoop();
+
+        @NotNull Feature.Identity<SoundBase> pigAmbient();
+
+        @NotNull Feature.Identity<SoundBase> pigDeath();
+
+        @NotNull Feature.Identity<SoundBase> pigHurt();
+
+        @NotNull Feature.Identity<SoundBase> pigSaddle();
+
+        @NotNull Feature.Identity<SoundBase> pigStep();
+
+        @NotNull Feature.Identity<SoundBase> piglinAdmiringItem();
+
+        @NotNull Feature.Identity<SoundBase> piglinAmbient();
+
+        @NotNull Feature.Identity<SoundBase> piglinAngry();
+
+        @NotNull Feature.Identity<SoundBase> piglinCelebrate();
+
+        @NotNull Feature.Identity<SoundBase> piglinConvertedToZombified();
+
+        @NotNull Feature.Identity<SoundBase> piglinDeath();
+
+        @NotNull Feature.Identity<SoundBase> piglinHurt();
+
+        @NotNull Feature.Identity<SoundBase> piglinJealous();
+
+        @NotNull Feature.Identity<SoundBase> piglinRetreat();
+
+        @NotNull Feature.Identity<SoundBase> piglinStep();
+
+        @NotNull Feature.Identity<SoundBase> piglinBruteAmbient();
+
+        @NotNull Feature.Identity<SoundBase> piglinBruteAngry();
+
+        @NotNull Feature.Identity<SoundBase> piglinBruteConvertedToZombified();
+
+        @NotNull Feature.Identity<SoundBase> piglinBruteDeath();
+
+        @NotNull Feature.Identity<SoundBase> piglinBruteHurt();
+
+        @NotNull Feature.Identity<SoundBase> piglinBruteStep();
+
+        @NotNull Feature.Identity<SoundBase> pillagerAmbient();
+
+        @NotNull Feature.Identity<SoundBase> pillagerCelebrate();
+
+        @NotNull Feature.Identity<SoundBase> pillagerDeath();
+
+        @NotNull Feature.Identity<SoundBase> pillagerHurt();
+
+        @NotNull Feature.Identity<SoundBase> playerAttackCrit();
+
+        @NotNull Feature.Identity<SoundBase> playerAttackKnockback();
+
+        @NotNull Feature.Identity<SoundBase> playerAttackNodamage();
+
+        @NotNull Feature.Identity<SoundBase> playerAttackStrong();
+
+        @NotNull Feature.Identity<SoundBase> playerAttackSweep();
+
+        @NotNull Feature.Identity<SoundBase> playerAttackWeak();
+
+        @NotNull Feature.Identity<SoundBase> playerBigFall();
+
+        @NotNull Feature.Identity<SoundBase> playerBreath();
+
+        @NotNull Feature.Identity<SoundBase> playerBurp();
+
+        @NotNull Feature.Identity<SoundBase> playerDeath();
+
+        @NotNull Feature.Identity<SoundBase> playerHurt();
+
+        @NotNull Feature.Identity<SoundBase> playerHurtDrown();
+
+        @NotNull Feature.Identity<SoundBase> playerHurtFreeze();
+
+        @NotNull Feature.Identity<SoundBase> playerHurtOnFire();
+
+        @NotNull Feature.Identity<SoundBase> playerHurtSweetBerryBush();
+
+        @NotNull Feature.Identity<SoundBase> playerLevelup();
+
+        @NotNull Feature.Identity<SoundBase> playerSmallFall();
+
+        @NotNull Feature.Identity<SoundBase> playerSplash();
+
+        @NotNull Feature.Identity<SoundBase> playerSplashHighSpeed();
+
+        @NotNull Feature.Identity<SoundBase> playerSwim();
+
+        @NotNull Feature.Identity<SoundBase> playerTeleport();
+
+        @NotNull Feature.Identity<SoundBase> polarBearAmbient();
+
+        @NotNull Feature.Identity<SoundBase> polarBearAmbientBaby();
+
+        @NotNull Feature.Identity<SoundBase> polarBearDeath();
+
+        @NotNull Feature.Identity<SoundBase> polarBearHurt();
+
+        @NotNull Feature.Identity<SoundBase> polarBearStep();
+
+        @NotNull Feature.Identity<SoundBase> polarBearWarning();
+
+        @NotNull Feature.Identity<SoundBase> pufferFishBlowOut();
+
+        @NotNull Feature.Identity<SoundBase> pufferFishBlowUp();
+
+        @NotNull Feature.Identity<SoundBase> pufferFishDeath();
+
+        @NotNull Feature.Identity<SoundBase> pufferFishFlop();
+
+        @NotNull Feature.Identity<SoundBase> pufferFishHurt();
+
+        @NotNull Feature.Identity<SoundBase> pufferFishSting();
+
+        @NotNull Feature.Identity<SoundBase> rabbitAmbient();
+
+        @NotNull Feature.Identity<SoundBase> rabbitAttack();
+
+        @NotNull Feature.Identity<SoundBase> rabbitDeath();
+
+        @NotNull Feature.Identity<SoundBase> rabbitHurt();
+
+        @NotNull Feature.Identity<SoundBase> rabbitJump();
+
+        @NotNull Feature.Identity<SoundBase> ravagerAmbient();
+
+        @NotNull Feature.Identity<SoundBase> ravagerAttack();
+
+        @NotNull Feature.Identity<SoundBase> ravagerCelebrate();
+
+        @NotNull Feature.Identity<SoundBase> ravagerDeath();
+
+        @NotNull Feature.Identity<SoundBase> ravagerHurt();
+
+        @NotNull Feature.Identity<SoundBase> ravagerRoar();
+
+        @NotNull Feature.Identity<SoundBase> ravagerStep();
+
+        @NotNull Feature.Identity<SoundBase> ravagerStunned();
+
+        @NotNull Feature.Identity<SoundBase> salmonAmbient();
+
+        @NotNull Feature.Identity<SoundBase> salmonDeath();
+
+        @NotNull Feature.Identity<SoundBase> salmonFlop();
+
+        @NotNull Feature.Identity<SoundBase> salmonHurt();
+
+        @NotNull Feature.Identity<SoundBase> sheepAmbient();
+
+        @NotNull Feature.Identity<SoundBase> sheepDeath();
+
+        @NotNull Feature.Identity<SoundBase> sheepHurt();
+
+        @NotNull Feature.Identity<SoundBase> sheepShear();
+
+        @NotNull Feature.Identity<SoundBase> sheepStep();
+
+        @NotNull Feature.Identity<SoundBase> shulkerAmbient();
+
+        @NotNull Feature.Identity<SoundBase> shulkerClose();
+
+        @NotNull Feature.Identity<SoundBase> shulkerDeath();
+
+        @NotNull Feature.Identity<SoundBase> shulkerHurt();
+
+        @NotNull Feature.Identity<SoundBase> shulkerHurtClosed();
+
+        @NotNull Feature.Identity<SoundBase> shulkerOpen();
+
+        @NotNull Feature.Identity<SoundBase> shulkerShoot();
+
+        @NotNull Feature.Identity<SoundBase> shulkerTeleport();
+
+        @NotNull Feature.Identity<SoundBase> shulkerBulletHit();
+
+        @NotNull Feature.Identity<SoundBase> shulkerBulletHurt();
+
+        @NotNull Feature.Identity<SoundBase> silverfishAmbient();
+
+        @NotNull Feature.Identity<SoundBase> silverfishDeath();
+
+        @NotNull Feature.Identity<SoundBase> silverfishHurt();
+
+        @NotNull Feature.Identity<SoundBase> silverfishStep();
+
+        @NotNull Feature.Identity<SoundBase> skeletonAmbient();
+
+        @NotNull Feature.Identity<SoundBase> skeletonConvertedToStray();
+
+        @NotNull Feature.Identity<SoundBase> skeletonDeath();
+
+        @NotNull Feature.Identity<SoundBase> skeletonHurt();
+
+        @NotNull Feature.Identity<SoundBase> skeletonShoot();
+
+        @NotNull Feature.Identity<SoundBase> skeletonStep();
+
+        @NotNull Feature.Identity<SoundBase> skeletonHorseAmbient();
+
+        @NotNull Feature.Identity<SoundBase> skeletonHorseAmbientWater();
+
+        @NotNull Feature.Identity<SoundBase> skeletonHorseDeath();
+
+        @NotNull Feature.Identity<SoundBase> skeletonHorseGallopWater();
+
+        @NotNull Feature.Identity<SoundBase> skeletonHorseHurt();
+
+        @NotNull Feature.Identity<SoundBase> skeletonHorseJumpWater();
+
+        @NotNull Feature.Identity<SoundBase> skeletonHorseStepWater();
+
+        @NotNull Feature.Identity<SoundBase> skeletonHorseSwim();
+
+        @NotNull Feature.Identity<SoundBase> slimeAttack();
+
+        @NotNull Feature.Identity<SoundBase> slimeDeath();
+
+        @NotNull Feature.Identity<SoundBase> slimeDeathSmall();
+
+        @NotNull Feature.Identity<SoundBase> slimeHurt();
+
+        @NotNull Feature.Identity<SoundBase> slimeHurtSmall();
+
+        @NotNull Feature.Identity<SoundBase> slimeJump();
+
+        @NotNull Feature.Identity<SoundBase> slimeJumpSmall();
+
+        @NotNull Feature.Identity<SoundBase> slimeSquish();
+
+        @NotNull Feature.Identity<SoundBase> slimeSquishSmall();
+
+        @NotNull Feature.Identity<SoundBase> snifferDeath();
+
+        @NotNull Feature.Identity<SoundBase> snifferDigging();
+
+        @NotNull Feature.Identity<SoundBase> snifferDiggingStop();
+
+        @NotNull Feature.Identity<SoundBase> snifferDropSeed();
+
+        @NotNull Feature.Identity<SoundBase> snifferEat();
+
+        @NotNull Feature.Identity<SoundBase> snifferHappy();
+
+        @NotNull Feature.Identity<SoundBase> snifferHurt();
+
+        @NotNull Feature.Identity<SoundBase> snifferIdle();
+
+        @NotNull Feature.Identity<SoundBase> snifferScenting();
+
+        @NotNull Feature.Identity<SoundBase> snifferSearching();
+
+        @NotNull Feature.Identity<SoundBase> snifferSniffing();
+
+        @NotNull Feature.Identity<SoundBase> snifferStep();
+
+        @NotNull Feature.Identity<SoundBase> snowGolemAmbient();
+
+        @NotNull Feature.Identity<SoundBase> snowGolemDeath();
+
+        @NotNull Feature.Identity<SoundBase> snowGolemHurt();
+
+        @NotNull Feature.Identity<SoundBase> snowGolemShear();
+
+        @NotNull Feature.Identity<SoundBase> snowGolemShoot();
+
+        @NotNull Feature.Identity<SoundBase> snowballThrow();
+
+        @NotNull Feature.Identity<SoundBase> spiderAmbient();
+
+        @NotNull Feature.Identity<SoundBase> spiderDeath();
+
+        @NotNull Feature.Identity<SoundBase> spiderHurt();
+
+        @NotNull Feature.Identity<SoundBase> spiderStep();
+
+        @NotNull Feature.Identity<SoundBase> splashPotionBreak();
+
+        @NotNull Feature.Identity<SoundBase> splashPotionThrow();
+
+        @NotNull Feature.Identity<SoundBase> squidAmbient();
+
+        @NotNull Feature.Identity<SoundBase> squidDeath();
+
+        @NotNull Feature.Identity<SoundBase> squidHurt();
+
+        @NotNull Feature.Identity<SoundBase> squidSquirt();
+
+        @NotNull Feature.Identity<SoundBase> strayAmbient();
+
+        @NotNull Feature.Identity<SoundBase> strayDeath();
+
+        @NotNull Feature.Identity<SoundBase> strayHurt();
+
+        @NotNull Feature.Identity<SoundBase> strayStep();
+
+        @NotNull Feature.Identity<SoundBase> striderAmbient();
+
+        @NotNull Feature.Identity<SoundBase> striderDeath();
+
+        @NotNull Feature.Identity<SoundBase> striderEat();
+
+        @NotNull Feature.Identity<SoundBase> striderHappy();
+
+        @NotNull Feature.Identity<SoundBase> striderHurt();
+
+        @NotNull Feature.Identity<SoundBase> striderRetreat();
+
+        @NotNull Feature.Identity<SoundBase> striderSaddle();
+
+        @NotNull Feature.Identity<SoundBase> striderStep();
+
+        @NotNull Feature.Identity<SoundBase> striderStepLava();
+
+        @NotNull Feature.Identity<SoundBase> tadpoleDeath();
+
+        @NotNull Feature.Identity<SoundBase> tadpoleFlop();
+
+        @NotNull Feature.Identity<SoundBase> tadpoleGrowUp();
+
+        @NotNull Feature.Identity<SoundBase> tadpoleHurt();
+
+        @NotNull Feature.Identity<SoundBase> tntPrimed();
+
+        @NotNull Feature.Identity<SoundBase> tropicalFishAmbient();
+
+        @NotNull Feature.Identity<SoundBase> tropicalFishDeath();
+
+        @NotNull Feature.Identity<SoundBase> tropicalFishFlop();
+
+        @NotNull Feature.Identity<SoundBase> tropicalFishHurt();
+
+        @NotNull Feature.Identity<SoundBase> turtleAmbientLand();
+
+        @NotNull Feature.Identity<SoundBase> turtleDeath();
+
+        @NotNull Feature.Identity<SoundBase> turtleDeathBaby();
+
+        @NotNull Feature.Identity<SoundBase> turtleEggBreak();
+
+        @NotNull Feature.Identity<SoundBase> turtleEggCrack();
+
+        @NotNull Feature.Identity<SoundBase> turtleEggHatch();
+
+        @NotNull Feature.Identity<SoundBase> turtleHurt();
+
+        @NotNull Feature.Identity<SoundBase> turtleHurtBaby();
+
+        @NotNull Feature.Identity<SoundBase> turtleLayEgg();
+
+        @NotNull Feature.Identity<SoundBase> turtleShamble();
+
+        @NotNull Feature.Identity<SoundBase> turtleShambleBaby();
+
+        @NotNull Feature.Identity<SoundBase> turtleSwim();
+
+        @NotNull Feature.Identity<SoundBase> vexAmbient();
+
+        @NotNull Feature.Identity<SoundBase> vexCharge();
+
+        @NotNull Feature.Identity<SoundBase> vexDeath();
+
+        @NotNull Feature.Identity<SoundBase> vexHurt();
+
+        @NotNull Feature.Identity<SoundBase> villagerAmbient();
+
+        @NotNull Feature.Identity<SoundBase> villagerCelebrate();
+
+        @NotNull Feature.Identity<SoundBase> villagerDeath();
+
+        @NotNull Feature.Identity<SoundBase> villagerHurt();
+
+        @NotNull Feature.Identity<SoundBase> villagerNo();
+
+        @NotNull Feature.Identity<SoundBase> villagerTrade();
+
+        @NotNull Feature.Identity<SoundBase> villagerWorkArmorer();
+
+        @NotNull Feature.Identity<SoundBase> villagerWorkButcher();
+
+        @NotNull Feature.Identity<SoundBase> villagerWorkCartographer();
+
+        @NotNull Feature.Identity<SoundBase> villagerWorkCleric();
+
+        @NotNull Feature.Identity<SoundBase> villagerWorkFarmer();
+
+        @NotNull Feature.Identity<SoundBase> villagerWorkFisherman();
+
+        @NotNull Feature.Identity<SoundBase> villagerWorkFletcher();
+
+        @NotNull Feature.Identity<SoundBase> villagerWorkLeatherworker();
+
+        @NotNull Feature.Identity<SoundBase> villagerWorkLibrarian();
+
+        @NotNull Feature.Identity<SoundBase> villagerWorkMason();
+
+        @NotNull Feature.Identity<SoundBase> villagerWorkShepherd();
+
+        @NotNull Feature.Identity<SoundBase> villagerWorkToolsmith();
+
+        @NotNull Feature.Identity<SoundBase> villagerWorkWeaponsmith();
+
+        @NotNull Feature.Identity<SoundBase> villagerYes();
+
+        @NotNull Feature.Identity<SoundBase> vindicatorAmbient();
+
+        @NotNull Feature.Identity<SoundBase> vindicatorCelebrate();
+
+        @NotNull Feature.Identity<SoundBase> vindicatorDeath();
+
+        @NotNull Feature.Identity<SoundBase> vindicatorHurt();
+
+        @NotNull Feature.Identity<SoundBase> wanderingTraderAmbient();
+
+        @NotNull Feature.Identity<SoundBase> wanderingTraderDeath();
+
+        @NotNull Feature.Identity<SoundBase> wanderingTraderDisappeared();
+
+        @NotNull Feature.Identity<SoundBase> wanderingTraderDrinkMilk();
+
+        @NotNull Feature.Identity<SoundBase> wanderingTraderDrinkPotion();
+
+        @NotNull Feature.Identity<SoundBase> wanderingTraderHurt();
+
+        @NotNull Feature.Identity<SoundBase> wanderingTraderNo();
+
+        @NotNull Feature.Identity<SoundBase> wanderingTraderReappeared();
+
+        @NotNull Feature.Identity<SoundBase> wanderingTraderTrade();
+
+        @NotNull Feature.Identity<SoundBase> wanderingTraderYes();
+
+        @NotNull Feature.Identity<SoundBase> wardenAgitated();
+
+        @NotNull Feature.Identity<SoundBase> wardenAmbient();
+
+        @NotNull Feature.Identity<SoundBase> wardenAngry();
+
+        @NotNull Feature.Identity<SoundBase> wardenAttackImpact();
+
+        @NotNull Feature.Identity<SoundBase> wardenDeath();
+
+        @NotNull Feature.Identity<SoundBase> wardenDig();
+
+        @NotNull Feature.Identity<SoundBase> wardenEmerge();
+
+        @NotNull Feature.Identity<SoundBase> wardenHeartbeat();
+
+        @NotNull Feature.Identity<SoundBase> wardenHurt();
+
+        @NotNull Feature.Identity<SoundBase> wardenListening();
+
+        @NotNull Feature.Identity<SoundBase> wardenListeningAngry();
+
+        @NotNull Feature.Identity<SoundBase> wardenNearbyClose();
+
+        @NotNull Feature.Identity<SoundBase> wardenNearbyCloser();
+
+        @NotNull Feature.Identity<SoundBase> wardenNearbyClosest();
+
+        @NotNull Feature.Identity<SoundBase> wardenRoar();
+
+        @NotNull Feature.Identity<SoundBase> wardenSniff();
+
+        @NotNull Feature.Identity<SoundBase> wardenSonicBoom();
+
+        @NotNull Feature.Identity<SoundBase> wardenSonicCharge();
+
+        @NotNull Feature.Identity<SoundBase> wardenStep();
+
+        @NotNull Feature.Identity<SoundBase> wardenTendrilClicks();
+
+        @NotNull Feature.Identity<SoundBase> windChargeThrow();
+
+        @NotNull Feature.Identity<SoundBase> windChargeWindBurst();
+
+        @NotNull Feature.Identity<SoundBase> witchAmbient();
+
+        @NotNull Feature.Identity<SoundBase> witchCelebrate();
+
+        @NotNull Feature.Identity<SoundBase> witchDeath();
+
+        @NotNull Feature.Identity<SoundBase> witchDrink();
+
+        @NotNull Feature.Identity<SoundBase> witchHurt();
+
+        @NotNull Feature.Identity<SoundBase> witchThrow();
+
+        @NotNull Feature.Identity<SoundBase> witherAmbient();
+
+        @NotNull Feature.Identity<SoundBase> witherBreakBlock();
+
+        @NotNull Feature.Identity<SoundBase> witherDeath();
+
+        @NotNull Feature.Identity<SoundBase> witherHurt();
+
+        @NotNull Feature.Identity<SoundBase> witherShoot();
+
+        @NotNull Feature.Identity<SoundBase> witherSpawn();
+
+        @NotNull Feature.Identity<SoundBase> witherSkeletonAmbient();
+
+        @NotNull Feature.Identity<SoundBase> witherSkeletonDeath();
+
+        @NotNull Feature.Identity<SoundBase> witherSkeletonHurt();
+
+        @NotNull Feature.Identity<SoundBase> witherSkeletonStep();
+
+        @NotNull Feature.Identity<SoundBase> wolfAmbient();
+
+        @NotNull Feature.Identity<SoundBase> wolfDeath();
+
+        @NotNull Feature.Identity<SoundBase> wolfGrowl();
+
+        @NotNull Feature.Identity<SoundBase> wolfHurt();
+
+        @NotNull Feature.Identity<SoundBase> wolfPant();
+
+        @NotNull Feature.Identity<SoundBase> wolfShake();
+
+        @NotNull Feature.Identity<SoundBase> wolfStep();
+
+        @NotNull Feature.Identity<SoundBase> wolfWhine();
+
+        @NotNull Feature.Identity<SoundBase> wolfAngryAmbient();
+
+        @NotNull Feature.Identity<SoundBase> wolfAngryDeath();
+
+        @NotNull Feature.Identity<SoundBase> wolfAngryGrowl();
+
+        @NotNull Feature.Identity<SoundBase> wolfAngryHurt();
+
+        @NotNull Feature.Identity<SoundBase> wolfAngryPant();
+
+        @NotNull Feature.Identity<SoundBase> wolfAngryWhine();
+
+        @NotNull Feature.Identity<SoundBase> wolfBigAmbient();
+
+        @NotNull Feature.Identity<SoundBase> wolfBigDeath();
+
+        @NotNull Feature.Identity<SoundBase> wolfBigGrowl();
+
+        @NotNull Feature.Identity<SoundBase> wolfBigHurt();
+
+        @NotNull Feature.Identity<SoundBase> wolfBigPant();
+
+        @NotNull Feature.Identity<SoundBase> wolfBigWhine();
+
+        @NotNull Feature.Identity<SoundBase> wolfCuteAmbient();
+
+        @NotNull Feature.Identity<SoundBase> wolfCuteDeath();
+
+        @NotNull Feature.Identity<SoundBase> wolfCuteGrowl();
+
+        @NotNull Feature.Identity<SoundBase> wolfCuteHurt();
+
+        @NotNull Feature.Identity<SoundBase> wolfCutePant();
+
+        @NotNull Feature.Identity<SoundBase> wolfCuteWhine();
+
+        @NotNull Feature.Identity<SoundBase> wolfGrumpyAmbient();
+
+        @NotNull Feature.Identity<SoundBase> wolfGrumpyDeath();
+
+        @NotNull Feature.Identity<SoundBase> wolfGrumpyGrowl();
+
+        @NotNull Feature.Identity<SoundBase> wolfGrumpyHurt();
+
+        @NotNull Feature.Identity<SoundBase> wolfGrumpyPant();
+
+        @NotNull Feature.Identity<SoundBase> wolfGrumpyWhine();
+
+        @NotNull Feature.Identity<SoundBase> wolfPuglinAmbient();
+
+        @NotNull Feature.Identity<SoundBase> wolfPuglinDeath();
+
+        @NotNull Feature.Identity<SoundBase> wolfPuglinGrowl();
+
+        @NotNull Feature.Identity<SoundBase> wolfPuglinHurt();
+
+        @NotNull Feature.Identity<SoundBase> wolfPuglinPant();
+
+        @NotNull Feature.Identity<SoundBase> wolfPuglinWhine();
+
+        @NotNull Feature.Identity<SoundBase> wolfSadAmbient();
+
+        @NotNull Feature.Identity<SoundBase> wolfSadDeath();
+
+        @NotNull Feature.Identity<SoundBase> wolfSadGrowl();
+
+        @NotNull Feature.Identity<SoundBase> wolfSadHurt();
+
+        @NotNull Feature.Identity<SoundBase> wolfSadPant();
+
+        @NotNull Feature.Identity<SoundBase> wolfSadWhine();
+
+        @NotNull Feature.Identity<SoundBase> zoglinAmbient();
+
+        @NotNull Feature.Identity<SoundBase> zoglinAngry();
+
+        @NotNull Feature.Identity<SoundBase> zoglinAttack();
+
+        @NotNull Feature.Identity<SoundBase> zoglinDeath();
+
+        @NotNull Feature.Identity<SoundBase> zoglinHurt();
+
+        @NotNull Feature.Identity<SoundBase> zoglinStep();
+
+        @NotNull Feature.Identity<SoundBase> zombieAmbient();
+
+        @NotNull Feature.Identity<SoundBase> zombieAttackIronDoor();
+
+        @NotNull Feature.Identity<SoundBase> zombieAttackWoodenDoor();
+
+        @NotNull Feature.Identity<SoundBase> zombieBreakWoodenDoor();
+
+        @NotNull Feature.Identity<SoundBase> zombieConvertedToDrowned();
+
+        @NotNull Feature.Identity<SoundBase> zombieDeath();
+
+        @NotNull Feature.Identity<SoundBase> zombieDestroyEgg();
+
+        @NotNull Feature.Identity<SoundBase> zombieHurt();
+
+        @NotNull Feature.Identity<SoundBase> zombieInfect();
+
+        @NotNull Feature.Identity<SoundBase> zombieStep();
+
+        @NotNull Feature.Identity<SoundBase> zombieHorseAmbient();
+
+        @NotNull Feature.Identity<SoundBase> zombieHorseDeath();
+
+        @NotNull Feature.Identity<SoundBase> zombieHorseHurt();
+
+        @NotNull Feature.Identity<SoundBase> zombieVillagerAmbient();
+
+        @NotNull Feature.Identity<SoundBase> zombieVillagerConverted();
+
+        @NotNull Feature.Identity<SoundBase> zombieVillagerCure();
+
+        @NotNull Feature.Identity<SoundBase> zombieVillagerDeath();
+
+        @NotNull Feature.Identity<SoundBase> zombieVillagerHurt();
+
+        @NotNull Feature.Identity<SoundBase> zombieVillagerStep();
+
+        @NotNull Feature.Identity<SoundBase> zombifiedPiglinAmbient();
+
+        @NotNull Feature.Identity<SoundBase> zombifiedPiglinAngry();
+
+        @NotNull Feature.Identity<SoundBase> zombifiedPiglinDeath();
+
+        @NotNull Feature.Identity<SoundBase> zombifiedPiglinHurt();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface SoundsItem extends Minecraft1212Platform.SoundsItem {
+
+        @NotNull Feature.Identity<SoundBase> horseArmorUnequip();
+
+        @NotNull Feature.Identity<SoundBase> leadBreak();
+
+        @NotNull Feature.Identity<SoundBase> leadTied();
+
+        @NotNull Feature.Identity<SoundBase> leadUntied();
+
+        @NotNull Feature.Identity<SoundBase> llamaCarpetUnequip();
+
+        @NotNull Feature.Identity<SoundBase> saddleUnequip();
+
+        @NotNull Feature.Identity<SoundBase> shearsSnip();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface SoundsMusicDisc extends Minecraft1210Platform.SoundsMusicDisc {
+
+        @NotNull Feature.Identity<SoundBase> tears();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface LootsBlock extends Minecraft1215Platform.LootsBlock {
+
+        @NotNull Feature.Identity<LootBase> driedGhast();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface LootsEntity extends Minecraft1214Platform.LootsEntity {
+
+        @NotNull Feature.Identity<LootBase> happyGhast();
 
     }
 
@@ -3659,7 +3432,7 @@ public interface Minecraft1216Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Properties extends Minecraft1215Platform.Properties {
+    interface PropertiesBlock extends Minecraft1215Platform.PropertiesBlock {
 
         @NotNull Feature.Identity<DataBase.Constrained<?>> driedGhastFacing();
 
@@ -3681,214 +3454,234 @@ public interface Minecraft1216Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Images extends Minecraft1215Platform.Images {
+    interface ImagesBlock extends Minecraft1215Platform.ImagesBlock {
 
-        @Nullable Resource<Image> blockDriedGhastHydration0Bottom();
+        @Nullable Resource<Image> driedGhastHydration0Bottom();
 
-        @Nullable Resource<Image> blockDriedGhastHydration0East();
+        @Nullable Resource<Image> driedGhastHydration0East();
 
-        @Nullable Resource<Image> blockDriedGhastHydration0North();
+        @Nullable Resource<Image> driedGhastHydration0North();
 
-        @Nullable Resource<Image> blockDriedGhastHydration0South();
+        @Nullable Resource<Image> driedGhastHydration0South();
 
-        @Nullable Resource<Image> blockDriedGhastHydration0Tentacles();
+        @Nullable Resource<Image> driedGhastHydration0Tentacles();
 
-        @Nullable Resource<Image> blockDriedGhastHydration0Top();
+        @Nullable Resource<Image> driedGhastHydration0Top();
 
-        @Nullable Resource<Image> blockDriedGhastHydration0West();
+        @Nullable Resource<Image> driedGhastHydration0West();
 
-        @Nullable Resource<Image> blockDriedGhastHydration1Bottom();
+        @Nullable Resource<Image> driedGhastHydration1Bottom();
 
-        @Nullable Resource<Image> blockDriedGhastHydration1East();
+        @Nullable Resource<Image> driedGhastHydration1East();
 
-        @Nullable Resource<Image> blockDriedGhastHydration1North();
+        @Nullable Resource<Image> driedGhastHydration1North();
 
-        @Nullable Resource<Image> blockDriedGhastHydration1South();
+        @Nullable Resource<Image> driedGhastHydration1South();
 
-        @Nullable Resource<Image> blockDriedGhastHydration1Tentacles();
+        @Nullable Resource<Image> driedGhastHydration1Tentacles();
 
-        @Nullable Resource<Image> blockDriedGhastHydration1Top();
+        @Nullable Resource<Image> driedGhastHydration1Top();
 
-        @Nullable Resource<Image> blockDriedGhastHydration1West();
+        @Nullable Resource<Image> driedGhastHydration1West();
 
-        @Nullable Resource<Image> blockDriedGhastHydration2Bottom();
+        @Nullable Resource<Image> driedGhastHydration2Bottom();
 
-        @Nullable Resource<Image> blockDriedGhastHydration2East();
+        @Nullable Resource<Image> driedGhastHydration2East();
 
-        @Nullable Resource<Image> blockDriedGhastHydration2North();
+        @Nullable Resource<Image> driedGhastHydration2North();
 
-        @Nullable Resource<Image> blockDriedGhastHydration2South();
+        @Nullable Resource<Image> driedGhastHydration2South();
 
-        @Nullable Resource<Image> blockDriedGhastHydration2Tentacles();
+        @Nullable Resource<Image> driedGhastHydration2Tentacles();
 
-        @Nullable Resource<Image> blockDriedGhastHydration2Top();
+        @Nullable Resource<Image> driedGhastHydration2Top();
 
-        @Nullable Resource<Image> blockDriedGhastHydration2West();
+        @Nullable Resource<Image> driedGhastHydration2West();
 
-        @Nullable Resource<Image> blockDriedGhastHydration3Bottom();
+        @Nullable Resource<Image> driedGhastHydration3Bottom();
 
-        @Nullable Resource<Image> blockDriedGhastHydration3East();
+        @Nullable Resource<Image> driedGhastHydration3East();
 
-        @Nullable Resource<Image> blockDriedGhastHydration3North();
+        @Nullable Resource<Image> driedGhastHydration3North();
 
-        @Nullable Resource<Image> blockDriedGhastHydration3South();
+        @Nullable Resource<Image> driedGhastHydration3South();
 
-        @Nullable Resource<Image> blockDriedGhastHydration3Tentacles();
+        @Nullable Resource<Image> driedGhastHydration3Tentacles();
 
-        @Nullable Resource<Image> blockDriedGhastHydration3Top();
+        @Nullable Resource<Image> driedGhastHydration3Top();
 
-        @Nullable Resource<Image> blockDriedGhastHydration3West();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyBlackHarness();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyBlueHarness();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyBrownHarness();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyCyanHarness();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyGrayHarness();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyGreenHarness();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyLightBlueHarness();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyLightGrayHarness();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyLimeHarness();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyMagentaHarness();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyOrangeHarness();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyPinkHarness();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyPurpleHarness();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyRedHarness();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyWhiteHarness();
-
-        @Nullable Resource<Image> entityEquipmentHappyGhastBodyYellowHarness();
-
-        @Nullable Resource<Image> entityGhastHappyGhast();
-
-        @Nullable Resource<Image> entityGhastHappyGhastBaby();
-
-        @Nullable Resource<Image> entityGhastHappyGhastRopes();
-
-        @Nullable Resource<Image> guiSpritesDialogWarningButton();
-
-        @Nullable Resource<Image> guiSpritesDialogWarningButtonDisabled();
-
-        @Nullable Resource<Image> guiSpritesDialogWarningButtonHighlighted();
-
-        @Nullable Resource<Image> guiSpritesHudLocatorBarArrowDown();
-
-        @Nullable Resource<Image> guiSpritesHudLocatorBarArrowUp();
-
-        @Nullable Resource<Image> guiSpritesHudLocatorBarBackground();
-
-        @Nullable Resource<Image> guiSpritesHudLocatorBarDotBowtie();
-
-        @Nullable Resource<Image> guiSpritesHudLocatorBarDotDefault0();
-
-        @Nullable Resource<Image> guiSpritesHudLocatorBarDotDefault1();
-
-        @Nullable Resource<Image> guiSpritesHudLocatorBarDotDefault2();
-
-        @Nullable Resource<Image> guiSpritesHudLocatorBarDotDefault3();
-
-        @Nullable Resource<Image> guiSpritesIconMusicNotes();
-
-        @Nullable Resource<Image> guiSpritesToastNowPlaying();
-
-        @Nullable Resource<Image> itemBlackHarness();
-
-        @Nullable Resource<Image> itemBlueHarness();
-
-        @Nullable Resource<Image> itemBrownHarness();
-
-        @Nullable Resource<Image> itemCyanHarness();
-
-        @Nullable Resource<Image> itemGrayHarness();
-
-        @Nullable Resource<Image> itemGreenHarness();
-
-        @Nullable Resource<Image> itemHappyGhastSpawnEgg();
-
-        @Nullable Resource<Image> itemLightBlueHarness();
-
-        @Nullable Resource<Image> itemLightGrayHarness();
-
-        @Nullable Resource<Image> itemLimeHarness();
-
-        @Nullable Resource<Image> itemMagentaHarness();
-
-        @Nullable Resource<Image> itemMusicDiscTears();
-
-        @Nullable Resource<Image> itemOrangeHarness();
-
-        @Nullable Resource<Image> itemPinkHarness();
-
-        @Nullable Resource<Image> itemPurpleHarness();
-
-        @Nullable Resource<Image> itemRedHarness();
-
-        @Nullable Resource<Image> itemWhiteHarness();
-
-        @Nullable Resource<Image> itemYellowHarness();
+        @Nullable Resource<Image> driedGhastHydration3West();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Models extends Minecraft1215Platform.Models {
+    interface ImagesEntity extends Minecraft1215Platform.ImagesEntity {
 
-        @Nullable Resource<Model> blockDriedGhast();
+        @Nullable Resource<Image> equipmentHappyGhastBodyBlackHarness();
 
-        @Nullable Resource<Model> blockDriedGhastHydration0();
+        @Nullable Resource<Image> equipmentHappyGhastBodyBlueHarness();
 
-        @Nullable Resource<Model> blockDriedGhastHydration1();
+        @Nullable Resource<Image> equipmentHappyGhastBodyBrownHarness();
 
-        @Nullable Resource<Model> blockDriedGhastHydration2();
+        @Nullable Resource<Image> equipmentHappyGhastBodyCyanHarness();
 
-        @Nullable Resource<Model> blockDriedGhastHydration3();
+        @Nullable Resource<Image> equipmentHappyGhastBodyGrayHarness();
 
-        @Nullable Resource<Model> itemBlackHarness();
+        @Nullable Resource<Image> equipmentHappyGhastBodyGreenHarness();
 
-        @Nullable Resource<Model> itemBlueHarness();
+        @Nullable Resource<Image> equipmentHappyGhastBodyLightBlueHarness();
 
-        @Nullable Resource<Model> itemBrownHarness();
+        @Nullable Resource<Image> equipmentHappyGhastBodyLightGrayHarness();
 
-        @Nullable Resource<Model> itemCyanHarness();
+        @Nullable Resource<Image> equipmentHappyGhastBodyLimeHarness();
 
-        @Nullable Resource<Model> itemGrayHarness();
+        @Nullable Resource<Image> equipmentHappyGhastBodyMagentaHarness();
 
-        @Nullable Resource<Model> itemGreenHarness();
+        @Nullable Resource<Image> equipmentHappyGhastBodyOrangeHarness();
 
-        @Nullable Resource<Model> itemHappyGhastSpawnEgg();
+        @Nullable Resource<Image> equipmentHappyGhastBodyPinkHarness();
 
-        @Nullable Resource<Model> itemLightBlueHarness();
+        @Nullable Resource<Image> equipmentHappyGhastBodyPurpleHarness();
 
-        @Nullable Resource<Model> itemLightGrayHarness();
+        @Nullable Resource<Image> equipmentHappyGhastBodyRedHarness();
 
-        @Nullable Resource<Model> itemLimeHarness();
+        @Nullable Resource<Image> equipmentHappyGhastBodyWhiteHarness();
 
-        @Nullable Resource<Model> itemMagentaHarness();
+        @Nullable Resource<Image> equipmentHappyGhastBodyYellowHarness();
 
-        @Nullable Resource<Model> itemMusicDiscTears();
+        @Nullable Resource<Image> ghastHappyGhast();
 
-        @Nullable Resource<Model> itemOrangeHarness();
+        @Nullable Resource<Image> ghastHappyGhastBaby();
 
-        @Nullable Resource<Model> itemPinkHarness();
+        @Nullable Resource<Image> ghastHappyGhastRopes();
 
-        @Nullable Resource<Model> itemPurpleHarness();
+    }
 
-        @Nullable Resource<Model> itemRedHarness();
+    @ApiStatus.NonExtendable
+    interface ImagesGui extends Minecraft1214Platform.ImagesGui {
 
-        @Nullable Resource<Model> itemWhiteHarness();
+        @Nullable Resource<Image> spritesDialogWarningButton();
 
-        @Nullable Resource<Model> itemYellowHarness();
+        @Nullable Resource<Image> spritesDialogWarningButtonDisabled();
+
+        @Nullable Resource<Image> spritesDialogWarningButtonHighlighted();
+
+        @Nullable Resource<Image> spritesHudLocatorBarArrowDown();
+
+        @Nullable Resource<Image> spritesHudLocatorBarArrowUp();
+
+        @Nullable Resource<Image> spritesHudLocatorBarBackground();
+
+        @Nullable Resource<Image> spritesHudLocatorBarDotBowtie();
+
+        @Nullable Resource<Image> spritesHudLocatorBarDotDefault0();
+
+        @Nullable Resource<Image> spritesHudLocatorBarDotDefault1();
+
+        @Nullable Resource<Image> spritesHudLocatorBarDotDefault2();
+
+        @Nullable Resource<Image> spritesHudLocatorBarDotDefault3();
+
+        @Nullable Resource<Image> spritesIconMusicNotes();
+
+        @Nullable Resource<Image> spritesToastNowPlaying();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface ImagesItem extends Minecraft1215Platform.ImagesItem {
+
+        @Nullable Resource<Image> blackHarness();
+
+        @Nullable Resource<Image> blueHarness();
+
+        @Nullable Resource<Image> brownHarness();
+
+        @Nullable Resource<Image> cyanHarness();
+
+        @Nullable Resource<Image> grayHarness();
+
+        @Nullable Resource<Image> greenHarness();
+
+        @Nullable Resource<Image> happyGhastSpawnEgg();
+
+        @Nullable Resource<Image> lightBlueHarness();
+
+        @Nullable Resource<Image> lightGrayHarness();
+
+        @Nullable Resource<Image> limeHarness();
+
+        @Nullable Resource<Image> magentaHarness();
+
+        @Nullable Resource<Image> musicDiscTears();
+
+        @Nullable Resource<Image> orangeHarness();
+
+        @Nullable Resource<Image> pinkHarness();
+
+        @Nullable Resource<Image> purpleHarness();
+
+        @Nullable Resource<Image> redHarness();
+
+        @Nullable Resource<Image> whiteHarness();
+
+        @Nullable Resource<Image> yellowHarness();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface ModelsBlock extends Minecraft1215Platform.ModelsBlock {
+
+        @Nullable Resource<Model> driedGhast();
+
+        @Nullable Resource<Model> driedGhastHydration0();
+
+        @Nullable Resource<Model> driedGhastHydration1();
+
+        @Nullable Resource<Model> driedGhastHydration2();
+
+        @Nullable Resource<Model> driedGhastHydration3();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface ModelsItem extends Minecraft1215Platform.ModelsItem {
+
+        @Nullable Resource<Model> blackHarness();
+
+        @Nullable Resource<Model> blueHarness();
+
+        @Nullable Resource<Model> brownHarness();
+
+        @Nullable Resource<Model> cyanHarness();
+
+        @Nullable Resource<Model> grayHarness();
+
+        @Nullable Resource<Model> greenHarness();
+
+        @Nullable Resource<Model> happyGhastSpawnEgg();
+
+        @Nullable Resource<Model> lightBlueHarness();
+
+        @Nullable Resource<Model> lightGrayHarness();
+
+        @Nullable Resource<Model> limeHarness();
+
+        @Nullable Resource<Model> magentaHarness();
+
+        @Nullable Resource<Model> musicDiscTears();
+
+        @Nullable Resource<Model> orangeHarness();
+
+        @Nullable Resource<Model> pinkHarness();
+
+        @Nullable Resource<Model> purpleHarness();
+
+        @Nullable Resource<Model> redHarness();
+
+        @Nullable Resource<Model> whiteHarness();
+
+        @Nullable Resource<Model> yellowHarness();
 
     }
 

@@ -231,7 +231,7 @@ public final class LootTest {
                         TestAssertions.assertEquals(1, countItem(dirtDrops, dirtItem), "Breaking dirt must generate 1x minecraft:dirt");
 
                         // Vanilla chest loot via MinecraftPlatform.loots()
-                        Feature.Identity<LootBase> dungeonChestRef = nexo.minecraft().v1211().loots().chestsSimpleDungeon();
+                        Feature.Identity<LootBase> dungeonChestRef = nexo.minecraft().v1211().loots().chest().simpleDungeon();
                         LootBase dungeonChest = TestAssertions.assertNotNull(
                                 dungeonChestRef.orElse(null),
                                 "MinecraftPlatform.loots() must expose minecraft:chests/simple_dungeon"

@@ -105,7 +105,7 @@ public final class FabricNexoBakedModel<M, U> extends NexoBakedModel<M, U> imple
     }
 
     private static @NotNull BlendMode toBlendMode(@NotNull NexoMinecraft nexo, @NotNull Key<Key.RenderLayer> layer) {
-        var layers = nexo.minecraft().v1211().renderLayers();
+        var layers = nexo.minecraft().v1211().keys().renderLayer();
         if (layer.equals(layers.cutout())) {
             return BlendMode.CUTOUT;
         }

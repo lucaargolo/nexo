@@ -32,9 +32,9 @@ public final class BlockSignalTest {
     private BlockSignalTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
-        Key<Key.Signal> REDSTONE_WEAK = Objects.requireNonNull(nexo.minecraft().v1211().signals().redstoneWeak());
-        Key<Key.Signal> REDSTONE_STRONG = Objects.requireNonNull(nexo.minecraft().v1211().signals().redstoneStrong());
-        Key<Key.Signal> ANALOG = Objects.requireNonNull(nexo.minecraft().v1211().signals().analog());
+        Key<Key.Signal> REDSTONE_WEAK = Objects.requireNonNull(nexo.minecraft().v1211().keys().signal().redstoneWeak());
+        Key<Key.Signal> REDSTONE_STRONG = Objects.requireNonNull(nexo.minecraft().v1211().keys().signal().redstoneStrong());
+        Key<Key.Signal> ANALOG = Objects.requireNonNull(nexo.minecraft().v1211().keys().signal().analog());
         Location analogLevelId = NexoTestMod.id("analog_emitter_level");
         Feature.Identity<IntegerData> analogLevel = nexo.features().register(Feature.Type.data(), analogLevelId, id -> new IntegerData(id, 0));
 

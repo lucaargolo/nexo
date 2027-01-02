@@ -55,53 +55,57 @@ public interface Minecraft182Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft180Platform.Languages languages();
 
-    @NotNull Minecraft100Platform.BlockTags blockTags();
+    @NotNull Minecraft100Platform.Tags tags();
 
-    @NotNull Minecraft100Platform.ItemTags itemTags();
-
-    @NotNull Minecraft100Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft100Platform.EntityTags entityTags();
-
-    @NotNull Minecraft100Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft100Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft100Platform.StructureTags structureTags();
-
-    @NotNull Minecraft100Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft142Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft100Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft100Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft172Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft100Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft172Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft142Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft180Platform.RenderLayers renderLayers();
-
-    @NotNull ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft150Platform.Signals signals();
+    @NotNull Keys keys();
 
     @NotNull Minecraft172Platform.Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Models {
+
+        @NotNull ModelsBlock block();
+
+        @NotNull Minecraft180Platform.ModelsItem item();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Keys {
+
+        @NotNull Minecraft100Platform.BlockShapes blockShape();
+
+        @NotNull Minecraft142Platform.BlockSounds blockSound();
+
+        @NotNull Minecraft100Platform.BlockColors blockColor();
+
+        @NotNull Minecraft100Platform.BlockMobilities blockMobility();
+
+        @NotNull Minecraft100Platform.ItemRarities itemRarity();
+
+        @NotNull Minecraft100Platform.FluidSounds fluidSound();
+
+        @NotNull Minecraft172Platform.SoundChannels soundChannel();
+
+        @NotNull Minecraft100Platform.BiomeColors biomeColor();
+
+        @NotNull Minecraft172Platform.BiomeSounds biomeSound();
+
+        @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitation();
+
+        @NotNull Minecraft142Platform.SpawnCategories spawnCategory();
+
+        @NotNull Minecraft180Platform.RenderLayers renderLayer();
+
+        @NotNull ModelTransforms modelTransform();
+
+        @NotNull Minecraft100Platform.ModelLights modelLight();
+
+        @NotNull Minecraft100Platform.LightLayers lightLayer();
+
+        @NotNull Minecraft150Platform.Signals signal();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Entities extends Minecraft180Platform.Entities {
@@ -111,259 +115,259 @@ public interface Minecraft182Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Models extends Minecraft180Platform.Models {
+    interface ModelsBlock extends Minecraft180Platform.ModelsBlock {
 
-        @Nullable Resource<Model> blockBlackPaneNew();
+        @Nullable Resource<Model> blackPaneNew();
 
-        @Nullable Resource<Model> blockBlackPaneNsw();
+        @Nullable Resource<Model> blackPaneNsw();
 
-        @Nullable Resource<Model> blockBlackPaneNw();
+        @Nullable Resource<Model> blackPaneNw();
 
-        @Nullable Resource<Model> blockBlackPaneS();
+        @Nullable Resource<Model> blackPaneS();
 
-        @Nullable Resource<Model> blockBlackPaneSe();
+        @Nullable Resource<Model> blackPaneSe();
 
-        @Nullable Resource<Model> blockBlackPaneSew();
+        @Nullable Resource<Model> blackPaneSew();
 
-        @Nullable Resource<Model> blockBlackPaneSw();
+        @Nullable Resource<Model> blackPaneSw();
 
-        @Nullable Resource<Model> blockBluePaneNew();
+        @Nullable Resource<Model> bluePaneNew();
 
-        @Nullable Resource<Model> blockBluePaneNsw();
+        @Nullable Resource<Model> bluePaneNsw();
 
-        @Nullable Resource<Model> blockBluePaneNw();
+        @Nullable Resource<Model> bluePaneNw();
 
-        @Nullable Resource<Model> blockBluePaneS();
+        @Nullable Resource<Model> bluePaneS();
 
-        @Nullable Resource<Model> blockBluePaneSe();
+        @Nullable Resource<Model> bluePaneSe();
 
-        @Nullable Resource<Model> blockBluePaneSew();
+        @Nullable Resource<Model> bluePaneSew();
 
-        @Nullable Resource<Model> blockBluePaneSw();
+        @Nullable Resource<Model> bluePaneSw();
 
-        @Nullable Resource<Model> blockBrownPaneNew();
+        @Nullable Resource<Model> brownPaneNew();
 
-        @Nullable Resource<Model> blockBrownPaneNsw();
+        @Nullable Resource<Model> brownPaneNsw();
 
-        @Nullable Resource<Model> blockBrownPaneNw();
+        @Nullable Resource<Model> brownPaneNw();
 
-        @Nullable Resource<Model> blockBrownPaneS();
+        @Nullable Resource<Model> brownPaneS();
 
-        @Nullable Resource<Model> blockBrownPaneSe();
+        @Nullable Resource<Model> brownPaneSe();
 
-        @Nullable Resource<Model> blockBrownPaneSew();
+        @Nullable Resource<Model> brownPaneSew();
 
-        @Nullable Resource<Model> blockBrownPaneSw();
+        @Nullable Resource<Model> brownPaneSw();
 
-        @Nullable Resource<Model> blockCyanPaneNew();
+        @Nullable Resource<Model> cyanPaneNew();
 
-        @Nullable Resource<Model> blockCyanPaneNsw();
+        @Nullable Resource<Model> cyanPaneNsw();
 
-        @Nullable Resource<Model> blockCyanPaneNw();
+        @Nullable Resource<Model> cyanPaneNw();
 
-        @Nullable Resource<Model> blockCyanPaneS();
+        @Nullable Resource<Model> cyanPaneS();
 
-        @Nullable Resource<Model> blockCyanPaneSe();
+        @Nullable Resource<Model> cyanPaneSe();
 
-        @Nullable Resource<Model> blockCyanPaneSew();
+        @Nullable Resource<Model> cyanPaneSew();
 
-        @Nullable Resource<Model> blockCyanPaneSw();
+        @Nullable Resource<Model> cyanPaneSw();
 
-        @Nullable Resource<Model> blockGlassPaneNew();
+        @Nullable Resource<Model> glassPaneNew();
 
-        @Nullable Resource<Model> blockGlassPaneNsw();
+        @Nullable Resource<Model> glassPaneNsw();
 
-        @Nullable Resource<Model> blockGlassPaneNw();
+        @Nullable Resource<Model> glassPaneNw();
 
-        @Nullable Resource<Model> blockGlassPaneS();
+        @Nullable Resource<Model> glassPaneS();
 
-        @Nullable Resource<Model> blockGlassPaneSe();
+        @Nullable Resource<Model> glassPaneSe();
 
-        @Nullable Resource<Model> blockGlassPaneSew();
+        @Nullable Resource<Model> glassPaneSew();
 
-        @Nullable Resource<Model> blockGlassPaneSw();
+        @Nullable Resource<Model> glassPaneSw();
 
-        @Nullable Resource<Model> blockGrayPaneNew();
+        @Nullable Resource<Model> grayPaneNew();
 
-        @Nullable Resource<Model> blockGrayPaneNsw();
+        @Nullable Resource<Model> grayPaneNsw();
 
-        @Nullable Resource<Model> blockGrayPaneNw();
+        @Nullable Resource<Model> grayPaneNw();
 
-        @Nullable Resource<Model> blockGrayPaneS();
+        @Nullable Resource<Model> grayPaneS();
 
-        @Nullable Resource<Model> blockGrayPaneSe();
+        @Nullable Resource<Model> grayPaneSe();
 
-        @Nullable Resource<Model> blockGrayPaneSew();
+        @Nullable Resource<Model> grayPaneSew();
 
-        @Nullable Resource<Model> blockGrayPaneSw();
+        @Nullable Resource<Model> grayPaneSw();
 
-        @Nullable Resource<Model> blockGreenPaneNew();
+        @Nullable Resource<Model> greenPaneNew();
 
-        @Nullable Resource<Model> blockGreenPaneNsw();
+        @Nullable Resource<Model> greenPaneNsw();
 
-        @Nullable Resource<Model> blockGreenPaneNw();
+        @Nullable Resource<Model> greenPaneNw();
 
-        @Nullable Resource<Model> blockGreenPaneS();
+        @Nullable Resource<Model> greenPaneS();
 
-        @Nullable Resource<Model> blockGreenPaneSe();
+        @Nullable Resource<Model> greenPaneSe();
 
-        @Nullable Resource<Model> blockGreenPaneSew();
+        @Nullable Resource<Model> greenPaneSew();
 
-        @Nullable Resource<Model> blockGreenPaneSw();
+        @Nullable Resource<Model> greenPaneSw();
 
-        @Nullable Resource<Model> blockLightBluePaneNew();
+        @Nullable Resource<Model> lightBluePaneNew();
 
-        @Nullable Resource<Model> blockLightBluePaneNsw();
+        @Nullable Resource<Model> lightBluePaneNsw();
 
-        @Nullable Resource<Model> blockLightBluePaneNw();
+        @Nullable Resource<Model> lightBluePaneNw();
 
-        @Nullable Resource<Model> blockLightBluePaneS();
+        @Nullable Resource<Model> lightBluePaneS();
 
-        @Nullable Resource<Model> blockLightBluePaneSe();
+        @Nullable Resource<Model> lightBluePaneSe();
 
-        @Nullable Resource<Model> blockLightBluePaneSew();
+        @Nullable Resource<Model> lightBluePaneSew();
 
-        @Nullable Resource<Model> blockLightBluePaneSw();
+        @Nullable Resource<Model> lightBluePaneSw();
 
-        @Nullable Resource<Model> blockLimePaneNew();
+        @Nullable Resource<Model> limePaneNew();
 
-        @Nullable Resource<Model> blockLimePaneNsw();
+        @Nullable Resource<Model> limePaneNsw();
 
-        @Nullable Resource<Model> blockLimePaneNw();
+        @Nullable Resource<Model> limePaneNw();
 
-        @Nullable Resource<Model> blockLimePaneS();
+        @Nullable Resource<Model> limePaneS();
 
-        @Nullable Resource<Model> blockLimePaneSe();
+        @Nullable Resource<Model> limePaneSe();
 
-        @Nullable Resource<Model> blockLimePaneSew();
+        @Nullable Resource<Model> limePaneSew();
 
-        @Nullable Resource<Model> blockLimePaneSw();
+        @Nullable Resource<Model> limePaneSw();
 
-        @Nullable Resource<Model> blockMagentaPaneNew();
+        @Nullable Resource<Model> magentaPaneNew();
 
-        @Nullable Resource<Model> blockMagentaPaneNsw();
+        @Nullable Resource<Model> magentaPaneNsw();
 
-        @Nullable Resource<Model> blockMagentaPaneNw();
+        @Nullable Resource<Model> magentaPaneNw();
 
-        @Nullable Resource<Model> blockMagentaPaneS();
+        @Nullable Resource<Model> magentaPaneS();
 
-        @Nullable Resource<Model> blockMagentaPaneSe();
+        @Nullable Resource<Model> magentaPaneSe();
 
-        @Nullable Resource<Model> blockMagentaPaneSew();
+        @Nullable Resource<Model> magentaPaneSew();
 
-        @Nullable Resource<Model> blockMagentaPaneSw();
+        @Nullable Resource<Model> magentaPaneSw();
 
-        @Nullable Resource<Model> blockOrangePaneNew();
+        @Nullable Resource<Model> orangePaneNew();
 
-        @Nullable Resource<Model> blockOrangePaneNsw();
+        @Nullable Resource<Model> orangePaneNsw();
 
-        @Nullable Resource<Model> blockOrangePaneNw();
+        @Nullable Resource<Model> orangePaneNw();
 
-        @Nullable Resource<Model> blockOrangePaneS();
+        @Nullable Resource<Model> orangePaneS();
 
-        @Nullable Resource<Model> blockOrangePaneSe();
+        @Nullable Resource<Model> orangePaneSe();
 
-        @Nullable Resource<Model> blockOrangePaneSew();
+        @Nullable Resource<Model> orangePaneSew();
 
-        @Nullable Resource<Model> blockOrangePaneSw();
+        @Nullable Resource<Model> orangePaneSw();
 
-        @Nullable Resource<Model> blockPaneNew();
+        @Nullable Resource<Model> paneNew();
 
-        @Nullable Resource<Model> blockPaneNsw();
+        @Nullable Resource<Model> paneNsw();
 
-        @Nullable Resource<Model> blockPaneNw();
+        @Nullable Resource<Model> paneNw();
 
-        @Nullable Resource<Model> blockPaneS();
+        @Nullable Resource<Model> paneS();
 
-        @Nullable Resource<Model> blockPaneSe();
+        @Nullable Resource<Model> paneSe();
 
-        @Nullable Resource<Model> blockPaneSew();
+        @Nullable Resource<Model> paneSew();
 
-        @Nullable Resource<Model> blockPaneSw();
+        @Nullable Resource<Model> paneSw();
 
-        @Nullable Resource<Model> blockPinkPaneNew();
+        @Nullable Resource<Model> pinkPaneNew();
 
-        @Nullable Resource<Model> blockPinkPaneNsw();
+        @Nullable Resource<Model> pinkPaneNsw();
 
-        @Nullable Resource<Model> blockPinkPaneNw();
+        @Nullable Resource<Model> pinkPaneNw();
 
-        @Nullable Resource<Model> blockPinkPaneS();
+        @Nullable Resource<Model> pinkPaneS();
 
-        @Nullable Resource<Model> blockPinkPaneSe();
+        @Nullable Resource<Model> pinkPaneSe();
 
-        @Nullable Resource<Model> blockPinkPaneSew();
+        @Nullable Resource<Model> pinkPaneSew();
 
-        @Nullable Resource<Model> blockPinkPaneSw();
+        @Nullable Resource<Model> pinkPaneSw();
 
-        @Nullable Resource<Model> blockPurplePaneNew();
+        @Nullable Resource<Model> purplePaneNew();
 
-        @Nullable Resource<Model> blockPurplePaneNsw();
+        @Nullable Resource<Model> purplePaneNsw();
 
-        @Nullable Resource<Model> blockPurplePaneNw();
+        @Nullable Resource<Model> purplePaneNw();
 
-        @Nullable Resource<Model> blockPurplePaneS();
+        @Nullable Resource<Model> purplePaneS();
 
-        @Nullable Resource<Model> blockPurplePaneSe();
+        @Nullable Resource<Model> purplePaneSe();
 
-        @Nullable Resource<Model> blockPurplePaneSew();
+        @Nullable Resource<Model> purplePaneSew();
 
-        @Nullable Resource<Model> blockPurplePaneSw();
+        @Nullable Resource<Model> purplePaneSw();
 
-        @Nullable Resource<Model> blockRedPaneNew();
+        @Nullable Resource<Model> redPaneNew();
 
-        @Nullable Resource<Model> blockRedPaneNsw();
+        @Nullable Resource<Model> redPaneNsw();
 
-        @Nullable Resource<Model> blockRedPaneNw();
+        @Nullable Resource<Model> redPaneNw();
 
-        @Nullable Resource<Model> blockRedPaneS();
+        @Nullable Resource<Model> redPaneS();
 
-        @Nullable Resource<Model> blockRedPaneSe();
+        @Nullable Resource<Model> redPaneSe();
 
-        @Nullable Resource<Model> blockRedPaneSew();
+        @Nullable Resource<Model> redPaneSew();
 
-        @Nullable Resource<Model> blockRedPaneSw();
+        @Nullable Resource<Model> redPaneSw();
 
-        @Nullable Resource<Model> blockSilverPaneNew();
+        @Nullable Resource<Model> silverPaneNew();
 
-        @Nullable Resource<Model> blockSilverPaneNsw();
+        @Nullable Resource<Model> silverPaneNsw();
 
-        @Nullable Resource<Model> blockSilverPaneNw();
+        @Nullable Resource<Model> silverPaneNw();
 
-        @Nullable Resource<Model> blockSilverPaneS();
+        @Nullable Resource<Model> silverPaneS();
 
-        @Nullable Resource<Model> blockSilverPaneSe();
+        @Nullable Resource<Model> silverPaneSe();
 
-        @Nullable Resource<Model> blockSilverPaneSew();
+        @Nullable Resource<Model> silverPaneSew();
 
-        @Nullable Resource<Model> blockSilverPaneSw();
+        @Nullable Resource<Model> silverPaneSw();
 
-        @Nullable Resource<Model> blockWhitePaneNew();
+        @Nullable Resource<Model> whitePaneNew();
 
-        @Nullable Resource<Model> blockWhitePaneNsw();
+        @Nullable Resource<Model> whitePaneNsw();
 
-        @Nullable Resource<Model> blockWhitePaneNw();
+        @Nullable Resource<Model> whitePaneNw();
 
-        @Nullable Resource<Model> blockWhitePaneS();
+        @Nullable Resource<Model> whitePaneS();
 
-        @Nullable Resource<Model> blockWhitePaneSe();
+        @Nullable Resource<Model> whitePaneSe();
 
-        @Nullable Resource<Model> blockWhitePaneSew();
+        @Nullable Resource<Model> whitePaneSew();
 
-        @Nullable Resource<Model> blockWhitePaneSw();
+        @Nullable Resource<Model> whitePaneSw();
 
-        @Nullable Resource<Model> blockYellowPaneNew();
+        @Nullable Resource<Model> yellowPaneNew();
 
-        @Nullable Resource<Model> blockYellowPaneNsw();
+        @Nullable Resource<Model> yellowPaneNsw();
 
-        @Nullable Resource<Model> blockYellowPaneNw();
+        @Nullable Resource<Model> yellowPaneNw();
 
-        @Nullable Resource<Model> blockYellowPaneS();
+        @Nullable Resource<Model> yellowPaneS();
 
-        @Nullable Resource<Model> blockYellowPaneSe();
+        @Nullable Resource<Model> yellowPaneSe();
 
-        @Nullable Resource<Model> blockYellowPaneSew();
+        @Nullable Resource<Model> yellowPaneSew();
 
-        @Nullable Resource<Model> blockYellowPaneSw();
+        @Nullable Resource<Model> yellowPaneSw();
 
     }
 

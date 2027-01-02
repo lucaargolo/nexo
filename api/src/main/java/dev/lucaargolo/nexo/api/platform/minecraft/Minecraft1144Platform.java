@@ -51,158 +51,131 @@ public interface Minecraft1144Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft1140Platform.Languages languages();
 
-    @NotNull Minecraft1140Platform.BlockTags blockTags();
+    @NotNull Minecraft1140Platform.Tags tags();
 
-    @NotNull Minecraft1140Platform.ItemTags itemTags();
-
-    @NotNull Minecraft1130Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft1140Platform.EntityTags entityTags();
-
-    @NotNull Minecraft1140Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft100Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft100Platform.StructureTags structureTags();
-
-    @NotNull Minecraft1130Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft190Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft1120Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft190Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft190Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft1130Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft172Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft1140Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft180Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft190Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft150Platform.Signals signals();
+    @NotNull Minecraft1140Platform.Keys keys();
 
     @NotNull Colors colors();
 
     @ApiStatus.NonExtendable
-    interface Colors extends Minecraft1140Platform.Colors {
+    interface Colors {
 
-        @Nullable Color clayMap();
+        @NotNull Minecraft1130Platform.ColorsDye dye();
 
-        @Nullable Color colorBlackMap();
+        @NotNull Minecraft1130Platform.ColorsFirework firework();
 
-        @Nullable Color colorBlueMap();
+        @NotNull ColorsMap map();
 
-        @Nullable Color colorBrownMap();
+        @NotNull Minecraft1140Platform.ColorsSign sign();
 
-        @Nullable Color colorCyanMap();
+        @NotNull Minecraft100Platform.ColorsText text();
 
-        @Nullable Color colorGrayMap();
+    }
 
-        @Nullable Color colorGreenMap();
+    @ApiStatus.NonExtendable
+    interface ColorsMap {
 
-        @Nullable Color colorLightBlueMap();
+        @Nullable Color clay();
 
-        @Nullable Color colorLightGrayMap();
+        @Nullable Color colorBlack();
 
-        @Nullable Color colorLightGreenMap();
+        @Nullable Color colorBlue();
 
-        @Nullable Color colorMagentaMap();
+        @Nullable Color colorBrown();
 
-        @Nullable Color colorOrangeMap();
+        @Nullable Color colorCyan();
 
-        @Nullable Color colorPinkMap();
+        @Nullable Color colorGray();
 
-        @Nullable Color colorPurpleMap();
+        @Nullable Color colorGreen();
 
-        @Nullable Color colorRedMap();
+        @Nullable Color colorLightBlue();
 
-        @Nullable Color colorYellowMap();
+        @Nullable Color colorLightGray();
 
-        @Nullable Color diamondMap();
+        @Nullable Color colorLightGreen();
 
-        @Nullable Color dirtMap();
+        @Nullable Color colorMagenta();
 
-        @Nullable Color emeraldMap();
+        @Nullable Color colorOrange();
 
-        @Nullable Color fireMap();
+        @Nullable Color colorPink();
 
-        @Nullable Color goldMap();
+        @Nullable Color colorPurple();
 
-        @Nullable Color grassMap();
+        @Nullable Color colorRed();
 
-        @Nullable Color iceMap();
+        @Nullable Color colorYellow();
 
-        @Nullable Color lapisMap();
+        @Nullable Color diamond();
 
-        @Nullable Color metalMap();
+        @Nullable Color dirt();
 
-        @Nullable Color netherMap();
+        @Nullable Color emerald();
 
-        @Nullable Color plantMap();
+        @Nullable Color fire();
 
-        @Nullable Color podzolMap();
+        @Nullable Color gold();
 
-        @Nullable Color quartzMap();
+        @Nullable Color grass();
 
-        @Nullable Color sandMap();
+        @Nullable Color ice();
 
-        @Nullable Color snowMap();
+        @Nullable Color lapis();
 
-        @Nullable Color stoneMap();
+        @Nullable Color metal();
 
-        @Nullable Color terracottaBlackMap();
+        @Nullable Color nether();
 
-        @Nullable Color terracottaBlueMap();
+        @Nullable Color plant();
 
-        @Nullable Color terracottaBrownMap();
+        @Nullable Color podzol();
 
-        @Nullable Color terracottaCyanMap();
+        @Nullable Color quartz();
 
-        @Nullable Color terracottaGrayMap();
+        @Nullable Color sand();
 
-        @Nullable Color terracottaGreenMap();
+        @Nullable Color snow();
 
-        @Nullable Color terracottaLightBlueMap();
+        @Nullable Color stone();
 
-        @Nullable Color terracottaLightGrayMap();
+        @Nullable Color terracottaBlack();
 
-        @Nullable Color terracottaLightGreenMap();
+        @Nullable Color terracottaBlue();
 
-        @Nullable Color terracottaMagentaMap();
+        @Nullable Color terracottaBrown();
 
-        @Nullable Color terracottaOrangeMap();
+        @Nullable Color terracottaCyan();
 
-        @Nullable Color terracottaPinkMap();
+        @Nullable Color terracottaGray();
 
-        @Nullable Color terracottaPurpleMap();
+        @Nullable Color terracottaGreen();
 
-        @Nullable Color terracottaRedMap();
+        @Nullable Color terracottaLightBlue();
 
-        @Nullable Color terracottaWhiteMap();
+        @Nullable Color terracottaLightGray();
 
-        @Nullable Color terracottaYellowMap();
+        @Nullable Color terracottaLightGreen();
 
-        @Nullable Color waterMap();
+        @Nullable Color terracottaMagenta();
 
-        @Nullable Color woodMap();
+        @Nullable Color terracottaOrange();
 
-        @Nullable Color woolMap();
+        @Nullable Color terracottaPink();
+
+        @Nullable Color terracottaPurple();
+
+        @Nullable Color terracottaRed();
+
+        @Nullable Color terracottaWhite();
+
+        @Nullable Color terracottaYellow();
+
+        @Nullable Color water();
+
+        @Nullable Color wood();
+
+        @Nullable Color wool();
 
     }
 

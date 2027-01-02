@@ -124,21 +124,21 @@ public final class ResourcePlatformTest {
         var v1122 = nexo.minecraft().v1122().colors();
         var v1211 = nexo.minecraft().v1211().colors();
 
-        Color redText = TestAssertions.assertNotNull(v100.redText(), "v100 redText must resolve");
-        TestAssertions.assertEquals(Color.ofRgb(0xFF5555), redText, "redText must match Minecraft red chat color");
-        TestAssertions.assertEquals(redText, v1211.redText(), "v100 and v1211 redText must match");
+        Color redText = TestAssertions.assertNotNull(v100.text().red(), "v100 text.red must resolve");
+        TestAssertions.assertEquals(Color.ofRgb(0xFF5555), redText, "text.red must match Minecraft red chat color");
+        TestAssertions.assertEquals(redText, v1211.text().red(), "v100 and v1211 text.red must match");
 
-        Color lightGrayDye = TestAssertions.assertNotNull(v1211.lightGrayDye(), "v1211 lightGrayDye must resolve");
-        TestAssertions.assertEquals(lightGrayDye, v100.silverDye(), "v100 silverDye must alias to lightGrayDye");
-        TestAssertions.assertEquals(lightGrayDye, v1122.silverDye(), "v1122 silverDye must alias to lightGrayDye");
+        Color lightGrayDye = TestAssertions.assertNotNull(v1211.dye().lightGray(), "v1211 dye.lightGray must resolve");
+        TestAssertions.assertEquals(lightGrayDye, v100.dye().silver(), "v100 dye.silver must alias to dye.lightGray");
+        TestAssertions.assertEquals(lightGrayDye, v1122.dye().silver(), "v1122 dye.silver must alias to dye.lightGray");
 
-        TestAssertions.assertNotNull(v1211.whiteDye(), "v1211 whiteDye must resolve");
-        TestAssertions.assertNotNull(v1211.redFirework(), "v1211 redFirework must resolve");
-        TestAssertions.assertNotNull(v1211.redSign(), "v1211 redSign must resolve");
-        TestAssertions.assertNotNull(v1211.grassMap(), "v1211 grassMap must resolve");
-        TestAssertions.assertNotNull(v1211.colorRedMap(), "v1211 colorRedMap must resolve");
-        TestAssertions.assertNotNull(v1211.deepslateMap(), "v1211 deepslateMap must resolve");
-        TestAssertions.assertEquals(v1211.grassMap(), v100.grassColorMap(), "v100 grassColorMap must alias to grassMap");
+        TestAssertions.assertNotNull(v1211.dye().white(), "v1211 dye.white must resolve");
+        TestAssertions.assertNotNull(v1211.firework().red(), "v1211 firework.red must resolve");
+        TestAssertions.assertNotNull(v1211.sign().red(), "v1211 sign.red must resolve");
+        TestAssertions.assertNotNull(v1211.map().grass(), "v1211 map.grass must resolve");
+        TestAssertions.assertNotNull(v1211.map().colorRed(), "v1211 map.colorRed must resolve");
+        TestAssertions.assertNotNull(v1211.map().deepslate(), "v1211 map.deepslate must resolve");
+        TestAssertions.assertEquals(v1211.map().grass(), v100.map().grassColor(), "v100 map.grassColor must alias to map.grass");
     }
 
 }

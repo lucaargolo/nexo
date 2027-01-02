@@ -254,7 +254,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
         int width = image.getWidth();
         int height = image.getHeight();
 
-        var layers = nexo.minecraft().v1211().renderLayers();
+        var layers = nexo.minecraft().v1211().keys().renderLayer();
         Key<Key.RenderLayer> inferred = Objects.requireNonNull(layers.solid());
         scan:
         for (int y = 0; y < height; y++) {

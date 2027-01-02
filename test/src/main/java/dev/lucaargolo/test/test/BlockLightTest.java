@@ -33,7 +33,7 @@ public final class BlockLightTest {
     private BlockLightTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
-        Key<Key.LightLayer> blockLight = Objects.requireNonNull(nexo.minecraft().v1211().lightLayers().block());
+        Key<Key.LightLayer> blockLight = Objects.requireNonNull(nexo.minecraft().v1211().keys().lightLayer().block());
         Location dynamicLevelId = NexoTestMod.id("dynamic_lamp_level");
         Feature.Identity<IntegerData> dynamicLevel = nexo.features().register(Feature.Type.data(), dynamicLevelId, id -> new IntegerData(id, 0));
 

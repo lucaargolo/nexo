@@ -507,7 +507,7 @@ public final class RecipeLoaderTest {
 
                     TestAssertions.assertTrue(modernBlasting.isPresent(), "Modern blasting must be BOUND");
                     TestAssertions.assertEquals(90, modernBlasting.get().get(SmeltingRole.class).duration(), "Blasting duration must be 90");
-                    TestAssertions.assertTrue(modernBlasting.get().is(Objects.requireNonNull(nexo.minecraft().v1211().recipeTags().blasting())), "Blasting tag must be set");
+                    TestAssertions.assertTrue(modernBlasting.get().is(Objects.requireNonNull(nexo.minecraft().v1211().tags().recipe().blasting())), "Blasting tag must be set");
 
                     // Verify legacy stonecutting
                     TestAssertions.assertTrue(legacyStonecutting.isPresent(), "Legacy stonecutting must be BOUND");

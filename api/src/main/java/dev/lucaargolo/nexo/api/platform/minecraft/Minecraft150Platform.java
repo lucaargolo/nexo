@@ -61,53 +61,99 @@ public interface Minecraft150Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Languages languages();
 
-    @NotNull Minecraft100Platform.BlockTags blockTags();
+    @NotNull Minecraft100Platform.Tags tags();
 
-    @NotNull Minecraft100Platform.ItemTags itemTags();
-
-    @NotNull Minecraft100Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft100Platform.EntityTags entityTags();
-
-    @NotNull Minecraft100Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft100Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft100Platform.StructureTags structureTags();
-
-    @NotNull Minecraft100Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft142Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft100Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft100Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft100Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft100Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft100Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft142Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft100Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft142Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Signals signals();
+    @NotNull Keys keys();
 
     @NotNull Minecraft146Platform.Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Loots {
+
+        @NotNull LootsBlock block();
+
+        @NotNull Minecraft131Platform.LootsChest chest();
+
+        @NotNull Minecraft142Platform.LootsEntity entity();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Images {
+
+        @NotNull Minecraft100Platform.ImagesAchievement achievement();
+
+        @NotNull Minecraft142Platform.ImagesArmor armor();
+
+        @NotNull Minecraft100Platform.ImagesArt art();
+
+        @NotNull ImagesEnvironment environment();
+
+        @NotNull Minecraft110Platform.ImagesFont font();
+
+        @NotNull ImagesGui gui();
+
+        @NotNull ImagesItem item();
+
+        @NotNull Minecraft142Platform.ImagesMisc misc();
+
+        @NotNull Minecraft142Platform.ImagesMob mob();
+
+        @NotNull ImagesTextures textures();
+
+        @NotNull Minecraft100Platform.ImagesTitle title();
+
+        @Nullable Resource<Image> pack();
+
+        @Nullable Resource<Image> particles();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Models {
+
+        @NotNull ModelsBlock block();
+
+        @NotNull ModelsItem item();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Keys {
+
+        @NotNull Minecraft100Platform.BlockShapes blockShape();
+
+        @NotNull Minecraft142Platform.BlockSounds blockSound();
+
+        @NotNull Minecraft100Platform.BlockColors blockColor();
+
+        @NotNull Minecraft100Platform.BlockMobilities blockMobility();
+
+        @NotNull Minecraft100Platform.ItemRarities itemRarity();
+
+        @NotNull Minecraft100Platform.FluidSounds fluidSound();
+
+        @NotNull Minecraft100Platform.SoundChannels soundChannel();
+
+        @NotNull Minecraft100Platform.BiomeColors biomeColor();
+
+        @NotNull Minecraft100Platform.BiomeSounds biomeSound();
+
+        @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitation();
+
+        @NotNull Minecraft142Platform.SpawnCategories spawnCategory();
+
+        @NotNull Minecraft100Platform.RenderLayers renderLayer();
+
+        @NotNull Minecraft142Platform.ModelTransforms modelTransform();
+
+        @NotNull Minecraft100Platform.ModelLights modelLight();
+
+        @NotNull Minecraft100Platform.LightLayers lightLayer();
+
+        @NotNull Signals signal();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft146Platform.Blocks {
@@ -193,31 +239,31 @@ public interface Minecraft150Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Loots extends Minecraft146Platform.Loots {
+    interface LootsBlock extends Minecraft146Platform.LootsBlock {
 
-        @NotNull Feature.Identity<LootBase> blocksActivatorRail();
+        @NotNull Feature.Identity<LootBase> activatorRail();
 
-        @NotNull Feature.Identity<LootBase> blocksDaylightDetector();
+        @NotNull Feature.Identity<LootBase> daylightDetector();
 
-        @NotNull Feature.Identity<LootBase> blocksDropper();
+        @NotNull Feature.Identity<LootBase> dropper();
 
-        @NotNull Feature.Identity<LootBase> blocksHeavyWeightedPressurePlate();
+        @NotNull Feature.Identity<LootBase> heavyWeightedPressurePlate();
 
-        @NotNull Feature.Identity<LootBase> blocksHopper();
+        @NotNull Feature.Identity<LootBase> hopper();
 
-        @NotNull Feature.Identity<LootBase> blocksLightWeightedPressurePlate();
+        @NotNull Feature.Identity<LootBase> lightWeightedPressurePlate();
 
-        @NotNull Feature.Identity<LootBase> blocksNetherQuartzOre();
+        @NotNull Feature.Identity<LootBase> netherQuartzOre();
 
-        @NotNull Feature.Identity<LootBase> blocksQuartzBlock();
+        @NotNull Feature.Identity<LootBase> quartzBlock();
 
-        @NotNull Feature.Identity<LootBase> blocksQuartzSlab();
+        @NotNull Feature.Identity<LootBase> quartzSlab();
 
-        @NotNull Feature.Identity<LootBase> blocksQuartzStairs();
+        @NotNull Feature.Identity<LootBase> quartzStairs();
 
-        @NotNull Feature.Identity<LootBase> blocksRedstoneBlock();
+        @NotNull Feature.Identity<LootBase> redstoneBlock();
 
-        @NotNull Feature.Identity<LootBase> blocksTrappedChest();
+        @NotNull Feature.Identity<LootBase> trappedChest();
 
     }
 
@@ -231,1716 +277,1054 @@ public interface Minecraft150Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Images {
+    interface ImagesEnvironment extends Minecraft100Platform.ImagesEnvironment {
 
-        @Nullable Resource<Image> achievementBg();
+        @Nullable Resource<Image> moon();
 
-        @Nullable Resource<Image> achievementIcons();
+        @Nullable Resource<Image> moonPhases();
 
-        @Nullable Resource<Image> armorChain1();
-
-        @Nullable Resource<Image> armorChain2();
-
-        @Nullable Resource<Image> armorCloth1();
-
-        @Nullable Resource<Image> armorCloth1B();
-
-        @Nullable Resource<Image> armorCloth2();
-
-        @Nullable Resource<Image> armorCloth2B();
-
-        @Nullable Resource<Image> armorDiamond1();
-
-        @Nullable Resource<Image> armorDiamond2();
-
-        @Nullable Resource<Image> armorGold1();
-
-        @Nullable Resource<Image> armorGold2();
-
-        @Nullable Resource<Image> armorIron1();
-
-        @Nullable Resource<Image> armorIron2();
-
-        @Nullable Resource<Image> armorPower();
-
-        @Nullable Resource<Image> armorWitherarmor();
-
-        @Nullable Resource<Image> artKz();
-
-        @Nullable Resource<Image> environmentClouds();
-
-        @Nullable Resource<Image> environmentLightNormal();
-
-        @Nullable Resource<Image> environmentMoon();
-
-        @Nullable Resource<Image> environmentMoonPhases();
-
-        @Nullable Resource<Image> environmentRain();
-
-        @Nullable Resource<Image> environmentSnow();
-
-        @Nullable Resource<Image> environmentSun();
-
-        @Nullable Resource<Image> fontAlternate();
-
-        @Nullable Resource<Image> fontDefault();
-
-        @Nullable Resource<Image> fontGlyph00();
-
-        @Nullable Resource<Image> fontGlyph01();
-
-        @Nullable Resource<Image> fontGlyph02();
-
-        @Nullable Resource<Image> fontGlyph03();
-
-        @Nullable Resource<Image> fontGlyph04();
-
-        @Nullable Resource<Image> fontGlyph05();
-
-        @Nullable Resource<Image> fontGlyph06();
-
-        @Nullable Resource<Image> fontGlyph07();
-
-        @Nullable Resource<Image> fontGlyph09();
-
-        @Nullable Resource<Image> fontGlyph0a();
-
-        @Nullable Resource<Image> fontGlyph0b();
-
-        @Nullable Resource<Image> fontGlyph0c();
-
-        @Nullable Resource<Image> fontGlyph0d();
-
-        @Nullable Resource<Image> fontGlyph0e();
-
-        @Nullable Resource<Image> fontGlyph0f();
-
-        @Nullable Resource<Image> fontGlyph10();
-
-        @Nullable Resource<Image> fontGlyph11();
-
-        @Nullable Resource<Image> fontGlyph12();
-
-        @Nullable Resource<Image> fontGlyph13();
-
-        @Nullable Resource<Image> fontGlyph14();
-
-        @Nullable Resource<Image> fontGlyph15();
-
-        @Nullable Resource<Image> fontGlyph16();
-
-        @Nullable Resource<Image> fontGlyph17();
-
-        @Nullable Resource<Image> fontGlyph18();
-
-        @Nullable Resource<Image> fontGlyph19();
-
-        @Nullable Resource<Image> fontGlyph1a();
-
-        @Nullable Resource<Image> fontGlyph1b();
-
-        @Nullable Resource<Image> fontGlyph1c();
-
-        @Nullable Resource<Image> fontGlyph1d();
-
-        @Nullable Resource<Image> fontGlyph1e();
-
-        @Nullable Resource<Image> fontGlyph1f();
-
-        @Nullable Resource<Image> fontGlyph20();
-
-        @Nullable Resource<Image> fontGlyph21();
-
-        @Nullable Resource<Image> fontGlyph22();
-
-        @Nullable Resource<Image> fontGlyph23();
-
-        @Nullable Resource<Image> fontGlyph24();
-
-        @Nullable Resource<Image> fontGlyph25();
-
-        @Nullable Resource<Image> fontGlyph26();
-
-        @Nullable Resource<Image> fontGlyph27();
-
-        @Nullable Resource<Image> fontGlyph28();
-
-        @Nullable Resource<Image> fontGlyph29();
-
-        @Nullable Resource<Image> fontGlyph2a();
-
-        @Nullable Resource<Image> fontGlyph2b();
-
-        @Nullable Resource<Image> fontGlyph2c();
-
-        @Nullable Resource<Image> fontGlyph2d();
-
-        @Nullable Resource<Image> fontGlyph2e();
-
-        @Nullable Resource<Image> fontGlyph2f();
-
-        @Nullable Resource<Image> fontGlyph30();
-
-        @Nullable Resource<Image> fontGlyph31();
-
-        @Nullable Resource<Image> fontGlyph32();
-
-        @Nullable Resource<Image> fontGlyph33();
-
-        @Nullable Resource<Image> fontGlyph34();
-
-        @Nullable Resource<Image> fontGlyph35();
-
-        @Nullable Resource<Image> fontGlyph36();
-
-        @Nullable Resource<Image> fontGlyph37();
-
-        @Nullable Resource<Image> fontGlyph38();
-
-        @Nullable Resource<Image> fontGlyph39();
-
-        @Nullable Resource<Image> fontGlyph3a();
-
-        @Nullable Resource<Image> fontGlyph3b();
-
-        @Nullable Resource<Image> fontGlyph3c();
-
-        @Nullable Resource<Image> fontGlyph3d();
-
-        @Nullable Resource<Image> fontGlyph3e();
-
-        @Nullable Resource<Image> fontGlyph3f();
-
-        @Nullable Resource<Image> fontGlyph40();
-
-        @Nullable Resource<Image> fontGlyph41();
-
-        @Nullable Resource<Image> fontGlyph42();
-
-        @Nullable Resource<Image> fontGlyph43();
-
-        @Nullable Resource<Image> fontGlyph44();
-
-        @Nullable Resource<Image> fontGlyph45();
-
-        @Nullable Resource<Image> fontGlyph46();
-
-        @Nullable Resource<Image> fontGlyph47();
-
-        @Nullable Resource<Image> fontGlyph48();
-
-        @Nullable Resource<Image> fontGlyph49();
-
-        @Nullable Resource<Image> fontGlyph4a();
-
-        @Nullable Resource<Image> fontGlyph4b();
-
-        @Nullable Resource<Image> fontGlyph4c();
-
-        @Nullable Resource<Image> fontGlyph4d();
-
-        @Nullable Resource<Image> fontGlyph4e();
-
-        @Nullable Resource<Image> fontGlyph4f();
-
-        @Nullable Resource<Image> fontGlyph50();
-
-        @Nullable Resource<Image> fontGlyph51();
-
-        @Nullable Resource<Image> fontGlyph52();
-
-        @Nullable Resource<Image> fontGlyph53();
-
-        @Nullable Resource<Image> fontGlyph54();
-
-        @Nullable Resource<Image> fontGlyph55();
-
-        @Nullable Resource<Image> fontGlyph56();
-
-        @Nullable Resource<Image> fontGlyph57();
-
-        @Nullable Resource<Image> fontGlyph58();
-
-        @Nullable Resource<Image> fontGlyph59();
-
-        @Nullable Resource<Image> fontGlyph5a();
-
-        @Nullable Resource<Image> fontGlyph5b();
-
-        @Nullable Resource<Image> fontGlyph5c();
-
-        @Nullable Resource<Image> fontGlyph5d();
-
-        @Nullable Resource<Image> fontGlyph5e();
-
-        @Nullable Resource<Image> fontGlyph5f();
-
-        @Nullable Resource<Image> fontGlyph60();
-
-        @Nullable Resource<Image> fontGlyph61();
-
-        @Nullable Resource<Image> fontGlyph62();
-
-        @Nullable Resource<Image> fontGlyph63();
-
-        @Nullable Resource<Image> fontGlyph64();
-
-        @Nullable Resource<Image> fontGlyph65();
-
-        @Nullable Resource<Image> fontGlyph66();
-
-        @Nullable Resource<Image> fontGlyph67();
-
-        @Nullable Resource<Image> fontGlyph68();
-
-        @Nullable Resource<Image> fontGlyph69();
-
-        @Nullable Resource<Image> fontGlyph6a();
-
-        @Nullable Resource<Image> fontGlyph6b();
-
-        @Nullable Resource<Image> fontGlyph6c();
-
-        @Nullable Resource<Image> fontGlyph6d();
-
-        @Nullable Resource<Image> fontGlyph6e();
-
-        @Nullable Resource<Image> fontGlyph6f();
-
-        @Nullable Resource<Image> fontGlyph70();
-
-        @Nullable Resource<Image> fontGlyph71();
-
-        @Nullable Resource<Image> fontGlyph72();
-
-        @Nullable Resource<Image> fontGlyph73();
-
-        @Nullable Resource<Image> fontGlyph74();
-
-        @Nullable Resource<Image> fontGlyph75();
-
-        @Nullable Resource<Image> fontGlyph76();
-
-        @Nullable Resource<Image> fontGlyph77();
-
-        @Nullable Resource<Image> fontGlyph78();
-
-        @Nullable Resource<Image> fontGlyph79();
-
-        @Nullable Resource<Image> fontGlyph7a();
-
-        @Nullable Resource<Image> fontGlyph7b();
-
-        @Nullable Resource<Image> fontGlyph7c();
-
-        @Nullable Resource<Image> fontGlyph7d();
-
-        @Nullable Resource<Image> fontGlyph7e();
-
-        @Nullable Resource<Image> fontGlyph7f();
-
-        @Nullable Resource<Image> fontGlyph80();
-
-        @Nullable Resource<Image> fontGlyph81();
-
-        @Nullable Resource<Image> fontGlyph82();
-
-        @Nullable Resource<Image> fontGlyph83();
-
-        @Nullable Resource<Image> fontGlyph84();
-
-        @Nullable Resource<Image> fontGlyph85();
-
-        @Nullable Resource<Image> fontGlyph86();
-
-        @Nullable Resource<Image> fontGlyph87();
-
-        @Nullable Resource<Image> fontGlyph88();
-
-        @Nullable Resource<Image> fontGlyph89();
-
-        @Nullable Resource<Image> fontGlyph8a();
-
-        @Nullable Resource<Image> fontGlyph8b();
-
-        @Nullable Resource<Image> fontGlyph8c();
-
-        @Nullable Resource<Image> fontGlyph8d();
-
-        @Nullable Resource<Image> fontGlyph8e();
-
-        @Nullable Resource<Image> fontGlyph8f();
-
-        @Nullable Resource<Image> fontGlyph90();
-
-        @Nullable Resource<Image> fontGlyph91();
-
-        @Nullable Resource<Image> fontGlyph92();
-
-        @Nullable Resource<Image> fontGlyph93();
-
-        @Nullable Resource<Image> fontGlyph94();
-
-        @Nullable Resource<Image> fontGlyph95();
-
-        @Nullable Resource<Image> fontGlyph96();
-
-        @Nullable Resource<Image> fontGlyph97();
-
-        @Nullable Resource<Image> fontGlyph98();
-
-        @Nullable Resource<Image> fontGlyph99();
-
-        @Nullable Resource<Image> fontGlyph9a();
-
-        @Nullable Resource<Image> fontGlyph9b();
-
-        @Nullable Resource<Image> fontGlyph9c();
-
-        @Nullable Resource<Image> fontGlyph9d();
-
-        @Nullable Resource<Image> fontGlyph9e();
-
-        @Nullable Resource<Image> fontGlyph9f();
-
-        @Nullable Resource<Image> fontGlyphA0();
-
-        @Nullable Resource<Image> fontGlyphA1();
-
-        @Nullable Resource<Image> fontGlyphA2();
-
-        @Nullable Resource<Image> fontGlyphA3();
-
-        @Nullable Resource<Image> fontGlyphA4();
-
-        @Nullable Resource<Image> fontGlyphA5();
-
-        @Nullable Resource<Image> fontGlyphA6();
-
-        @Nullable Resource<Image> fontGlyphA7();
-
-        @Nullable Resource<Image> fontGlyphA8();
-
-        @Nullable Resource<Image> fontGlyphA9();
-
-        @Nullable Resource<Image> fontGlyphAa();
-
-        @Nullable Resource<Image> fontGlyphAb();
-
-        @Nullable Resource<Image> fontGlyphAc();
-
-        @Nullable Resource<Image> fontGlyphAd();
-
-        @Nullable Resource<Image> fontGlyphAe();
-
-        @Nullable Resource<Image> fontGlyphAf();
-
-        @Nullable Resource<Image> fontGlyphB0();
-
-        @Nullable Resource<Image> fontGlyphB1();
-
-        @Nullable Resource<Image> fontGlyphB2();
-
-        @Nullable Resource<Image> fontGlyphB3();
-
-        @Nullable Resource<Image> fontGlyphB4();
-
-        @Nullable Resource<Image> fontGlyphB5();
-
-        @Nullable Resource<Image> fontGlyphB6();
-
-        @Nullable Resource<Image> fontGlyphB7();
-
-        @Nullable Resource<Image> fontGlyphB8();
-
-        @Nullable Resource<Image> fontGlyphB9();
-
-        @Nullable Resource<Image> fontGlyphBa();
-
-        @Nullable Resource<Image> fontGlyphBb();
-
-        @Nullable Resource<Image> fontGlyphBc();
-
-        @Nullable Resource<Image> fontGlyphBd();
-
-        @Nullable Resource<Image> fontGlyphBe();
-
-        @Nullable Resource<Image> fontGlyphBf();
-
-        @Nullable Resource<Image> fontGlyphC0();
-
-        @Nullable Resource<Image> fontGlyphC1();
-
-        @Nullable Resource<Image> fontGlyphC2();
-
-        @Nullable Resource<Image> fontGlyphC3();
-
-        @Nullable Resource<Image> fontGlyphC4();
-
-        @Nullable Resource<Image> fontGlyphC5();
-
-        @Nullable Resource<Image> fontGlyphC6();
-
-        @Nullable Resource<Image> fontGlyphC7();
-
-        @Nullable Resource<Image> fontGlyphC8();
-
-        @Nullable Resource<Image> fontGlyphC9();
-
-        @Nullable Resource<Image> fontGlyphCa();
-
-        @Nullable Resource<Image> fontGlyphCb();
-
-        @Nullable Resource<Image> fontGlyphCc();
-
-        @Nullable Resource<Image> fontGlyphCd();
-
-        @Nullable Resource<Image> fontGlyphCe();
-
-        @Nullable Resource<Image> fontGlyphCf();
-
-        @Nullable Resource<Image> fontGlyphD0();
-
-        @Nullable Resource<Image> fontGlyphD1();
-
-        @Nullable Resource<Image> fontGlyphD2();
-
-        @Nullable Resource<Image> fontGlyphD3();
-
-        @Nullable Resource<Image> fontGlyphD4();
-
-        @Nullable Resource<Image> fontGlyphD5();
-
-        @Nullable Resource<Image> fontGlyphD6();
-
-        @Nullable Resource<Image> fontGlyphD7();
-
-        @Nullable Resource<Image> fontGlyphF9();
-
-        @Nullable Resource<Image> fontGlyphFa();
-
-        @Nullable Resource<Image> fontGlyphFb();
-
-        @Nullable Resource<Image> fontGlyphFc();
-
-        @Nullable Resource<Image> fontGlyphFd();
-
-        @Nullable Resource<Image> fontGlyphFe();
-
-        @Nullable Resource<Image> fontGlyphFf();
-
-        @Nullable Resource<Image> guiAlchemy();
-
-        @Nullable Resource<Image> guiAllitems();
-
-        @Nullable Resource<Image> guiBackground();
-
-        @Nullable Resource<Image> guiBeacon();
-
-        @Nullable Resource<Image> guiBook();
-
-        @Nullable Resource<Image> guiContainer();
-
-        @Nullable Resource<Image> guiCrafting();
-
-        @Nullable Resource<Image> guiCrashLogo();
-
-        @Nullable Resource<Image> guiCreativeInvListItems();
-
-        @Nullable Resource<Image> guiCreativeInvSearch();
-
-        @Nullable Resource<Image> guiCreativeInvSurvivalInv();
-
-        @Nullable Resource<Image> guiDemoBg();
-
-        @Nullable Resource<Image> guiEnchant();
-
-        @Nullable Resource<Image> guiFurnace();
-
-        @Nullable Resource<Image> guiGui();
-
-        @Nullable Resource<Image> guiHopper();
-
-        @Nullable Resource<Image> guiIcons();
-
-        @Nullable Resource<Image> guiInventory();
-
-        @Nullable Resource<Image> guiParticles();
-
-        @Nullable Resource<Image> guiRepair();
-
-        @Nullable Resource<Image> guiSlot();
-
-        @Nullable Resource<Image> guiTrading();
-
-        @Nullable Resource<Image> guiTrap();
-
-        @Nullable Resource<Image> guiUnknownPack();
-
-        @Nullable Resource<Image> itemArrows();
-
-        @Nullable Resource<Image> itemBoat();
-
-        @Nullable Resource<Image> itemBook();
-
-        @Nullable Resource<Image> itemCart();
-
-        @Nullable Resource<Image> itemChest();
-
-        @Nullable Resource<Image> itemChestsTrapLarge();
-
-        @Nullable Resource<Image> itemChestsTrapSmall();
-
-        @Nullable Resource<Image> itemDoor();
-
-        @Nullable Resource<Image> itemEnderchest();
-
-        @Nullable Resource<Image> itemLargechest();
-
-        @Nullable Resource<Image> itemLargexmaschest();
-
-        @Nullable Resource<Image> itemSign();
-
-        @Nullable Resource<Image> itemSkis();
-
-        @Nullable Resource<Image> itemXmaschest();
-
-        @Nullable Resource<Image> itemXporb();
-
-        @Nullable Resource<Image> miscBeacon();
-
-        @Nullable Resource<Image> miscBeam();
-
-        @Nullable Resource<Image> miscDial();
-
-        @Nullable Resource<Image> miscExplosion();
-
-        @Nullable Resource<Image> miscFoliagecolor();
-
-        @Nullable Resource<Image> miscFootprint();
-
-        @Nullable Resource<Image> miscGlint();
-
-        @Nullable Resource<Image> miscGrasscolor();
-
-        @Nullable Resource<Image> miscMapbg();
-
-        @Nullable Resource<Image> miscMapicons();
-
-        @Nullable Resource<Image> miscParticlefield();
-
-        @Nullable Resource<Image> miscPumpkinblur();
-
-        @Nullable Resource<Image> miscShadow();
-
-        @Nullable Resource<Image> miscTunnel();
-
-        @Nullable Resource<Image> miscVignette();
-
-        @Nullable Resource<Image> miscWater();
-
-        @Nullable Resource<Image> miscWatercolor();
-
-        @Nullable Resource<Image> mobBat();
-
-        @Nullable Resource<Image> mobCatBlack();
-
-        @Nullable Resource<Image> mobCatRed();
-
-        @Nullable Resource<Image> mobCatSiamese();
-
-        @Nullable Resource<Image> mobCavespider();
-
-        @Nullable Resource<Image> mobChar();
-
-        @Nullable Resource<Image> mobChicken();
-
-        @Nullable Resource<Image> mobCow();
-
-        @Nullable Resource<Image> mobCreeper();
-
-        @Nullable Resource<Image> mobEnderdragonBeam();
-
-        @Nullable Resource<Image> mobEnderdragonBody();
-
-        @Nullable Resource<Image> mobEnderdragonCrystal();
-
-        @Nullable Resource<Image> mobEnderdragonDragon();
-
-        @Nullable Resource<Image> mobEnderdragonEnder();
-
-        @Nullable Resource<Image> mobEnderdragonEnderEyes();
-
-        @Nullable Resource<Image> mobEnderdragonShuffle();
-
-        @Nullable Resource<Image> mobEnderman();
-
-        @Nullable Resource<Image> mobEndermanEyes();
-
-        @Nullable Resource<Image> mobFire();
-
-        @Nullable Resource<Image> mobGhast();
-
-        @Nullable Resource<Image> mobGhastFire();
-
-        @Nullable Resource<Image> mobLava();
-
-        @Nullable Resource<Image> mobOzelot();
-
-        @Nullable Resource<Image> mobPig();
-
-        @Nullable Resource<Image> mobPigman();
-
-        @Nullable Resource<Image> mobPigzombie();
-
-        @Nullable Resource<Image> mobRedcow();
-
-        @Nullable Resource<Image> mobSaddle();
-
-        @Nullable Resource<Image> mobSheep();
-
-        @Nullable Resource<Image> mobSheepFur();
-
-        @Nullable Resource<Image> mobSilverfish();
-
-        @Nullable Resource<Image> mobSkeleton();
-
-        @Nullable Resource<Image> mobSkeletonWither();
-
-        @Nullable Resource<Image> mobSlime();
-
-        @Nullable Resource<Image> mobSnowman();
-
-        @Nullable Resource<Image> mobSpider();
-
-        @Nullable Resource<Image> mobSpiderEyes();
-
-        @Nullable Resource<Image> mobSquid();
-
-        @Nullable Resource<Image> mobVillager();
-
-        @Nullable Resource<Image> mobVillagerButcher();
-
-        @Nullable Resource<Image> mobVillagerFarmer();
-
-        @Nullable Resource<Image> mobVillagerLibrarian();
-
-        @Nullable Resource<Image> mobVillagerPriest();
-
-        @Nullable Resource<Image> mobVillagerSmith();
-
-        @Nullable Resource<Image> mobVillagerVillager();
-
-        @Nullable Resource<Image> mobVillagerWitch();
-
-        @Nullable Resource<Image> mobVillagerGolem();
-
-        @Nullable Resource<Image> mobWither();
-
-        @Nullable Resource<Image> mobWitherInvul();
-
-        @Nullable Resource<Image> mobWolf();
-
-        @Nullable Resource<Image> mobWolfAngry();
-
-        @Nullable Resource<Image> mobWolfCollar();
-
-        @Nullable Resource<Image> mobWolfTame();
-
-        @Nullable Resource<Image> mobZombie();
-
-        @Nullable Resource<Image> mobZombieVillager();
-
-        @Nullable Resource<Image> pack();
-
-        @Nullable Resource<Image> particles();
-
-        @Nullable Resource<Image> texturesBlocksActivatorrail();
-
-        @Nullable Resource<Image> texturesBlocksActivatorrailPowered();
-
-        @Nullable Resource<Image> texturesBlocksAnvilBase();
-
-        @Nullable Resource<Image> texturesBlocksAnvilTop();
-
-        @Nullable Resource<Image> texturesBlocksAnvilTopDamaged1();
-
-        @Nullable Resource<Image> texturesBlocksAnvilTopDamaged2();
-
-        @Nullable Resource<Image> texturesBlocksBeacon();
-
-        @Nullable Resource<Image> texturesBlocksBedFeetEnd();
-
-        @Nullable Resource<Image> texturesBlocksBedFeetSide();
-
-        @Nullable Resource<Image> texturesBlocksBedFeetTop();
-
-        @Nullable Resource<Image> texturesBlocksBedHeadEnd();
-
-        @Nullable Resource<Image> texturesBlocksBedHeadSide();
-
-        @Nullable Resource<Image> texturesBlocksBedHeadTop();
-
-        @Nullable Resource<Image> texturesBlocksBedrock();
-
-        @Nullable Resource<Image> texturesBlocksBlockdiamond();
-
-        @Nullable Resource<Image> texturesBlocksBlockemerald();
-
-        @Nullable Resource<Image> texturesBlocksBlockgold();
-
-        @Nullable Resource<Image> texturesBlocksBlockiron();
-
-        @Nullable Resource<Image> texturesBlocksBlocklapis();
-
-        @Nullable Resource<Image> texturesBlocksBlockredstone();
-
-        @Nullable Resource<Image> texturesBlocksBookshelf();
-
-        @Nullable Resource<Image> texturesBlocksBrewingstand();
-
-        @Nullable Resource<Image> texturesBlocksBrewingstandBase();
-
-        @Nullable Resource<Image> texturesBlocksBrick();
-
-        @Nullable Resource<Image> texturesBlocksCactusBottom();
-
-        @Nullable Resource<Image> texturesBlocksCactusSide();
-
-        @Nullable Resource<Image> texturesBlocksCactusTop();
-
-        @Nullable Resource<Image> texturesBlocksCakeBottom();
-
-        @Nullable Resource<Image> texturesBlocksCakeInner();
-
-        @Nullable Resource<Image> texturesBlocksCakeSide();
-
-        @Nullable Resource<Image> texturesBlocksCakeTop();
-
-        @Nullable Resource<Image> texturesBlocksCarrots0();
-
-        @Nullable Resource<Image> texturesBlocksCarrots1();
-
-        @Nullable Resource<Image> texturesBlocksCarrots2();
-
-        @Nullable Resource<Image> texturesBlocksCarrots3();
-
-        @Nullable Resource<Image> texturesBlocksCauldronBottom();
-
-        @Nullable Resource<Image> texturesBlocksCauldronInner();
-
-        @Nullable Resource<Image> texturesBlocksCauldronSide();
-
-        @Nullable Resource<Image> texturesBlocksCauldronTop();
-
-        @Nullable Resource<Image> texturesBlocksClay();
-
-        @Nullable Resource<Image> texturesBlocksCloth0();
-
-        @Nullable Resource<Image> texturesBlocksCloth1();
-
-        @Nullable Resource<Image> texturesBlocksCloth10();
-
-        @Nullable Resource<Image> texturesBlocksCloth11();
-
-        @Nullable Resource<Image> texturesBlocksCloth12();
-
-        @Nullable Resource<Image> texturesBlocksCloth13();
-
-        @Nullable Resource<Image> texturesBlocksCloth14();
-
-        @Nullable Resource<Image> texturesBlocksCloth15();
-
-        @Nullable Resource<Image> texturesBlocksCloth2();
-
-        @Nullable Resource<Image> texturesBlocksCloth3();
-
-        @Nullable Resource<Image> texturesBlocksCloth4();
-
-        @Nullable Resource<Image> texturesBlocksCloth5();
-
-        @Nullable Resource<Image> texturesBlocksCloth6();
-
-        @Nullable Resource<Image> texturesBlocksCloth7();
-
-        @Nullable Resource<Image> texturesBlocksCloth8();
-
-        @Nullable Resource<Image> texturesBlocksCloth9();
-
-        @Nullable Resource<Image> texturesBlocksCocoa0();
-
-        @Nullable Resource<Image> texturesBlocksCocoa1();
-
-        @Nullable Resource<Image> texturesBlocksCocoa2();
-
-        @Nullable Resource<Image> texturesBlocksCommandblock();
-
-        @Nullable Resource<Image> texturesBlocksComparator();
-
-        @Nullable Resource<Image> texturesBlocksComparatorLit();
-
-        @Nullable Resource<Image> texturesBlocksCrops0();
-
-        @Nullable Resource<Image> texturesBlocksCrops1();
-
-        @Nullable Resource<Image> texturesBlocksCrops2();
-
-        @Nullable Resource<Image> texturesBlocksCrops3();
-
-        @Nullable Resource<Image> texturesBlocksCrops4();
-
-        @Nullable Resource<Image> texturesBlocksCrops5();
-
-        @Nullable Resource<Image> texturesBlocksCrops6();
-
-        @Nullable Resource<Image> texturesBlocksCrops7();
-
-        @Nullable Resource<Image> texturesBlocksDaylightdetectorSide();
-
-        @Nullable Resource<Image> texturesBlocksDaylightdetectorTop();
-
-        @Nullable Resource<Image> texturesBlocksDeadbush();
-
-        @Nullable Resource<Image> texturesBlocksDestroy0();
-
-        @Nullable Resource<Image> texturesBlocksDestroy1();
-
-        @Nullable Resource<Image> texturesBlocksDestroy2();
-
-        @Nullable Resource<Image> texturesBlocksDestroy3();
-
-        @Nullable Resource<Image> texturesBlocksDestroy4();
-
-        @Nullable Resource<Image> texturesBlocksDestroy5();
-
-        @Nullable Resource<Image> texturesBlocksDestroy6();
-
-        @Nullable Resource<Image> texturesBlocksDestroy7();
-
-        @Nullable Resource<Image> texturesBlocksDestroy8();
-
-        @Nullable Resource<Image> texturesBlocksDestroy9();
-
-        @Nullable Resource<Image> texturesBlocksDetectorrail();
-
-        @Nullable Resource<Image> texturesBlocksDetectorrailOn();
-
-        @Nullable Resource<Image> texturesBlocksDirt();
-
-        @Nullable Resource<Image> texturesBlocksDispenserFront();
-
-        @Nullable Resource<Image> texturesBlocksDispenserFrontVertical();
-
-        @Nullable Resource<Image> texturesBlocksDoorironLower();
-
-        @Nullable Resource<Image> texturesBlocksDoorironUpper();
-
-        @Nullable Resource<Image> texturesBlocksDoorwoodLower();
-
-        @Nullable Resource<Image> texturesBlocksDoorwoodUpper();
-
-        @Nullable Resource<Image> texturesBlocksDragonegg();
-
-        @Nullable Resource<Image> texturesBlocksDropperFront();
-
-        @Nullable Resource<Image> texturesBlocksDropperFrontVertical();
-
-        @Nullable Resource<Image> texturesBlocksEnchantmentBottom();
-
-        @Nullable Resource<Image> texturesBlocksEnchantmentSide();
-
-        @Nullable Resource<Image> texturesBlocksEnchantmentTop();
-
-        @Nullable Resource<Image> texturesBlocksEndframeEye();
-
-        @Nullable Resource<Image> texturesBlocksEndframeSide();
-
-        @Nullable Resource<Image> texturesBlocksEndframeTop();
-
-        @Nullable Resource<Image> texturesBlocksFarmlandDry();
-
-        @Nullable Resource<Image> texturesBlocksFarmlandWet();
-
-        @Nullable Resource<Image> texturesBlocksFenceiron();
-
-        @Nullable Resource<Image> texturesBlocksFern();
-
-        @Nullable Resource<Image> texturesBlocksFire0();
-
-        @Nullable Resource<Image> texturesBlocksFire1();
-
-        @Nullable Resource<Image> texturesBlocksFlower();
-
-        @Nullable Resource<Image> texturesBlocksFlowerpot();
-
-        @Nullable Resource<Image> texturesBlocksFurnaceFront();
-
-        @Nullable Resource<Image> texturesBlocksFurnaceFrontLit();
-
-        @Nullable Resource<Image> texturesBlocksFurnaceSide();
-
-        @Nullable Resource<Image> texturesBlocksFurnaceTop();
-
-        @Nullable Resource<Image> texturesBlocksGlass();
-
-        @Nullable Resource<Image> texturesBlocksGoldenrail();
-
-        @Nullable Resource<Image> texturesBlocksGoldenrailPowered();
-
-        @Nullable Resource<Image> texturesBlocksGrassSide();
-
-        @Nullable Resource<Image> texturesBlocksGrassSideOverlay();
-
-        @Nullable Resource<Image> texturesBlocksGrassTop();
-
-        @Nullable Resource<Image> texturesBlocksGravel();
-
-        @Nullable Resource<Image> texturesBlocksHellrock();
-
-        @Nullable Resource<Image> texturesBlocksHellsand();
-
-        @Nullable Resource<Image> texturesBlocksHopper();
-
-        @Nullable Resource<Image> texturesBlocksHopperInside();
-
-        @Nullable Resource<Image> texturesBlocksHopperTop();
-
-        @Nullable Resource<Image> texturesBlocksIce();
-
-        @Nullable Resource<Image> texturesBlocksItemframeBack();
-
-        @Nullable Resource<Image> texturesBlocksJukeboxTop();
-
-        @Nullable Resource<Image> texturesBlocksLadder();
-
-        @Nullable Resource<Image> texturesBlocksLava();
-
-        @Nullable Resource<Image> texturesBlocksLavaFlow();
-
-        @Nullable Resource<Image> texturesBlocksLeaves();
-
-        @Nullable Resource<Image> texturesBlocksLeavesJungle();
-
-        @Nullable Resource<Image> texturesBlocksLeavesJungleOpaque();
-
-        @Nullable Resource<Image> texturesBlocksLeavesOpaque();
-
-        @Nullable Resource<Image> texturesBlocksLeavesSpruce();
-
-        @Nullable Resource<Image> texturesBlocksLeavesSpruceOpaque();
-
-        @Nullable Resource<Image> texturesBlocksLever();
-
-        @Nullable Resource<Image> texturesBlocksLightgem();
-
-        @Nullable Resource<Image> texturesBlocksMelonSide();
-
-        @Nullable Resource<Image> texturesBlocksMelonTop();
-
-        @Nullable Resource<Image> texturesBlocksMobspawner();
-
-        @Nullable Resource<Image> texturesBlocksMushroomBrown();
-
-        @Nullable Resource<Image> texturesBlocksMushroomInside();
-
-        @Nullable Resource<Image> texturesBlocksMushroomRed();
-
-        @Nullable Resource<Image> texturesBlocksMushroomSkinBrown();
-
-        @Nullable Resource<Image> texturesBlocksMushroomSkinRed();
-
-        @Nullable Resource<Image> texturesBlocksMushroomSkinStem();
-
-        @Nullable Resource<Image> texturesBlocksMusicblock();
-
-        @Nullable Resource<Image> texturesBlocksMycelSide();
-
-        @Nullable Resource<Image> texturesBlocksMycelTop();
-
-        @Nullable Resource<Image> texturesBlocksNetherbrick();
-
-        @Nullable Resource<Image> texturesBlocksNetherquartz();
-
-        @Nullable Resource<Image> texturesBlocksNetherstalk0();
-
-        @Nullable Resource<Image> texturesBlocksNetherstalk1();
-
-        @Nullable Resource<Image> texturesBlocksNetherstalk2();
-
-        @Nullable Resource<Image> texturesBlocksObsidian();
-
-        @Nullable Resource<Image> texturesBlocksOrecoal();
-
-        @Nullable Resource<Image> texturesBlocksOrediamond();
-
-        @Nullable Resource<Image> texturesBlocksOreemerald();
-
-        @Nullable Resource<Image> texturesBlocksOregold();
-
-        @Nullable Resource<Image> texturesBlocksOreiron();
-
-        @Nullable Resource<Image> texturesBlocksOrelapis();
-
-        @Nullable Resource<Image> texturesBlocksOreredstone();
-
-        @Nullable Resource<Image> texturesBlocksPistonBottom();
-
-        @Nullable Resource<Image> texturesBlocksPistonInnerTop();
-
-        @Nullable Resource<Image> texturesBlocksPistonSide();
-
-        @Nullable Resource<Image> texturesBlocksPistonTop();
-
-        @Nullable Resource<Image> texturesBlocksPistonTopSticky();
-
-        @Nullable Resource<Image> texturesBlocksPortal();
-
-        @Nullable Resource<Image> texturesBlocksPotatoes0();
-
-        @Nullable Resource<Image> texturesBlocksPotatoes1();
-
-        @Nullable Resource<Image> texturesBlocksPotatoes2();
-
-        @Nullable Resource<Image> texturesBlocksPotatoes3();
-
-        @Nullable Resource<Image> texturesBlocksPumpkinFace();
-
-        @Nullable Resource<Image> texturesBlocksPumpkinJack();
-
-        @Nullable Resource<Image> texturesBlocksPumpkinSide();
-
-        @Nullable Resource<Image> texturesBlocksPumpkinTop();
-
-        @Nullable Resource<Image> texturesBlocksQuartzblockBottom();
-
-        @Nullable Resource<Image> texturesBlocksQuartzblockChiseled();
-
-        @Nullable Resource<Image> texturesBlocksQuartzblockChiseledTop();
-
-        @Nullable Resource<Image> texturesBlocksQuartzblockLines();
-
-        @Nullable Resource<Image> texturesBlocksQuartzblockLinesTop();
-
-        @Nullable Resource<Image> texturesBlocksQuartzblockSide();
-
-        @Nullable Resource<Image> texturesBlocksQuartzblockTop();
-
-        @Nullable Resource<Image> texturesBlocksRail();
-
-        @Nullable Resource<Image> texturesBlocksRailTurn();
-
-        @Nullable Resource<Image> texturesBlocksRedstonedustCross();
-
-        @Nullable Resource<Image> texturesBlocksRedstonedustCrossOverlay();
-
-        @Nullable Resource<Image> texturesBlocksRedstonedustLine();
-
-        @Nullable Resource<Image> texturesBlocksRedstonedustLineOverlay();
-
-        @Nullable Resource<Image> texturesBlocksRedstonelight();
-
-        @Nullable Resource<Image> texturesBlocksRedstonelightLit();
-
-        @Nullable Resource<Image> texturesBlocksRedtorch();
-
-        @Nullable Resource<Image> texturesBlocksRedtorchLit();
-
-        @Nullable Resource<Image> texturesBlocksReeds();
-
-        @Nullable Resource<Image> texturesBlocksRepeater();
-
-        @Nullable Resource<Image> texturesBlocksRepeaterLit();
-
-        @Nullable Resource<Image> texturesBlocksRose();
-
-        @Nullable Resource<Image> texturesBlocksSand();
-
-        @Nullable Resource<Image> texturesBlocksSandstoneBottom();
-
-        @Nullable Resource<Image> texturesBlocksSandstoneCarved();
-
-        @Nullable Resource<Image> texturesBlocksSandstoneSide();
-
-        @Nullable Resource<Image> texturesBlocksSandstoneSmooth();
-
-        @Nullable Resource<Image> texturesBlocksSandstoneTop();
-
-        @Nullable Resource<Image> texturesBlocksSapling();
-
-        @Nullable Resource<Image> texturesBlocksSaplingBirch();
-
-        @Nullable Resource<Image> texturesBlocksSaplingJungle();
-
-        @Nullable Resource<Image> texturesBlocksSaplingSpruce();
-
-        @Nullable Resource<Image> texturesBlocksSnow();
-
-        @Nullable Resource<Image> texturesBlocksSnowSide();
-
-        @Nullable Resource<Image> texturesBlocksSponge();
-
-        @Nullable Resource<Image> texturesBlocksStemBent();
-
-        @Nullable Resource<Image> texturesBlocksStemStraight();
-
-        @Nullable Resource<Image> texturesBlocksStone();
-
-        @Nullable Resource<Image> texturesBlocksStonebrick();
-
-        @Nullable Resource<Image> texturesBlocksStonebricksmooth();
-
-        @Nullable Resource<Image> texturesBlocksStonebricksmoothCarved();
-
-        @Nullable Resource<Image> texturesBlocksStonebricksmoothCracked();
-
-        @Nullable Resource<Image> texturesBlocksStonebricksmoothMossy();
-
-        @Nullable Resource<Image> texturesBlocksStonemoss();
-
-        @Nullable Resource<Image> texturesBlocksStoneslabSide();
-
-        @Nullable Resource<Image> texturesBlocksStoneslabTop();
-
-        @Nullable Resource<Image> texturesBlocksTallgrass();
-
-        @Nullable Resource<Image> texturesBlocksThinglassTop();
-
-        @Nullable Resource<Image> texturesBlocksTntBottom();
-
-        @Nullable Resource<Image> texturesBlocksTntSide();
-
-        @Nullable Resource<Image> texturesBlocksTntTop();
-
-        @Nullable Resource<Image> texturesBlocksTorch();
-
-        @Nullable Resource<Image> texturesBlocksTrapdoor();
-
-        @Nullable Resource<Image> texturesBlocksTreeBirch();
-
-        @Nullable Resource<Image> texturesBlocksTreeJungle();
-
-        @Nullable Resource<Image> texturesBlocksTreeSide();
-
-        @Nullable Resource<Image> texturesBlocksTreeSpruce();
-
-        @Nullable Resource<Image> texturesBlocksTreeTop();
-
-        @Nullable Resource<Image> texturesBlocksTripwire();
-
-        @Nullable Resource<Image> texturesBlocksTripwiresource();
-
-        @Nullable Resource<Image> texturesBlocksVine();
-
-        @Nullable Resource<Image> texturesBlocksWater();
-
-        @Nullable Resource<Image> texturesBlocksWaterFlow();
-
-        @Nullable Resource<Image> texturesBlocksWaterlily();
-
-        @Nullable Resource<Image> texturesBlocksWeb();
-
-        @Nullable Resource<Image> texturesBlocksWhitestone();
-
-        @Nullable Resource<Image> texturesBlocksWood();
-
-        @Nullable Resource<Image> texturesBlocksWoodBirch();
-
-        @Nullable Resource<Image> texturesBlocksWoodJungle();
-
-        @Nullable Resource<Image> texturesBlocksWoodSpruce();
-
-        @Nullable Resource<Image> texturesBlocksWorkbenchFront();
-
-        @Nullable Resource<Image> texturesBlocksWorkbenchSide();
-
-        @Nullable Resource<Image> texturesBlocksWorkbenchTop();
-
-        @Nullable Resource<Image> texturesItemsApple();
-
-        @Nullable Resource<Image> texturesItemsApplegold();
-
-        @Nullable Resource<Image> texturesItemsArrow();
-
-        @Nullable Resource<Image> texturesItemsBed();
-
-        @Nullable Resource<Image> texturesItemsBeefcooked();
-
-        @Nullable Resource<Image> texturesItemsBeefraw();
-
-        @Nullable Resource<Image> texturesItemsBlazepowder();
-
-        @Nullable Resource<Image> texturesItemsBlazerod();
-
-        @Nullable Resource<Image> texturesItemsBoat();
-
-        @Nullable Resource<Image> texturesItemsBone();
-
-        @Nullable Resource<Image> texturesItemsBook();
-
-        @Nullable Resource<Image> texturesItemsBootschain();
-
-        @Nullable Resource<Image> texturesItemsBootscloth();
-
-        @Nullable Resource<Image> texturesItemsBootsclothOverlay();
-
-        @Nullable Resource<Image> texturesItemsBootsdiamond();
-
-        @Nullable Resource<Image> texturesItemsBootsgold();
-
-        @Nullable Resource<Image> texturesItemsBootsiron();
-
-        @Nullable Resource<Image> texturesItemsBow();
-
-        @Nullable Resource<Image> texturesItemsBowPull0();
-
-        @Nullable Resource<Image> texturesItemsBowPull1();
-
-        @Nullable Resource<Image> texturesItemsBowPull2();
-
-        @Nullable Resource<Image> texturesItemsBowl();
-
-        @Nullable Resource<Image> texturesItemsBread();
-
-        @Nullable Resource<Image> texturesItemsBrewingstand();
-
-        @Nullable Resource<Image> texturesItemsBrick();
-
-        @Nullable Resource<Image> texturesItemsBucket();
-
-        @Nullable Resource<Image> texturesItemsBucketlava();
-
-        @Nullable Resource<Image> texturesItemsBucketwater();
-
-        @Nullable Resource<Image> texturesItemsCake();
-
-        @Nullable Resource<Image> texturesItemsCarrotgolden();
-
-        @Nullable Resource<Image> texturesItemsCarrotonastick();
-
-        @Nullable Resource<Image> texturesItemsCarrots();
-
-        @Nullable Resource<Image> texturesItemsCauldron();
-
-        @Nullable Resource<Image> texturesItemsChestplatechain();
-
-        @Nullable Resource<Image> texturesItemsChestplatecloth();
-
-        @Nullable Resource<Image> texturesItemsChestplateclothOverlay();
-
-        @Nullable Resource<Image> texturesItemsChestplatediamond();
-
-        @Nullable Resource<Image> texturesItemsChestplategold();
-
-        @Nullable Resource<Image> texturesItemsChestplateiron();
-
-        @Nullable Resource<Image> texturesItemsChickencooked();
-
-        @Nullable Resource<Image> texturesItemsChickenraw();
-
-        @Nullable Resource<Image> texturesItemsClay();
-
-        @Nullable Resource<Image> texturesItemsClock();
-
-        @Nullable Resource<Image> texturesItemsCoal();
-
-        @Nullable Resource<Image> texturesItemsComparator();
-
-        @Nullable Resource<Image> texturesItemsCompass();
-
-        @Nullable Resource<Image> texturesItemsCookie();
-
-        @Nullable Resource<Image> texturesItemsDiamond();
-
-        @Nullable Resource<Image> texturesItemsDiode();
-
-        @Nullable Resource<Image> texturesItemsDooriron();
-
-        @Nullable Resource<Image> texturesItemsDoorwood();
-
-        @Nullable Resource<Image> texturesItemsDyepowderBlack();
-
-        @Nullable Resource<Image> texturesItemsDyepowderBlue();
-
-        @Nullable Resource<Image> texturesItemsDyepowderBrown();
-
-        @Nullable Resource<Image> texturesItemsDyepowderCyan();
-
-        @Nullable Resource<Image> texturesItemsDyepowderGray();
-
-        @Nullable Resource<Image> texturesItemsDyepowderGreen();
-
-        @Nullable Resource<Image> texturesItemsDyepowderLightblue();
-
-        @Nullable Resource<Image> texturesItemsDyepowderLime();
-
-        @Nullable Resource<Image> texturesItemsDyepowderMagenta();
-
-        @Nullable Resource<Image> texturesItemsDyepowderOrange();
-
-        @Nullable Resource<Image> texturesItemsDyepowderPink();
-
-        @Nullable Resource<Image> texturesItemsDyepowderPurple();
-
-        @Nullable Resource<Image> texturesItemsDyepowderRed();
-
-        @Nullable Resource<Image> texturesItemsDyepowderSilver();
-
-        @Nullable Resource<Image> texturesItemsDyepowderWhite();
-
-        @Nullable Resource<Image> texturesItemsDyepowderYellow();
-
-        @Nullable Resource<Image> texturesItemsEgg();
-
-        @Nullable Resource<Image> texturesItemsEmerald();
-
-        @Nullable Resource<Image> texturesItemsEmptymap();
-
-        @Nullable Resource<Image> texturesItemsEnchantedbook();
-
-        @Nullable Resource<Image> texturesItemsEnderpearl();
-
-        @Nullable Resource<Image> texturesItemsExpbottle();
-
-        @Nullable Resource<Image> texturesItemsEyeofender();
-
-        @Nullable Resource<Image> texturesItemsFeather();
-
-        @Nullable Resource<Image> texturesItemsFermentedspidereye();
-
-        @Nullable Resource<Image> texturesItemsFireball();
-
-        @Nullable Resource<Image> texturesItemsFireworks();
-
-        @Nullable Resource<Image> texturesItemsFireworkscharge();
-
-        @Nullable Resource<Image> texturesItemsFireworkschargeOverlay();
-
-        @Nullable Resource<Image> texturesItemsFishcooked();
-
-        @Nullable Resource<Image> texturesItemsFishingrod();
-
-        @Nullable Resource<Image> texturesItemsFishingrodEmpty();
-
-        @Nullable Resource<Image> texturesItemsFishraw();
-
-        @Nullable Resource<Image> texturesItemsFlint();
-
-        @Nullable Resource<Image> texturesItemsFlintandsteel();
-
-        @Nullable Resource<Image> texturesItemsFlowerpot();
-
-        @Nullable Resource<Image> texturesItemsFrame();
-
-        @Nullable Resource<Image> texturesItemsGhasttear();
-
-        @Nullable Resource<Image> texturesItemsGlassbottle();
-
-        @Nullable Resource<Image> texturesItemsGoldnugget();
-
-        @Nullable Resource<Image> texturesItemsHatchetdiamond();
-
-        @Nullable Resource<Image> texturesItemsHatchetgold();
-
-        @Nullable Resource<Image> texturesItemsHatchetiron();
-
-        @Nullable Resource<Image> texturesItemsHatchetstone();
-
-        @Nullable Resource<Image> texturesItemsHatchetwood();
-
-        @Nullable Resource<Image> texturesItemsHelmetchain();
-
-        @Nullable Resource<Image> texturesItemsHelmetcloth();
-
-        @Nullable Resource<Image> texturesItemsHelmetclothOverlay();
-
-        @Nullable Resource<Image> texturesItemsHelmetdiamond();
-
-        @Nullable Resource<Image> texturesItemsHelmetgold();
-
-        @Nullable Resource<Image> texturesItemsHelmetiron();
-
-        @Nullable Resource<Image> texturesItemsHoediamond();
-
-        @Nullable Resource<Image> texturesItemsHoegold();
-
-        @Nullable Resource<Image> texturesItemsHoeiron();
-
-        @Nullable Resource<Image> texturesItemsHoestone();
-
-        @Nullable Resource<Image> texturesItemsHoewood();
-
-        @Nullable Resource<Image> texturesItemsHopper();
-
-        @Nullable Resource<Image> texturesItemsIngotgold();
-
-        @Nullable Resource<Image> texturesItemsIngotiron();
-
-        @Nullable Resource<Image> texturesItemsLeather();
-
-        @Nullable Resource<Image> texturesItemsLeggingschain();
-
-        @Nullable Resource<Image> texturesItemsLeggingscloth();
-
-        @Nullable Resource<Image> texturesItemsLeggingsclothOverlay();
-
-        @Nullable Resource<Image> texturesItemsLeggingsdiamond();
-
-        @Nullable Resource<Image> texturesItemsLeggingsgold();
-
-        @Nullable Resource<Image> texturesItemsLeggingsiron();
-
-        @Nullable Resource<Image> texturesItemsMagmacream();
-
-        @Nullable Resource<Image> texturesItemsMap();
-
-        @Nullable Resource<Image> texturesItemsMelon();
-
-        @Nullable Resource<Image> texturesItemsMilk();
-
-        @Nullable Resource<Image> texturesItemsMinecart();
-
-        @Nullable Resource<Image> texturesItemsMinecartchest();
-
-        @Nullable Resource<Image> texturesItemsMinecartfurnace();
-
-        @Nullable Resource<Image> texturesItemsMinecarthopper();
-
-        @Nullable Resource<Image> texturesItemsMinecarttnt();
-
-        @Nullable Resource<Image> texturesItemsMonsterplacer();
-
-        @Nullable Resource<Image> texturesItemsMonsterplacerOverlay();
-
-        @Nullable Resource<Image> texturesItemsMushroomstew();
-
-        @Nullable Resource<Image> texturesItemsNetherbrick();
-
-        @Nullable Resource<Image> texturesItemsNetherquartz();
-
-        @Nullable Resource<Image> texturesItemsNetherstalkseeds();
-
-        @Nullable Resource<Image> texturesItemsNetherstar();
-
-        @Nullable Resource<Image> texturesItemsPainting();
-
-        @Nullable Resource<Image> texturesItemsPaper();
-
-        @Nullable Resource<Image> texturesItemsPickaxediamond();
-
-        @Nullable Resource<Image> texturesItemsPickaxegold();
-
-        @Nullable Resource<Image> texturesItemsPickaxeiron();
-
-        @Nullable Resource<Image> texturesItemsPickaxestone();
-
-        @Nullable Resource<Image> texturesItemsPickaxewood();
-
-        @Nullable Resource<Image> texturesItemsPorkchopcooked();
-
-        @Nullable Resource<Image> texturesItemsPorkchopraw();
-
-        @Nullable Resource<Image> texturesItemsPotato();
-
-        @Nullable Resource<Image> texturesItemsPotatobaked();
-
-        @Nullable Resource<Image> texturesItemsPotatopoisonous();
-
-        @Nullable Resource<Image> texturesItemsPotion();
-
-        @Nullable Resource<Image> texturesItemsPotionContents();
-
-        @Nullable Resource<Image> texturesItemsPotionSplash();
-
-        @Nullable Resource<Image> texturesItemsPumpkinpie();
-
-        @Nullable Resource<Image> texturesItemsQuiver();
-
-        @Nullable Resource<Image> texturesItemsRecord11();
-
-        @Nullable Resource<Image> texturesItemsRecord13();
-
-        @Nullable Resource<Image> texturesItemsRecordBlocks();
-
-        @Nullable Resource<Image> texturesItemsRecordCat();
-
-        @Nullable Resource<Image> texturesItemsRecordChirp();
-
-        @Nullable Resource<Image> texturesItemsRecordFar();
-
-        @Nullable Resource<Image> texturesItemsRecordMall();
-
-        @Nullable Resource<Image> texturesItemsRecordMellohi();
-
-        @Nullable Resource<Image> texturesItemsRecordStal();
-
-        @Nullable Resource<Image> texturesItemsRecordStrad();
-
-        @Nullable Resource<Image> texturesItemsRecordWait();
-
-        @Nullable Resource<Image> texturesItemsRecordWard();
-
-        @Nullable Resource<Image> texturesItemsRedstone();
-
-        @Nullable Resource<Image> texturesItemsReeds();
-
-        @Nullable Resource<Image> texturesItemsRottenflesh();
-
-        @Nullable Resource<Image> texturesItemsRuby();
-
-        @Nullable Resource<Image> texturesItemsSaddle();
-
-        @Nullable Resource<Image> texturesItemsSeeds();
-
-        @Nullable Resource<Image> texturesItemsSeedsMelon();
-
-        @Nullable Resource<Image> texturesItemsSeedsPumpkin();
-
-        @Nullable Resource<Image> texturesItemsShears();
-
-        @Nullable Resource<Image> texturesItemsShoveldiamond();
-
-        @Nullable Resource<Image> texturesItemsShovelgold();
-
-        @Nullable Resource<Image> texturesItemsShoveliron();
-
-        @Nullable Resource<Image> texturesItemsShovelstone();
-
-        @Nullable Resource<Image> texturesItemsShovelwood();
-
-        @Nullable Resource<Image> texturesItemsSign();
-
-        @Nullable Resource<Image> texturesItemsSkullChar();
-
-        @Nullable Resource<Image> texturesItemsSkullCreeper();
-
-        @Nullable Resource<Image> texturesItemsSkullSkeleton();
-
-        @Nullable Resource<Image> texturesItemsSkullWither();
-
-        @Nullable Resource<Image> texturesItemsSkullZombie();
-
-        @Nullable Resource<Image> texturesItemsSlimeball();
-
-        @Nullable Resource<Image> texturesItemsSlotEmptyBoots();
-
-        @Nullable Resource<Image> texturesItemsSlotEmptyChestplate();
-
-        @Nullable Resource<Image> texturesItemsSlotEmptyHelmet();
-
-        @Nullable Resource<Image> texturesItemsSlotEmptyLeggings();
-
-        @Nullable Resource<Image> texturesItemsSnowball();
-
-        @Nullable Resource<Image> texturesItemsSpeckledmelon();
-
-        @Nullable Resource<Image> texturesItemsSpidereye();
-
-        @Nullable Resource<Image> texturesItemsStick();
-
-        @Nullable Resource<Image> texturesItemsString();
-
-        @Nullable Resource<Image> texturesItemsSugar();
-
-        @Nullable Resource<Image> texturesItemsSulphur();
-
-        @Nullable Resource<Image> texturesItemsSworddiamond();
-
-        @Nullable Resource<Image> texturesItemsSwordgold();
-
-        @Nullable Resource<Image> texturesItemsSwordiron();
-
-        @Nullable Resource<Image> texturesItemsSwordstone();
-
-        @Nullable Resource<Image> texturesItemsSwordwood();
-
-        @Nullable Resource<Image> texturesItemsWheat();
-
-        @Nullable Resource<Image> texturesItemsWritingbook();
-
-        @Nullable Resource<Image> texturesItemsWrittenbook();
-
-        @Nullable Resource<Image> texturesItemsYellowdust();
-
-        @Nullable Resource<Image> titleBgPanorama0();
-
-        @Nullable Resource<Image> titleBgPanorama1();
-
-        @Nullable Resource<Image> titleBgPanorama2();
-
-        @Nullable Resource<Image> titleBgPanorama3();
-
-        @Nullable Resource<Image> titleBgPanorama4();
-
-        @Nullable Resource<Image> titleBgPanorama5();
-
-        @Nullable Resource<Image> titleBlack();
-
-        @Nullable Resource<Image> titleMclogo();
-
-        @Nullable Resource<Image> titleMojang();
+        @Nullable Resource<Image> sun();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Models extends Minecraft146Platform.Models {
+    interface ImagesGui {
 
-        @Nullable Resource<Model> blockActivatorRail();
+        @Nullable Resource<Image> alchemy();
 
-        @Nullable Resource<Model> blockDaylightDetector();
+        @Nullable Resource<Image> allitems();
 
-        @Nullable Resource<Model> blockDropper();
+        @Nullable Resource<Image> background();
 
-        @Nullable Resource<Model> blockHeavyWeightedPressurePlate();
+        @Nullable Resource<Image> beacon();
 
-        @Nullable Resource<Model> blockHopper();
+        @Nullable Resource<Image> book();
 
-        @Nullable Resource<Model> blockLightWeightedPressurePlate();
+        @Nullable Resource<Image> container();
 
-        @Nullable Resource<Model> blockNetherQuartzOre();
+        @Nullable Resource<Image> crafting();
 
-        @Nullable Resource<Model> blockQuartzBlock();
+        @Nullable Resource<Image> crashLogo();
 
-        @Nullable Resource<Model> blockQuartzSlab();
+        @Nullable Resource<Image> creativeInvListItems();
 
-        @Nullable Resource<Model> blockQuartzStairs();
+        @Nullable Resource<Image> creativeInvSearch();
 
-        @Nullable Resource<Model> blockRedstoneBlock();
+        @Nullable Resource<Image> creativeInvSurvivalInv();
 
-        @Nullable Resource<Model> blockTrappedChest();
+        @Nullable Resource<Image> demoBg();
 
-        @Nullable Resource<Model> itemActivatorRail();
+        @Nullable Resource<Image> enchant();
 
-        @Nullable Resource<Model> itemComparator();
+        @Nullable Resource<Image> furnace();
 
-        @Nullable Resource<Model> itemDaylightDetector();
+        @Nullable Resource<Image> gui();
 
-        @Nullable Resource<Model> itemDropper();
+        @Nullable Resource<Image> hopper();
 
-        @Nullable Resource<Model> itemHeavyWeightedPressurePlate();
+        @Nullable Resource<Image> icons();
 
-        @Nullable Resource<Model> itemHopper();
+        @Nullable Resource<Image> inventory();
 
-        @Nullable Resource<Model> itemHopperMinecart();
+        @Nullable Resource<Image> particles();
 
-        @Nullable Resource<Model> itemLightWeightedPressurePlate();
+        @Nullable Resource<Image> repair();
 
-        @Nullable Resource<Model> itemNetherBrick();
+        @Nullable Resource<Image> slot();
 
-        @Nullable Resource<Model> itemNetherQuartzOre();
+        @Nullable Resource<Image> trading();
 
-        @Nullable Resource<Model> itemQuartz();
+        @Nullable Resource<Image> trap();
 
-        @Nullable Resource<Model> itemQuartzBlock();
+        @Nullable Resource<Image> unknownPack();
 
-        @Nullable Resource<Model> itemQuartzSlab();
+    }
 
-        @Nullable Resource<Model> itemQuartzStairs();
+    @ApiStatus.NonExtendable
+    interface ImagesItem extends Minecraft146Platform.ImagesItem {
 
-        @Nullable Resource<Model> itemRedstoneBlock();
+        @Nullable Resource<Image> chestsTrapLarge();
 
-        @Nullable Resource<Model> itemTntMinecart();
+        @Nullable Resource<Image> chestsTrapSmall();
 
-        @Nullable Resource<Model> itemTrappedChest();
+    }
+
+    @ApiStatus.NonExtendable
+    interface ImagesTextures {
+
+        @Nullable Resource<Image> blocksActivatorrail();
+
+        @Nullable Resource<Image> blocksActivatorrailPowered();
+
+        @Nullable Resource<Image> blocksAnvilBase();
+
+        @Nullable Resource<Image> blocksAnvilTop();
+
+        @Nullable Resource<Image> blocksAnvilTopDamaged1();
+
+        @Nullable Resource<Image> blocksAnvilTopDamaged2();
+
+        @Nullable Resource<Image> blocksBeacon();
+
+        @Nullable Resource<Image> blocksBedFeetEnd();
+
+        @Nullable Resource<Image> blocksBedFeetSide();
+
+        @Nullable Resource<Image> blocksBedFeetTop();
+
+        @Nullable Resource<Image> blocksBedHeadEnd();
+
+        @Nullable Resource<Image> blocksBedHeadSide();
+
+        @Nullable Resource<Image> blocksBedHeadTop();
+
+        @Nullable Resource<Image> blocksBedrock();
+
+        @Nullable Resource<Image> blocksBlockdiamond();
+
+        @Nullable Resource<Image> blocksBlockemerald();
+
+        @Nullable Resource<Image> blocksBlockgold();
+
+        @Nullable Resource<Image> blocksBlockiron();
+
+        @Nullable Resource<Image> blocksBlocklapis();
+
+        @Nullable Resource<Image> blocksBlockredstone();
+
+        @Nullable Resource<Image> blocksBookshelf();
+
+        @Nullable Resource<Image> blocksBrewingstand();
+
+        @Nullable Resource<Image> blocksBrewingstandBase();
+
+        @Nullable Resource<Image> blocksBrick();
+
+        @Nullable Resource<Image> blocksCactusBottom();
+
+        @Nullable Resource<Image> blocksCactusSide();
+
+        @Nullable Resource<Image> blocksCactusTop();
+
+        @Nullable Resource<Image> blocksCakeBottom();
+
+        @Nullable Resource<Image> blocksCakeInner();
+
+        @Nullable Resource<Image> blocksCakeSide();
+
+        @Nullable Resource<Image> blocksCakeTop();
+
+        @Nullable Resource<Image> blocksCarrots0();
+
+        @Nullable Resource<Image> blocksCarrots1();
+
+        @Nullable Resource<Image> blocksCarrots2();
+
+        @Nullable Resource<Image> blocksCarrots3();
+
+        @Nullable Resource<Image> blocksCauldronBottom();
+
+        @Nullable Resource<Image> blocksCauldronInner();
+
+        @Nullable Resource<Image> blocksCauldronSide();
+
+        @Nullable Resource<Image> blocksCauldronTop();
+
+        @Nullable Resource<Image> blocksClay();
+
+        @Nullable Resource<Image> blocksCloth0();
+
+        @Nullable Resource<Image> blocksCloth1();
+
+        @Nullable Resource<Image> blocksCloth10();
+
+        @Nullable Resource<Image> blocksCloth11();
+
+        @Nullable Resource<Image> blocksCloth12();
+
+        @Nullable Resource<Image> blocksCloth13();
+
+        @Nullable Resource<Image> blocksCloth14();
+
+        @Nullable Resource<Image> blocksCloth15();
+
+        @Nullable Resource<Image> blocksCloth2();
+
+        @Nullable Resource<Image> blocksCloth3();
+
+        @Nullable Resource<Image> blocksCloth4();
+
+        @Nullable Resource<Image> blocksCloth5();
+
+        @Nullable Resource<Image> blocksCloth6();
+
+        @Nullable Resource<Image> blocksCloth7();
+
+        @Nullable Resource<Image> blocksCloth8();
+
+        @Nullable Resource<Image> blocksCloth9();
+
+        @Nullable Resource<Image> blocksCocoa0();
+
+        @Nullable Resource<Image> blocksCocoa1();
+
+        @Nullable Resource<Image> blocksCocoa2();
+
+        @Nullable Resource<Image> blocksCommandblock();
+
+        @Nullable Resource<Image> blocksComparator();
+
+        @Nullable Resource<Image> blocksComparatorLit();
+
+        @Nullable Resource<Image> blocksCrops0();
+
+        @Nullable Resource<Image> blocksCrops1();
+
+        @Nullable Resource<Image> blocksCrops2();
+
+        @Nullable Resource<Image> blocksCrops3();
+
+        @Nullable Resource<Image> blocksCrops4();
+
+        @Nullable Resource<Image> blocksCrops5();
+
+        @Nullable Resource<Image> blocksCrops6();
+
+        @Nullable Resource<Image> blocksCrops7();
+
+        @Nullable Resource<Image> blocksDaylightdetectorSide();
+
+        @Nullable Resource<Image> blocksDaylightdetectorTop();
+
+        @Nullable Resource<Image> blocksDeadbush();
+
+        @Nullable Resource<Image> blocksDestroy0();
+
+        @Nullable Resource<Image> blocksDestroy1();
+
+        @Nullable Resource<Image> blocksDestroy2();
+
+        @Nullable Resource<Image> blocksDestroy3();
+
+        @Nullable Resource<Image> blocksDestroy4();
+
+        @Nullable Resource<Image> blocksDestroy5();
+
+        @Nullable Resource<Image> blocksDestroy6();
+
+        @Nullable Resource<Image> blocksDestroy7();
+
+        @Nullable Resource<Image> blocksDestroy8();
+
+        @Nullable Resource<Image> blocksDestroy9();
+
+        @Nullable Resource<Image> blocksDetectorrail();
+
+        @Nullable Resource<Image> blocksDetectorrailOn();
+
+        @Nullable Resource<Image> blocksDirt();
+
+        @Nullable Resource<Image> blocksDispenserFront();
+
+        @Nullable Resource<Image> blocksDispenserFrontVertical();
+
+        @Nullable Resource<Image> blocksDoorironLower();
+
+        @Nullable Resource<Image> blocksDoorironUpper();
+
+        @Nullable Resource<Image> blocksDoorwoodLower();
+
+        @Nullable Resource<Image> blocksDoorwoodUpper();
+
+        @Nullable Resource<Image> blocksDragonegg();
+
+        @Nullable Resource<Image> blocksDropperFront();
+
+        @Nullable Resource<Image> blocksDropperFrontVertical();
+
+        @Nullable Resource<Image> blocksEnchantmentBottom();
+
+        @Nullable Resource<Image> blocksEnchantmentSide();
+
+        @Nullable Resource<Image> blocksEnchantmentTop();
+
+        @Nullable Resource<Image> blocksEndframeEye();
+
+        @Nullable Resource<Image> blocksEndframeSide();
+
+        @Nullable Resource<Image> blocksEndframeTop();
+
+        @Nullable Resource<Image> blocksFarmlandDry();
+
+        @Nullable Resource<Image> blocksFarmlandWet();
+
+        @Nullable Resource<Image> blocksFenceiron();
+
+        @Nullable Resource<Image> blocksFern();
+
+        @Nullable Resource<Image> blocksFire0();
+
+        @Nullable Resource<Image> blocksFire1();
+
+        @Nullable Resource<Image> blocksFlower();
+
+        @Nullable Resource<Image> blocksFlowerpot();
+
+        @Nullable Resource<Image> blocksFurnaceFront();
+
+        @Nullable Resource<Image> blocksFurnaceFrontLit();
+
+        @Nullable Resource<Image> blocksFurnaceSide();
+
+        @Nullable Resource<Image> blocksFurnaceTop();
+
+        @Nullable Resource<Image> blocksGlass();
+
+        @Nullable Resource<Image> blocksGoldenrail();
+
+        @Nullable Resource<Image> blocksGoldenrailPowered();
+
+        @Nullable Resource<Image> blocksGrassSide();
+
+        @Nullable Resource<Image> blocksGrassSideOverlay();
+
+        @Nullable Resource<Image> blocksGrassTop();
+
+        @Nullable Resource<Image> blocksGravel();
+
+        @Nullable Resource<Image> blocksHellrock();
+
+        @Nullable Resource<Image> blocksHellsand();
+
+        @Nullable Resource<Image> blocksHopper();
+
+        @Nullable Resource<Image> blocksHopperInside();
+
+        @Nullable Resource<Image> blocksHopperTop();
+
+        @Nullable Resource<Image> blocksIce();
+
+        @Nullable Resource<Image> blocksItemframeBack();
+
+        @Nullable Resource<Image> blocksJukeboxTop();
+
+        @Nullable Resource<Image> blocksLadder();
+
+        @Nullable Resource<Image> blocksLava();
+
+        @Nullable Resource<Image> blocksLavaFlow();
+
+        @Nullable Resource<Image> blocksLeaves();
+
+        @Nullable Resource<Image> blocksLeavesJungle();
+
+        @Nullable Resource<Image> blocksLeavesJungleOpaque();
+
+        @Nullable Resource<Image> blocksLeavesOpaque();
+
+        @Nullable Resource<Image> blocksLeavesSpruce();
+
+        @Nullable Resource<Image> blocksLeavesSpruceOpaque();
+
+        @Nullable Resource<Image> blocksLever();
+
+        @Nullable Resource<Image> blocksLightgem();
+
+        @Nullable Resource<Image> blocksMelonSide();
+
+        @Nullable Resource<Image> blocksMelonTop();
+
+        @Nullable Resource<Image> blocksMobspawner();
+
+        @Nullable Resource<Image> blocksMushroomBrown();
+
+        @Nullable Resource<Image> blocksMushroomInside();
+
+        @Nullable Resource<Image> blocksMushroomRed();
+
+        @Nullable Resource<Image> blocksMushroomSkinBrown();
+
+        @Nullable Resource<Image> blocksMushroomSkinRed();
+
+        @Nullable Resource<Image> blocksMushroomSkinStem();
+
+        @Nullable Resource<Image> blocksMusicblock();
+
+        @Nullable Resource<Image> blocksMycelSide();
+
+        @Nullable Resource<Image> blocksMycelTop();
+
+        @Nullable Resource<Image> blocksNetherbrick();
+
+        @Nullable Resource<Image> blocksNetherquartz();
+
+        @Nullable Resource<Image> blocksNetherstalk0();
+
+        @Nullable Resource<Image> blocksNetherstalk1();
+
+        @Nullable Resource<Image> blocksNetherstalk2();
+
+        @Nullable Resource<Image> blocksObsidian();
+
+        @Nullable Resource<Image> blocksOrecoal();
+
+        @Nullable Resource<Image> blocksOrediamond();
+
+        @Nullable Resource<Image> blocksOreemerald();
+
+        @Nullable Resource<Image> blocksOregold();
+
+        @Nullable Resource<Image> blocksOreiron();
+
+        @Nullable Resource<Image> blocksOrelapis();
+
+        @Nullable Resource<Image> blocksOreredstone();
+
+        @Nullable Resource<Image> blocksPistonBottom();
+
+        @Nullable Resource<Image> blocksPistonInnerTop();
+
+        @Nullable Resource<Image> blocksPistonSide();
+
+        @Nullable Resource<Image> blocksPistonTop();
+
+        @Nullable Resource<Image> blocksPistonTopSticky();
+
+        @Nullable Resource<Image> blocksPortal();
+
+        @Nullable Resource<Image> blocksPotatoes0();
+
+        @Nullable Resource<Image> blocksPotatoes1();
+
+        @Nullable Resource<Image> blocksPotatoes2();
+
+        @Nullable Resource<Image> blocksPotatoes3();
+
+        @Nullable Resource<Image> blocksPumpkinFace();
+
+        @Nullable Resource<Image> blocksPumpkinJack();
+
+        @Nullable Resource<Image> blocksPumpkinSide();
+
+        @Nullable Resource<Image> blocksPumpkinTop();
+
+        @Nullable Resource<Image> blocksQuartzblockBottom();
+
+        @Nullable Resource<Image> blocksQuartzblockChiseled();
+
+        @Nullable Resource<Image> blocksQuartzblockChiseledTop();
+
+        @Nullable Resource<Image> blocksQuartzblockLines();
+
+        @Nullable Resource<Image> blocksQuartzblockLinesTop();
+
+        @Nullable Resource<Image> blocksQuartzblockSide();
+
+        @Nullable Resource<Image> blocksQuartzblockTop();
+
+        @Nullable Resource<Image> blocksRail();
+
+        @Nullable Resource<Image> blocksRailTurn();
+
+        @Nullable Resource<Image> blocksRedstonedustCross();
+
+        @Nullable Resource<Image> blocksRedstonedustCrossOverlay();
+
+        @Nullable Resource<Image> blocksRedstonedustLine();
+
+        @Nullable Resource<Image> blocksRedstonedustLineOverlay();
+
+        @Nullable Resource<Image> blocksRedstonelight();
+
+        @Nullable Resource<Image> blocksRedstonelightLit();
+
+        @Nullable Resource<Image> blocksRedtorch();
+
+        @Nullable Resource<Image> blocksRedtorchLit();
+
+        @Nullable Resource<Image> blocksReeds();
+
+        @Nullable Resource<Image> blocksRepeater();
+
+        @Nullable Resource<Image> blocksRepeaterLit();
+
+        @Nullable Resource<Image> blocksRose();
+
+        @Nullable Resource<Image> blocksSand();
+
+        @Nullable Resource<Image> blocksSandstoneBottom();
+
+        @Nullable Resource<Image> blocksSandstoneCarved();
+
+        @Nullable Resource<Image> blocksSandstoneSide();
+
+        @Nullable Resource<Image> blocksSandstoneSmooth();
+
+        @Nullable Resource<Image> blocksSandstoneTop();
+
+        @Nullable Resource<Image> blocksSapling();
+
+        @Nullable Resource<Image> blocksSaplingBirch();
+
+        @Nullable Resource<Image> blocksSaplingJungle();
+
+        @Nullable Resource<Image> blocksSaplingSpruce();
+
+        @Nullable Resource<Image> blocksSnow();
+
+        @Nullable Resource<Image> blocksSnowSide();
+
+        @Nullable Resource<Image> blocksSponge();
+
+        @Nullable Resource<Image> blocksStemBent();
+
+        @Nullable Resource<Image> blocksStemStraight();
+
+        @Nullable Resource<Image> blocksStone();
+
+        @Nullable Resource<Image> blocksStonebrick();
+
+        @Nullable Resource<Image> blocksStonebricksmooth();
+
+        @Nullable Resource<Image> blocksStonebricksmoothCarved();
+
+        @Nullable Resource<Image> blocksStonebricksmoothCracked();
+
+        @Nullable Resource<Image> blocksStonebricksmoothMossy();
+
+        @Nullable Resource<Image> blocksStonemoss();
+
+        @Nullable Resource<Image> blocksStoneslabSide();
+
+        @Nullable Resource<Image> blocksStoneslabTop();
+
+        @Nullable Resource<Image> blocksTallgrass();
+
+        @Nullable Resource<Image> blocksThinglassTop();
+
+        @Nullable Resource<Image> blocksTntBottom();
+
+        @Nullable Resource<Image> blocksTntSide();
+
+        @Nullable Resource<Image> blocksTntTop();
+
+        @Nullable Resource<Image> blocksTorch();
+
+        @Nullable Resource<Image> blocksTrapdoor();
+
+        @Nullable Resource<Image> blocksTreeBirch();
+
+        @Nullable Resource<Image> blocksTreeJungle();
+
+        @Nullable Resource<Image> blocksTreeSide();
+
+        @Nullable Resource<Image> blocksTreeSpruce();
+
+        @Nullable Resource<Image> blocksTreeTop();
+
+        @Nullable Resource<Image> blocksTripwire();
+
+        @Nullable Resource<Image> blocksTripwiresource();
+
+        @Nullable Resource<Image> blocksVine();
+
+        @Nullable Resource<Image> blocksWater();
+
+        @Nullable Resource<Image> blocksWaterFlow();
+
+        @Nullable Resource<Image> blocksWaterlily();
+
+        @Nullable Resource<Image> blocksWeb();
+
+        @Nullable Resource<Image> blocksWhitestone();
+
+        @Nullable Resource<Image> blocksWood();
+
+        @Nullable Resource<Image> blocksWoodBirch();
+
+        @Nullable Resource<Image> blocksWoodJungle();
+
+        @Nullable Resource<Image> blocksWoodSpruce();
+
+        @Nullable Resource<Image> blocksWorkbenchFront();
+
+        @Nullable Resource<Image> blocksWorkbenchSide();
+
+        @Nullable Resource<Image> blocksWorkbenchTop();
+
+        @Nullable Resource<Image> itemsApple();
+
+        @Nullable Resource<Image> itemsApplegold();
+
+        @Nullable Resource<Image> itemsArrow();
+
+        @Nullable Resource<Image> itemsBed();
+
+        @Nullable Resource<Image> itemsBeefcooked();
+
+        @Nullable Resource<Image> itemsBeefraw();
+
+        @Nullable Resource<Image> itemsBlazepowder();
+
+        @Nullable Resource<Image> itemsBlazerod();
+
+        @Nullable Resource<Image> itemsBoat();
+
+        @Nullable Resource<Image> itemsBone();
+
+        @Nullable Resource<Image> itemsBook();
+
+        @Nullable Resource<Image> itemsBootschain();
+
+        @Nullable Resource<Image> itemsBootscloth();
+
+        @Nullable Resource<Image> itemsBootsclothOverlay();
+
+        @Nullable Resource<Image> itemsBootsdiamond();
+
+        @Nullable Resource<Image> itemsBootsgold();
+
+        @Nullable Resource<Image> itemsBootsiron();
+
+        @Nullable Resource<Image> itemsBow();
+
+        @Nullable Resource<Image> itemsBowPull0();
+
+        @Nullable Resource<Image> itemsBowPull1();
+
+        @Nullable Resource<Image> itemsBowPull2();
+
+        @Nullable Resource<Image> itemsBowl();
+
+        @Nullable Resource<Image> itemsBread();
+
+        @Nullable Resource<Image> itemsBrewingstand();
+
+        @Nullable Resource<Image> itemsBrick();
+
+        @Nullable Resource<Image> itemsBucket();
+
+        @Nullable Resource<Image> itemsBucketlava();
+
+        @Nullable Resource<Image> itemsBucketwater();
+
+        @Nullable Resource<Image> itemsCake();
+
+        @Nullable Resource<Image> itemsCarrotgolden();
+
+        @Nullable Resource<Image> itemsCarrotonastick();
+
+        @Nullable Resource<Image> itemsCarrots();
+
+        @Nullable Resource<Image> itemsCauldron();
+
+        @Nullable Resource<Image> itemsChestplatechain();
+
+        @Nullable Resource<Image> itemsChestplatecloth();
+
+        @Nullable Resource<Image> itemsChestplateclothOverlay();
+
+        @Nullable Resource<Image> itemsChestplatediamond();
+
+        @Nullable Resource<Image> itemsChestplategold();
+
+        @Nullable Resource<Image> itemsChestplateiron();
+
+        @Nullable Resource<Image> itemsChickencooked();
+
+        @Nullable Resource<Image> itemsChickenraw();
+
+        @Nullable Resource<Image> itemsClay();
+
+        @Nullable Resource<Image> itemsClock();
+
+        @Nullable Resource<Image> itemsCoal();
+
+        @Nullable Resource<Image> itemsComparator();
+
+        @Nullable Resource<Image> itemsCompass();
+
+        @Nullable Resource<Image> itemsCookie();
+
+        @Nullable Resource<Image> itemsDiamond();
+
+        @Nullable Resource<Image> itemsDiode();
+
+        @Nullable Resource<Image> itemsDooriron();
+
+        @Nullable Resource<Image> itemsDoorwood();
+
+        @Nullable Resource<Image> itemsDyepowderBlack();
+
+        @Nullable Resource<Image> itemsDyepowderBlue();
+
+        @Nullable Resource<Image> itemsDyepowderBrown();
+
+        @Nullable Resource<Image> itemsDyepowderCyan();
+
+        @Nullable Resource<Image> itemsDyepowderGray();
+
+        @Nullable Resource<Image> itemsDyepowderGreen();
+
+        @Nullable Resource<Image> itemsDyepowderLightblue();
+
+        @Nullable Resource<Image> itemsDyepowderLime();
+
+        @Nullable Resource<Image> itemsDyepowderMagenta();
+
+        @Nullable Resource<Image> itemsDyepowderOrange();
+
+        @Nullable Resource<Image> itemsDyepowderPink();
+
+        @Nullable Resource<Image> itemsDyepowderPurple();
+
+        @Nullable Resource<Image> itemsDyepowderRed();
+
+        @Nullable Resource<Image> itemsDyepowderSilver();
+
+        @Nullable Resource<Image> itemsDyepowderWhite();
+
+        @Nullable Resource<Image> itemsDyepowderYellow();
+
+        @Nullable Resource<Image> itemsEgg();
+
+        @Nullable Resource<Image> itemsEmerald();
+
+        @Nullable Resource<Image> itemsEmptymap();
+
+        @Nullable Resource<Image> itemsEnchantedbook();
+
+        @Nullable Resource<Image> itemsEnderpearl();
+
+        @Nullable Resource<Image> itemsExpbottle();
+
+        @Nullable Resource<Image> itemsEyeofender();
+
+        @Nullable Resource<Image> itemsFeather();
+
+        @Nullable Resource<Image> itemsFermentedspidereye();
+
+        @Nullable Resource<Image> itemsFireball();
+
+        @Nullable Resource<Image> itemsFireworks();
+
+        @Nullable Resource<Image> itemsFireworkscharge();
+
+        @Nullable Resource<Image> itemsFireworkschargeOverlay();
+
+        @Nullable Resource<Image> itemsFishcooked();
+
+        @Nullable Resource<Image> itemsFishingrod();
+
+        @Nullable Resource<Image> itemsFishingrodEmpty();
+
+        @Nullable Resource<Image> itemsFishraw();
+
+        @Nullable Resource<Image> itemsFlint();
+
+        @Nullable Resource<Image> itemsFlintandsteel();
+
+        @Nullable Resource<Image> itemsFlowerpot();
+
+        @Nullable Resource<Image> itemsFrame();
+
+        @Nullable Resource<Image> itemsGhasttear();
+
+        @Nullable Resource<Image> itemsGlassbottle();
+
+        @Nullable Resource<Image> itemsGoldnugget();
+
+        @Nullable Resource<Image> itemsHatchetdiamond();
+
+        @Nullable Resource<Image> itemsHatchetgold();
+
+        @Nullable Resource<Image> itemsHatchetiron();
+
+        @Nullable Resource<Image> itemsHatchetstone();
+
+        @Nullable Resource<Image> itemsHatchetwood();
+
+        @Nullable Resource<Image> itemsHelmetchain();
+
+        @Nullable Resource<Image> itemsHelmetcloth();
+
+        @Nullable Resource<Image> itemsHelmetclothOverlay();
+
+        @Nullable Resource<Image> itemsHelmetdiamond();
+
+        @Nullable Resource<Image> itemsHelmetgold();
+
+        @Nullable Resource<Image> itemsHelmetiron();
+
+        @Nullable Resource<Image> itemsHoediamond();
+
+        @Nullable Resource<Image> itemsHoegold();
+
+        @Nullable Resource<Image> itemsHoeiron();
+
+        @Nullable Resource<Image> itemsHoestone();
+
+        @Nullable Resource<Image> itemsHoewood();
+
+        @Nullable Resource<Image> itemsHopper();
+
+        @Nullable Resource<Image> itemsIngotgold();
+
+        @Nullable Resource<Image> itemsIngotiron();
+
+        @Nullable Resource<Image> itemsLeather();
+
+        @Nullable Resource<Image> itemsLeggingschain();
+
+        @Nullable Resource<Image> itemsLeggingscloth();
+
+        @Nullable Resource<Image> itemsLeggingsclothOverlay();
+
+        @Nullable Resource<Image> itemsLeggingsdiamond();
+
+        @Nullable Resource<Image> itemsLeggingsgold();
+
+        @Nullable Resource<Image> itemsLeggingsiron();
+
+        @Nullable Resource<Image> itemsMagmacream();
+
+        @Nullable Resource<Image> itemsMap();
+
+        @Nullable Resource<Image> itemsMelon();
+
+        @Nullable Resource<Image> itemsMilk();
+
+        @Nullable Resource<Image> itemsMinecart();
+
+        @Nullable Resource<Image> itemsMinecartchest();
+
+        @Nullable Resource<Image> itemsMinecartfurnace();
+
+        @Nullable Resource<Image> itemsMinecarthopper();
+
+        @Nullable Resource<Image> itemsMinecarttnt();
+
+        @Nullable Resource<Image> itemsMonsterplacer();
+
+        @Nullable Resource<Image> itemsMonsterplacerOverlay();
+
+        @Nullable Resource<Image> itemsMushroomstew();
+
+        @Nullable Resource<Image> itemsNetherbrick();
+
+        @Nullable Resource<Image> itemsNetherquartz();
+
+        @Nullable Resource<Image> itemsNetherstalkseeds();
+
+        @Nullable Resource<Image> itemsNetherstar();
+
+        @Nullable Resource<Image> itemsPainting();
+
+        @Nullable Resource<Image> itemsPaper();
+
+        @Nullable Resource<Image> itemsPickaxediamond();
+
+        @Nullable Resource<Image> itemsPickaxegold();
+
+        @Nullable Resource<Image> itemsPickaxeiron();
+
+        @Nullable Resource<Image> itemsPickaxestone();
+
+        @Nullable Resource<Image> itemsPickaxewood();
+
+        @Nullable Resource<Image> itemsPorkchopcooked();
+
+        @Nullable Resource<Image> itemsPorkchopraw();
+
+        @Nullable Resource<Image> itemsPotato();
+
+        @Nullable Resource<Image> itemsPotatobaked();
+
+        @Nullable Resource<Image> itemsPotatopoisonous();
+
+        @Nullable Resource<Image> itemsPotion();
+
+        @Nullable Resource<Image> itemsPotionContents();
+
+        @Nullable Resource<Image> itemsPotionSplash();
+
+        @Nullable Resource<Image> itemsPumpkinpie();
+
+        @Nullable Resource<Image> itemsQuiver();
+
+        @Nullable Resource<Image> itemsRecord11();
+
+        @Nullable Resource<Image> itemsRecord13();
+
+        @Nullable Resource<Image> itemsRecordBlocks();
+
+        @Nullable Resource<Image> itemsRecordCat();
+
+        @Nullable Resource<Image> itemsRecordChirp();
+
+        @Nullable Resource<Image> itemsRecordFar();
+
+        @Nullable Resource<Image> itemsRecordMall();
+
+        @Nullable Resource<Image> itemsRecordMellohi();
+
+        @Nullable Resource<Image> itemsRecordStal();
+
+        @Nullable Resource<Image> itemsRecordStrad();
+
+        @Nullable Resource<Image> itemsRecordWait();
+
+        @Nullable Resource<Image> itemsRecordWard();
+
+        @Nullable Resource<Image> itemsRedstone();
+
+        @Nullable Resource<Image> itemsReeds();
+
+        @Nullable Resource<Image> itemsRottenflesh();
+
+        @Nullable Resource<Image> itemsRuby();
+
+        @Nullable Resource<Image> itemsSaddle();
+
+        @Nullable Resource<Image> itemsSeeds();
+
+        @Nullable Resource<Image> itemsSeedsMelon();
+
+        @Nullable Resource<Image> itemsSeedsPumpkin();
+
+        @Nullable Resource<Image> itemsShears();
+
+        @Nullable Resource<Image> itemsShoveldiamond();
+
+        @Nullable Resource<Image> itemsShovelgold();
+
+        @Nullable Resource<Image> itemsShoveliron();
+
+        @Nullable Resource<Image> itemsShovelstone();
+
+        @Nullable Resource<Image> itemsShovelwood();
+
+        @Nullable Resource<Image> itemsSign();
+
+        @Nullable Resource<Image> itemsSkullChar();
+
+        @Nullable Resource<Image> itemsSkullCreeper();
+
+        @Nullable Resource<Image> itemsSkullSkeleton();
+
+        @Nullable Resource<Image> itemsSkullWither();
+
+        @Nullable Resource<Image> itemsSkullZombie();
+
+        @Nullable Resource<Image> itemsSlimeball();
+
+        @Nullable Resource<Image> itemsSlotEmptyBoots();
+
+        @Nullable Resource<Image> itemsSlotEmptyChestplate();
+
+        @Nullable Resource<Image> itemsSlotEmptyHelmet();
+
+        @Nullable Resource<Image> itemsSlotEmptyLeggings();
+
+        @Nullable Resource<Image> itemsSnowball();
+
+        @Nullable Resource<Image> itemsSpeckledmelon();
+
+        @Nullable Resource<Image> itemsSpidereye();
+
+        @Nullable Resource<Image> itemsStick();
+
+        @Nullable Resource<Image> itemsString();
+
+        @Nullable Resource<Image> itemsSugar();
+
+        @Nullable Resource<Image> itemsSulphur();
+
+        @Nullable Resource<Image> itemsSworddiamond();
+
+        @Nullable Resource<Image> itemsSwordgold();
+
+        @Nullable Resource<Image> itemsSwordiron();
+
+        @Nullable Resource<Image> itemsSwordstone();
+
+        @Nullable Resource<Image> itemsSwordwood();
+
+        @Nullable Resource<Image> itemsWheat();
+
+        @Nullable Resource<Image> itemsWritingbook();
+
+        @Nullable Resource<Image> itemsWrittenbook();
+
+        @Nullable Resource<Image> itemsYellowdust();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface ModelsBlock extends Minecraft146Platform.ModelsBlock {
+
+        @Nullable Resource<Model> activatorRail();
+
+        @Nullable Resource<Model> daylightDetector();
+
+        @Nullable Resource<Model> dropper();
+
+        @Nullable Resource<Model> heavyWeightedPressurePlate();
+
+        @Nullable Resource<Model> hopper();
+
+        @Nullable Resource<Model> lightWeightedPressurePlate();
+
+        @Nullable Resource<Model> netherQuartzOre();
+
+        @Nullable Resource<Model> quartzBlock();
+
+        @Nullable Resource<Model> quartzSlab();
+
+        @Nullable Resource<Model> quartzStairs();
+
+        @Nullable Resource<Model> redstoneBlock();
+
+        @Nullable Resource<Model> trappedChest();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface ModelsItem extends Minecraft146Platform.ModelsItem {
+
+        @Nullable Resource<Model> activatorRail();
+
+        @Nullable Resource<Model> comparator();
+
+        @Nullable Resource<Model> daylightDetector();
+
+        @Nullable Resource<Model> dropper();
+
+        @Nullable Resource<Model> heavyWeightedPressurePlate();
+
+        @Nullable Resource<Model> hopper();
+
+        @Nullable Resource<Model> hopperMinecart();
+
+        @Nullable Resource<Model> lightWeightedPressurePlate();
+
+        @Nullable Resource<Model> netherBrick();
+
+        @Nullable Resource<Model> netherQuartzOre();
+
+        @Nullable Resource<Model> quartz();
+
+        @Nullable Resource<Model> quartzBlock();
+
+        @Nullable Resource<Model> quartzSlab();
+
+        @Nullable Resource<Model> quartzStairs();
+
+        @Nullable Resource<Model> redstoneBlock();
+
+        @Nullable Resource<Model> tntMinecart();
+
+        @Nullable Resource<Model> trappedChest();
 
     }
 

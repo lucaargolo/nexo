@@ -17,8 +17,11 @@ import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft110Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1110Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1120Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft142Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft146Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft150Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft161Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft172Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft174Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft180Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft190Platform;
 import dev.lucaargolo.nexo.api.resource.Resource;
@@ -60,29 +63,8 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
     private @Nullable Models models;
     private @Nullable Minecraft110Platform.Fonts fonts;
     private @Nullable Languages languages;
-    private @Nullable Minecraft100Platform.BlockTags blockTags;
-    private @Nullable Minecraft100Platform.ItemTags itemTags;
-    private @Nullable Minecraft100Platform.FluidTags fluidTags;
-    private @Nullable Minecraft100Platform.EntityTags entityTags;
-    private @Nullable Minecraft100Platform.RecipeTags recipeTags;
-    private @Nullable Minecraft100Platform.BiomeTags biomeTags;
-    private @Nullable Minecraft100Platform.StructureTags structureTags;
-    private @Nullable Minecraft100Platform.BlockShapes blockShapes;
-    private @Nullable Minecraft190Platform.BlockSounds blockSounds;
-    private @Nullable Minecraft100Platform.BlockColors blockColors;
-    private @Nullable BlockMobilities blockMobilities;
-    private @Nullable Minecraft100Platform.ItemRarities itemRarities;
-    private @Nullable Minecraft190Platform.FluidSounds fluidSounds;
-    private @Nullable Minecraft190Platform.SoundChannels soundChannels;
-    private @Nullable Minecraft100Platform.BiomeColors biomeColors;
-    private @Nullable Minecraft172Platform.BiomeSounds biomeSounds;
-    private @Nullable Minecraft100Platform.BiomePrecipitations biomePrecipitations;
-    private @Nullable Minecraft142Platform.SpawnCategories spawnCategories;
-    private @Nullable Minecraft180Platform.RenderLayers renderLayers;
-    private @Nullable Minecraft190Platform.ModelTransforms modelTransforms;
-    private @Nullable Minecraft100Platform.ModelLights modelLights;
-    private @Nullable Minecraft100Platform.LightLayers lightLayers;
-    private @Nullable Minecraft150Platform.Signals signals;
+    private @Nullable Minecraft100Platform.Tags tags;
+    private @Nullable Keys keys;
     private @Nullable Colors colors;
 
     public Minecraft1120PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
@@ -227,7 +209,7 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
     @Override
     public @NotNull Minecraft100Platform.Properties properties() {
         if (this.properties == null) {
-            this.properties = new Minecraft100PlatformImpl.PropertiesImpl(this.nexo);
+            this.properties = new Minecraft100PlatformImpl.PropertiesImpl();
         }
         return this.properties;
     }
@@ -273,187 +255,19 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
     }
 
     @Override
-    public @NotNull Minecraft100Platform.BlockTags blockTags() {
-        if (this.blockTags == null) {
-            this.blockTags = new Minecraft100PlatformImpl.BlockTagsImpl();
+    public @NotNull Minecraft100Platform.Tags tags() {
+        if (this.tags == null) {
+            this.tags = new Minecraft100PlatformImpl.TagsImpl();
         }
-        return this.blockTags;
+        return this.tags;
     }
 
     @Override
-    public @NotNull Minecraft100Platform.ItemTags itemTags() {
-        if (this.itemTags == null) {
-            this.itemTags = new Minecraft100PlatformImpl.ItemTagsImpl();
+    public @NotNull Keys keys() {
+        if (this.keys == null) {
+            this.keys = new KeysImpl(this.nexo);
         }
-        return this.itemTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.FluidTags fluidTags() {
-        if (this.fluidTags == null) {
-            this.fluidTags = new Minecraft100PlatformImpl.FluidTagsImpl();
-        }
-        return this.fluidTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.EntityTags entityTags() {
-        if (this.entityTags == null) {
-            this.entityTags = new Minecraft100PlatformImpl.EntityTagsImpl();
-        }
-        return this.entityTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.RecipeTags recipeTags() {
-        if (this.recipeTags == null) {
-            this.recipeTags = new Minecraft100PlatformImpl.RecipeTagsImpl();
-        }
-        return this.recipeTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BiomeTags biomeTags() {
-        if (this.biomeTags == null) {
-            this.biomeTags = new Minecraft100PlatformImpl.BiomeTagsImpl();
-        }
-        return this.biomeTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.StructureTags structureTags() {
-        if (this.structureTags == null) {
-            this.structureTags = new Minecraft100PlatformImpl.StructureTagsImpl();
-        }
-        return this.structureTags;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BlockShapes blockShapes() {
-        if (this.blockShapes == null) {
-            this.blockShapes = new Minecraft100PlatformImpl.BlockShapesImpl(this.nexo);
-        }
-        return this.blockShapes;
-    }
-
-    @Override
-    public @NotNull Minecraft190Platform.BlockSounds blockSounds() {
-        if (this.blockSounds == null) {
-            this.blockSounds = new Minecraft190PlatformImpl.BlockSoundsImpl(this.nexo);
-        }
-        return this.blockSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BlockColors blockColors() {
-        if (this.blockColors == null) {
-            this.blockColors = new Minecraft100PlatformImpl.BlockColorsImpl(this.nexo);
-        }
-        return this.blockColors;
-    }
-
-    @Override
-    public @NotNull BlockMobilities blockMobilities() {
-        if (this.blockMobilities == null) {
-            this.blockMobilities = new BlockMobilitiesImpl(this.nexo);
-        }
-        return this.blockMobilities;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.ItemRarities itemRarities() {
-        if (this.itemRarities == null) {
-            this.itemRarities = new Minecraft100PlatformImpl.ItemRaritiesImpl(this.nexo);
-        }
-        return this.itemRarities;
-    }
-
-    @Override
-    public @NotNull Minecraft190Platform.FluidSounds fluidSounds() {
-        if (this.fluidSounds == null) {
-            this.fluidSounds = new Minecraft190PlatformImpl.FluidSoundsImpl(this.nexo);
-        }
-        return this.fluidSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft190Platform.SoundChannels soundChannels() {
-        if (this.soundChannels == null) {
-            this.soundChannels = new Minecraft190PlatformImpl.SoundChannelsImpl(this.nexo);
-        }
-        return this.soundChannels;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BiomeColors biomeColors() {
-        if (this.biomeColors == null) {
-            this.biomeColors = new Minecraft100PlatformImpl.BiomeColorsImpl(this.nexo);
-        }
-        return this.biomeColors;
-    }
-
-    @Override
-    public @NotNull Minecraft172Platform.BiomeSounds biomeSounds() {
-        if (this.biomeSounds == null) {
-            this.biomeSounds = new Minecraft172PlatformImpl.BiomeSoundsImpl(this.nexo);
-        }
-        return this.biomeSounds;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations() {
-        if (this.biomePrecipitations == null) {
-            this.biomePrecipitations = new Minecraft100PlatformImpl.BiomePrecipitationsImpl(this.nexo);
-        }
-        return this.biomePrecipitations;
-    }
-
-    @Override
-    public @NotNull Minecraft142Platform.SpawnCategories spawnCategories() {
-        if (this.spawnCategories == null) {
-            this.spawnCategories = new Minecraft142PlatformImpl.SpawnCategoriesImpl(this.nexo);
-        }
-        return this.spawnCategories;
-    }
-
-    @Override
-    public @NotNull Minecraft180Platform.RenderLayers renderLayers() {
-        if (this.renderLayers == null) {
-            this.renderLayers = new Minecraft180PlatformImpl.RenderLayersImpl(this.nexo);
-        }
-        return this.renderLayers;
-    }
-
-    @Override
-    public @NotNull Minecraft190Platform.ModelTransforms modelTransforms() {
-        if (this.modelTransforms == null) {
-            this.modelTransforms = new Minecraft190PlatformImpl.ModelTransformsImpl(this.nexo);
-        }
-        return this.modelTransforms;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.ModelLights modelLights() {
-        if (this.modelLights == null) {
-            this.modelLights = new Minecraft100PlatformImpl.ModelLightsImpl(this.nexo);
-        }
-        return this.modelLights;
-    }
-
-    @Override
-    public @NotNull Minecraft100Platform.LightLayers lightLayers() {
-        if (this.lightLayers == null) {
-            this.lightLayers = new Minecraft100PlatformImpl.LightLayersImpl(this.nexo);
-        }
-        return this.lightLayers;
-    }
-
-    @Override
-    public @NotNull Minecraft150Platform.Signals signals() {
-        if (this.signals == null) {
-            this.signals = new Minecraft150PlatformImpl.SignalsImpl(this.nexo);
-        }
-        return this.signals;
+        return this.keys;
     }
 
     @Override
@@ -591,6 +405,493 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
     static void applyDataMap(@NotNull Map<@NotNull String, @NotNull String> map) {
         Minecraft191PlatformImpl.applyDataMap(map);
         map.put("generic.flying_speed", "generic/flying_speed");
+    }
+
+    static class SoundsImpl implements Sounds {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable Minecraft100Platform.SoundsAmbient ambient;
+        private @Nullable SoundsBlock block;
+        private @Nullable Minecraft190Platform.SoundsEnchant enchant;
+        private @Nullable SoundsEntity entity;
+        private @Nullable Minecraft1110Platform.SoundsItem item;
+        private @Nullable Minecraft172Platform.SoundsMusic music;
+        private @Nullable Minecraft172Platform.SoundsMusicDisc musicDisc;
+        private @Nullable SoundsUi ui;
+        private @Nullable Minecraft190Platform.SoundsWeather weather;
+
+        public SoundsImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.SoundsAmbient ambient() {
+            if (this.ambient == null) {
+                this.ambient = new Minecraft100PlatformImpl.SoundsAmbientImpl(this.nexo);
+            }
+            return this.ambient;
+        }
+
+        @Override
+        public @NotNull SoundsBlock block() {
+            if (this.block == null) {
+                this.block = new SoundsBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull Minecraft190Platform.SoundsEnchant enchant() {
+            if (this.enchant == null) {
+                this.enchant = new Minecraft190PlatformImpl.SoundsEnchantImpl(this.nexo);
+            }
+            return this.enchant;
+        }
+
+        @Override
+        public @NotNull SoundsEntity entity() {
+            if (this.entity == null) {
+                this.entity = new SoundsEntityImpl(this.nexo);
+            }
+            return this.entity;
+        }
+
+        @Override
+        public @NotNull Minecraft1110Platform.SoundsItem item() {
+            if (this.item == null) {
+                this.item = new Minecraft1110PlatformImpl.SoundsItemImpl(this.nexo);
+            }
+            return this.item;
+        }
+
+        @Override
+        public @NotNull Minecraft172Platform.SoundsMusic music() {
+            if (this.music == null) {
+                this.music = new Minecraft172PlatformImpl.SoundsMusicImpl(this.nexo);
+            }
+            return this.music;
+        }
+
+        @Override
+        public @NotNull Minecraft172Platform.SoundsMusicDisc musicDisc() {
+            if (this.musicDisc == null) {
+                this.musicDisc = new Minecraft172PlatformImpl.SoundsMusicDiscImpl(this.nexo);
+            }
+            return this.musicDisc;
+        }
+
+        @Override
+        public @NotNull SoundsUi ui() {
+            if (this.ui == null) {
+                this.ui = new SoundsUiImpl(this.nexo);
+            }
+            return this.ui;
+        }
+
+        @Override
+        public @NotNull Minecraft190Platform.SoundsWeather weather() {
+            if (this.weather == null) {
+                this.weather = new Minecraft190PlatformImpl.SoundsWeatherImpl(this.nexo);
+            }
+            return this.weather;
+        }
+
+    }
+
+    static class LootsImpl implements Loots {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable LootsBlock block;
+        private @Nullable Minecraft1110Platform.LootsChest chest;
+        private @Nullable LootsEntity entity;
+        private @Nullable Minecraft172Platform.LootsGameplay gameplay;
+
+        public LootsImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull LootsBlock block() {
+            if (this.block == null) {
+                this.block = new LootsBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull Minecraft1110Platform.LootsChest chest() {
+            if (this.chest == null) {
+                this.chest = new Minecraft1110PlatformImpl.LootsChestImpl(this.nexo);
+            }
+            return this.chest;
+        }
+
+        @Override
+        public @NotNull LootsEntity entity() {
+            if (this.entity == null) {
+                this.entity = new LootsEntityImpl(this.nexo);
+            }
+            return this.entity;
+        }
+
+        @Override
+        public @NotNull Minecraft172Platform.LootsGameplay gameplay() {
+            if (this.gameplay == null) {
+                this.gameplay = new Minecraft172PlatformImpl.LootsGameplayImpl(this.nexo);
+            }
+            return this.gameplay;
+        }
+
+    }
+
+    static class ImagesImpl implements Images {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable ImagesBlock block;
+        private @Nullable Minecraft161Platform.ImagesColormap colormap;
+        private @Nullable Minecraft174Platform.ImagesEffect effect;
+        private @Nullable ImagesEntity entity;
+        private @Nullable Minecraft161Platform.ImagesEnvironment environment;
+        private @Nullable Minecraft161Platform.ImagesFont font;
+        private @Nullable ImagesGui gui;
+        private @Nullable ImagesItem item;
+        private @Nullable Minecraft161Platform.ImagesMap map;
+        private @Nullable Minecraft180Platform.ImagesMisc misc;
+        private @Nullable Minecraft161Platform.ImagesModels models;
+        private @Nullable Minecraft161Platform.ImagesPainting painting;
+        private @Nullable Minecraft161Platform.ImagesParticle particle;
+
+        public ImagesImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull ImagesBlock block() {
+            if (this.block == null) {
+                this.block = new ImagesBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull Minecraft161Platform.ImagesColormap colormap() {
+            if (this.colormap == null) {
+                this.colormap = new Minecraft161PlatformImpl.ImagesColormapImpl(this.nexo);
+            }
+            return this.colormap;
+        }
+
+        @Override
+        public @NotNull Minecraft174Platform.ImagesEffect effect() {
+            if (this.effect == null) {
+                this.effect = new Minecraft174PlatformImpl.ImagesEffectImpl(this.nexo);
+            }
+            return this.effect;
+        }
+
+        @Override
+        public @NotNull ImagesEntity entity() {
+            if (this.entity == null) {
+                this.entity = new ImagesEntityImpl(this.nexo);
+            }
+            return this.entity;
+        }
+
+        @Override
+        public @NotNull Minecraft161Platform.ImagesEnvironment environment() {
+            if (this.environment == null) {
+                this.environment = new Minecraft161PlatformImpl.ImagesEnvironmentImpl(this.nexo);
+            }
+            return this.environment;
+        }
+
+        @Override
+        public @NotNull Minecraft161Platform.ImagesFont font() {
+            if (this.font == null) {
+                this.font = new Minecraft161PlatformImpl.ImagesFontImpl(this.nexo);
+            }
+            return this.font;
+        }
+
+        @Override
+        public @NotNull ImagesGui gui() {
+            if (this.gui == null) {
+                this.gui = new ImagesGuiImpl(this.nexo);
+            }
+            return this.gui;
+        }
+
+        @Override
+        public @NotNull ImagesItem item() {
+            if (this.item == null) {
+                this.item = new ImagesItemImpl(this.nexo);
+            }
+            return this.item;
+        }
+
+        @Override
+        public @NotNull Minecraft161Platform.ImagesMap map() {
+            if (this.map == null) {
+                this.map = new Minecraft161PlatformImpl.ImagesMapImpl(this.nexo);
+            }
+            return this.map;
+        }
+
+        @Override
+        public @NotNull Minecraft180Platform.ImagesMisc misc() {
+            if (this.misc == null) {
+                this.misc = new Minecraft180PlatformImpl.ImagesMiscImpl(this.nexo);
+            }
+            return this.misc;
+        }
+
+        @Override
+        public @NotNull Minecraft161Platform.ImagesModels models() {
+            if (this.models == null) {
+                this.models = new Minecraft161PlatformImpl.ImagesModelsImpl(this.nexo);
+            }
+            return this.models;
+        }
+
+        @Override
+        public @NotNull Minecraft161Platform.ImagesPainting painting() {
+            if (this.painting == null) {
+                this.painting = new Minecraft161PlatformImpl.ImagesPaintingImpl(this.nexo);
+            }
+            return this.painting;
+        }
+
+        @Override
+        public @NotNull Minecraft161Platform.ImagesParticle particle() {
+            if (this.particle == null) {
+                this.particle = new Minecraft161PlatformImpl.ImagesParticleImpl(this.nexo);
+            }
+            return this.particle;
+        }
+
+    }
+
+    static class ModelsImpl implements Models {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable ModelsBlock block;
+        private @Nullable ModelsItem item;
+
+        public ModelsImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull ModelsBlock block() {
+            if (this.block == null) {
+                this.block = new ModelsBlockImpl(this.nexo);
+            }
+            return this.block;
+        }
+
+        @Override
+        public @NotNull ModelsItem item() {
+            if (this.item == null) {
+                this.item = new ModelsItemImpl(this.nexo);
+            }
+            return this.item;
+        }
+
+    }
+
+    static class KeysImpl implements Keys {
+
+        protected final @NotNull NexoMinecraft nexo;
+        private @Nullable Minecraft100Platform.BlockShapes blockShape;
+        private @Nullable Minecraft190Platform.BlockSounds blockSound;
+        private @Nullable Minecraft100Platform.BlockColors blockColor;
+        private @Nullable BlockMobilities blockMobility;
+        private @Nullable Minecraft100Platform.ItemRarities itemRarity;
+        private @Nullable Minecraft190Platform.FluidSounds fluidSound;
+        private @Nullable Minecraft190Platform.SoundChannels soundChannel;
+        private @Nullable Minecraft100Platform.BiomeColors biomeColor;
+        private @Nullable Minecraft172Platform.BiomeSounds biomeSound;
+        private @Nullable Minecraft100Platform.BiomePrecipitations biomePrecipitation;
+        private @Nullable Minecraft142Platform.SpawnCategories spawnCategory;
+        private @Nullable Minecraft180Platform.RenderLayers renderLayer;
+        private @Nullable Minecraft190Platform.ModelTransforms modelTransform;
+        private @Nullable Minecraft100Platform.ModelLights modelLight;
+        private @Nullable Minecraft100Platform.LightLayers lightLayer;
+        private @Nullable Minecraft150Platform.Signals signal;
+
+        public KeysImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.BlockShapes blockShape() {
+            if (this.blockShape == null) {
+                this.blockShape = new Minecraft100PlatformImpl.BlockShapesImpl(this.nexo);
+            }
+            return this.blockShape;
+        }
+
+        @Override
+        public @NotNull Minecraft190Platform.BlockSounds blockSound() {
+            if (this.blockSound == null) {
+                this.blockSound = new Minecraft190PlatformImpl.BlockSoundsImpl(this.nexo);
+            }
+            return this.blockSound;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.BlockColors blockColor() {
+            if (this.blockColor == null) {
+                this.blockColor = new Minecraft100PlatformImpl.BlockColorsImpl(this.nexo);
+            }
+            return this.blockColor;
+        }
+
+        @Override
+        public @NotNull BlockMobilities blockMobility() {
+            if (this.blockMobility == null) {
+                this.blockMobility = new BlockMobilitiesImpl(this.nexo);
+            }
+            return this.blockMobility;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ItemRarities itemRarity() {
+            if (this.itemRarity == null) {
+                this.itemRarity = new Minecraft100PlatformImpl.ItemRaritiesImpl(this.nexo);
+            }
+            return this.itemRarity;
+        }
+
+        @Override
+        public @NotNull Minecraft190Platform.FluidSounds fluidSound() {
+            if (this.fluidSound == null) {
+                this.fluidSound = new Minecraft190PlatformImpl.FluidSoundsImpl(this.nexo);
+            }
+            return this.fluidSound;
+        }
+
+        @Override
+        public @NotNull Minecraft190Platform.SoundChannels soundChannel() {
+            if (this.soundChannel == null) {
+                this.soundChannel = new Minecraft190PlatformImpl.SoundChannelsImpl(this.nexo);
+            }
+            return this.soundChannel;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.BiomeColors biomeColor() {
+            if (this.biomeColor == null) {
+                this.biomeColor = new Minecraft100PlatformImpl.BiomeColorsImpl(this.nexo);
+            }
+            return this.biomeColor;
+        }
+
+        @Override
+        public @NotNull Minecraft172Platform.BiomeSounds biomeSound() {
+            if (this.biomeSound == null) {
+                this.biomeSound = new Minecraft172PlatformImpl.BiomeSoundsImpl(this.nexo);
+            }
+            return this.biomeSound;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitation() {
+            if (this.biomePrecipitation == null) {
+                this.biomePrecipitation = new Minecraft100PlatformImpl.BiomePrecipitationsImpl(this.nexo);
+            }
+            return this.biomePrecipitation;
+        }
+
+        @Override
+        public @NotNull Minecraft142Platform.SpawnCategories spawnCategory() {
+            if (this.spawnCategory == null) {
+                this.spawnCategory = new Minecraft142PlatformImpl.SpawnCategoriesImpl(this.nexo);
+            }
+            return this.spawnCategory;
+        }
+
+        @Override
+        public @NotNull Minecraft180Platform.RenderLayers renderLayer() {
+            if (this.renderLayer == null) {
+                this.renderLayer = new Minecraft180PlatformImpl.RenderLayersImpl(this.nexo);
+            }
+            return this.renderLayer;
+        }
+
+        @Override
+        public @NotNull Minecraft190Platform.ModelTransforms modelTransform() {
+            if (this.modelTransform == null) {
+                this.modelTransform = new Minecraft190PlatformImpl.ModelTransformsImpl(this.nexo);
+            }
+            return this.modelTransform;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ModelLights modelLight() {
+            if (this.modelLight == null) {
+                this.modelLight = new Minecraft100PlatformImpl.ModelLightsImpl(this.nexo);
+            }
+            return this.modelLight;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.LightLayers lightLayer() {
+            if (this.lightLayer == null) {
+                this.lightLayer = new Minecraft100PlatformImpl.LightLayersImpl(this.nexo);
+            }
+            return this.lightLayer;
+        }
+
+        @Override
+        public @NotNull Minecraft150Platform.Signals signal() {
+            if (this.signal == null) {
+                this.signal = new Minecraft150PlatformImpl.SignalsImpl(this.nexo);
+            }
+            return this.signal;
+        }
+
+    }
+
+    static class ColorsImpl implements Colors {
+
+        private @Nullable Minecraft100Platform.ColorsDye dye;
+        private @Nullable Minecraft146Platform.ColorsFirework firework;
+        private @Nullable ColorsMap map;
+        private @Nullable Minecraft100Platform.ColorsText text;
+
+        @Override
+        public @NotNull Minecraft100Platform.ColorsDye dye() {
+            if (this.dye == null) {
+                this.dye = new Minecraft100PlatformImpl.ColorsDyeImpl();
+            }
+            return this.dye;
+        }
+
+        @Override
+        public @NotNull Minecraft146Platform.ColorsFirework firework() {
+            if (this.firework == null) {
+                this.firework = new Minecraft146PlatformImpl.ColorsFireworkImpl();
+            }
+            return this.firework;
+        }
+
+        @Override
+        public @NotNull ColorsMap map() {
+            if (this.map == null) {
+                this.map = new ColorsMapImpl();
+            }
+            return this.map;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.ColorsText text() {
+            if (this.text == null) {
+                this.text = new Minecraft100PlatformImpl.ColorsTextImpl();
+            }
+            return this.text;
+        }
+
     }
 
     static class BlocksImpl extends Minecraft1110PlatformImpl.BlocksImpl implements Blocks {
@@ -1200,517 +1501,541 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
 
     }
 
-    static class SoundsImpl extends Minecraft1110PlatformImpl.SoundsImpl implements Sounds {
+    static class SoundsBlockImpl extends Minecraft1110PlatformImpl.SoundsBlockImpl implements SoundsBlock {
 
-        public SoundsImpl(@NotNull NexoMinecraft nexo) {
+        public SoundsBlockImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockEndPortalSpawn() {
+        public @NotNull Feature.Identity<SoundBase> endPortalSpawn() {
             return get("block.end_portal.spawn");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockEndPortalFrameFill() {
+        public @NotNull Feature.Identity<SoundBase> endPortalFrameFill() {
             return get("block.end_portal_frame.fill");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockNoteBlockBell() {
+        public @NotNull Feature.Identity<SoundBase> noteBlockBell() {
             return get("block.note_block.bell");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockNoteBlockChime() {
+        public @NotNull Feature.Identity<SoundBase> noteBlockChime() {
             return get("block.note_block.chime");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockNoteBlockFlute() {
+        public @NotNull Feature.Identity<SoundBase> noteBlockFlute() {
             return get("block.note_block.flute");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockNoteBlockGuitar() {
+        public @NotNull Feature.Identity<SoundBase> noteBlockGuitar() {
             return get("block.note_block.guitar");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> blockNoteBlockXylophone() {
+        public @NotNull Feature.Identity<SoundBase> noteBlockXylophone() {
             return get("block.note_block.xylophone");
         }
 
+    }
+
+    static class SoundsEntityImpl extends Minecraft1110PlatformImpl.SoundsEntityImpl implements SoundsEntity {
+
+        public SoundsEntityImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityBoatPaddleLand() {
+        public @NotNull Feature.Identity<SoundBase> boatPaddleLand() {
             return get("entity.boat.paddle_land");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityBoatPaddleWater() {
+        public @NotNull Feature.Identity<SoundBase> boatPaddleWater() {
             return get("entity.boat.paddle_water");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityEnderEyeDeath() {
+        public @NotNull Feature.Identity<SoundBase> enderEyeDeath() {
             return get("entity.ender_eye.death");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityFishingBobberRetrieve() {
+        public @NotNull Feature.Identity<SoundBase> fishingBobberRetrieve() {
             return get("entity.fishing_bobber.retrieve");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityIllusionerAmbient() {
+        public @NotNull Feature.Identity<SoundBase> illusionerAmbient() {
             return get("entity.illusioner.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityIllusionerCastSpell() {
+        public @NotNull Feature.Identity<SoundBase> illusionerCastSpell() {
             return get("entity.illusioner.cast_spell");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityIllusionerDeath() {
+        public @NotNull Feature.Identity<SoundBase> illusionerDeath() {
             return get("entity.illusioner.death");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityIllusionerHurt() {
+        public @NotNull Feature.Identity<SoundBase> illusionerHurt() {
             return get("entity.illusioner.hurt");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityIllusionerMirrorMove() {
+        public @NotNull Feature.Identity<SoundBase> illusionerMirrorMove() {
             return get("entity.illusioner.mirror_move");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityIllusionerPrepareBlindness() {
+        public @NotNull Feature.Identity<SoundBase> illusionerPrepareBlindness() {
             return get("entity.illusioner.prepare_blindness");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityIllusionerPrepareMirror() {
+        public @NotNull Feature.Identity<SoundBase> illusionerPrepareMirror() {
             return get("entity.illusioner.prepare_mirror");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotAmbient() {
+        public @NotNull Feature.Identity<SoundBase> parrotAmbient() {
             return get("entity.parrot.ambient");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotDeath() {
+        public @NotNull Feature.Identity<SoundBase> parrotDeath() {
             return get("entity.parrot.death");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotEat() {
+        public @NotNull Feature.Identity<SoundBase> parrotEat() {
             return get("entity.parrot.eat");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotFly() {
+        public @NotNull Feature.Identity<SoundBase> parrotFly() {
             return get("entity.parrot.fly");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotHurt() {
+        public @NotNull Feature.Identity<SoundBase> parrotHurt() {
             return get("entity.parrot.hurt");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateBlaze() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateBlaze() {
             return get("entity.parrot.imitate.blaze");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateCreeper() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateCreeper() {
             return get("entity.parrot.imitate.creeper");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateElderGuardian() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateElderGuardian() {
             return get("entity.parrot.imitate.elder_guardian");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateEnderDragon() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateEnderDragon() {
             return get("entity.parrot.imitate.ender_dragon");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateEndermite() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateEndermite() {
             return get("entity.parrot.imitate.endermite");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateEvoker() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateEvoker() {
             return get("entity.parrot.imitate.evoker");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateGhast() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateGhast() {
             return get("entity.parrot.imitate.ghast");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateHusk() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateHusk() {
             return get("entity.parrot.imitate.husk");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateIllusioner() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateIllusioner() {
             return get("entity.parrot.imitate.illusioner");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateMagmaCube() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateMagmaCube() {
             return get("entity.parrot.imitate.magma_cube");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateShulker() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateShulker() {
             return get("entity.parrot.imitate.shulker");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateSilverfish() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateSilverfish() {
             return get("entity.parrot.imitate.silverfish");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateSkeleton() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateSkeleton() {
             return get("entity.parrot.imitate.skeleton");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateSlime() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateSlime() {
             return get("entity.parrot.imitate.slime");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateSpider() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateSpider() {
             return get("entity.parrot.imitate.spider");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateStray() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateStray() {
             return get("entity.parrot.imitate.stray");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateVex() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateVex() {
             return get("entity.parrot.imitate.vex");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateVindicator() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateVindicator() {
             return get("entity.parrot.imitate.vindicator");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateWitch() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateWitch() {
             return get("entity.parrot.imitate.witch");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateWither() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateWither() {
             return get("entity.parrot.imitate.wither");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateWitherSkeleton() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateWitherSkeleton() {
             return get("entity.parrot.imitate.wither_skeleton");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateZombie() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateZombie() {
             return get("entity.parrot.imitate.zombie");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotImitateZombieVillager() {
+        public @NotNull Feature.Identity<SoundBase> parrotImitateZombieVillager() {
             return get("entity.parrot.imitate.zombie_villager");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityParrotStep() {
+        public @NotNull Feature.Identity<SoundBase> parrotStep() {
             return get("entity.parrot.step");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityPlayerHurtDrown() {
+        public @NotNull Feature.Identity<SoundBase> playerHurtDrown() {
             return get("entity.player.hurt_drown");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> entityPlayerHurtOnFire() {
+        public @NotNull Feature.Identity<SoundBase> playerHurtOnFire() {
             return get("entity.player.hurt_on_fire");
         }
 
+    }
+
+    static class SoundsUiImpl extends Minecraft172PlatformImpl.SoundsUiImpl implements SoundsUi {
+
+        public SoundsUiImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
         @Override
-        public @NotNull Feature.Identity<SoundBase> uiToastChallengeComplete() {
+        public @NotNull Feature.Identity<SoundBase> toastChallengeComplete() {
             return get("ui.toast.challenge_complete");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> uiToastIn() {
+        public @NotNull Feature.Identity<SoundBase> toastIn() {
             return get("ui.toast.in");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> uiToastOut() {
+        public @NotNull Feature.Identity<SoundBase> toastOut() {
             return get("ui.toast.out");
         }
 
     }
 
-    static class LootsImpl extends Minecraft1110PlatformImpl.LootsImpl implements Loots {
+    static class LootsBlockImpl extends Minecraft1110PlatformImpl.LootsBlockImpl implements LootsBlock {
 
-        public LootsImpl(@NotNull NexoMinecraft nexo) {
+        public LootsBlockImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBlackConcrete() {
+        public @NotNull Feature.Identity<LootBase> blackConcrete() {
             return get("blocks/black_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBlackConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> blackConcretePowder() {
             return get("blocks/black_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBlackGlazedTerracotta() {
+        public @NotNull Feature.Identity<LootBase> blackGlazedTerracotta() {
             return get("blocks/black_glazed_terracotta");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBlueConcrete() {
+        public @NotNull Feature.Identity<LootBase> blueConcrete() {
             return get("blocks/blue_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBlueConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> blueConcretePowder() {
             return get("blocks/blue_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBlueGlazedTerracotta() {
+        public @NotNull Feature.Identity<LootBase> blueGlazedTerracotta() {
             return get("blocks/blue_glazed_terracotta");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBrownConcrete() {
+        public @NotNull Feature.Identity<LootBase> brownConcrete() {
             return get("blocks/brown_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBrownConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> brownConcretePowder() {
             return get("blocks/brown_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksBrownGlazedTerracotta() {
+        public @NotNull Feature.Identity<LootBase> brownGlazedTerracotta() {
             return get("blocks/brown_glazed_terracotta");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksCyanConcrete() {
+        public @NotNull Feature.Identity<LootBase> cyanConcrete() {
             return get("blocks/cyan_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksCyanConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> cyanConcretePowder() {
             return get("blocks/cyan_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksCyanGlazedTerracotta() {
+        public @NotNull Feature.Identity<LootBase> cyanGlazedTerracotta() {
             return get("blocks/cyan_glazed_terracotta");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksGrayConcrete() {
+        public @NotNull Feature.Identity<LootBase> grayConcrete() {
             return get("blocks/gray_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksGrayConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> grayConcretePowder() {
             return get("blocks/gray_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksGrayGlazedTerracotta() {
+        public @NotNull Feature.Identity<LootBase> grayGlazedTerracotta() {
             return get("blocks/gray_glazed_terracotta");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksGreenConcrete() {
+        public @NotNull Feature.Identity<LootBase> greenConcrete() {
             return get("blocks/green_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksGreenConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> greenConcretePowder() {
             return get("blocks/green_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksGreenGlazedTerracotta() {
+        public @NotNull Feature.Identity<LootBase> greenGlazedTerracotta() {
             return get("blocks/green_glazed_terracotta");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLightBlueConcrete() {
+        public @NotNull Feature.Identity<LootBase> lightBlueConcrete() {
             return get("blocks/light_blue_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLightBlueConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> lightBlueConcretePowder() {
             return get("blocks/light_blue_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLightBlueGlazedTerracotta() {
+        public @NotNull Feature.Identity<LootBase> lightBlueGlazedTerracotta() {
             return get("blocks/light_blue_glazed_terracotta");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLightGrayConcrete() {
+        public @NotNull Feature.Identity<LootBase> lightGrayConcrete() {
             return get("blocks/light_gray_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLightGrayConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> lightGrayConcretePowder() {
             return get("blocks/light_gray_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLimeConcrete() {
+        public @NotNull Feature.Identity<LootBase> limeConcrete() {
             return get("blocks/lime_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLimeConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> limeConcretePowder() {
             return get("blocks/lime_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksLimeGlazedTerracotta() {
+        public @NotNull Feature.Identity<LootBase> limeGlazedTerracotta() {
             return get("blocks/lime_glazed_terracotta");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksMagentaConcrete() {
+        public @NotNull Feature.Identity<LootBase> magentaConcrete() {
             return get("blocks/magenta_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksMagentaConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> magentaConcretePowder() {
             return get("blocks/magenta_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksMagentaGlazedTerracotta() {
+        public @NotNull Feature.Identity<LootBase> magentaGlazedTerracotta() {
             return get("blocks/magenta_glazed_terracotta");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksOrangeConcrete() {
+        public @NotNull Feature.Identity<LootBase> orangeConcrete() {
             return get("blocks/orange_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksOrangeConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> orangeConcretePowder() {
             return get("blocks/orange_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksOrangeGlazedTerracotta() {
+        public @NotNull Feature.Identity<LootBase> orangeGlazedTerracotta() {
             return get("blocks/orange_glazed_terracotta");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksPinkConcrete() {
+        public @NotNull Feature.Identity<LootBase> pinkConcrete() {
             return get("blocks/pink_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksPinkConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> pinkConcretePowder() {
             return get("blocks/pink_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksPinkGlazedTerracotta() {
+        public @NotNull Feature.Identity<LootBase> pinkGlazedTerracotta() {
             return get("blocks/pink_glazed_terracotta");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksPurpleConcrete() {
+        public @NotNull Feature.Identity<LootBase> purpleConcrete() {
             return get("blocks/purple_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksPurpleConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> purpleConcretePowder() {
             return get("blocks/purple_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksPurpleGlazedTerracotta() {
+        public @NotNull Feature.Identity<LootBase> purpleGlazedTerracotta() {
             return get("blocks/purple_glazed_terracotta");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksRedConcrete() {
+        public @NotNull Feature.Identity<LootBase> redConcrete() {
             return get("blocks/red_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksRedConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> redConcretePowder() {
             return get("blocks/red_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksRedGlazedTerracotta() {
+        public @NotNull Feature.Identity<LootBase> redGlazedTerracotta() {
             return get("blocks/red_glazed_terracotta");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksWhiteConcrete() {
+        public @NotNull Feature.Identity<LootBase> whiteConcrete() {
             return get("blocks/white_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksWhiteConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> whiteConcretePowder() {
             return get("blocks/white_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksWhiteGlazedTerracotta() {
+        public @NotNull Feature.Identity<LootBase> whiteGlazedTerracotta() {
             return get("blocks/white_glazed_terracotta");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksYellowConcrete() {
+        public @NotNull Feature.Identity<LootBase> yellowConcrete() {
             return get("blocks/yellow_concrete");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksYellowConcretePowder() {
+        public @NotNull Feature.Identity<LootBase> yellowConcretePowder() {
             return get("blocks/yellow_concrete_powder");
         }
 
         @Override
-        public @NotNull Feature.Identity<LootBase> blocksYellowGlazedTerracotta() {
+        public @NotNull Feature.Identity<LootBase> yellowGlazedTerracotta() {
             return get("blocks/yellow_glazed_terracotta");
         }
 
+    }
+
+    static class LootsEntityImpl extends Minecraft1110PlatformImpl.LootsEntityImpl implements LootsEntity {
+
+        public LootsEntityImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
         @Override
-        public @NotNull Feature.Identity<LootBase> entitiesParrot() {
+        public @NotNull Feature.Identity<LootBase> parrot() {
             return get("entities/parrot");
         }
 
@@ -1770,927 +2095,959 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
 
     }
 
-    static class ImagesImpl extends Minecraft1111PlatformImpl.ImagesImpl implements Images {
+    static class ImagesBlockImpl extends Minecraft1110PlatformImpl.ImagesBlockImpl implements ImagesBlock {
 
-        public ImagesImpl(@NotNull NexoMinecraft nexo) {
+        public ImagesBlockImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcreteBlack() {
+        public @Nullable Resource<Image> concreteBlack() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcreteBlue() {
+        public @Nullable Resource<Image> concreteBlue() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcreteBrown() {
+        public @Nullable Resource<Image> concreteBrown() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcreteCyan() {
+        public @Nullable Resource<Image> concreteCyan() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcreteGray() {
+        public @Nullable Resource<Image> concreteGray() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcreteGreen() {
+        public @Nullable Resource<Image> concreteGreen() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcreteLightBlue() {
+        public @Nullable Resource<Image> concreteLightBlue() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcreteLime() {
+        public @Nullable Resource<Image> concreteLime() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcreteMagenta() {
+        public @Nullable Resource<Image> concreteMagenta() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcreteOrange() {
+        public @Nullable Resource<Image> concreteOrange() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePink() {
+        public @Nullable Resource<Image> concretePink() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderBlack() {
+        public @Nullable Resource<Image> concretePowderBlack() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderBlue() {
+        public @Nullable Resource<Image> concretePowderBlue() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderBrown() {
+        public @Nullable Resource<Image> concretePowderBrown() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderCyan() {
+        public @Nullable Resource<Image> concretePowderCyan() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderGray() {
+        public @Nullable Resource<Image> concretePowderGray() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderGreen() {
+        public @Nullable Resource<Image> concretePowderGreen() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderLightBlue() {
+        public @Nullable Resource<Image> concretePowderLightBlue() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderLime() {
+        public @Nullable Resource<Image> concretePowderLime() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderMagenta() {
+        public @Nullable Resource<Image> concretePowderMagenta() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderOrange() {
+        public @Nullable Resource<Image> concretePowderOrange() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderPink() {
+        public @Nullable Resource<Image> concretePowderPink() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderPurple() {
+        public @Nullable Resource<Image> concretePowderPurple() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderRed() {
+        public @Nullable Resource<Image> concretePowderRed() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderSilver() {
+        public @Nullable Resource<Image> concretePowderSilver() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderWhite() {
+        public @Nullable Resource<Image> concretePowderWhite() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePowderYellow() {
+        public @Nullable Resource<Image> concretePowderYellow() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcretePurple() {
+        public @Nullable Resource<Image> concretePurple() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcreteRed() {
+        public @Nullable Resource<Image> concreteRed() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcreteSilver() {
+        public @Nullable Resource<Image> concreteSilver() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcreteWhite() {
+        public @Nullable Resource<Image> concreteWhite() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockConcreteYellow() {
+        public @Nullable Resource<Image> concreteYellow() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaBlack() {
+        public @Nullable Resource<Image> glazedTerracottaBlack() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaBlue() {
+        public @Nullable Resource<Image> glazedTerracottaBlue() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaBrown() {
+        public @Nullable Resource<Image> glazedTerracottaBrown() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaCyan() {
+        public @Nullable Resource<Image> glazedTerracottaCyan() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaGray() {
+        public @Nullable Resource<Image> glazedTerracottaGray() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaGreen() {
+        public @Nullable Resource<Image> glazedTerracottaGreen() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaLightBlue() {
+        public @Nullable Resource<Image> glazedTerracottaLightBlue() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaLime() {
+        public @Nullable Resource<Image> glazedTerracottaLime() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaMagenta() {
+        public @Nullable Resource<Image> glazedTerracottaMagenta() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaOrange() {
+        public @Nullable Resource<Image> glazedTerracottaOrange() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaPink() {
+        public @Nullable Resource<Image> glazedTerracottaPink() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaPurple() {
+        public @Nullable Resource<Image> glazedTerracottaPurple() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaRed() {
+        public @Nullable Resource<Image> glazedTerracottaRed() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaSilver() {
+        public @Nullable Resource<Image> glazedTerracottaSilver() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaWhite() {
+        public @Nullable Resource<Image> glazedTerracottaWhite() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> blockGlazedTerracottaYellow() {
+        public @Nullable Resource<Image> glazedTerracottaYellow() {
             return null;
         }
 
+    }
+
+    static class ImagesEntityImpl extends Minecraft1110PlatformImpl.ImagesEntityImpl implements ImagesEntity {
+
+        public ImagesEntityImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
         @Override
-        public @Nullable Resource<Image> entityBedBlack() {
+        public @Nullable Resource<Image> bedBlack() {
             return get("textures/entity/bed/black.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityBedBlue() {
+        public @Nullable Resource<Image> bedBlue() {
             return get("textures/entity/bed/blue.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityBedBrown() {
+        public @Nullable Resource<Image> bedBrown() {
             return get("textures/entity/bed/brown.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityBedCyan() {
+        public @Nullable Resource<Image> bedCyan() {
             return get("textures/entity/bed/cyan.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityBedGray() {
+        public @Nullable Resource<Image> bedGray() {
             return get("textures/entity/bed/gray.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityBedGreen() {
+        public @Nullable Resource<Image> bedGreen() {
             return get("textures/entity/bed/green.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityBedLightBlue() {
+        public @Nullable Resource<Image> bedLightBlue() {
             return get("textures/entity/bed/light_blue.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityBedLime() {
+        public @Nullable Resource<Image> bedLime() {
             return get("textures/entity/bed/lime.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityBedMagenta() {
+        public @Nullable Resource<Image> bedMagenta() {
             return get("textures/entity/bed/magenta.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityBedOrange() {
+        public @Nullable Resource<Image> bedOrange() {
             return get("textures/entity/bed/orange.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityBedPink() {
+        public @Nullable Resource<Image> bedPink() {
             return get("textures/entity/bed/pink.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityBedPurple() {
+        public @Nullable Resource<Image> bedPurple() {
             return get("textures/entity/bed/purple.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityBedRed() {
+        public @Nullable Resource<Image> bedRed() {
             return get("textures/entity/bed/red.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityBedSilver() {
+        public @Nullable Resource<Image> bedSilver() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> entityBedWhite() {
+        public @Nullable Resource<Image> bedWhite() {
             return get("textures/entity/bed/white.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityBedYellow() {
+        public @Nullable Resource<Image> bedYellow() {
             return get("textures/entity/bed/yellow.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityIllagerIllusionist() {
+        public @Nullable Resource<Image> illagerIllusionist() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> entityParrotParrotBlue() {
+        public @Nullable Resource<Image> parrotParrotBlue() {
             return get("textures/entity/parrot/parrot_blue.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityParrotParrotGreen() {
+        public @Nullable Resource<Image> parrotParrotGreen() {
             return get("textures/entity/parrot/parrot_green.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityParrotParrotGrey() {
+        public @Nullable Resource<Image> parrotParrotGrey() {
             return get("textures/entity/parrot/parrot_grey.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityParrotParrotRedBlue() {
+        public @Nullable Resource<Image> parrotParrotRedBlue() {
             return get("textures/entity/parrot/parrot_red_blue.png");
         }
 
         @Override
-        public @Nullable Resource<Image> entityParrotParrotYellowBlue() {
+        public @Nullable Resource<Image> parrotParrotYellowBlue() {
             return get("textures/entity/parrot/parrot_yellow_blue.png");
         }
 
+    }
+
+    static class ImagesGuiImpl extends Minecraft1110PlatformImpl.ImagesGuiImpl implements ImagesGui {
+
+        public ImagesGuiImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
         @Override
-        public @Nullable Resource<Image> guiAdvancementsBackgroundsAdventure() {
+        public @Nullable Resource<Image> advancementsBackgroundsAdventure() {
             return get("textures/gui/advancements/backgrounds/adventure.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiAdvancementsBackgroundsEnd() {
+        public @Nullable Resource<Image> advancementsBackgroundsEnd() {
             return get("textures/gui/advancements/backgrounds/end.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiAdvancementsBackgroundsHusbandry() {
+        public @Nullable Resource<Image> advancementsBackgroundsHusbandry() {
             return get("textures/gui/advancements/backgrounds/husbandry.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiAdvancementsBackgroundsNether() {
+        public @Nullable Resource<Image> advancementsBackgroundsNether() {
             return get("textures/gui/advancements/backgrounds/nether.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiAdvancementsBackgroundsStone() {
+        public @Nullable Resource<Image> advancementsBackgroundsStone() {
             return get("textures/gui/advancements/backgrounds/stone.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiAdvancementsTabs() {
+        public @Nullable Resource<Image> advancementsTabs() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> guiAdvancementsWidgets() {
+        public @Nullable Resource<Image> advancementsWidgets() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> guiAdvancementsWindow() {
+        public @Nullable Resource<Image> advancementsWindow() {
             return get("textures/gui/advancements/window.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiContainerRecipeBackground() {
+        public @Nullable Resource<Image> containerRecipeBackground() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Image> guiRecipeBook() {
+        public @Nullable Resource<Image> recipeBook() {
             return get("textures/gui/recipe_book.png");
         }
 
         @Override
-        public @Nullable Resource<Image> guiToasts() {
+        public @Nullable Resource<Image> toasts() {
             return null;
         }
 
+    }
+
+    static class ImagesItemImpl extends Minecraft1111PlatformImpl.ImagesItemImpl implements ImagesItem {
+
+        public ImagesItemImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
         @Override
-        public @Nullable Resource<Image> itemKnowledgeBook() {
+        public @Nullable Resource<Image> knowledgeBook() {
             return get("textures/item/knowledge_book.png");
         }
 
     }
 
-    static class ModelsImpl extends Minecraft1111PlatformImpl.ModelsImpl implements Models {
+    static class ModelsBlockImpl extends Minecraft1110PlatformImpl.ModelsBlockImpl implements ModelsBlock {
 
-        public ModelsImpl(@NotNull NexoMinecraft nexo) {
+        public ModelsBlockImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
         }
 
         @Override
-        public @Nullable Resource<Model> blockBlackConcrete() {
+        public @Nullable Resource<Model> blackConcrete() {
             return get("models/block/black_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBlackConcretePowder() {
+        public @Nullable Resource<Model> blackConcretePowder() {
             return get("models/block/black_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBlackGlazedTerracotta() {
+        public @Nullable Resource<Model> blackGlazedTerracotta() {
             return get("models/block/black_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBlueConcrete() {
+        public @Nullable Resource<Model> blueConcrete() {
             return get("models/block/blue_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBlueConcretePowder() {
+        public @Nullable Resource<Model> blueConcretePowder() {
             return get("models/block/blue_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBlueGlazedTerracotta() {
+        public @Nullable Resource<Model> blueGlazedTerracotta() {
             return get("models/block/blue_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBrownConcrete() {
+        public @Nullable Resource<Model> brownConcrete() {
             return get("models/block/brown_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBrownConcretePowder() {
+        public @Nullable Resource<Model> brownConcretePowder() {
             return get("models/block/brown_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockBrownGlazedTerracotta() {
+        public @Nullable Resource<Model> brownGlazedTerracotta() {
             return get("models/block/brown_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockCyanConcrete() {
+        public @Nullable Resource<Model> cyanConcrete() {
             return get("models/block/cyan_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockCyanConcretePowder() {
+        public @Nullable Resource<Model> cyanConcretePowder() {
             return get("models/block/cyan_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockCyanGlazedTerracotta() {
+        public @Nullable Resource<Model> cyanGlazedTerracotta() {
             return get("models/block/cyan_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockGlazedTerracotta() {
+        public @Nullable Resource<Model> glazedTerracotta() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockGrayConcrete() {
+        public @Nullable Resource<Model> grayConcrete() {
             return get("models/block/gray_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockGrayConcretePowder() {
+        public @Nullable Resource<Model> grayConcretePowder() {
             return get("models/block/gray_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockGrayGlazedTerracotta() {
+        public @Nullable Resource<Model> grayGlazedTerracotta() {
             return get("models/block/gray_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockGreenConcrete() {
+        public @Nullable Resource<Model> greenConcrete() {
             return get("models/block/green_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockGreenConcretePowder() {
+        public @Nullable Resource<Model> greenConcretePowder() {
             return get("models/block/green_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockGreenGlazedTerracotta() {
+        public @Nullable Resource<Model> greenGlazedTerracotta() {
             return get("models/block/green_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockLightBlueConcrete() {
+        public @Nullable Resource<Model> lightBlueConcrete() {
             return get("models/block/light_blue_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockLightBlueConcretePowder() {
+        public @Nullable Resource<Model> lightBlueConcretePowder() {
             return get("models/block/light_blue_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockLightBlueGlazedTerracotta() {
+        public @Nullable Resource<Model> lightBlueGlazedTerracotta() {
             return get("models/block/light_blue_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockLimeConcrete() {
+        public @Nullable Resource<Model> limeConcrete() {
             return get("models/block/lime_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockLimeConcretePowder() {
+        public @Nullable Resource<Model> limeConcretePowder() {
             return get("models/block/lime_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockLimeGlazedTerracotta() {
+        public @Nullable Resource<Model> limeGlazedTerracotta() {
             return get("models/block/lime_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockMagentaConcrete() {
+        public @Nullable Resource<Model> magentaConcrete() {
             return get("models/block/magenta_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockMagentaConcretePowder() {
+        public @Nullable Resource<Model> magentaConcretePowder() {
             return get("models/block/magenta_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockMagentaGlazedTerracotta() {
+        public @Nullable Resource<Model> magentaGlazedTerracotta() {
             return get("models/block/magenta_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockOrangeConcrete() {
+        public @Nullable Resource<Model> orangeConcrete() {
             return get("models/block/orange_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockOrangeConcretePowder() {
+        public @Nullable Resource<Model> orangeConcretePowder() {
             return get("models/block/orange_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockOrangeGlazedTerracotta() {
+        public @Nullable Resource<Model> orangeGlazedTerracotta() {
             return get("models/block/orange_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockPinkConcrete() {
+        public @Nullable Resource<Model> pinkConcrete() {
             return get("models/block/pink_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockPinkConcretePowder() {
+        public @Nullable Resource<Model> pinkConcretePowder() {
             return get("models/block/pink_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockPinkGlazedTerracotta() {
+        public @Nullable Resource<Model> pinkGlazedTerracotta() {
             return get("models/block/pink_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockPurpleConcrete() {
+        public @Nullable Resource<Model> purpleConcrete() {
             return get("models/block/purple_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockPurpleConcretePowder() {
+        public @Nullable Resource<Model> purpleConcretePowder() {
             return get("models/block/purple_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockPurpleGlazedTerracotta() {
+        public @Nullable Resource<Model> purpleGlazedTerracotta() {
             return get("models/block/purple_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedConcrete() {
+        public @Nullable Resource<Model> redConcrete() {
             return get("models/block/red_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedConcretePowder() {
+        public @Nullable Resource<Model> redConcretePowder() {
             return get("models/block/red_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockRedGlazedTerracotta() {
+        public @Nullable Resource<Model> redGlazedTerracotta() {
             return get("models/block/red_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockSilverConcrete() {
+        public @Nullable Resource<Model> silverConcrete() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockSilverConcretePowder() {
+        public @Nullable Resource<Model> silverConcretePowder() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockSilverGlazedTerracotta() {
+        public @Nullable Resource<Model> silverGlazedTerracotta() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> blockWhiteConcrete() {
+        public @Nullable Resource<Model> whiteConcrete() {
             return get("models/block/white_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockWhiteConcretePowder() {
+        public @Nullable Resource<Model> whiteConcretePowder() {
             return get("models/block/white_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockWhiteGlazedTerracotta() {
+        public @Nullable Resource<Model> whiteGlazedTerracotta() {
             return get("models/block/white_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockYellowConcrete() {
+        public @Nullable Resource<Model> yellowConcrete() {
             return get("models/block/yellow_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockYellowConcretePowder() {
+        public @Nullable Resource<Model> yellowConcretePowder() {
             return get("models/block/yellow_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> blockYellowGlazedTerracotta() {
+        public @Nullable Resource<Model> yellowGlazedTerracotta() {
             return get("models/block/yellow_glazed_terracotta.json");
         }
 
+    }
+
+    static class ModelsItemImpl extends Minecraft1111PlatformImpl.ModelsItemImpl implements ModelsItem {
+
+        public ModelsItemImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
         @Override
-        public @Nullable Resource<Model> itemBed() {
+        public @Nullable Resource<Model> bed() {
             return get("models/item/white_bed.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBlackConcrete() {
+        public @Nullable Resource<Model> blackConcrete() {
             return get("models/item/black_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBlackConcretePowder() {
+        public @Nullable Resource<Model> blackConcretePowder() {
             return get("models/item/black_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBlackGlazedTerracotta() {
+        public @Nullable Resource<Model> blackGlazedTerracotta() {
             return get("models/item/black_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBlueConcrete() {
+        public @Nullable Resource<Model> blueConcrete() {
             return get("models/item/blue_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBlueConcretePowder() {
+        public @Nullable Resource<Model> blueConcretePowder() {
             return get("models/item/blue_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBlueGlazedTerracotta() {
+        public @Nullable Resource<Model> blueGlazedTerracotta() {
             return get("models/item/blue_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBrownConcrete() {
+        public @Nullable Resource<Model> brownConcrete() {
             return get("models/item/brown_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBrownConcretePowder() {
+        public @Nullable Resource<Model> brownConcretePowder() {
             return get("models/item/brown_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemBrownGlazedTerracotta() {
+        public @Nullable Resource<Model> brownGlazedTerracotta() {
             return get("models/item/brown_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCyanConcrete() {
+        public @Nullable Resource<Model> cyanConcrete() {
             return get("models/item/cyan_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCyanConcretePowder() {
+        public @Nullable Resource<Model> cyanConcretePowder() {
             return get("models/item/cyan_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemCyanGlazedTerracotta() {
+        public @Nullable Resource<Model> cyanGlazedTerracotta() {
             return get("models/item/cyan_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGrayConcrete() {
+        public @Nullable Resource<Model> grayConcrete() {
             return get("models/item/gray_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGrayConcretePowder() {
+        public @Nullable Resource<Model> grayConcretePowder() {
             return get("models/item/gray_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGrayGlazedTerracotta() {
+        public @Nullable Resource<Model> grayGlazedTerracotta() {
             return get("models/item/gray_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGreenConcrete() {
+        public @Nullable Resource<Model> greenConcrete() {
             return get("models/item/green_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGreenConcretePowder() {
+        public @Nullable Resource<Model> greenConcretePowder() {
             return get("models/item/green_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemGreenGlazedTerracotta() {
+        public @Nullable Resource<Model> greenGlazedTerracotta() {
             return get("models/item/green_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemKnowledgeBook() {
+        public @Nullable Resource<Model> knowledgeBook() {
             return get("models/item/knowledge_book.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLightBlueConcrete() {
+        public @Nullable Resource<Model> lightBlueConcrete() {
             return get("models/item/light_blue_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLightBlueConcretePowder() {
+        public @Nullable Resource<Model> lightBlueConcretePowder() {
             return get("models/item/light_blue_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLightBlueGlazedTerracotta() {
+        public @Nullable Resource<Model> lightBlueGlazedTerracotta() {
             return get("models/item/light_blue_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLimeConcrete() {
+        public @Nullable Resource<Model> limeConcrete() {
             return get("models/item/lime_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLimeConcretePowder() {
+        public @Nullable Resource<Model> limeConcretePowder() {
             return get("models/item/lime_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemLimeGlazedTerracotta() {
+        public @Nullable Resource<Model> limeGlazedTerracotta() {
             return get("models/item/lime_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMagentaConcrete() {
+        public @Nullable Resource<Model> magentaConcrete() {
             return get("models/item/magenta_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMagentaConcretePowder() {
+        public @Nullable Resource<Model> magentaConcretePowder() {
             return get("models/item/magenta_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemMagentaGlazedTerracotta() {
+        public @Nullable Resource<Model> magentaGlazedTerracotta() {
             return get("models/item/magenta_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOrangeConcrete() {
+        public @Nullable Resource<Model> orangeConcrete() {
             return get("models/item/orange_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOrangeConcretePowder() {
+        public @Nullable Resource<Model> orangeConcretePowder() {
             return get("models/item/orange_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemOrangeGlazedTerracotta() {
+        public @Nullable Resource<Model> orangeGlazedTerracotta() {
             return get("models/item/orange_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPinkConcrete() {
+        public @Nullable Resource<Model> pinkConcrete() {
             return get("models/item/pink_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPinkConcretePowder() {
+        public @Nullable Resource<Model> pinkConcretePowder() {
             return get("models/item/pink_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPinkGlazedTerracotta() {
+        public @Nullable Resource<Model> pinkGlazedTerracotta() {
             return get("models/item/pink_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPurpleConcrete() {
+        public @Nullable Resource<Model> purpleConcrete() {
             return get("models/item/purple_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPurpleConcretePowder() {
+        public @Nullable Resource<Model> purpleConcretePowder() {
             return get("models/item/purple_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemPurpleGlazedTerracotta() {
+        public @Nullable Resource<Model> purpleGlazedTerracotta() {
             return get("models/item/purple_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemRedConcrete() {
+        public @Nullable Resource<Model> redConcrete() {
             return get("models/item/red_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemRedConcretePowder() {
+        public @Nullable Resource<Model> redConcretePowder() {
             return get("models/item/red_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemRedGlazedTerracotta() {
+        public @Nullable Resource<Model> redGlazedTerracotta() {
             return get("models/item/red_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemSilverConcrete() {
+        public @Nullable Resource<Model> silverConcrete() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemSilverConcretePowder() {
+        public @Nullable Resource<Model> silverConcretePowder() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemSilverGlazedTerracotta() {
+        public @Nullable Resource<Model> silverGlazedTerracotta() {
             return get("models/item/light_gray_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemTotem() {
+        public @Nullable Resource<Model> totem() {
             return null;
         }
 
         @Override
-        public @Nullable Resource<Model> itemWhiteConcrete() {
+        public @Nullable Resource<Model> whiteConcrete() {
             return get("models/item/white_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemWhiteConcretePowder() {
+        public @Nullable Resource<Model> whiteConcretePowder() {
             return get("models/item/white_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemWhiteGlazedTerracotta() {
+        public @Nullable Resource<Model> whiteGlazedTerracotta() {
             return get("models/item/white_glazed_terracotta.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemYellowConcrete() {
+        public @Nullable Resource<Model> yellowConcrete() {
             return get("models/item/yellow_concrete.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemYellowConcretePowder() {
+        public @Nullable Resource<Model> yellowConcretePowder() {
             return get("models/item/yellow_concrete_powder.json");
         }
 
         @Override
-        public @Nullable Resource<Model> itemYellowGlazedTerracotta() {
+        public @Nullable Resource<Model> yellowGlazedTerracotta() {
             return get("models/item/yellow_glazed_terracotta.json");
         }
 
@@ -2787,86 +3144,86 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
 
     }
 
-    static class ColorsImpl extends Minecraft190PlatformImpl.ColorsImpl implements Colors {
+    static class ColorsMapImpl extends Minecraft190PlatformImpl.ColorsMapImpl implements ColorsMap {
 
         @Override
-        public @Nullable Color blackStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_black_map");
+        public @Nullable Color blackStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_black");
         }
 
         @Override
-        public @Nullable Color blueStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_blue_map");
+        public @Nullable Color blueStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_blue");
         }
 
         @Override
-        public @Nullable Color brownStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_brown_map");
+        public @Nullable Color brownStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_brown");
         }
 
         @Override
-        public @Nullable Color cyanStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_cyan_map");
+        public @Nullable Color cyanStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_cyan");
         }
 
         @Override
-        public @Nullable Color grayStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_gray_map");
+        public @Nullable Color grayStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_gray");
         }
 
         @Override
-        public @Nullable Color greenStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_green_map");
+        public @Nullable Color greenStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_green");
         }
 
         @Override
-        public @Nullable Color lightBlueStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_light_blue_map");
+        public @Nullable Color lightBlueStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_light_blue");
         }
 
         @Override
-        public @Nullable Color limeStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_light_green_map");
+        public @Nullable Color limeStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_light_green");
         }
 
         @Override
-        public @Nullable Color magentaStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_magenta_map");
+        public @Nullable Color magentaStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_magenta");
         }
 
         @Override
-        public @Nullable Color orangeStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_orange_map");
+        public @Nullable Color orangeStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_orange");
         }
 
         @Override
-        public @Nullable Color pinkStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_pink_map");
+        public @Nullable Color pinkStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_pink");
         }
 
         @Override
-        public @Nullable Color purpleStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_purple_map");
+        public @Nullable Color purpleStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_purple");
         }
 
         @Override
-        public @Nullable Color redStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_red_map");
+        public @Nullable Color redStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_red");
         }
 
         @Override
-        public @Nullable Color silverStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_light_gray_map");
+        public @Nullable Color silverStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_light_gray");
         }
 
         @Override
-        public @Nullable Color whiteStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_white_map");
+        public @Nullable Color whiteStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_white");
         }
 
         @Override
-        public @Nullable Color yellowStainedHardenedClayMap() {
-            return MinecraftColors.resolve("terracotta_yellow_map");
+        public @Nullable Color yellowStainedHardenedClay() {
+            return MinecraftColors.resolve("map/terracotta_yellow");
         }
 
     }

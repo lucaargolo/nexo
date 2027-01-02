@@ -98,10 +98,10 @@ public final class RecipeTest {
     private RecipeTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<ItemCategoryBase> category) {
-        Feature.Tag smeltingTag = Objects.requireNonNull(nexo.minecraft().v1211().recipeTags().smelting());
-        Feature.Tag blastingTag = Objects.requireNonNull(nexo.minecraft().v1211().recipeTags().blasting());
-        Feature.Tag stonecuttingTag = Objects.requireNonNull(nexo.minecraft().v1211().recipeTags().stonecutting());
-        Feature.Tag smithingTag = Objects.requireNonNull(nexo.minecraft().v1211().recipeTags().smithing());
+        Feature.Tag smeltingTag = Objects.requireNonNull(nexo.minecraft().v1211().tags().recipe().smelting());
+        Feature.Tag blastingTag = Objects.requireNonNull(nexo.minecraft().v1211().tags().recipe().blasting());
+        Feature.Tag stonecuttingTag = Objects.requireNonNull(nexo.minecraft().v1211().tags().recipe().stonecutting());
+        Feature.Tag smithingTag = Objects.requireNonNull(nexo.minecraft().v1211().tags().recipe().smithing());
         // Custom portable textures for slots & station GUIs (zero vanilla GUI dependency)
         Location slotTexture = NexoTestMod.id("recipe_slot");
         Location craftingGuiTexture = NexoTestMod.id("crafting_station_gui");
@@ -142,13 +142,13 @@ public final class RecipeTest {
         Resource<Model> blockModelA = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
         Resource<Model> blockModelB = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom_rotated.json"));
         Resource<Model> craftingStationModel = nexo.platform().is("minecraft")
-                ? TestAssertions.assertNotNull(nexo.minecraft().v1211().models().blockCraftingTable(), "Missing block/crafting_table model")
+                ? TestAssertions.assertNotNull(nexo.minecraft().v1211().models().block().craftingTable(), "Missing block/crafting_table model")
                 : blockModelA;
         Resource<Model> furnaceOffModel = nexo.platform().is("minecraft")
-                ? TestAssertions.assertNotNull(nexo.minecraft().v1211().models().blockFurnace(), "Missing block/furnace model")
+                ? TestAssertions.assertNotNull(nexo.minecraft().v1211().models().block().furnace(), "Missing block/furnace model")
                 : blockModelB;
         Resource<Model> furnaceOnModel = nexo.platform().is("minecraft")
-                ? TestAssertions.assertNotNull(nexo.minecraft().v1211().models().blockFurnaceOn(), "Missing block/furnace_on model")
+                ? TestAssertions.assertNotNull(nexo.minecraft().v1211().models().block().furnaceOn(), "Missing block/furnace_on model")
                 : blockModelA;
 
         Feature.Identity<SimpleItem> testIngot = nexo.features().register(Feature.Type.ITEM, TEST_INGOT, (id, policy) -> new SimpleItem(id, itemModelA, category));

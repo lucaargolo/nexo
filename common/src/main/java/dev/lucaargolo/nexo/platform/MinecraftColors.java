@@ -25,14 +25,14 @@ public final class MinecraftColors {
         for (ChatFormatting formatting : ChatFormatting.values()) {
             Integer rgb = formatting.getColor();
             if (formatting.isColor() && rgb != null) {
-                colors.put(formatting.getName() + "_text", Color.ofRgb(rgb));
+                colors.put("text/" + formatting.getName(), Color.ofRgb(rgb));
             }
         }
         for (DyeColor dye : DyeColor.values()) {
             String name = dye.getName();
-            colors.put(name + "_dye", Color.ofRgb(dye.getTextureDiffuseColor()));
-            colors.put(name + "_firework", Color.ofRgb(dye.getFireworkColor()));
-            colors.put(name + "_sign", Color.ofRgb(dye.getTextColor()));
+            colors.put("dye/" + name, Color.ofRgb(dye.getTextureDiffuseColor()));
+            colors.put("firework/" + name, Color.ofRgb(dye.getFireworkColor()));
+            colors.put("sign/" + name, Color.ofRgb(dye.getTextColor()));
         }
         putMapColor(colors, "grass", MapColor.GRASS);
         putMapColor(colors, "sand", MapColor.SAND);
@@ -99,7 +99,7 @@ public final class MinecraftColors {
     }
 
     private static void putMapColor(@NotNull Map<@NotNull String, @NotNull Color> colors, @NotNull String name, @NotNull MapColor mapColor) {
-        colors.put(name + "_map", Color.ofRgb(mapColor.col));
+        colors.put("map/" + name, Color.ofRgb(mapColor.col));
     }
 
 }

@@ -62,53 +62,87 @@ public interface Minecraft1100Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Languages languages();
 
-    @NotNull Minecraft100Platform.BlockTags blockTags();
+    @NotNull Minecraft100Platform.Tags tags();
 
-    @NotNull Minecraft100Platform.ItemTags itemTags();
-
-    @NotNull Minecraft100Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft100Platform.EntityTags entityTags();
-
-    @NotNull Minecraft100Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft100Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft100Platform.StructureTags structureTags();
-
-    @NotNull Minecraft100Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft190Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft190Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft190Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft190Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft100Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft172Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft142Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft180Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft190Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft150Platform.Signals signals();
+    @NotNull Minecraft190Platform.Keys keys();
 
     @NotNull Minecraft190Platform.Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Sounds {
+
+        @NotNull Minecraft100Platform.SoundsAmbient ambient();
+
+        @NotNull SoundsBlock block();
+
+        @NotNull Minecraft190Platform.SoundsEnchant enchant();
+
+        @NotNull SoundsEntity entity();
+
+        @NotNull Minecraft190Platform.SoundsItem item();
+
+        @NotNull Minecraft172Platform.SoundsMusic music();
+
+        @NotNull Minecraft172Platform.SoundsMusicDisc musicDisc();
+
+        @NotNull Minecraft172Platform.SoundsUi ui();
+
+        @NotNull Minecraft190Platform.SoundsWeather weather();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Loots {
+
+        @NotNull Minecraft190Platform.LootsBlock block();
+
+        @NotNull Minecraft191Platform.LootsChest chest();
+
+        @NotNull LootsEntity entity();
+
+        @NotNull Minecraft172Platform.LootsGameplay gameplay();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Images {
+
+        @NotNull ImagesBlock block();
+
+        @NotNull Minecraft161Platform.ImagesColormap colormap();
+
+        @NotNull Minecraft174Platform.ImagesEffect effect();
+
+        @NotNull ImagesEntity entity();
+
+        @NotNull Minecraft161Platform.ImagesEnvironment environment();
+
+        @NotNull Minecraft161Platform.ImagesFont font();
+
+        @NotNull Minecraft190Platform.ImagesGui gui();
+
+        @NotNull ImagesItem item();
+
+        @NotNull Minecraft161Platform.ImagesMap map();
+
+        @NotNull Minecraft180Platform.ImagesMisc misc();
+
+        @NotNull Minecraft161Platform.ImagesModels models();
+
+        @NotNull Minecraft161Platform.ImagesPainting painting();
+
+        @NotNull Minecraft161Platform.ImagesParticle particle();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Models {
+
+        @NotNull ModelsBlock block();
+
+        @NotNull ModelsItem item();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Items extends Minecraft190Platform.Items {
@@ -128,45 +162,50 @@ public interface Minecraft1100Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Sounds extends Minecraft190Platform.Sounds {
+    interface SoundsBlock extends Minecraft190Platform.SoundsBlock {
 
-        @NotNull Feature.Identity<SoundBase> blockEnchantmentTableUse();
+        @NotNull Feature.Identity<SoundBase> enchantmentTableUse();
 
-        @NotNull Feature.Identity<SoundBase> entityHuskAmbient();
+    }
 
-        @NotNull Feature.Identity<SoundBase> entityHuskDeath();
+    @ApiStatus.NonExtendable
+    interface SoundsEntity extends Minecraft190Platform.SoundsEntity {
 
-        @NotNull Feature.Identity<SoundBase> entityHuskHurt();
+        @NotNull Feature.Identity<SoundBase> huskAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entityHuskStep();
+        @NotNull Feature.Identity<SoundBase> huskDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityPolarBearAmbient();
+        @NotNull Feature.Identity<SoundBase> huskHurt();
 
-        @NotNull Feature.Identity<SoundBase> entityPolarBearAmbientBaby();
+        @NotNull Feature.Identity<SoundBase> huskStep();
 
-        @NotNull Feature.Identity<SoundBase> entityPolarBearDeath();
+        @NotNull Feature.Identity<SoundBase> polarBearAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entityPolarBearHurt();
+        @NotNull Feature.Identity<SoundBase> polarBearAmbientBaby();
 
-        @NotNull Feature.Identity<SoundBase> entityPolarBearStep();
+        @NotNull Feature.Identity<SoundBase> polarBearDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityPolarBearWarning();
+        @NotNull Feature.Identity<SoundBase> polarBearHurt();
 
-        @NotNull Feature.Identity<SoundBase> entityStrayAmbient();
+        @NotNull Feature.Identity<SoundBase> polarBearStep();
 
-        @NotNull Feature.Identity<SoundBase> entityStrayDeath();
+        @NotNull Feature.Identity<SoundBase> polarBearWarning();
 
-        @NotNull Feature.Identity<SoundBase> entityStrayHurt();
+        @NotNull Feature.Identity<SoundBase> strayAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entityStrayStep();
+        @NotNull Feature.Identity<SoundBase> strayDeath();
 
-        @NotNull Feature.Identity<SoundBase> entityWitherSkeletonAmbient();
+        @NotNull Feature.Identity<SoundBase> strayHurt();
 
-        @NotNull Feature.Identity<SoundBase> entityWitherSkeletonDeath();
+        @NotNull Feature.Identity<SoundBase> strayStep();
 
-        @NotNull Feature.Identity<SoundBase> entityWitherSkeletonHurt();
+        @NotNull Feature.Identity<SoundBase> witherSkeletonAmbient();
 
-        @NotNull Feature.Identity<SoundBase> entityWitherSkeletonStep();
+        @NotNull Feature.Identity<SoundBase> witherSkeletonDeath();
+
+        @NotNull Feature.Identity<SoundBase> witherSkeletonHurt();
+
+        @NotNull Feature.Identity<SoundBase> witherSkeletonStep();
 
     }
 
@@ -178,11 +217,11 @@ public interface Minecraft1100Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Loots extends Minecraft191Platform.Loots {
+    interface LootsEntity extends Minecraft190Platform.LootsEntity {
 
-        @NotNull Feature.Identity<LootBase> entitiesPolarBear();
+        @NotNull Feature.Identity<LootBase> polarBear();
 
-        @NotNull Feature.Identity<LootBase> entitiesStray();
+        @NotNull Feature.Identity<LootBase> stray();
 
     }
 
@@ -210,52 +249,67 @@ public interface Minecraft1100Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Images extends Minecraft190Platform.Images {
+    interface ImagesBlock extends Minecraft190Platform.ImagesBlock {
 
-        @Nullable Resource<Image> blockBoneBlockSide();
+        @Nullable Resource<Image> boneBlockSide();
 
-        @Nullable Resource<Image> blockBoneBlockTop();
+        @Nullable Resource<Image> boneBlockTop();
 
-        @Nullable Resource<Image> blockMagma();
+        @Nullable Resource<Image> magma();
 
-        @Nullable Resource<Image> blockNetherWartBlock();
+        @Nullable Resource<Image> netherWartBlock();
 
-        @Nullable Resource<Image> blockRedNetherBrick();
-
-        @Nullable Resource<Image> entityBearPolarbear();
-
-        @Nullable Resource<Image> entitySkeletonStray();
-
-        @Nullable Resource<Image> entitySkeletonStrayOverlay();
-
-        @Nullable Resource<Image> entityZombieHusk();
-
-        @Nullable Resource<Image> itemStructureVoid();
+        @Nullable Resource<Image> redNetherBrick();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Models extends Minecraft190Platform.Models {
+    interface ImagesEntity extends Minecraft190Platform.ImagesEntity {
 
-        @Nullable Resource<Model> blockBoneBlock();
+        @Nullable Resource<Image> bearPolarbear();
 
-        @Nullable Resource<Model> blockMagma();
+        @Nullable Resource<Image> skeletonStray();
 
-        @Nullable Resource<Model> blockNetherWartBlock();
+        @Nullable Resource<Image> skeletonStrayOverlay();
 
-        @Nullable Resource<Model> blockRedNetherBrick();
+        @Nullable Resource<Image> zombieHusk();
 
-        @Nullable Resource<Model> blockStructureVoid();
+    }
 
-        @Nullable Resource<Model> itemBoneBlock();
+    @ApiStatus.NonExtendable
+    interface ImagesItem extends Minecraft190Platform.ImagesItem {
 
-        @Nullable Resource<Model> itemMagma();
+        @Nullable Resource<Image> structureVoid();
 
-        @Nullable Resource<Model> itemNetherWartBlock();
+    }
 
-        @Nullable Resource<Model> itemRedNetherBrick();
+    @ApiStatus.NonExtendable
+    interface ModelsBlock extends Minecraft190Platform.ModelsBlock {
 
-        @Nullable Resource<Model> itemStructureVoid();
+        @Nullable Resource<Model> boneBlock();
+
+        @Nullable Resource<Model> magma();
+
+        @Nullable Resource<Model> netherWartBlock();
+
+        @Nullable Resource<Model> redNetherBrick();
+
+        @Nullable Resource<Model> structureVoid();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface ModelsItem extends Minecraft190Platform.ModelsItem {
+
+        @Nullable Resource<Model> boneBlock();
+
+        @Nullable Resource<Model> magma();
+
+        @Nullable Resource<Model> netherWartBlock();
+
+        @Nullable Resource<Model> redNetherBrick();
+
+        @Nullable Resource<Model> structureVoid();
 
     }
 

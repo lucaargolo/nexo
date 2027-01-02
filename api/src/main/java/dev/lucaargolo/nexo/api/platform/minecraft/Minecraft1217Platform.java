@@ -56,53 +56,82 @@ public interface Minecraft1217Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft1193Platform.Languages languages();
 
-    @NotNull Minecraft1216Platform.BlockTags blockTags();
+    @NotNull Minecraft1216Platform.Tags tags();
 
-    @NotNull Minecraft1216Platform.ItemTags itemTags();
-
-    @NotNull Minecraft1130Platform.FluidTags fluidTags();
-
-    @NotNull Minecraft1216Platform.EntityTags entityTags();
-
-    @NotNull Minecraft1160Platform.RecipeTags recipeTags();
-
-    @NotNull Minecraft1215Platform.BiomeTags biomeTags();
-
-    @NotNull Minecraft1215Platform.StructureTags structureTags();
-
-    @NotNull Minecraft1160Platform.BlockShapes blockShapes();
-
-    @NotNull Minecraft190Platform.BlockSounds blockSounds();
-
-    @NotNull Minecraft100Platform.BlockColors blockColors();
-
-    @NotNull Minecraft1120Platform.BlockMobilities blockMobilities();
-
-    @NotNull Minecraft100Platform.ItemRarities itemRarities();
-
-    @NotNull Minecraft190Platform.FluidSounds fluidSounds();
-
-    @NotNull Minecraft1216Platform.SoundChannels soundChannels();
-
-    @NotNull Minecraft1215Platform.BiomeColors biomeColors();
-
-    @NotNull Minecraft1160Platform.BiomeSounds biomeSounds();
-
-    @NotNull Minecraft100Platform.BiomePrecipitations biomePrecipitations();
-
-    @NotNull Minecraft1180Platform.SpawnCategories spawnCategories();
-
-    @NotNull Minecraft1160Platform.RenderLayers renderLayers();
-
-    @NotNull Minecraft190Platform.ModelTransforms modelTransforms();
-
-    @NotNull Minecraft100Platform.ModelLights modelLights();
-
-    @NotNull Minecraft100Platform.LightLayers lightLayers();
-
-    @NotNull Minecraft150Platform.Signals signals();
+    @NotNull Minecraft1216Platform.Keys keys();
 
     @NotNull Minecraft1170Platform.Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Sounds {
+
+        @NotNull Minecraft1160Platform.SoundsAmbient ambient();
+
+        @NotNull Minecraft1216Platform.SoundsBlock block();
+
+        @NotNull Minecraft190Platform.SoundsEnchant enchant();
+
+        @NotNull Minecraft1216Platform.SoundsEntity entity();
+
+        @NotNull Minecraft1205Platform.SoundsEvent event();
+
+        @NotNull Minecraft1216Platform.SoundsItem item();
+
+        @NotNull Minecraft1200Platform.SoundsMusic music();
+
+        @NotNull SoundsMusicDisc musicDisc();
+
+        @NotNull Minecraft1160Platform.SoundsParticle particle();
+
+        @NotNull Minecraft1212Platform.SoundsUi ui();
+
+        @NotNull Minecraft190Platform.SoundsWeather weather();
+
+        @NotNull Feature.Identity<SoundBase> intentionallyEmpty();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Images {
+
+        @NotNull Minecraft1216Platform.ImagesBlock block();
+
+        @NotNull Minecraft1215Platform.ImagesColormap colormap();
+
+        @NotNull Minecraft174Platform.ImagesEffect effect();
+
+        @NotNull Minecraft1216Platform.ImagesEntity entity();
+
+        @NotNull Minecraft161Platform.ImagesEnvironment environment();
+
+        @NotNull Minecraft1200Platform.ImagesFont font();
+
+        @NotNull Minecraft1216Platform.ImagesGui gui();
+
+        @NotNull ImagesItem item();
+
+        @NotNull Minecraft1205Platform.ImagesMap map();
+
+        @NotNull Minecraft1215Platform.ImagesMisc misc();
+
+        @NotNull Minecraft1210Platform.ImagesMobEffect mobEffect();
+
+        @NotNull ImagesPainting painting();
+
+        @NotNull Minecraft1215Platform.ImagesParticle particle();
+
+        @NotNull Minecraft1214Platform.ImagesTrims trims();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Models {
+
+        @NotNull Minecraft1216Platform.ModelsBlock block();
+
+        @NotNull ModelsItem item();
+
+    }
 
     @ApiStatus.NonExtendable
     interface Items extends Minecraft1216Platform.Items {
@@ -112,25 +141,30 @@ public interface Minecraft1217Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Sounds extends Minecraft1216Platform.Sounds {
+    interface SoundsMusicDisc extends Minecraft1216Platform.SoundsMusicDisc {
 
-        @NotNull Feature.Identity<SoundBase> musicDiscLavaChicken();
-
-    }
-
-    @ApiStatus.NonExtendable
-    interface Images extends Minecraft1216Platform.Images {
-
-        @Nullable Resource<Image> itemMusicDiscLavaChicken();
-
-        @Nullable Resource<Image> paintingDennis();
+        @NotNull Feature.Identity<SoundBase> lavaChicken();
 
     }
 
     @ApiStatus.NonExtendable
-    interface Models extends Minecraft1216Platform.Models {
+    interface ImagesItem extends Minecraft1216Platform.ImagesItem {
 
-        @Nullable Resource<Model> itemMusicDiscLavaChicken();
+        @Nullable Resource<Image> musicDiscLavaChicken();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface ImagesPainting extends Minecraft1210Platform.ImagesPainting {
+
+        @Nullable Resource<Image> dennis();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface ModelsItem extends Minecraft1216Platform.ModelsItem {
+
+        @Nullable Resource<Model> musicDiscLavaChicken();
 
     }
 
