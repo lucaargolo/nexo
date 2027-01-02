@@ -98,6 +98,8 @@ public interface Minecraft1164Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft150Platform.Signals signals();
 
+    @NotNull Minecraft1160Platform.Colors colors();
+
     @ApiStatus.NonExtendable
     interface Images extends Minecraft1162Platform.Images {
 

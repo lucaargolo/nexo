@@ -27,8 +27,10 @@ import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.platform.MinecraftColors;
 import dev.lucaargolo.nexo.platform.MinecraftPlatformImpl;
 import dev.lucaargolo.nexo.platform.VersionedMinecraftPlatformImpl;
 import org.jetbrains.annotations.NotNull;
@@ -85,6 +87,7 @@ public final class Minecraft1160PlatformImpl extends VersionedMinecraftPlatformI
     private @Nullable Minecraft100Platform.ModelLights modelLights;
     private @Nullable Minecraft100Platform.LightLayers lightLayers;
     private @Nullable Minecraft150Platform.Signals signals;
+    private @Nullable Colors colors;
 
     public Minecraft1160PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
         super(nexo, root, TAG_MAP);
@@ -455,6 +458,14 @@ public final class Minecraft1160PlatformImpl extends VersionedMinecraftPlatformI
             this.signals = new Minecraft150PlatformImpl.SignalsImpl(this.nexo);
         }
         return this.signals;
+    }
+
+    @Override
+    public @NotNull Colors colors() {
+        if (this.colors == null) {
+            this.colors = new ColorsImpl();
+        }
+        return this.colors;
     }
 
     @Override
@@ -6487,6 +6498,45 @@ public final class Minecraft1160PlatformImpl extends VersionedMinecraftPlatformI
         @Override
         public @NotNull Key<Key.RenderLayer> tripwire() {
             return this.nexo.createKey("minecraft", "tripwire");
+        }
+
+    }
+
+    static class ColorsImpl extends Minecraft1144PlatformImpl.ColorsImpl implements Colors {
+
+        @Override
+        public @Nullable Color crimsonHyphaeMap() {
+            return MinecraftColors.resolve("crimson_hyphae_map");
+        }
+
+        @Override
+        public @Nullable Color crimsonNyliumMap() {
+            return MinecraftColors.resolve("crimson_nylium_map");
+        }
+
+        @Override
+        public @Nullable Color crimsonStemMap() {
+            return MinecraftColors.resolve("crimson_stem_map");
+        }
+
+        @Override
+        public @Nullable Color warpedHyphaeMap() {
+            return MinecraftColors.resolve("warped_hyphae_map");
+        }
+
+        @Override
+        public @Nullable Color warpedNyliumMap() {
+            return MinecraftColors.resolve("warped_nylium_map");
+        }
+
+        @Override
+        public @Nullable Color warpedStemMap() {
+            return MinecraftColors.resolve("warped_stem_map");
+        }
+
+        @Override
+        public @Nullable Color warpedWartBlockMap() {
+            return MinecraftColors.resolve("warped_wart_block_map");
         }
 
     }

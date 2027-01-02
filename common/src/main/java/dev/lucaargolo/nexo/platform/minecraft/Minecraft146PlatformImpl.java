@@ -19,8 +19,10 @@ import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft146Platform;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.model.Model;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.platform.MinecraftColors;
 import dev.lucaargolo.nexo.platform.MinecraftPlatformImpl;
 import dev.lucaargolo.nexo.platform.VersionedMinecraftPlatformImpl;
 import org.jetbrains.annotations.NotNull;
@@ -75,6 +77,7 @@ public final class Minecraft146PlatformImpl extends VersionedMinecraftPlatformIm
     private @Nullable Minecraft100Platform.ModelLights modelLights;
     private @Nullable Minecraft100Platform.LightLayers lightLayers;
     private @Nullable Minecraft100Platform.Signals signals;
+    private @Nullable Colors colors;
 
     public Minecraft146PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
         super(nexo, root, Map.of());
@@ -448,6 +451,14 @@ public final class Minecraft146PlatformImpl extends VersionedMinecraftPlatformIm
     }
 
     @Override
+    public @NotNull Colors colors() {
+        if (this.colors == null) {
+            this.colors = new ColorsImpl();
+        }
+        return this.colors;
+    }
+
+    @Override
     protected @NotNull Map<Feature.@NotNull Type<?, ?>, @NotNull Map<@NotNull String, @NotNull String>> buildFeatureMap() {
         Map<Feature.Type<?, ?>, Map<String, String>> result = new HashMap<>();
         result.put(Feature.Type.BLOCK, buildMap(272, Minecraft146PlatformImpl::applyBlocksMap));
@@ -652,6 +663,90 @@ public final class Minecraft146PlatformImpl extends VersionedMinecraftPlatformIm
         @Override
         public @Nullable Resource<Model> itemNetherBrickSlab() {
             return get("models/item/nether_brick_slab.json");
+        }
+
+    }
+
+    static class ColorsImpl extends Minecraft100PlatformImpl.ColorsImpl implements Colors {
+
+        @Override
+        public @Nullable Color blackFirework() {
+            return MinecraftColors.resolve("black_firework");
+        }
+
+        @Override
+        public @Nullable Color blueFirework() {
+            return MinecraftColors.resolve("blue_firework");
+        }
+
+        @Override
+        public @Nullable Color brownFirework() {
+            return MinecraftColors.resolve("brown_firework");
+        }
+
+        @Override
+        public @Nullable Color cyanFirework() {
+            return MinecraftColors.resolve("cyan_firework");
+        }
+
+        @Override
+        public @Nullable Color grayFirework() {
+            return MinecraftColors.resolve("gray_firework");
+        }
+
+        @Override
+        public @Nullable Color greenFirework() {
+            return MinecraftColors.resolve("green_firework");
+        }
+
+        @Override
+        public @Nullable Color lightBlueFirework() {
+            return MinecraftColors.resolve("light_blue_firework");
+        }
+
+        @Override
+        public @Nullable Color limeFirework() {
+            return MinecraftColors.resolve("lime_firework");
+        }
+
+        @Override
+        public @Nullable Color magentaFirework() {
+            return MinecraftColors.resolve("magenta_firework");
+        }
+
+        @Override
+        public @Nullable Color orangeFirework() {
+            return MinecraftColors.resolve("orange_firework");
+        }
+
+        @Override
+        public @Nullable Color pinkFirework() {
+            return MinecraftColors.resolve("pink_firework");
+        }
+
+        @Override
+        public @Nullable Color purpleFirework() {
+            return MinecraftColors.resolve("purple_firework");
+        }
+
+        @Override
+        public @Nullable Color redFirework() {
+            return MinecraftColors.resolve("red_firework");
+        }
+
+        @Override
+        public @Nullable Color silverFirework() {
+            return MinecraftColors.resolve("light_gray_firework");
+        }
+
+        @Override
+        public @Nullable Color whiteFirework() {
+            return MinecraftColors.resolve("white_firework");
+        }
+
+        @Override
+        public @Nullable Color yellowFirework() {
+            return MinecraftColors.resolve("yellow_firework");
         }
 
     }

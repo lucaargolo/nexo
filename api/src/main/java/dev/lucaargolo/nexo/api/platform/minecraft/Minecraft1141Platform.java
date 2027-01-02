@@ -95,4 +95,6 @@ public interface Minecraft1141Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft150Platform.Signals signals();
 
+    @NotNull Minecraft1140Platform.Colors colors();
+
 }

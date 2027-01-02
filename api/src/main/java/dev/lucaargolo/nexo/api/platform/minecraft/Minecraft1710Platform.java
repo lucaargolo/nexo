@@ -98,6 +98,8 @@ public interface Minecraft1710Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft150Platform.Signals signals();
 
+    @NotNull Minecraft172Platform.Colors colors();
+
     @ApiStatus.NonExtendable
     interface Languages extends Minecraft174Platform.Languages {
 

@@ -101,6 +101,8 @@ public interface Minecraft182Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft150Platform.Signals signals();
 
+    @NotNull Minecraft172Platform.Colors colors();
+
     @ApiStatus.NonExtendable
     interface Entities extends Minecraft180Platform.Entities {
 

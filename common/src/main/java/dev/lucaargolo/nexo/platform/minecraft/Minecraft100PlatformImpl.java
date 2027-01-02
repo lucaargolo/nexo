@@ -24,10 +24,12 @@ import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
+import dev.lucaargolo.nexo.platform.MinecraftColors;
 import dev.lucaargolo.nexo.platform.MinecraftPlatformImpl;
 import dev.lucaargolo.nexo.platform.VersionedMinecraftPlatformImpl;
 import net.minecraft.core.registries.Registries;
@@ -85,6 +87,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
     private @Nullable ModelLights modelLights;
     private @Nullable LightLayers lightLayers;
     private @Nullable Signals signals;
+    private @Nullable Colors colors;
 
     public Minecraft100PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
         super(nexo, root, Map.of());
@@ -455,6 +458,14 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
             this.signals = new SignalsImpl(this.nexo);
         }
         return this.signals;
+    }
+
+    @Override
+    public @NotNull Colors colors() {
+        if (this.colors == null) {
+            this.colors = new ColorsImpl();
+        }
+        return this.colors;
     }
 
     @Override
@@ -8001,6 +8012,235 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         @Override
         public @NotNull Key<Key.Signal> redstoneWeak() {
             return this.nexo.createKey("minecraft", "redstone_weak");
+        }
+
+    }
+
+    static class ColorsImpl implements Colors {
+
+        @Override
+        public @Nullable Color aquaText() {
+            return MinecraftColors.resolve("aqua_text");
+        }
+
+        @Override
+        public @Nullable Color blackDye() {
+            return MinecraftColors.resolve("black_dye");
+        }
+
+        @Override
+        public @Nullable Color blackText() {
+            return MinecraftColors.resolve("black_text");
+        }
+
+        @Override
+        public @Nullable Color blueDye() {
+            return MinecraftColors.resolve("blue_dye");
+        }
+
+        @Override
+        public @Nullable Color blueText() {
+            return MinecraftColors.resolve("blue_text");
+        }
+
+        @Override
+        public @Nullable Color brownDye() {
+            return MinecraftColors.resolve("brown_dye");
+        }
+
+        @Override
+        public @Nullable Color clayColorMap() {
+            return MinecraftColors.resolve("clay_map");
+        }
+
+        @Override
+        public @Nullable Color clothColorMap() {
+            return MinecraftColors.resolve("wool_map");
+        }
+
+        @Override
+        public @Nullable Color cyanDye() {
+            return MinecraftColors.resolve("cyan_dye");
+        }
+
+        @Override
+        public @Nullable Color darkAquaText() {
+            return MinecraftColors.resolve("dark_aqua_text");
+        }
+
+        @Override
+        public @Nullable Color darkBlueText() {
+            return MinecraftColors.resolve("dark_blue_text");
+        }
+
+        @Override
+        public @Nullable Color darkGrayText() {
+            return MinecraftColors.resolve("dark_gray_text");
+        }
+
+        @Override
+        public @Nullable Color darkGreenText() {
+            return MinecraftColors.resolve("dark_green_text");
+        }
+
+        @Override
+        public @Nullable Color darkPurpleText() {
+            return MinecraftColors.resolve("dark_purple_text");
+        }
+
+        @Override
+        public @Nullable Color darkRedText() {
+            return MinecraftColors.resolve("dark_red_text");
+        }
+
+        @Override
+        public @Nullable Color dirtColorMap() {
+            return MinecraftColors.resolve("dirt_map");
+        }
+
+        @Override
+        public @Nullable Color foliageColorMap() {
+            return MinecraftColors.resolve("plant_map");
+        }
+
+        @Override
+        public @Nullable Color goldText() {
+            return MinecraftColors.resolve("gold_text");
+        }
+
+        @Override
+        public @Nullable Color grassColorMap() {
+            return MinecraftColors.resolve("grass_map");
+        }
+
+        @Override
+        public @Nullable Color grayDye() {
+            return MinecraftColors.resolve("gray_dye");
+        }
+
+        @Override
+        public @Nullable Color grayText() {
+            return MinecraftColors.resolve("gray_text");
+        }
+
+        @Override
+        public @Nullable Color greenDye() {
+            return MinecraftColors.resolve("green_dye");
+        }
+
+        @Override
+        public @Nullable Color greenText() {
+            return MinecraftColors.resolve("green_text");
+        }
+
+        @Override
+        public @Nullable Color iceColorMap() {
+            return MinecraftColors.resolve("ice_map");
+        }
+
+        @Override
+        public @Nullable Color ironColorMap() {
+            return MinecraftColors.resolve("metal_map");
+        }
+
+        @Override
+        public @Nullable Color lightBlueDye() {
+            return MinecraftColors.resolve("light_blue_dye");
+        }
+
+        @Override
+        public @Nullable Color lightPurpleText() {
+            return MinecraftColors.resolve("light_purple_text");
+        }
+
+        @Override
+        public @Nullable Color limeDye() {
+            return MinecraftColors.resolve("lime_dye");
+        }
+
+        @Override
+        public @Nullable Color magentaDye() {
+            return MinecraftColors.resolve("magenta_dye");
+        }
+
+        @Override
+        public @Nullable Color orangeDye() {
+            return MinecraftColors.resolve("orange_dye");
+        }
+
+        @Override
+        public @Nullable Color pinkDye() {
+            return MinecraftColors.resolve("pink_dye");
+        }
+
+        @Override
+        public @Nullable Color purpleDye() {
+            return MinecraftColors.resolve("purple_dye");
+        }
+
+        @Override
+        public @Nullable Color redDye() {
+            return MinecraftColors.resolve("red_dye");
+        }
+
+        @Override
+        public @Nullable Color redText() {
+            return MinecraftColors.resolve("red_text");
+        }
+
+        @Override
+        public @Nullable Color sandColorMap() {
+            return MinecraftColors.resolve("sand_map");
+        }
+
+        @Override
+        public @Nullable Color silverDye() {
+            return MinecraftColors.resolve("light_gray_dye");
+        }
+
+        @Override
+        public @Nullable Color snowColorMap() {
+            return MinecraftColors.resolve("snow_map");
+        }
+
+        @Override
+        public @Nullable Color stoneColorMap() {
+            return MinecraftColors.resolve("stone_map");
+        }
+
+        @Override
+        public @Nullable Color tntColorMap() {
+            return MinecraftColors.resolve("fire_map");
+        }
+
+        @Override
+        public @Nullable Color waterColorMap() {
+            return MinecraftColors.resolve("water_map");
+        }
+
+        @Override
+        public @Nullable Color whiteDye() {
+            return MinecraftColors.resolve("white_dye");
+        }
+
+        @Override
+        public @Nullable Color whiteText() {
+            return MinecraftColors.resolve("white_text");
+        }
+
+        @Override
+        public @Nullable Color woodColorMap() {
+            return MinecraftColors.resolve("wood_map");
+        }
+
+        @Override
+        public @Nullable Color yellowDye() {
+            return MinecraftColors.resolve("yellow_dye");
+        }
+
+        @Override
+        public @Nullable Color yellowText() {
+            return MinecraftColors.resolve("yellow_text");
         }
 
     }

@@ -28,8 +28,10 @@ import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.platform.MinecraftColors;
 import dev.lucaargolo.nexo.platform.MinecraftPlatformImpl;
 import dev.lucaargolo.nexo.platform.VersionedMinecraftPlatformImpl;
 import org.jetbrains.annotations.NotNull;
@@ -86,6 +88,7 @@ public final class Minecraft1170PlatformImpl extends VersionedMinecraftPlatformI
     private @Nullable Minecraft100Platform.ModelLights modelLights;
     private @Nullable Minecraft100Platform.LightLayers lightLayers;
     private @Nullable Minecraft150Platform.Signals signals;
+    private @Nullable Colors colors;
 
     public Minecraft1170PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
         super(nexo, root, TAG_MAP);
@@ -456,6 +459,14 @@ public final class Minecraft1170PlatformImpl extends VersionedMinecraftPlatformI
             this.signals = new Minecraft150PlatformImpl.SignalsImpl(this.nexo);
         }
         return this.signals;
+    }
+
+    @Override
+    public @NotNull Colors colors() {
+        if (this.colors == null) {
+            this.colors = new ColorsImpl();
+        }
+        return this.colors;
     }
 
     @Override
@@ -8908,6 +8919,25 @@ public final class Minecraft1170PlatformImpl extends VersionedMinecraftPlatformI
         @Override
         public @NotNull Key<Key.SpawnCategory> undergroundWaterCreature() {
             return this.nexo.createKey("minecraft", "underground_water_creature");
+        }
+
+    }
+
+    static class ColorsImpl extends Minecraft1160PlatformImpl.ColorsImpl implements Colors {
+
+        @Override
+        public @Nullable Color deepslateMap() {
+            return MinecraftColors.resolve("deepslate_map");
+        }
+
+        @Override
+        public @Nullable Color glowLichenMap() {
+            return MinecraftColors.resolve("glow_lichen_map");
+        }
+
+        @Override
+        public @Nullable Color rawIronMap() {
+            return MinecraftColors.resolve("raw_iron_map");
         }
 
     }

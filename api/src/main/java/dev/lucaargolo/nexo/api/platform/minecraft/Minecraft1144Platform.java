@@ -1,8 +1,10 @@
 package dev.lucaargolo.nexo.api.platform.minecraft;
 
 import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
+import dev.lucaargolo.nexo.api.util.Color;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 @ApiStatus.NonExtendable
 public interface Minecraft1144Platform extends MinecraftPlatform.Versioned {
@@ -94,5 +96,114 @@ public interface Minecraft1144Platform extends MinecraftPlatform.Versioned {
     @NotNull Minecraft100Platform.LightLayers lightLayers();
 
     @NotNull Minecraft150Platform.Signals signals();
+
+    @NotNull Colors colors();
+
+    @ApiStatus.NonExtendable
+    interface Colors extends Minecraft1140Platform.Colors {
+
+        @Nullable Color clayMap();
+
+        @Nullable Color colorBlackMap();
+
+        @Nullable Color colorBlueMap();
+
+        @Nullable Color colorBrownMap();
+
+        @Nullable Color colorCyanMap();
+
+        @Nullable Color colorGrayMap();
+
+        @Nullable Color colorGreenMap();
+
+        @Nullable Color colorLightBlueMap();
+
+        @Nullable Color colorLightGrayMap();
+
+        @Nullable Color colorLightGreenMap();
+
+        @Nullable Color colorMagentaMap();
+
+        @Nullable Color colorOrangeMap();
+
+        @Nullable Color colorPinkMap();
+
+        @Nullable Color colorPurpleMap();
+
+        @Nullable Color colorRedMap();
+
+        @Nullable Color colorYellowMap();
+
+        @Nullable Color diamondMap();
+
+        @Nullable Color dirtMap();
+
+        @Nullable Color emeraldMap();
+
+        @Nullable Color fireMap();
+
+        @Nullable Color goldMap();
+
+        @Nullable Color grassMap();
+
+        @Nullable Color iceMap();
+
+        @Nullable Color lapisMap();
+
+        @Nullable Color metalMap();
+
+        @Nullable Color netherMap();
+
+        @Nullable Color plantMap();
+
+        @Nullable Color podzolMap();
+
+        @Nullable Color quartzMap();
+
+        @Nullable Color sandMap();
+
+        @Nullable Color snowMap();
+
+        @Nullable Color stoneMap();
+
+        @Nullable Color terracottaBlackMap();
+
+        @Nullable Color terracottaBlueMap();
+
+        @Nullable Color terracottaBrownMap();
+
+        @Nullable Color terracottaCyanMap();
+
+        @Nullable Color terracottaGrayMap();
+
+        @Nullable Color terracottaGreenMap();
+
+        @Nullable Color terracottaLightBlueMap();
+
+        @Nullable Color terracottaLightGrayMap();
+
+        @Nullable Color terracottaLightGreenMap();
+
+        @Nullable Color terracottaMagentaMap();
+
+        @Nullable Color terracottaOrangeMap();
+
+        @Nullable Color terracottaPinkMap();
+
+        @Nullable Color terracottaPurpleMap();
+
+        @Nullable Color terracottaRedMap();
+
+        @Nullable Color terracottaWhiteMap();
+
+        @Nullable Color terracottaYellowMap();
+
+        @Nullable Color waterMap();
+
+        @Nullable Color woodMap();
+
+        @Nullable Color woolMap();
+
+    }
 
 }

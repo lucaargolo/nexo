@@ -97,6 +97,8 @@ public interface Minecraft164Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft150Platform.Signals signals();
 
+    @NotNull Minecraft146Platform.Colors colors();
+
     @ApiStatus.NonExtendable
     interface Commands extends Minecraft161Platform.Commands {
 

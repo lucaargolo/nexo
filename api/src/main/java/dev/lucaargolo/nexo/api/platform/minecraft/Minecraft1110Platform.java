@@ -109,6 +109,8 @@ public interface Minecraft1110Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft150Platform.Signals signals();
 
+    @NotNull Minecraft190Platform.Colors colors();
+
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft190Platform.Blocks {
 

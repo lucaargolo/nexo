@@ -16,6 +16,7 @@ import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
+import dev.lucaargolo.nexo.api.util.Color;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -110,6 +111,8 @@ public interface Minecraft2640Platform extends MinecraftPlatform.Versioned {
     @NotNull Minecraft100Platform.LightLayers lightLayers();
 
     @NotNull Minecraft150Platform.Signals signals();
+
+    @NotNull Colors colors();
 
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft2630Platform.Blocks {
@@ -26349,6 +26352,229 @@ public interface Minecraft2640Platform extends MinecraftPlatform.Versioned {
         @NotNull Feature.Tag isCave();
 
         @NotNull Feature.Tag spawnsColdVariantsUnderground();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Colors {
+
+        @Nullable Color aquaText();
+
+        @Nullable Color blackDye();
+
+        @Nullable Color blackFirework();
+
+        @Nullable Color blackText();
+
+        @Nullable Color blueDye();
+
+        @Nullable Color blueFirework();
+
+        @Nullable Color blueText();
+
+        @Nullable Color brownDye();
+
+        @Nullable Color brownFirework();
+
+        @Nullable Color clayMap();
+
+        @Nullable Color colorBlackMap();
+
+        @Nullable Color colorBlueMap();
+
+        @Nullable Color colorBrownMap();
+
+        @Nullable Color colorCyanMap();
+
+        @Nullable Color colorGrayMap();
+
+        @Nullable Color colorGreenMap();
+
+        @Nullable Color colorLightBlueMap();
+
+        @Nullable Color colorLightGrayMap();
+
+        @Nullable Color colorLightGreenMap();
+
+        @Nullable Color colorMagentaMap();
+
+        @Nullable Color colorOrangeMap();
+
+        @Nullable Color colorPinkMap();
+
+        @Nullable Color colorPurpleMap();
+
+        @Nullable Color colorRedMap();
+
+        @Nullable Color colorYellowMap();
+
+        @Nullable Color crimsonHyphaeMap();
+
+        @Nullable Color crimsonNyliumMap();
+
+        @Nullable Color crimsonStemMap();
+
+        @Nullable Color cyanDye();
+
+        @Nullable Color cyanFirework();
+
+        @Nullable Color darkAquaText();
+
+        @Nullable Color darkBlueText();
+
+        @Nullable Color darkGrayText();
+
+        @Nullable Color darkGreenText();
+
+        @Nullable Color darkPurpleText();
+
+        @Nullable Color darkRedText();
+
+        @Nullable Color deepslateMap();
+
+        @Nullable Color diamondMap();
+
+        @Nullable Color dirtMap();
+
+        @Nullable Color emeraldMap();
+
+        @Nullable Color fireMap();
+
+        @Nullable Color glowLichenMap();
+
+        @Nullable Color goldMap();
+
+        @Nullable Color goldText();
+
+        @Nullable Color grassMap();
+
+        @Nullable Color grayDye();
+
+        @Nullable Color grayFirework();
+
+        @Nullable Color grayText();
+
+        @Nullable Color greenDye();
+
+        @Nullable Color greenFirework();
+
+        @Nullable Color greenText();
+
+        @Nullable Color iceMap();
+
+        @Nullable Color lapisMap();
+
+        @Nullable Color lightBlueDye();
+
+        @Nullable Color lightBlueFirework();
+
+        @Nullable Color lightGrayDye();
+
+        @Nullable Color lightGrayFirework();
+
+        @Nullable Color lightPurpleText();
+
+        @Nullable Color limeDye();
+
+        @Nullable Color limeFirework();
+
+        @Nullable Color magentaDye();
+
+        @Nullable Color magentaFirework();
+
+        @Nullable Color metalMap();
+
+        @Nullable Color netherMap();
+
+        @Nullable Color orangeDye();
+
+        @Nullable Color orangeFirework();
+
+        @Nullable Color pinkDye();
+
+        @Nullable Color pinkFirework();
+
+        @Nullable Color plantMap();
+
+        @Nullable Color podzolMap();
+
+        @Nullable Color purpleDye();
+
+        @Nullable Color purpleFirework();
+
+        @Nullable Color quartzMap();
+
+        @Nullable Color rawIronMap();
+
+        @Nullable Color redDye();
+
+        @Nullable Color redFirework();
+
+        @Nullable Color redText();
+
+        @Nullable Color sandMap();
+
+        @Nullable Color snowMap();
+
+        @Nullable Color stoneMap();
+
+        @Nullable Color terracottaBlackMap();
+
+        @Nullable Color terracottaBlueMap();
+
+        @Nullable Color terracottaBrownMap();
+
+        @Nullable Color terracottaCyanMap();
+
+        @Nullable Color terracottaGrayMap();
+
+        @Nullable Color terracottaGreenMap();
+
+        @Nullable Color terracottaLightBlueMap();
+
+        @Nullable Color terracottaLightGrayMap();
+
+        @Nullable Color terracottaLightGreenMap();
+
+        @Nullable Color terracottaMagentaMap();
+
+        @Nullable Color terracottaOrangeMap();
+
+        @Nullable Color terracottaPinkMap();
+
+        @Nullable Color terracottaPurpleMap();
+
+        @Nullable Color terracottaRedMap();
+
+        @Nullable Color terracottaWhiteMap();
+
+        @Nullable Color terracottaYellowMap();
+
+        @Nullable Color warpedHyphaeMap();
+
+        @Nullable Color warpedNyliumMap();
+
+        @Nullable Color warpedStemMap();
+
+        @Nullable Color warpedWartBlockMap();
+
+        @Nullable Color waterMap();
+
+        @Nullable Color whiteDye();
+
+        @Nullable Color whiteFirework();
+
+        @Nullable Color whiteText();
+
+        @Nullable Color woodMap();
+
+        @Nullable Color woolMap();
+
+        @Nullable Color yellowDye();
+
+        @Nullable Color yellowFirework();
+
+        @Nullable Color yellowText();
 
     }
 

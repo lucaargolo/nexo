@@ -108,6 +108,8 @@ public interface Minecraft12111Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft150Platform.Signals signals();
 
+    @NotNull Minecraft1170Platform.Colors colors();
+
     @ApiStatus.NonExtendable
     interface Items extends Minecraft1219Platform.Items {
 

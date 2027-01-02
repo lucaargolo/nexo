@@ -17,6 +17,7 @@ import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -112,6 +113,8 @@ public interface Minecraft1170Platform extends MinecraftPlatform.Versioned {
     @NotNull Minecraft100Platform.LightLayers lightLayers();
 
     @NotNull Minecraft150Platform.Signals signals();
+
+    @NotNull Colors colors();
 
     @ApiStatus.NonExtendable
     interface Blocks {
@@ -22174,6 +22177,17 @@ public interface Minecraft1170Platform extends MinecraftPlatform.Versioned {
     interface SpawnCategories extends Minecraft1160Platform.SpawnCategories {
 
         @Nullable Key<Key.SpawnCategory> undergroundWaterCreature();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Colors extends Minecraft1160Platform.Colors {
+
+        @Nullable Color deepslateMap();
+
+        @Nullable Color glowLichenMap();
+
+        @Nullable Color rawIronMap();
 
     }
 

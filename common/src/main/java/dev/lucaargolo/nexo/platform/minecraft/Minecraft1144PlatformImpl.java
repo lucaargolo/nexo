@@ -13,8 +13,10 @@ import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft150Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft172Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft180Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft190Platform;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.platform.MinecraftColors;
 import dev.lucaargolo.nexo.platform.MinecraftPlatformImpl;
 import dev.lucaargolo.nexo.platform.VersionedMinecraftPlatformImpl;
 import org.jetbrains.annotations.NotNull;
@@ -71,6 +73,7 @@ public final class Minecraft1144PlatformImpl extends VersionedMinecraftPlatformI
     private @Nullable Minecraft100Platform.ModelLights modelLights;
     private @Nullable Minecraft100Platform.LightLayers lightLayers;
     private @Nullable Minecraft150Platform.Signals signals;
+    private @Nullable Colors colors;
 
     public Minecraft1144PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
         super(nexo, root, TAG_MAP);
@@ -444,6 +447,14 @@ public final class Minecraft1144PlatformImpl extends VersionedMinecraftPlatformI
     }
 
     @Override
+    public @NotNull Colors colors() {
+        if (this.colors == null) {
+            this.colors = new ColorsImpl();
+        }
+        return this.colors;
+    }
+
+    @Override
     protected @NotNull Map<Feature.@NotNull Type<?, ?>, @NotNull Map<@NotNull String, @NotNull String>> buildFeatureMap() {
         Map<Feature.Type<?, ?>, Map<String, String>> result = new HashMap<>();
         result.put(Feature.Type.BLOCK, buildMap(676, Minecraft1140PlatformImpl::applyBlocksMap));
@@ -472,6 +483,265 @@ public final class Minecraft1144PlatformImpl extends VersionedMinecraftPlatformI
         itemTags.put("carpets", "wool_carpets");
         result.put(Feature.Type.ITEM, Map.copyOf(itemTags));
         return Map.copyOf(result);
+    }
+
+    static class ColorsImpl extends Minecraft1140PlatformImpl.ColorsImpl implements Colors {
+
+        @Override
+        public @Nullable Color clayMap() {
+            return MinecraftColors.resolve("clay_map");
+        }
+
+        @Override
+        public @Nullable Color colorBlackMap() {
+            return MinecraftColors.resolve("color_black_map");
+        }
+
+        @Override
+        public @Nullable Color colorBlueMap() {
+            return MinecraftColors.resolve("color_blue_map");
+        }
+
+        @Override
+        public @Nullable Color colorBrownMap() {
+            return MinecraftColors.resolve("color_brown_map");
+        }
+
+        @Override
+        public @Nullable Color colorCyanMap() {
+            return MinecraftColors.resolve("color_cyan_map");
+        }
+
+        @Override
+        public @Nullable Color colorGrayMap() {
+            return MinecraftColors.resolve("color_gray_map");
+        }
+
+        @Override
+        public @Nullable Color colorGreenMap() {
+            return MinecraftColors.resolve("color_green_map");
+        }
+
+        @Override
+        public @Nullable Color colorLightBlueMap() {
+            return MinecraftColors.resolve("color_light_blue_map");
+        }
+
+        @Override
+        public @Nullable Color colorLightGrayMap() {
+            return MinecraftColors.resolve("color_light_gray_map");
+        }
+
+        @Override
+        public @Nullable Color colorLightGreenMap() {
+            return MinecraftColors.resolve("color_light_green_map");
+        }
+
+        @Override
+        public @Nullable Color colorMagentaMap() {
+            return MinecraftColors.resolve("color_magenta_map");
+        }
+
+        @Override
+        public @Nullable Color colorOrangeMap() {
+            return MinecraftColors.resolve("color_orange_map");
+        }
+
+        @Override
+        public @Nullable Color colorPinkMap() {
+            return MinecraftColors.resolve("color_pink_map");
+        }
+
+        @Override
+        public @Nullable Color colorPurpleMap() {
+            return MinecraftColors.resolve("color_purple_map");
+        }
+
+        @Override
+        public @Nullable Color colorRedMap() {
+            return MinecraftColors.resolve("color_red_map");
+        }
+
+        @Override
+        public @Nullable Color colorYellowMap() {
+            return MinecraftColors.resolve("color_yellow_map");
+        }
+
+        @Override
+        public @Nullable Color diamondMap() {
+            return MinecraftColors.resolve("diamond_map");
+        }
+
+        @Override
+        public @Nullable Color dirtMap() {
+            return MinecraftColors.resolve("dirt_map");
+        }
+
+        @Override
+        public @Nullable Color emeraldMap() {
+            return MinecraftColors.resolve("emerald_map");
+        }
+
+        @Override
+        public @Nullable Color fireMap() {
+            return MinecraftColors.resolve("fire_map");
+        }
+
+        @Override
+        public @Nullable Color goldMap() {
+            return MinecraftColors.resolve("gold_map");
+        }
+
+        @Override
+        public @Nullable Color grassMap() {
+            return MinecraftColors.resolve("grass_map");
+        }
+
+        @Override
+        public @Nullable Color iceMap() {
+            return MinecraftColors.resolve("ice_map");
+        }
+
+        @Override
+        public @Nullable Color lapisMap() {
+            return MinecraftColors.resolve("lapis_map");
+        }
+
+        @Override
+        public @Nullable Color metalMap() {
+            return MinecraftColors.resolve("metal_map");
+        }
+
+        @Override
+        public @Nullable Color netherMap() {
+            return MinecraftColors.resolve("nether_map");
+        }
+
+        @Override
+        public @Nullable Color plantMap() {
+            return MinecraftColors.resolve("plant_map");
+        }
+
+        @Override
+        public @Nullable Color podzolMap() {
+            return MinecraftColors.resolve("podzol_map");
+        }
+
+        @Override
+        public @Nullable Color quartzMap() {
+            return MinecraftColors.resolve("quartz_map");
+        }
+
+        @Override
+        public @Nullable Color sandMap() {
+            return MinecraftColors.resolve("sand_map");
+        }
+
+        @Override
+        public @Nullable Color snowMap() {
+            return MinecraftColors.resolve("snow_map");
+        }
+
+        @Override
+        public @Nullable Color stoneMap() {
+            return MinecraftColors.resolve("stone_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaBlackMap() {
+            return MinecraftColors.resolve("terracotta_black_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaBlueMap() {
+            return MinecraftColors.resolve("terracotta_blue_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaBrownMap() {
+            return MinecraftColors.resolve("terracotta_brown_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaCyanMap() {
+            return MinecraftColors.resolve("terracotta_cyan_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaGrayMap() {
+            return MinecraftColors.resolve("terracotta_gray_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaGreenMap() {
+            return MinecraftColors.resolve("terracotta_green_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaLightBlueMap() {
+            return MinecraftColors.resolve("terracotta_light_blue_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaLightGrayMap() {
+            return MinecraftColors.resolve("terracotta_light_gray_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaLightGreenMap() {
+            return MinecraftColors.resolve("terracotta_light_green_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaMagentaMap() {
+            return MinecraftColors.resolve("terracotta_magenta_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaOrangeMap() {
+            return MinecraftColors.resolve("terracotta_orange_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaPinkMap() {
+            return MinecraftColors.resolve("terracotta_pink_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaPurpleMap() {
+            return MinecraftColors.resolve("terracotta_purple_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaRedMap() {
+            return MinecraftColors.resolve("terracotta_red_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaWhiteMap() {
+            return MinecraftColors.resolve("terracotta_white_map");
+        }
+
+        @Override
+        public @Nullable Color terracottaYellowMap() {
+            return MinecraftColors.resolve("terracotta_yellow_map");
+        }
+
+        @Override
+        public @Nullable Color waterMap() {
+            return MinecraftColors.resolve("water_map");
+        }
+
+        @Override
+        public @Nullable Color woodMap() {
+            return MinecraftColors.resolve("wood_map");
+        }
+
+        @Override
+        public @Nullable Color woolMap() {
+            return MinecraftColors.resolve("wool_map");
+        }
+
     }
 
 }

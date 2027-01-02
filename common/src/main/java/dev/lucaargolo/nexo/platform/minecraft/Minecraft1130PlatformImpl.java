@@ -27,8 +27,10 @@ import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.model.Model;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.platform.MinecraftColors;
 import dev.lucaargolo.nexo.platform.MinecraftPlatformImpl;
 import dev.lucaargolo.nexo.platform.VersionedMinecraftPlatformImpl;
 import org.jetbrains.annotations.NotNull;
@@ -85,6 +87,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
     private @Nullable Minecraft100Platform.ModelLights modelLights;
     private @Nullable Minecraft100Platform.LightLayers lightLayers;
     private @Nullable Minecraft150Platform.Signals signals;
+    private @Nullable Colors colors;
 
     public Minecraft1130PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
         super(nexo, root, TAG_MAP);
@@ -455,6 +458,14 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
             this.signals = new Minecraft150PlatformImpl.SignalsImpl(this.nexo);
         }
         return this.signals;
+    }
+
+    @Override
+    public @NotNull Colors colors() {
+        if (this.colors == null) {
+            this.colors = new ColorsImpl();
+        }
+        return this.colors;
     }
 
     @Override
@@ -14214,6 +14225,250 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
         @Override
         public @NotNull Key<Key.BiomeColor> waterFog() {
             return this.nexo.createKey("minecraft", "water_fog");
+        }
+
+    }
+
+    static class ColorsImpl implements Colors {
+
+        @Override
+        public @Nullable Color aquaText() {
+            return MinecraftColors.resolve("aqua_text");
+        }
+
+        @Override
+        public @Nullable Color blackDye() {
+            return MinecraftColors.resolve("black_dye");
+        }
+
+        @Override
+        public @Nullable Color blackFirework() {
+            return MinecraftColors.resolve("black_firework");
+        }
+
+        @Override
+        public @Nullable Color blackText() {
+            return MinecraftColors.resolve("black_text");
+        }
+
+        @Override
+        public @Nullable Color blueDye() {
+            return MinecraftColors.resolve("blue_dye");
+        }
+
+        @Override
+        public @Nullable Color blueFirework() {
+            return MinecraftColors.resolve("blue_firework");
+        }
+
+        @Override
+        public @Nullable Color blueText() {
+            return MinecraftColors.resolve("blue_text");
+        }
+
+        @Override
+        public @Nullable Color brownDye() {
+            return MinecraftColors.resolve("brown_dye");
+        }
+
+        @Override
+        public @Nullable Color brownFirework() {
+            return MinecraftColors.resolve("brown_firework");
+        }
+
+        @Override
+        public @Nullable Color cyanDye() {
+            return MinecraftColors.resolve("cyan_dye");
+        }
+
+        @Override
+        public @Nullable Color cyanFirework() {
+            return MinecraftColors.resolve("cyan_firework");
+        }
+
+        @Override
+        public @Nullable Color darkAquaText() {
+            return MinecraftColors.resolve("dark_aqua_text");
+        }
+
+        @Override
+        public @Nullable Color darkBlueText() {
+            return MinecraftColors.resolve("dark_blue_text");
+        }
+
+        @Override
+        public @Nullable Color darkGrayText() {
+            return MinecraftColors.resolve("dark_gray_text");
+        }
+
+        @Override
+        public @Nullable Color darkGreenText() {
+            return MinecraftColors.resolve("dark_green_text");
+        }
+
+        @Override
+        public @Nullable Color darkPurpleText() {
+            return MinecraftColors.resolve("dark_purple_text");
+        }
+
+        @Override
+        public @Nullable Color darkRedText() {
+            return MinecraftColors.resolve("dark_red_text");
+        }
+
+        @Override
+        public @Nullable Color goldText() {
+            return MinecraftColors.resolve("gold_text");
+        }
+
+        @Override
+        public @Nullable Color grayDye() {
+            return MinecraftColors.resolve("gray_dye");
+        }
+
+        @Override
+        public @Nullable Color grayFirework() {
+            return MinecraftColors.resolve("gray_firework");
+        }
+
+        @Override
+        public @Nullable Color grayText() {
+            return MinecraftColors.resolve("gray_text");
+        }
+
+        @Override
+        public @Nullable Color greenDye() {
+            return MinecraftColors.resolve("green_dye");
+        }
+
+        @Override
+        public @Nullable Color greenFirework() {
+            return MinecraftColors.resolve("green_firework");
+        }
+
+        @Override
+        public @Nullable Color greenText() {
+            return MinecraftColors.resolve("green_text");
+        }
+
+        @Override
+        public @Nullable Color lightBlueDye() {
+            return MinecraftColors.resolve("light_blue_dye");
+        }
+
+        @Override
+        public @Nullable Color lightBlueFirework() {
+            return MinecraftColors.resolve("light_blue_firework");
+        }
+
+        @Override
+        public @Nullable Color lightGrayDye() {
+            return MinecraftColors.resolve("light_gray_dye");
+        }
+
+        @Override
+        public @Nullable Color lightGrayFirework() {
+            return MinecraftColors.resolve("light_gray_firework");
+        }
+
+        @Override
+        public @Nullable Color lightPurpleText() {
+            return MinecraftColors.resolve("light_purple_text");
+        }
+
+        @Override
+        public @Nullable Color limeDye() {
+            return MinecraftColors.resolve("lime_dye");
+        }
+
+        @Override
+        public @Nullable Color limeFirework() {
+            return MinecraftColors.resolve("lime_firework");
+        }
+
+        @Override
+        public @Nullable Color magentaDye() {
+            return MinecraftColors.resolve("magenta_dye");
+        }
+
+        @Override
+        public @Nullable Color magentaFirework() {
+            return MinecraftColors.resolve("magenta_firework");
+        }
+
+        @Override
+        public @Nullable Color orangeDye() {
+            return MinecraftColors.resolve("orange_dye");
+        }
+
+        @Override
+        public @Nullable Color orangeFirework() {
+            return MinecraftColors.resolve("orange_firework");
+        }
+
+        @Override
+        public @Nullable Color pinkDye() {
+            return MinecraftColors.resolve("pink_dye");
+        }
+
+        @Override
+        public @Nullable Color pinkFirework() {
+            return MinecraftColors.resolve("pink_firework");
+        }
+
+        @Override
+        public @Nullable Color purpleDye() {
+            return MinecraftColors.resolve("purple_dye");
+        }
+
+        @Override
+        public @Nullable Color purpleFirework() {
+            return MinecraftColors.resolve("purple_firework");
+        }
+
+        @Override
+        public @Nullable Color redDye() {
+            return MinecraftColors.resolve("red_dye");
+        }
+
+        @Override
+        public @Nullable Color redFirework() {
+            return MinecraftColors.resolve("red_firework");
+        }
+
+        @Override
+        public @Nullable Color redText() {
+            return MinecraftColors.resolve("red_text");
+        }
+
+        @Override
+        public @Nullable Color whiteDye() {
+            return MinecraftColors.resolve("white_dye");
+        }
+
+        @Override
+        public @Nullable Color whiteFirework() {
+            return MinecraftColors.resolve("white_firework");
+        }
+
+        @Override
+        public @Nullable Color whiteText() {
+            return MinecraftColors.resolve("white_text");
+        }
+
+        @Override
+        public @Nullable Color yellowDye() {
+            return MinecraftColors.resolve("yellow_dye");
+        }
+
+        @Override
+        public @Nullable Color yellowFirework() {
+            return MinecraftColors.resolve("yellow_firework");
+        }
+
+        @Override
+        public @Nullable Color yellowText() {
+            return MinecraftColors.resolve("yellow_text");
         }
 
     }

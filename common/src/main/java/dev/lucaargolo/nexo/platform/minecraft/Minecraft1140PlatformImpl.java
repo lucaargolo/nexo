@@ -27,8 +27,10 @@ import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.model.Model;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.platform.MinecraftColors;
 import dev.lucaargolo.nexo.platform.MinecraftPlatformImpl;
 import dev.lucaargolo.nexo.platform.VersionedMinecraftPlatformImpl;
 import org.jetbrains.annotations.NotNull;
@@ -85,6 +87,7 @@ public final class Minecraft1140PlatformImpl extends VersionedMinecraftPlatformI
     private @Nullable Minecraft100Platform.ModelLights modelLights;
     private @Nullable Minecraft100Platform.LightLayers lightLayers;
     private @Nullable Minecraft150Platform.Signals signals;
+    private @Nullable Colors colors;
 
     public Minecraft1140PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
         super(nexo, root, TAG_MAP);
@@ -455,6 +458,14 @@ public final class Minecraft1140PlatformImpl extends VersionedMinecraftPlatformI
             this.signals = new Minecraft150PlatformImpl.SignalsImpl(this.nexo);
         }
         return this.signals;
+    }
+
+    @Override
+    public @NotNull Colors colors() {
+        if (this.colors == null) {
+            this.colors = new ColorsImpl();
+        }
+        return this.colors;
     }
 
     @Override
@@ -7640,6 +7651,90 @@ public final class Minecraft1140PlatformImpl extends VersionedMinecraftPlatformI
         @Override
         public @NotNull Key<Key.SpawnCategory> misc() {
             return this.nexo.createKey("minecraft", "misc");
+        }
+
+    }
+
+    static class ColorsImpl extends Minecraft1130PlatformImpl.ColorsImpl implements Colors {
+
+        @Override
+        public @Nullable Color blackSign() {
+            return MinecraftColors.resolve("black_sign");
+        }
+
+        @Override
+        public @Nullable Color blueSign() {
+            return MinecraftColors.resolve("blue_sign");
+        }
+
+        @Override
+        public @Nullable Color brownSign() {
+            return MinecraftColors.resolve("brown_sign");
+        }
+
+        @Override
+        public @Nullable Color cyanSign() {
+            return MinecraftColors.resolve("cyan_sign");
+        }
+
+        @Override
+        public @Nullable Color graySign() {
+            return MinecraftColors.resolve("gray_sign");
+        }
+
+        @Override
+        public @Nullable Color greenSign() {
+            return MinecraftColors.resolve("green_sign");
+        }
+
+        @Override
+        public @Nullable Color lightBlueSign() {
+            return MinecraftColors.resolve("light_blue_sign");
+        }
+
+        @Override
+        public @Nullable Color lightGraySign() {
+            return MinecraftColors.resolve("light_gray_sign");
+        }
+
+        @Override
+        public @Nullable Color limeSign() {
+            return MinecraftColors.resolve("lime_sign");
+        }
+
+        @Override
+        public @Nullable Color magentaSign() {
+            return MinecraftColors.resolve("magenta_sign");
+        }
+
+        @Override
+        public @Nullable Color orangeSign() {
+            return MinecraftColors.resolve("orange_sign");
+        }
+
+        @Override
+        public @Nullable Color pinkSign() {
+            return MinecraftColors.resolve("pink_sign");
+        }
+
+        @Override
+        public @Nullable Color purpleSign() {
+            return MinecraftColors.resolve("purple_sign");
+        }
+
+        @Override
+        public @Nullable Color redSign() {
+            return MinecraftColors.resolve("red_sign");
+        }
+
+        @Override
+        public @Nullable Color whiteSign() {
+            return MinecraftColors.resolve("white_sign");
+        }
+
+        @Override
+        public @Nullable Color yellowSign() {
+            return MinecraftColors.resolve("yellow_sign");
         }
 
     }

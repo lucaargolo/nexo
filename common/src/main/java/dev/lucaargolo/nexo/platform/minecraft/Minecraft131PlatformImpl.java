@@ -73,6 +73,7 @@ public final class Minecraft131PlatformImpl extends VersionedMinecraftPlatformIm
     private @Nullable Minecraft100Platform.ModelLights modelLights;
     private @Nullable Minecraft100Platform.LightLayers lightLayers;
     private @Nullable Minecraft100Platform.Signals signals;
+    private @Nullable Minecraft100Platform.Colors colors;
 
     public Minecraft131PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
         super(nexo, root, Map.of());
@@ -443,6 +444,14 @@ public final class Minecraft131PlatformImpl extends VersionedMinecraftPlatformIm
             this.signals = new Minecraft100PlatformImpl.SignalsImpl(this.nexo);
         }
         return this.signals;
+    }
+
+    @Override
+    public @NotNull Minecraft100Platform.Colors colors() {
+        if (this.colors == null) {
+            this.colors = new Minecraft100PlatformImpl.ColorsImpl();
+        }
+        return this.colors;
     }
 
     @Override

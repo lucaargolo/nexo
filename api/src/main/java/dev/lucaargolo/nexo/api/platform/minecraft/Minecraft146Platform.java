@@ -11,6 +11,7 @@ import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.model.Model;
+import dev.lucaargolo.nexo.api.util.Color;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -106,6 +107,8 @@ public interface Minecraft146Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft100Platform.Signals signals();
 
+    @NotNull Colors colors();
+
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft142Platform.Blocks {
 
@@ -179,6 +182,43 @@ public interface Minecraft146Platform extends MinecraftPlatform.Versioned {
         @Nullable Resource<Model> itemFireworkStar();
 
         @Nullable Resource<Model> itemNetherBrickSlab();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Colors extends Minecraft100Platform.Colors {
+
+        @Nullable Color blackFirework();
+
+        @Nullable Color blueFirework();
+
+        @Nullable Color brownFirework();
+
+        @Nullable Color cyanFirework();
+
+        @Nullable Color grayFirework();
+
+        @Nullable Color greenFirework();
+
+        @Nullable Color lightBlueFirework();
+
+        @Nullable Color limeFirework();
+
+        @Nullable Color magentaFirework();
+
+        @Nullable Color orangeFirework();
+
+        @Nullable Color pinkFirework();
+
+        @Nullable Color purpleFirework();
+
+        @Nullable Color redFirework();
+
+        @Nullable Color silverFirework();
+
+        @Nullable Color whiteFirework();
+
+        @Nullable Color yellowFirework();
 
     }
 

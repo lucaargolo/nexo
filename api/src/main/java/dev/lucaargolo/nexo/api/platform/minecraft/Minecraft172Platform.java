@@ -16,6 +16,7 @@ import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -111,6 +112,8 @@ public interface Minecraft172Platform extends MinecraftPlatform.Versioned {
     @NotNull Minecraft100Platform.LightLayers lightLayers();
 
     @NotNull Minecraft150Platform.Signals signals();
+
+    @NotNull Colors colors();
 
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft161Platform.Blocks {
@@ -3504,6 +3507,55 @@ public interface Minecraft172Platform extends MinecraftPlatform.Versioned {
     interface BiomeSounds {
 
         @Nullable Key<Key.BiomeSound> music();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Colors extends Minecraft146Platform.Colors {
+
+        @Nullable Color adobeColorMap();
+
+        @Nullable Color blackColorMap();
+
+        @Nullable Color blueColorMap();
+
+        @Nullable Color brownColorMap();
+
+        @Nullable Color cyanColorMap();
+
+        @Nullable Color diamondColorMap();
+
+        @Nullable Color emeraldColorMap();
+
+        @Nullable Color goldColorMap();
+
+        @Nullable Color grayColorMap();
+
+        @Nullable Color greenColorMap();
+
+        @Nullable Color lapisColorMap();
+
+        @Nullable Color lightBlueColorMap();
+
+        @Nullable Color limeColorMap();
+
+        @Nullable Color magentaColorMap();
+
+        @Nullable Color netherrackColorMap();
+
+        @Nullable Color obsidianColorMap();
+
+        @Nullable Color pinkColorMap();
+
+        @Nullable Color purpleColorMap();
+
+        @Nullable Color quartzColorMap();
+
+        @Nullable Color redColorMap();
+
+        @Nullable Color silverColorMap();
+
+        @Nullable Color yellowColorMap();
 
     }
 

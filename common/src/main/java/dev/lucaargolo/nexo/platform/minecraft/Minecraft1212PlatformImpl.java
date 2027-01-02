@@ -16,6 +16,7 @@ import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft100Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1120Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1130Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1160Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1170Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1180Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1193Platform;
 import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1200Platform;
@@ -83,6 +84,7 @@ public final class Minecraft1212PlatformImpl extends VersionedMinecraftPlatformI
     private @Nullable Minecraft100Platform.ModelLights modelLights;
     private @Nullable Minecraft100Platform.LightLayers lightLayers;
     private @Nullable Minecraft150Platform.Signals signals;
+    private @Nullable Minecraft1170Platform.Colors colors;
 
     public Minecraft1212PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
         super(nexo, root, Map.of());
@@ -453,6 +455,14 @@ public final class Minecraft1212PlatformImpl extends VersionedMinecraftPlatformI
             this.signals = new Minecraft150PlatformImpl.SignalsImpl(this.nexo);
         }
         return this.signals;
+    }
+
+    @Override
+    public @NotNull Minecraft1170Platform.Colors colors() {
+        if (this.colors == null) {
+            this.colors = new Minecraft1170PlatformImpl.ColorsImpl();
+        }
+        return this.colors;
     }
 
     @Override

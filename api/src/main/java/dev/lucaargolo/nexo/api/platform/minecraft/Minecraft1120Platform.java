@@ -15,6 +15,7 @@ import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.model.Model;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -110,6 +111,8 @@ public interface Minecraft1120Platform extends MinecraftPlatform.Versioned {
     @NotNull Minecraft100Platform.LightLayers lightLayers();
 
     @NotNull Minecraft150Platform.Signals signals();
+
+    @NotNull Colors colors();
 
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft1110Platform.Blocks {
@@ -6831,6 +6834,43 @@ public interface Minecraft1120Platform extends MinecraftPlatform.Versioned {
     interface BlockMobilities extends Minecraft190Platform.BlockMobilities {
 
         @Nullable Key<Key.BlockMobility> pushOnly();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Colors extends Minecraft190Platform.Colors {
+
+        @Nullable Color blackStainedHardenedClayMap();
+
+        @Nullable Color blueStainedHardenedClayMap();
+
+        @Nullable Color brownStainedHardenedClayMap();
+
+        @Nullable Color cyanStainedHardenedClayMap();
+
+        @Nullable Color grayStainedHardenedClayMap();
+
+        @Nullable Color greenStainedHardenedClayMap();
+
+        @Nullable Color lightBlueStainedHardenedClayMap();
+
+        @Nullable Color limeStainedHardenedClayMap();
+
+        @Nullable Color magentaStainedHardenedClayMap();
+
+        @Nullable Color orangeStainedHardenedClayMap();
+
+        @Nullable Color pinkStainedHardenedClayMap();
+
+        @Nullable Color purpleStainedHardenedClayMap();
+
+        @Nullable Color redStainedHardenedClayMap();
+
+        @Nullable Color silverStainedHardenedClayMap();
+
+        @Nullable Color whiteStainedHardenedClayMap();
+
+        @Nullable Color yellowStainedHardenedClayMap();
 
     }
 

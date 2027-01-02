@@ -25,8 +25,10 @@ import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.model.Model;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.platform.MinecraftColors;
 import dev.lucaargolo.nexo.platform.MinecraftPlatformImpl;
 import dev.lucaargolo.nexo.platform.VersionedMinecraftPlatformImpl;
 import org.jetbrains.annotations.NotNull;
@@ -81,6 +83,7 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
     private @Nullable Minecraft100Platform.ModelLights modelLights;
     private @Nullable Minecraft100Platform.LightLayers lightLayers;
     private @Nullable Minecraft150Platform.Signals signals;
+    private @Nullable Colors colors;
 
     public Minecraft1120PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
         super(nexo, root, Map.of());
@@ -451,6 +454,14 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
             this.signals = new Minecraft150PlatformImpl.SignalsImpl(this.nexo);
         }
         return this.signals;
+    }
+
+    @Override
+    public @NotNull Colors colors() {
+        if (this.colors == null) {
+            this.colors = new ColorsImpl();
+        }
+        return this.colors;
     }
 
     @Override
@@ -2772,6 +2783,90 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
         @Override
         public @NotNull Key<Key.BlockMobility> pushOnly() {
             return this.nexo.createKey("minecraft", "push_only");
+        }
+
+    }
+
+    static class ColorsImpl extends Minecraft190PlatformImpl.ColorsImpl implements Colors {
+
+        @Override
+        public @Nullable Color blackStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_black_map");
+        }
+
+        @Override
+        public @Nullable Color blueStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_blue_map");
+        }
+
+        @Override
+        public @Nullable Color brownStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_brown_map");
+        }
+
+        @Override
+        public @Nullable Color cyanStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_cyan_map");
+        }
+
+        @Override
+        public @Nullable Color grayStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_gray_map");
+        }
+
+        @Override
+        public @Nullable Color greenStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_green_map");
+        }
+
+        @Override
+        public @Nullable Color lightBlueStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_light_blue_map");
+        }
+
+        @Override
+        public @Nullable Color limeStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_light_green_map");
+        }
+
+        @Override
+        public @Nullable Color magentaStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_magenta_map");
+        }
+
+        @Override
+        public @Nullable Color orangeStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_orange_map");
+        }
+
+        @Override
+        public @Nullable Color pinkStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_pink_map");
+        }
+
+        @Override
+        public @Nullable Color purpleStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_purple_map");
+        }
+
+        @Override
+        public @Nullable Color redStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_red_map");
+        }
+
+        @Override
+        public @Nullable Color silverStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_light_gray_map");
+        }
+
+        @Override
+        public @Nullable Color whiteStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_white_map");
+        }
+
+        @Override
+        public @Nullable Color yellowStainedHardenedClayMap() {
+            return MinecraftColors.resolve("terracotta_yellow_map");
         }
 
     }

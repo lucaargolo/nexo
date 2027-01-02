@@ -95,4 +95,6 @@ public interface Minecraft125Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft100Platform.Signals signals();
 
+    @NotNull Minecraft100Platform.Colors colors();
+
 }

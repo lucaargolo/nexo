@@ -24,8 +24,10 @@ import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.platform.MinecraftColors;
 import dev.lucaargolo.nexo.platform.MinecraftPlatformImpl;
 import dev.lucaargolo.nexo.platform.VersionedMinecraftPlatformImpl;
 import org.jetbrains.annotations.NotNull;
@@ -80,6 +82,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
     private @Nullable Minecraft100Platform.ModelLights modelLights;
     private @Nullable Minecraft100Platform.LightLayers lightLayers;
     private @Nullable Minecraft150Platform.Signals signals;
+    private @Nullable Colors colors;
 
     public Minecraft172PlatformImpl(@NotNull NexoMinecraft nexo, @NotNull MinecraftPlatformImpl root) {
         super(nexo, root, Map.of());
@@ -450,6 +453,14 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
             this.signals = new Minecraft150PlatformImpl.SignalsImpl(this.nexo);
         }
         return this.signals;
+    }
+
+    @Override
+    public @NotNull Colors colors() {
+        if (this.colors == null) {
+            this.colors = new ColorsImpl();
+        }
+        return this.colors;
     }
 
     @Override
@@ -4716,6 +4727,120 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
         @Override
         public @NotNull Key<Key.BiomeSound> music() {
             return this.nexo.createKey("minecraft", "music");
+        }
+
+    }
+
+    static class ColorsImpl extends Minecraft146PlatformImpl.ColorsImpl implements Colors {
+
+        @Override
+        public @Nullable Color adobeColorMap() {
+            return MinecraftColors.resolve("color_orange_map");
+        }
+
+        @Override
+        public @Nullable Color blackColorMap() {
+            return MinecraftColors.resolve("color_black_map");
+        }
+
+        @Override
+        public @Nullable Color blueColorMap() {
+            return MinecraftColors.resolve("color_blue_map");
+        }
+
+        @Override
+        public @Nullable Color brownColorMap() {
+            return MinecraftColors.resolve("color_brown_map");
+        }
+
+        @Override
+        public @Nullable Color cyanColorMap() {
+            return MinecraftColors.resolve("color_cyan_map");
+        }
+
+        @Override
+        public @Nullable Color diamondColorMap() {
+            return MinecraftColors.resolve("diamond_map");
+        }
+
+        @Override
+        public @Nullable Color emeraldColorMap() {
+            return MinecraftColors.resolve("emerald_map");
+        }
+
+        @Override
+        public @Nullable Color goldColorMap() {
+            return MinecraftColors.resolve("gold_map");
+        }
+
+        @Override
+        public @Nullable Color grayColorMap() {
+            return MinecraftColors.resolve("color_gray_map");
+        }
+
+        @Override
+        public @Nullable Color greenColorMap() {
+            return MinecraftColors.resolve("color_green_map");
+        }
+
+        @Override
+        public @Nullable Color lapisColorMap() {
+            return MinecraftColors.resolve("lapis_map");
+        }
+
+        @Override
+        public @Nullable Color lightBlueColorMap() {
+            return MinecraftColors.resolve("color_light_blue_map");
+        }
+
+        @Override
+        public @Nullable Color limeColorMap() {
+            return MinecraftColors.resolve("color_light_green_map");
+        }
+
+        @Override
+        public @Nullable Color magentaColorMap() {
+            return MinecraftColors.resolve("color_magenta_map");
+        }
+
+        @Override
+        public @Nullable Color netherrackColorMap() {
+            return MinecraftColors.resolve("nether_map");
+        }
+
+        @Override
+        public @Nullable Color obsidianColorMap() {
+            return MinecraftColors.resolve("podzol_map");
+        }
+
+        @Override
+        public @Nullable Color pinkColorMap() {
+            return MinecraftColors.resolve("color_pink_map");
+        }
+
+        @Override
+        public @Nullable Color purpleColorMap() {
+            return MinecraftColors.resolve("color_purple_map");
+        }
+
+        @Override
+        public @Nullable Color quartzColorMap() {
+            return MinecraftColors.resolve("quartz_map");
+        }
+
+        @Override
+        public @Nullable Color redColorMap() {
+            return MinecraftColors.resolve("color_red_map");
+        }
+
+        @Override
+        public @Nullable Color silverColorMap() {
+            return MinecraftColors.resolve("color_light_gray_map");
+        }
+
+        @Override
+        public @Nullable Color yellowColorMap() {
+            return MinecraftColors.resolve("color_yellow_map");
         }
 
     }

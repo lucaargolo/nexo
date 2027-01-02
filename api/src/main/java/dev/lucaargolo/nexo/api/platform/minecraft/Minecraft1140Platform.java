@@ -17,6 +17,7 @@ import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.model.Model;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -112,6 +113,8 @@ public interface Minecraft1140Platform extends MinecraftPlatform.Versioned {
     @NotNull Minecraft100Platform.LightLayers lightLayers();
 
     @NotNull Minecraft150Platform.Signals signals();
+
+    @NotNull Colors colors();
 
     @ApiStatus.NonExtendable
     interface Blocks {
@@ -16006,6 +16009,43 @@ public interface Minecraft1140Platform extends MinecraftPlatform.Versioned {
     interface SpawnCategories extends Minecraft142Platform.SpawnCategories {
 
         @Nullable Key<Key.SpawnCategory> misc();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Colors extends Minecraft1130Platform.Colors {
+
+        @Nullable Color blackSign();
+
+        @Nullable Color blueSign();
+
+        @Nullable Color brownSign();
+
+        @Nullable Color cyanSign();
+
+        @Nullable Color graySign();
+
+        @Nullable Color greenSign();
+
+        @Nullable Color lightBlueSign();
+
+        @Nullable Color lightGraySign();
+
+        @Nullable Color limeSign();
+
+        @Nullable Color magentaSign();
+
+        @Nullable Color orangeSign();
+
+        @Nullable Color pinkSign();
+
+        @Nullable Color purpleSign();
+
+        @Nullable Color redSign();
+
+        @Nullable Color whiteSign();
+
+        @Nullable Color yellowSign();
 
     }
 

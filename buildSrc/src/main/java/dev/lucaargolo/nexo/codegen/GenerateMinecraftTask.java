@@ -5,6 +5,8 @@ import dev.lucaargolo.nexo.codegen.catalog.WorldCatalogs;
 import dev.lucaargolo.nexo.codegen.catalog.FluidCatalogs;
 import dev.lucaargolo.nexo.codegen.mapping.ReleaseMappings;
 import dev.lucaargolo.nexo.codegen.mapping.ReleaseMappings.GameIndex;
+import dev.lucaargolo.nexo.codegen.catalog.ColorCatalogs;
+import dev.lucaargolo.nexo.codegen.catalog.ColorCatalogs.VersionedColorSpec;
 import dev.lucaargolo.nexo.codegen.catalog.KeyCatalogs;
 import dev.lucaargolo.nexo.codegen.catalog.KeyCatalogs.VersionedKeySpec;
 import dev.lucaargolo.nexo.codegen.catalog.LootCatalogs;
@@ -133,6 +135,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
         currentRegs = featuresOf(emittedSnapshots, currentVersion);
         latestRegs = featuresOf(emittedSnapshots, latestVersion);
         List<VersionedKeySpec> keySpecs = KeyCatalogs.generateKeySpecs(gameIndexes, allSnapshots, currentVersion);
+        VersionedColorSpec colorSpec = ColorCatalogs.generateColorSpec(gameIndexes, allSnapshots, currentVersion);
         Map<String, Map<String, String>> tagRenames = CatalogMappings.deriveTagRenames(cache, allSnapshots);
 
         DataDfuResult dataDfuResult = probes.resolveDataDfuRenames(
@@ -154,7 +157,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
 
         PlatformGenerator.write(
                 cache, getApiOutputDir().get().getAsFile(), getCommonOutputDir().get().getAsFile(),
-                normalizedSnapshots, mappingsByVersion, keySpecs, currentVersion
+                normalizedSnapshots, mappingsByVersion, keySpecs, colorSpec, currentVersion
         );
         getLogger().lifecycle(
                 "Qualified Minecraft releases: {} emitted, {} pending artifact support, {} artifact snapshots, {} aliases.",

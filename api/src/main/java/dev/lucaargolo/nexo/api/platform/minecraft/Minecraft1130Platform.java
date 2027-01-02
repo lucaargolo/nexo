@@ -17,6 +17,7 @@ import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.model.Model;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -112,6 +113,8 @@ public interface Minecraft1130Platform extends MinecraftPlatform.Versioned {
     @NotNull Minecraft100Platform.LightLayers lightLayers();
 
     @NotNull Minecraft150Platform.Signals signals();
+
+    @NotNull Colors colors();
 
     @ApiStatus.NonExtendable
     interface Blocks {
@@ -14829,6 +14832,107 @@ public interface Minecraft1130Platform extends MinecraftPlatform.Versioned {
     interface BiomeColors extends Minecraft100Platform.BiomeColors {
 
         @Nullable Key<Key.BiomeColor> waterFog();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Colors {
+
+        @Nullable Color aquaText();
+
+        @Nullable Color blackDye();
+
+        @Nullable Color blackFirework();
+
+        @Nullable Color blackText();
+
+        @Nullable Color blueDye();
+
+        @Nullable Color blueFirework();
+
+        @Nullable Color blueText();
+
+        @Nullable Color brownDye();
+
+        @Nullable Color brownFirework();
+
+        @Nullable Color cyanDye();
+
+        @Nullable Color cyanFirework();
+
+        @Nullable Color darkAquaText();
+
+        @Nullable Color darkBlueText();
+
+        @Nullable Color darkGrayText();
+
+        @Nullable Color darkGreenText();
+
+        @Nullable Color darkPurpleText();
+
+        @Nullable Color darkRedText();
+
+        @Nullable Color goldText();
+
+        @Nullable Color grayDye();
+
+        @Nullable Color grayFirework();
+
+        @Nullable Color grayText();
+
+        @Nullable Color greenDye();
+
+        @Nullable Color greenFirework();
+
+        @Nullable Color greenText();
+
+        @Nullable Color lightBlueDye();
+
+        @Nullable Color lightBlueFirework();
+
+        @Nullable Color lightGrayDye();
+
+        @Nullable Color lightGrayFirework();
+
+        @Nullable Color lightPurpleText();
+
+        @Nullable Color limeDye();
+
+        @Nullable Color limeFirework();
+
+        @Nullable Color magentaDye();
+
+        @Nullable Color magentaFirework();
+
+        @Nullable Color orangeDye();
+
+        @Nullable Color orangeFirework();
+
+        @Nullable Color pinkDye();
+
+        @Nullable Color pinkFirework();
+
+        @Nullable Color purpleDye();
+
+        @Nullable Color purpleFirework();
+
+        @Nullable Color redDye();
+
+        @Nullable Color redFirework();
+
+        @Nullable Color redText();
+
+        @Nullable Color whiteDye();
+
+        @Nullable Color whiteFirework();
+
+        @Nullable Color whiteText();
+
+        @Nullable Color yellowDye();
+
+        @Nullable Color yellowFirework();
+
+        @Nullable Color yellowText();
 
     }
 

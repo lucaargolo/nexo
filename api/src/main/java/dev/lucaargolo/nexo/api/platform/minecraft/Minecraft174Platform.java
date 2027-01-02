@@ -100,6 +100,8 @@ public interface Minecraft174Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft150Platform.Signals signals();
 
+    @NotNull Minecraft172Platform.Colors colors();
+
     @ApiStatus.NonExtendable
     interface Shaders extends Minecraft172Platform.Shaders {
 

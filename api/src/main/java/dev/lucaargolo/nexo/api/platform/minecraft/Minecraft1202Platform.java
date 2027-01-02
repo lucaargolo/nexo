@@ -103,6 +103,8 @@ public interface Minecraft1202Platform extends MinecraftPlatform.Versioned {
 
     @NotNull Minecraft150Platform.Signals signals();
 
+    @NotNull Minecraft1170Platform.Colors colors();
+
     @ApiStatus.NonExtendable
     interface Sounds extends Minecraft1200Platform.Sounds {
 

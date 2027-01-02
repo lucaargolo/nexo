@@ -9,6 +9,7 @@ import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft1170ShaderLoader;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.TestAssertions;
@@ -26,6 +27,7 @@ public final class ResourcePlatformTest {
                     verifyModel(nexo);
                     verifyLanguage(nexo);
                     verifyShader(nexo);
+                    verifyColors(nexo);
                 })
                 .build(id));
     }
@@ -115,6 +117,28 @@ public final class ResourcePlatformTest {
         );
         TestAssertions.assertTrue(direct.vertexSource().contains(Shader.MODEL_VIEW),
                 "Explicit versioned shader load must use " + Minecraft1170ShaderLoader.class.getSimpleName());
+    }
+
+    private static void verifyColors(@NotNull Nexo nexo) {
+        var v100 = nexo.minecraft().v100().colors();
+        var v1122 = nexo.minecraft().v1122().colors();
+        var v1211 = nexo.minecraft().v1211().colors();
+
+        Color redText = TestAssertions.assertNotNull(v100.redText(), "v100 redText must resolve");
+        TestAssertions.assertEquals(Color.ofRgb(0xFF5555), redText, "redText must match Minecraft red chat color");
+        TestAssertions.assertEquals(redText, v1211.redText(), "v100 and v1211 redText must match");
+
+        Color lightGrayDye = TestAssertions.assertNotNull(v1211.lightGrayDye(), "v1211 lightGrayDye must resolve");
+        TestAssertions.assertEquals(lightGrayDye, v100.silverDye(), "v100 silverDye must alias to lightGrayDye");
+        TestAssertions.assertEquals(lightGrayDye, v1122.silverDye(), "v1122 silverDye must alias to lightGrayDye");
+
+        TestAssertions.assertNotNull(v1211.whiteDye(), "v1211 whiteDye must resolve");
+        TestAssertions.assertNotNull(v1211.redFirework(), "v1211 redFirework must resolve");
+        TestAssertions.assertNotNull(v1211.redSign(), "v1211 redSign must resolve");
+        TestAssertions.assertNotNull(v1211.grassMap(), "v1211 grassMap must resolve");
+        TestAssertions.assertNotNull(v1211.colorRedMap(), "v1211 colorRedMap must resolve");
+        TestAssertions.assertNotNull(v1211.deepslateMap(), "v1211 deepslateMap must resolve");
+        TestAssertions.assertEquals(v1211.grassMap(), v100.grassColorMap(), "v100 grassColorMap must alias to grassMap");
     }
 
 }

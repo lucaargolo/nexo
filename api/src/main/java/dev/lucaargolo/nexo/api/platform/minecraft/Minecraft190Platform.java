@@ -15,6 +15,7 @@ import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.model.Model;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -110,6 +111,8 @@ public interface Minecraft190Platform extends MinecraftPlatform.Versioned {
     @NotNull Minecraft100Platform.LightLayers lightLayers();
 
     @NotNull Minecraft150Platform.Signals signals();
+
+    @NotNull Colors colors();
 
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft180Platform.Blocks {
@@ -8135,6 +8138,177 @@ public interface Minecraft190Platform extends MinecraftPlatform.Versioned {
         @Nullable Key<Key.ModelTransform> thirdpersonLefthand();
 
         @Nullable Key<Key.ModelTransform> thirdpersonRighthand();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Colors {
+
+        @Nullable Color adobeMap();
+
+        @Nullable Color aquaText();
+
+        @Nullable Color blackDye();
+
+        @Nullable Color blackFirework();
+
+        @Nullable Color blackMap();
+
+        @Nullable Color blackText();
+
+        @Nullable Color blueDye();
+
+        @Nullable Color blueFirework();
+
+        @Nullable Color blueMap();
+
+        @Nullable Color blueText();
+
+        @Nullable Color brownDye();
+
+        @Nullable Color brownFirework();
+
+        @Nullable Color brownMap();
+
+        @Nullable Color clayMap();
+
+        @Nullable Color clothMap();
+
+        @Nullable Color cyanDye();
+
+        @Nullable Color cyanFirework();
+
+        @Nullable Color cyanMap();
+
+        @Nullable Color darkAquaText();
+
+        @Nullable Color darkBlueText();
+
+        @Nullable Color darkGrayText();
+
+        @Nullable Color darkGreenText();
+
+        @Nullable Color darkPurpleText();
+
+        @Nullable Color darkRedText();
+
+        @Nullable Color diamondMap();
+
+        @Nullable Color dirtMap();
+
+        @Nullable Color emeraldMap();
+
+        @Nullable Color foliageMap();
+
+        @Nullable Color goldMap();
+
+        @Nullable Color goldText();
+
+        @Nullable Color grassMap();
+
+        @Nullable Color grayDye();
+
+        @Nullable Color grayFirework();
+
+        @Nullable Color grayMap();
+
+        @Nullable Color grayText();
+
+        @Nullable Color greenDye();
+
+        @Nullable Color greenFirework();
+
+        @Nullable Color greenMap();
+
+        @Nullable Color greenText();
+
+        @Nullable Color iceMap();
+
+        @Nullable Color ironMap();
+
+        @Nullable Color lapisMap();
+
+        @Nullable Color lightBlueDye();
+
+        @Nullable Color lightBlueFirework();
+
+        @Nullable Color lightBlueMap();
+
+        @Nullable Color lightPurpleText();
+
+        @Nullable Color limeDye();
+
+        @Nullable Color limeFirework();
+
+        @Nullable Color limeMap();
+
+        @Nullable Color magentaDye();
+
+        @Nullable Color magentaFirework();
+
+        @Nullable Color magentaMap();
+
+        @Nullable Color netherrackMap();
+
+        @Nullable Color obsidianMap();
+
+        @Nullable Color orangeDye();
+
+        @Nullable Color orangeFirework();
+
+        @Nullable Color pinkDye();
+
+        @Nullable Color pinkFirework();
+
+        @Nullable Color pinkMap();
+
+        @Nullable Color purpleDye();
+
+        @Nullable Color purpleFirework();
+
+        @Nullable Color purpleMap();
+
+        @Nullable Color quartzMap();
+
+        @Nullable Color redDye();
+
+        @Nullable Color redFirework();
+
+        @Nullable Color redMap();
+
+        @Nullable Color redText();
+
+        @Nullable Color sandMap();
+
+        @Nullable Color silverDye();
+
+        @Nullable Color silverFirework();
+
+        @Nullable Color silverMap();
+
+        @Nullable Color snowMap();
+
+        @Nullable Color stoneMap();
+
+        @Nullable Color tntMap();
+
+        @Nullable Color waterMap();
+
+        @Nullable Color whiteDye();
+
+        @Nullable Color whiteFirework();
+
+        @Nullable Color whiteText();
+
+        @Nullable Color woodMap();
+
+        @Nullable Color yellowDye();
+
+        @Nullable Color yellowFirework();
+
+        @Nullable Color yellowMap();
+
+        @Nullable Color yellowText();
 
     }
 

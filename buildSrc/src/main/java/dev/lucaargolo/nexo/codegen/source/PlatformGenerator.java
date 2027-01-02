@@ -1,5 +1,7 @@
 package dev.lucaargolo.nexo.codegen.source;
 
+import dev.lucaargolo.nexo.codegen.catalog.ColorCatalogs;
+import dev.lucaargolo.nexo.codegen.catalog.ColorCatalogs.VersionedColorSpec;
 import dev.lucaargolo.nexo.codegen.catalog.KeyCatalogs;
 import dev.lucaargolo.nexo.codegen.catalog.KeyCatalogs.VersionedKeySpec;
 import dev.lucaargolo.nexo.codegen.catalog.VersionSnapshot;
@@ -49,7 +51,8 @@ public final class PlatformGenerator {
             File commonRoot,
             List<VersionSnapshot> snapshots,
             Map<String, VersionMappings> mappingsByVersion,
-            List<VersionedKeySpec> keySpecs
+            List<VersionedKeySpec> keySpecs,
+            VersionedColorSpec colorSpec
     ) throws IOException {
         File apiDir = new File(apiRoot, "dev/lucaargolo/nexo/api/platform");
         File apiMcDir = new File(apiDir, "minecraft");
@@ -60,8 +63,8 @@ public final class PlatformGenerator {
         for (VersionSnapshot snap : snapshots) {
             String verClass = MinecraftNaming.versionClassName(snap.version());
             String implClass = verClass + "Impl";
-            List<ApiDecl> apiDecls = emitApi(new File(apiMcDir, verClass + ".java"), snap, verClass, keySpecs);
-            emitImpl(new File(commonMcDir, implClass + ".java"), snap, verClass, implClass, mappingsByVersion.get(snap.version()), apiDecls, keySpecs);
+            List<ApiDecl> apiDecls = emitApi(new File(apiMcDir, verClass + ".java"), snap, verClass, keySpecs, colorSpec);
+            emitImpl(new File(commonMcDir, implClass + ".java"), snap, verClass, implClass, mappingsByVersion.get(snap.version()), apiDecls, keySpecs, colorSpec);
         }
         emitRootApi(new File(apiDir, "MinecraftPlatform.java"), snapshots);
         emitRootImpl(new File(commonDir, "MinecraftPlatformImpl.java"), snapshots);
@@ -193,7 +196,13 @@ public final class PlatformGenerator {
         Files.writeString(file.toPath(), sb.toString(), StandardCharsets.UTF_8);
     }
 
-    private List<ApiDecl> emitApi(File file, VersionSnapshot snap, String verClass, List<VersionedKeySpec> keySpecs) throws IOException {
+    private List<ApiDecl> emitApi(
+            File file,
+            VersionSnapshot snap,
+            String verClass,
+            List<VersionedKeySpec> keySpecs,
+            VersionedColorSpec colorSpec
+    ) throws IOException {
         List<ApiDecl> decls = new ArrayList<>();
         for (FeatureSpec spec : VersionSnapshot.FEATURE_SPECS) {
             Set<String> ids = snap.catalogs().features().get(spec.key());
@@ -223,6 +232,10 @@ public final class PlatformGenerator {
             addApiDecl(decls, "key:" + spec.accessor(), spec.accessor(), spec.nestedName(), "@Nullable Key<" + spec.keyType() + ">",
                     idToMethod, List.of("dev.lucaargolo.nexo.api.util.Key", "org.jetbrains.annotations.Nullable"), verClass);
         }
+        Map<String, String> colorIdToMethod = new LinkedHashMap<>();
+        colorSpec.entries().getOrDefault(snap.version(), List.of()).forEach(e -> colorIdToMethod.put(e.id(), e.method()));
+        addApiDecl(decls, "color:colors", "colors", "Colors", "@Nullable Color",
+                colorIdToMethod, List.of("dev.lucaargolo.nexo.api.util.Color", "org.jetbrains.annotations.Nullable"), verClass);
 
         Set<String> imports = new TreeSet<>(List.of("dev.lucaargolo.nexo.api.platform.MinecraftPlatform", "org.jetbrains.annotations.ApiStatus", "org.jetbrains.annotations.NotNull"));
         decls.stream().filter(d -> d.defineHere() && !d.emitMethods().isEmpty()).forEach(d -> imports.addAll(d.imports()));
@@ -288,9 +301,10 @@ public final class PlatformGenerator {
             String implClass,
             VersionMappings mappings,
             List<ApiDecl> apiDecls,
-            List<VersionedKeySpec> keySpecs
+            List<VersionedKeySpec> keySpecs,
+            VersionedColorSpec colorSpec
     ) throws IOException {
-        List<ImplDecl> decls = collectImplDecls(snap, implClass, mappings, apiDecls, keySpecs);
+        List<ImplDecl> decls = collectImplDecls(snap, implClass, mappings, apiDecls, keySpecs, colorSpec);
         List<MapDecl> mapDecls = collectMapDecls(implClass, mappings);
         Map<String, Map<String, String>> renamedTags = collectRenamedTags(mappings);
 
@@ -331,7 +345,8 @@ public final class PlatformGenerator {
             String nestedImpl = d.defineHere() ? d.nestedName() + "Impl" : d.implOwner() + "." + d.nestedName() + "Impl";
             sb.append("\n    @Override\n    public @NotNull ").append(apiType).append(" ").append(d.accessor()).append("() {\n")
                     .append("        if (this.").append(d.accessor()).append(" == null) {\n")
-                    .append("            this.").append(d.accessor()).append(" = new ").append(nestedImpl).append("tag".equals(d.kind()) ? "();\n" : "(this.nexo);\n")
+                    .append("            this.").append(d.accessor()).append(" = new ").append(nestedImpl)
+                    .append("tag".equals(d.kind()) || "color".equals(d.kind()) ? "();\n" : "(this.nexo);\n")
                     .append("        }\n        return this.").append(d.accessor()).append(";\n    }\n");
         }
         emitBuildFeatureMap(sb, mapDecls);
@@ -519,7 +534,8 @@ public final class PlatformGenerator {
             String implClass,
             VersionMappings mappings,
             List<ApiDecl> apiDecls,
-            List<VersionedKeySpec> keySpecs
+            List<VersionedKeySpec> keySpecs,
+            VersionedColorSpec colorSpec
     ) {
         Map<String, ApiDecl> apiByKey = new HashMap<>();
         apiDecls.forEach(d -> apiByKey.put(d.catalogKey(), d));
@@ -565,6 +581,12 @@ public final class PlatformGenerator {
             List<String> imps = List.of("dev.lucaargolo.nexo.api.util.Key");
             addImplDecl(decls, "key", api, implClass, spec.keyType(), "", "", "", "", active, Map.of(), resolved, imps, imps);
         }
+        ApiDecl colorApi = Objects.requireNonNull(apiByKey.get("color:colors"));
+        Map<String, String> activeColors = ColorCatalogs.resolveActiveColors(colorSpec, snap.version(), this.currentVersion);
+        Map<String, String> resolvedColors = new LinkedHashMap<>();
+        colorApi.idToMethod().forEach((id, m) -> resolvedColors.put(m, activeColors.get(id) != null ? activeColors.get(id) : "NULL"));
+        List<String> colorImps = List.of("dev.lucaargolo.nexo.api.util.Color", "dev.lucaargolo.nexo.platform.MinecraftColors");
+        addImplDecl(decls, "color", colorApi, implClass, "Color", "", "", "", "", activeColors, Map.of(), resolvedColors, colorImps, colorImps);
         return decls;
     }
 
@@ -613,7 +635,8 @@ public final class PlatformGenerator {
         List<String> reqImps = List.of();
         PrevImpl prev = this.prevImplByKey.get(api.catalogKey());
         if (defineHere) {
-            boolean canExtend = prev != null && (!"key".equals(kind) || prev.apiOwner().equals(apiOwner)
+            boolean strictExtend = "key".equals(kind) || "color".equals(kind);
+            boolean canExtend = prev != null && (!strictExtend || prev.apiOwner().equals(apiOwner)
                     || (api.parentApiClass() != null && prev.apiOwner().equals(api.parentApiClass())));
             if (canExtend) {
                 parentImpl = prev.implOwner();
@@ -650,7 +673,7 @@ public final class PlatformGenerator {
             sb.append(" extends ").append(decl.parentImpl()).append(".").append(nestedImpl);
         }
         sb.append(" implements ").append(apiType).append(" {\n");
-        if (!"tag".equals(decl.kind())) {
+        if (!"tag".equals(decl.kind()) && !"color".equals(decl.kind())) {
             if (decl.parentImpl() == null) {
                 sb.append("\n        protected final @NotNull NexoMinecraft nexo;\n\n        public ")
                         .append(nestedImpl).append("(@NotNull NexoMinecraft nexo) {\n            this.nexo = nexo;\n        }\n");
@@ -671,7 +694,7 @@ public final class PlatformGenerator {
                     sb.append("\n        protected @NotNull Feature.Identity<").append(decl.type()).append("> get(@NotNull String id) {\n")
                             .append("loots".equals(decl.accessor())
                                     ? "            return MinecraftLoot.wrap(this.nexo, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace(id)), null).identity();\n"
-                                    : "            return this.nexo.getFeature(" + decl.typeExpr() + ", Location.of(\"minecraft\", id));\n")
+                                    : "            return this.nexo.features().get(" + decl.typeExpr() + ", Location.of(\"minecraft\", id));\n")
                             .append("        }\n");
                 }
             }
@@ -688,7 +711,7 @@ public final class PlatformGenerator {
                         case "get" -> """
 
                                 protected @NotNull Feature.Identity<DataBase<?>> get(@NotNull String id) {
-                                    return this.nexo.getFeature(Feature.Type.data(), Location.of("minecraft", id));
+                                    return this.nexo.features().get(Feature.Type.data(), Location.of("minecraft", id));
                                 }
                         """;
                         case "getDouble" -> """
@@ -696,7 +719,7 @@ public final class PlatformGenerator {
                                 protected @NotNull Feature.Identity<DataBase<Double>> getDouble(@NotNull String id) {
                                     return MinecraftFeature.filter(
                                             this.nexo,
-                                            this.nexo.getFeature(Feature.Type.data(), Location.of("minecraft", id)),
+                                            this.nexo.features().get(Feature.Type.data(), Location.of("minecraft", id)),
                                             data -> data.initial() instanceof Double ? Nexo.<DataBase<Double>>type(DataBase.class).cast(data) : null
                                     );
                                 }
@@ -706,7 +729,7 @@ public final class PlatformGenerator {
                                 protected @NotNull Feature.Identity<DataBase.Constrained<?>> getConstrained(@NotNull String id) {
                                     return MinecraftFeature.filter(
                                             this.nexo,
-                                            this.nexo.getFeature(Feature.Type.data(), Location.of("minecraft", id)),
+                                            this.nexo.features().get(Feature.Type.data(), Location.of("minecraft", id)),
                                             data -> data instanceof DataBase.Constrained<?> constrained ? constrained : null
                                     );
                                 }
@@ -723,7 +746,7 @@ public final class PlatformGenerator {
                 });
                 if (decl.parentImpl() == null) {
                     sb.append("\n        protected @Nullable ").append(decl.type()).append(" get(@NotNull String path) {\n")
-                            .append("            return this.nexo.getResource(").append(decl.typeExpr())
+                            .append("            return this.nexo.resources().get(").append(decl.typeExpr())
                             .append(", Location.of(\"minecraft\", path), this.nexo.minecraft().").append(this.runtimeAccessor).append("());\n        }\n");
                 }
             }
@@ -734,6 +757,11 @@ public final class PlatformGenerator {
                 sb.append("\n        @Override\n        public ").append(resolved != null ? "@NotNull" : "@Nullable").append(" Key<").append(decl.type()).append("> ")
                         .append(m).append("() {\n            return ")
                         .append(resolved != null ? "this.nexo.createKey(\"minecraft\", " + quote(resolved) + ")" : "null").append(";\n        }\n");
+            });
+            case "color" -> decl.emit().forEach((id, m) -> {
+                String resolved = decl.mapToCur().get(id);
+                sb.append("\n        @Override\n        public @Nullable Color ").append(m).append("() {\n            return ")
+                        .append(resolved != null ? "MinecraftColors.resolve(" + quote(resolved) + ")" : "null").append(";\n        }\n");
             });
             default -> {}
         }
@@ -747,11 +775,12 @@ public final class PlatformGenerator {
             List<VersionSnapshot> snapshots,
             Map<String, VersionMappings> mappings,
             List<VersionedKeySpec> keySpecs,
+            VersionedColorSpec colorSpec,
             String currentVersion
     ) throws IOException {
         File staging = new File(cache, "generated-staging");
         deleteDir(staging);
-        emitAll(new File(staging, "api"), new File(staging, "common"), snapshots, mappings, keySpecs, currentVersion);
+        emitAll(new File(staging, "api"), new File(staging, "common"), snapshots, mappings, keySpecs, colorSpec, currentVersion);
         for (String sub : List.of("feature", "resource", "tag", "key")) {
             deleteDir(new File(apiRoot, "dev/lucaargolo/nexo/api/platform/minecraft/" + sub));
             deleteDir(new File(commonRoot, "dev/lucaargolo/nexo/platform/minecraft/" + sub));
@@ -769,9 +798,10 @@ public final class PlatformGenerator {
             List<VersionSnapshot> snapshots,
             Map<String, VersionMappings> mappingsByVersion,
             List<VersionedKeySpec> keySpecs,
+            VersionedColorSpec colorSpec,
             String currentVersion
     ) throws IOException {
-        new PlatformGenerator(currentVersion).emit(apiRoot, commonRoot, snapshots, mappingsByVersion, keySpecs);
+        new PlatformGenerator(currentVersion).emit(apiRoot, commonRoot, snapshots, mappingsByVersion, keySpecs, colorSpec);
     }
 
     private static String quote(String value) {

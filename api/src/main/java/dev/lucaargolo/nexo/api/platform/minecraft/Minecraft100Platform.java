@@ -19,6 +19,7 @@ import dev.lucaargolo.nexo.api.resource.font.Font;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.model.Model;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -114,6 +115,8 @@ public interface Minecraft100Platform extends MinecraftPlatform.Versioned {
     @NotNull LightLayers lightLayers();
 
     @NotNull Signals signals();
+
+    @NotNull Colors colors();
 
     @ApiStatus.NonExtendable
     interface Blocks {
@@ -2908,6 +2911,101 @@ public interface Minecraft100Platform extends MinecraftPlatform.Versioned {
         @Nullable Key<Key.Signal> redstoneStrong();
 
         @Nullable Key<Key.Signal> redstoneWeak();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Colors {
+
+        @Nullable Color aquaText();
+
+        @Nullable Color blackDye();
+
+        @Nullable Color blackText();
+
+        @Nullable Color blueDye();
+
+        @Nullable Color blueText();
+
+        @Nullable Color brownDye();
+
+        @Nullable Color clayColorMap();
+
+        @Nullable Color clothColorMap();
+
+        @Nullable Color cyanDye();
+
+        @Nullable Color darkAquaText();
+
+        @Nullable Color darkBlueText();
+
+        @Nullable Color darkGrayText();
+
+        @Nullable Color darkGreenText();
+
+        @Nullable Color darkPurpleText();
+
+        @Nullable Color darkRedText();
+
+        @Nullable Color dirtColorMap();
+
+        @Nullable Color foliageColorMap();
+
+        @Nullable Color goldText();
+
+        @Nullable Color grassColorMap();
+
+        @Nullable Color grayDye();
+
+        @Nullable Color grayText();
+
+        @Nullable Color greenDye();
+
+        @Nullable Color greenText();
+
+        @Nullable Color iceColorMap();
+
+        @Nullable Color ironColorMap();
+
+        @Nullable Color lightBlueDye();
+
+        @Nullable Color lightPurpleText();
+
+        @Nullable Color limeDye();
+
+        @Nullable Color magentaDye();
+
+        @Nullable Color orangeDye();
+
+        @Nullable Color pinkDye();
+
+        @Nullable Color purpleDye();
+
+        @Nullable Color redDye();
+
+        @Nullable Color redText();
+
+        @Nullable Color sandColorMap();
+
+        @Nullable Color silverDye();
+
+        @Nullable Color snowColorMap();
+
+        @Nullable Color stoneColorMap();
+
+        @Nullable Color tntColorMap();
+
+        @Nullable Color waterColorMap();
+
+        @Nullable Color whiteDye();
+
+        @Nullable Color whiteText();
+
+        @Nullable Color woodColorMap();
+
+        @Nullable Color yellowDye();
+
+        @Nullable Color yellowText();
 
     }
 

@@ -18,6 +18,7 @@ import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -113,6 +114,8 @@ public interface Minecraft1160Platform extends MinecraftPlatform.Versioned {
     @NotNull Minecraft100Platform.LightLayers lightLayers();
 
     @NotNull Minecraft150Platform.Signals signals();
+
+    @NotNull Colors colors();
 
     @ApiStatus.NonExtendable
     interface Blocks extends Minecraft1150Platform.Blocks {
@@ -17782,6 +17785,25 @@ public interface Minecraft1160Platform extends MinecraftPlatform.Versioned {
     interface RenderLayers extends Minecraft180Platform.RenderLayers {
 
         @Nullable Key<Key.RenderLayer> tripwire();
+
+    }
+
+    @ApiStatus.NonExtendable
+    interface Colors extends Minecraft1144Platform.Colors {
+
+        @Nullable Color crimsonHyphaeMap();
+
+        @Nullable Color crimsonNyliumMap();
+
+        @Nullable Color crimsonStemMap();
+
+        @Nullable Color warpedHyphaeMap();
+
+        @Nullable Color warpedNyliumMap();
+
+        @Nullable Color warpedStemMap();
+
+        @Nullable Color warpedWartBlockMap();
 
     }
 
