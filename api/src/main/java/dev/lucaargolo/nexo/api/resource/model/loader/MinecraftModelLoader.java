@@ -6,11 +6,13 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Mesh;
 import dev.lucaargolo.nexo.api.render.Transform;
 import dev.lucaargolo.nexo.api.render.util.FloatBuilder;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
+import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.model.Model;
@@ -36,24 +38,12 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Loads JSON models in the Minecraft block/item model format shared across game versions.
- *
- * <p>Version-specific details (supported fields, display transforms, rotations and texture
- * objects) are handled by the versioned subclasses.</p>
- *
- * <p>Some format fields have no representation in the game-independent {@link Model},
- * {@link Mesh} and {@link Material} types and are therefore accepted but ignored:</p>
- * <ul>
- *     <li>{@code elements[].light_emission} (1.21.2+): vertices only carry position, color,
- *     texture coordinates and a normal; there is no per-vertex light or emission channel.</li>
- *     <li>{@code faces.*.tintindex}: material colors are static, so runtime block/item tint
- *     sources cannot be bound per face.</li>
- *     <li>{@code faces.*.cullface}: neighbor-based face culling is a world-meshing concern
- *     and is not stored per face on a {@link Mesh}.</li>
- * </ul>
- */
-public abstract class MinecraftModelLoader implements ResourceLoader<Model> {
+public abstract class MinecraftModelLoader implements ResourceLoader.Platform<Model, MinecraftPlatform.Versioned> {
+
+    @Override
+    public @NotNull Class<MinecraftPlatform.Versioned> platform() {
+        return MinecraftPlatform.Versioned.class;
+    }
 
     @Override
     public boolean supports(@NotNull Location path) {
@@ -66,7 +56,7 @@ public abstract class MinecraftModelLoader implements ResourceLoader<Model> {
     }
 
     @Override
-    public final @Nullable Model load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
+    public final @Nullable Model load(@NotNull Nexo nexo, @NotNull MinecraftPlatform.Versioned platform, @NotNull Location path, byte @NotNull [] data) {
         JsonElement parsed = JsonParser.parseString(new String(data, StandardCharsets.UTF_8));
         if (!parsed.isJsonObject()) {
             return null;
@@ -78,13 +68,18 @@ public abstract class MinecraftModelLoader implements ResourceLoader<Model> {
         }
 
         Map<String, Material<?>> materials = new LinkedHashMap<>();
-        parseMaterials(nexo, chain, materials);
-        return buildModel(nexo, data, chain, materials);
+        parseMaterials(nexo, platform, chain, materials);
+        return buildModel(nexo, platform, data, chain, materials);
     }
 
     protected abstract boolean supportsChain(@NotNull List<@NotNull JsonObject> chain);
 
-    protected void parseMaterials(@NotNull Nexo nexo, @NotNull List<@NotNull JsonObject> chain, @NotNull Map<@NotNull String, @NotNull Material<?>> materials) {
+    protected void parseMaterials(
+            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull List<@NotNull JsonObject> chain,
+            @NotNull Map<@NotNull String, @NotNull Material<?>> materials
+    ) {
         parseStringMaterials(chain, materials);
     }
 
@@ -106,8 +101,8 @@ public abstract class MinecraftModelLoader implements ResourceLoader<Model> {
         return null;
     }
 
-    protected @Nullable Key<Key.ModelTransform> resolveTransformKey(@NotNull Nexo nexo, @NotNull String name) {
-        return baseModelTransformKey(nexo, name);
+    protected @Nullable Key<Key.ModelTransform> resolveTransformKey(@NotNull MinecraftPlatform.Versioned platform, @NotNull String name) {
+        return baseModelTransformKey(platform, name);
     }
 
     protected boolean supportsGuiLight() {
@@ -116,6 +111,7 @@ public abstract class MinecraftModelLoader implements ResourceLoader<Model> {
 
     private @NotNull Model buildModel(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             byte @NotNull [] data,
             @NotNull List<@NotNull JsonObject> chain,
             @NotNull Map<@NotNull String, @NotNull Material<?>> materials
@@ -171,7 +167,7 @@ public abstract class MinecraftModelLoader implements ResourceLoader<Model> {
             }
         }
         if (meshes.isEmpty() && isBuiltinGenerated(chain)) {
-            meshes = buildGeneratedMeshes(nexo, materials);
+            meshes = buildGeneratedMeshes(nexo, platform, materials);
         }
         if (isBuiltinEntity(chain)) {
             meshes = List.of();
@@ -184,7 +180,7 @@ public abstract class MinecraftModelLoader implements ResourceLoader<Model> {
                     : chain.get(i).has("transforms") ? chain.get(i).getAsJsonObject("transforms") : null;
             if (display != null) {
                 for (var entry : display.entrySet()) {
-                    Key<Key.ModelTransform> transformKey = resolveTransformKey(nexo, entry.getKey());
+                    Key<Key.ModelTransform> transformKey = resolveTransformKey(platform, entry.getKey());
                     if (transformKey == null) {
                         continue;
                     }
@@ -217,10 +213,7 @@ public abstract class MinecraftModelLoader implements ResourceLoader<Model> {
             }
         }
         if (guiLightDirection != null) {
-            Key<Key.ModelLight> guiLightKey = nexo.minecraft().modelLights().gui();
-            if (guiLightKey != null) {
-                lights.put(guiLightKey, guiLightDirection);
-            }
+            lights.put(modelKey(platform, "gui"), guiLightDirection);
         }
         return new Model(data, meshes, materials, transforms, shade, lights);
     }
@@ -396,6 +389,7 @@ public abstract class MinecraftModelLoader implements ResourceLoader<Model> {
 
     protected static void parseObjectMaterials(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull List<@NotNull JsonObject> chain,
             @NotNull Map<@NotNull String, @NotNull Material<?>> materials
     ) {
@@ -419,14 +413,12 @@ public abstract class MinecraftModelLoader implements ResourceLoader<Model> {
             }
         }
         resolveMaterials(values, materials);
-        Key<Key.RenderLayer> translucentLayer = nexo.minecraft().renderLayers().translucent();
-        if (translucentLayer != null) {
-            for (String key : values.keySet()) {
-                if (resolveTranslucent(key, values, translucent, new ArrayList<>())) {
-                    Material<?> material = materials.get(key);
-                    if (material != null) {
-                        material.withLayer(translucentLayer);
-                    }
+        Key<Key.RenderLayer> translucentLayer = modelKey(platform, "translucent");
+        for (String key : values.keySet()) {
+            if (resolveTranslucent(key, values, translucent, new ArrayList<>())) {
+                Material<?> material = materials.get(key);
+                if (material != null) {
+                    material.withLayer(translucentLayer);
                 }
             }
         }
@@ -485,19 +477,16 @@ public abstract class MinecraftModelLoader implements ResourceLoader<Model> {
         return matrix.translate(-origin.x, -origin.y, -origin.z);
     }
 
-    protected static @Nullable Key<Key.ModelTransform> baseModelTransformKey(@NotNull Nexo nexo, @NotNull String name) {
-        return switch (name.toLowerCase(Locale.ROOT)) {
-            case "none" -> nexo.minecraft().modelTransforms().none();
-            case "thirdperson_lefthand" -> nexo.minecraft().modelTransforms().thirdpersonLefthand();
-            case "thirdperson_righthand" -> nexo.minecraft().modelTransforms().thirdpersonRighthand();
-            case "firstperson_lefthand" -> nexo.minecraft().modelTransforms().firstpersonLefthand();
-            case "firstperson_righthand" -> nexo.minecraft().modelTransforms().firstpersonRighthand();
-            case "head" -> nexo.minecraft().modelTransforms().head();
-            case "gui" -> nexo.minecraft().modelTransforms().gui();
-            case "ground" -> nexo.minecraft().modelTransforms().ground();
-            case "fixed" -> nexo.minecraft().modelTransforms().fixed();
+    protected static @Nullable Key<Key.ModelTransform> baseModelTransformKey(@NotNull MinecraftPlatform.Versioned platform, @NotNull String name) {
+        String normalized = name.toLowerCase(Locale.ROOT);
+        String path = switch (normalized) {
+            case "firstperson" -> "firstperson_righthand";
+            case "thirdperson" -> "thirdperson_righthand";
+            case "firstperson_lefthand", "firstperson_righthand", "thirdperson_lefthand", "thirdperson_righthand",
+                    "head", "gui", "ground", "fixed", "none" -> normalized;
             default -> null;
         };
+        return path != null ? modelKey(platform, path) : null;
     }
 
     protected static @NotNull Vector3f parseFloat3(@NotNull JsonObject object, @NotNull String key, float defaultValue) {
@@ -516,6 +505,10 @@ public abstract class MinecraftModelLoader implements ResourceLoader<Model> {
         return colon < 0
                 ? Location.of("minecraft", value)
                 : Location.of(value.substring(0, colon), value.substring(colon + 1));
+    }
+
+    private static <T> @NotNull Key<T> modelKey(@NotNull MinecraftPlatform.Versioned platform, @NotNull String path) {
+        return Key.create(platform.nexo().minecraft(), "minecraft", path);
     }
 
     private static float columnRescale(@NotNull Vector3f column) {
@@ -615,19 +608,23 @@ public abstract class MinecraftModelLoader implements ResourceLoader<Model> {
         return false;
     }
 
-    private static @NotNull List<@NotNull Mesh> buildGeneratedMeshes(@NotNull Nexo nexo, @NotNull Map<@NotNull String, @NotNull Material<?>> materials) {
+    private static @NotNull List<@NotNull Mesh> buildGeneratedMeshes(
+            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull Map<@NotNull String, @NotNull Material<?>> materials
+    ) {
         List<Mesh> result = new ArrayList<>();
         Matrix4f identity = new Matrix4f();
         JsonObject frontFace = uvFace(0, 0, 16, 16);
         JsonObject backFace = uvFace(16, 0, 0, 16);
-        Key<Key.RenderLayer> cutout = nexo.minecraft().renderLayers().cutout();
+        Key<Key.RenderLayer> cutout = modelKey(platform, "cutout");
         for (int layer = 0; layer < 8; layer++) {
             String key = "layer" + layer;
             Material<?> material = materials.get(key);
             if (material == null) {
                 continue;
             }
-            if (cutout != null && material.layer() == null) {
+            if (material.layer() == null) {
                 material.withLayer(cutout);
             }
             float zOffset = layer * 0.02F;
@@ -655,7 +652,7 @@ public abstract class MinecraftModelLoader implements ResourceLoader<Model> {
             float zMax,
             @NotNull Matrix4f identity
     ) {
-        Image image = Image.load(nexo, textureLocation);
+        Image image = nexo.load(Resource.Type.IMAGE, textureLocation);
         if (image == null) {
             return;
         }

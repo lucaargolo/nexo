@@ -90,7 +90,7 @@ public final class LootTest {
                         .build(id));
 
         // Multi-vault (item + fluid) loot table
-        Feature.Identity<FluidBase> water = nexo.minecraft().fluids().water();
+        Feature.Identity<FluidBase> water = nexo.minecraft().v1211().fluids().water();
         Location mixedLootId = NexoTestMod.id("loot_mixed_vault");
         Feature.Identity<SimpleLoot> mixedLoot = nexo.registerFeature(Feature.Type.LOOT, mixedLootId, (id, policy) -> SimpleLoot.builder()
                 .tag(CUSTOM_LOOT_TAG)
@@ -213,9 +213,9 @@ public final class LootTest {
                         WorldUnit world = TestAssertions.assertNotNull(ctx.world(), "LootTest vanilla server test requires an active world");
 
                         // Vanilla block loot via BlockBase.loot()
-                        Feature.Identity<BlockBase> dirtBlockRef = nexo.minecraft().blocks().dirt();
+                        Feature.Identity<BlockBase> dirtBlockRef = nexo.minecraft().v1211().blocks().dirt();
                         BlockBase dirtBlock = TestAssertions.assertNotNull(dirtBlockRef.orElse(null), "Missing minecraft:dirt block");
-                        ItemBase dirtItem = TestAssertions.assertNotNull(nexo.minecraft().items().dirt().orElse(null), "Missing minecraft:dirt item");
+                        ItemBase dirtItem = TestAssertions.assertNotNull(nexo.minecraft().v1211().items().dirt().orElse(null), "Missing minecraft:dirt item");
                         LootBase dirtLoot = TestAssertions.assertNotNull(dirtBlock.loot(), "minecraft:dirt must expose a LootBase");
                         TestAssertions.assertTrue(dirtLoot.has(BlockLootRole.class), "Vanilla block loot must carry BlockLootRole");
 
@@ -231,7 +231,7 @@ public final class LootTest {
                         TestAssertions.assertEquals(1, countItem(dirtDrops, dirtItem), "Breaking dirt must generate 1x minecraft:dirt");
 
                         // Vanilla chest loot via MinecraftPlatform.loots()
-                        Feature.Identity<LootBase> dungeonChestRef = nexo.minecraft().loots().chestsSimpleDungeon();
+                        Feature.Identity<LootBase> dungeonChestRef = nexo.minecraft().v1211().loots().chestsSimpleDungeon();
                         LootBase dungeonChest = TestAssertions.assertNotNull(
                                 dungeonChestRef.orElse(null),
                                 "MinecraftPlatform.loots() must expose minecraft:chests/simple_dungeon"

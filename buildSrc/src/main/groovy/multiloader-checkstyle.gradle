@@ -18,6 +18,11 @@ dependencies {
     checkstyle files(ClassMemberOrderCheck.protectionDomain.codeSource.location)
 }
 
+tasks.named('checkstyleMain') {
+    exclude '**/platform/minecraft/Minecraft*Platform*.java'
+    exclude '**/platform/MinecraftPlatform*.java'
+}
+
 tasks.named('compileJava') {
     finalizedBy 'checkstyleMain'
 }

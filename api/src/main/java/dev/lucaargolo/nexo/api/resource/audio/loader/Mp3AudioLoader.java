@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
 
-public final class Mp3AudioLoader implements ResourceLoader<Audio> {
+public final class Mp3AudioLoader implements ResourceLoader.Standalone<Audio> {
 
     @Override
     public boolean supports(@NotNull Location path) {

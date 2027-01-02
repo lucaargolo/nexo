@@ -205,8 +205,8 @@ public final class ScreenTest {
                     test.waitUntil(() -> dynamicServerCloses.get() == 1);
 
                     WorldUnit world = TestAssertions.assertNotNull(test.world(), "Expected server world");
-                    Feature.Identity<BlockBase> stone = nexo.minecraft().blocks().stone();
-                    Feature.Identity<BlockBase> air = nexo.minecraft().blocks().air();
+                    Feature.Identity<BlockBase> stone = nexo.minecraft().v1211().blocks().stone();
+                    Feature.Identity<BlockBase> air = nexo.minecraft().v1211().blocks().air();
                     TestAssertions.assertTrue(stone.isPresent(), "Expected vanilla stone block");
                     TestAssertions.assertTrue(air.isPresent(), "Expected vanilla air block");
                     Vector3i blockPos = new Vector3i(0, -63, 2);

@@ -1,15 +1,17 @@
 package dev.lucaargolo.nexo.api.resource.model.loader;
 
 import com.google.gson.JsonObject;
+import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-/**
- * Loads Minecraft 1.21.6 – 1.21.8 JSON models (lifts the 22.5°-step restriction on single-axis
- * {@code rotation.angle} while keeping it within {@code [-45, 45]}).
- */
 public final class Minecraft1216ModelLoader extends MinecraftModelLoader {
+
+    @Override
+    public boolean supports(@NotNull MinecraftPlatform.Versioned platform) {
+        return platform.dataVersion() >= 4435 && platform.dataVersion() < 4554;
+    }
 
     @Override
     protected boolean supportsChain(@NotNull List<@NotNull JsonObject> chain) {

@@ -20,7 +20,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
 
-public final class OggAudioLoader implements ResourceLoader<Audio> {
+public final class OggAudioLoader implements ResourceLoader.Standalone<Audio> {
 
     private static final int READ_BUFFER_SIZE = 4096;
 

@@ -755,7 +755,6 @@ public final class Utils {
             return type;
         }
 
-        /** Returns whether the mapped method requires an implementation rather than overriding a concrete method. */
         public boolean isAbstract(@NotNull String memberName, @NotNull Class<?> returnType, @NotNull Class<?> @NotNull ... parameterTypes) {
             Method method = findMethod(type, memberName, returnType, parameterTypes);
             return !overrides.contains(method) && Modifier.isAbstract(method.getModifiers());

@@ -1,10 +1,6 @@
 package dev.lucaargolo.nexo.api.resource.language;
 
 import com.google.gson.Gson;
-import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.resource.Resource;
-import dev.lucaargolo.nexo.api.resource.ResourceLoader;
-import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -66,14 +62,6 @@ public final class Language {
 
     public boolean contains(@NotNull String key) {
         return this.translate(key) != null;
-    }
-
-    public static @Nullable Language load(@NotNull Nexo nexo, @NotNull Location path) {
-        return ResourceLoader.load(nexo, Resource.Type.LANGUAGE, path);
-    }
-
-    public static @Nullable Language load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        return ResourceLoader.load(nexo, Resource.Type.LANGUAGE, path, data);
     }
 
 }

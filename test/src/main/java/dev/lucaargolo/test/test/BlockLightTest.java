@@ -33,7 +33,7 @@ public final class BlockLightTest {
     private BlockLightTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
-        Key<Key.LightLayer> blockLight = Objects.requireNonNull(nexo.minecraft().lightLayers().block());
+        Key<Key.LightLayer> blockLight = Objects.requireNonNull(nexo.minecraft().v1211().lightLayers().block());
         Location dynamicLevelId = NexoTestMod.id("dynamic_lamp_level");
         Feature.Identity<IntegerData> dynamicLevel = nexo.registerFeature(Feature.Type.data(), dynamicLevelId, id -> new IntegerData(id, 0));
 
@@ -62,7 +62,7 @@ public final class BlockLightTest {
         Location luminousFluidId = NexoTestMod.id("luminous_fluid");
         Feature.Identity<FluidBase> luminousFluid = nexo.registerFeature(Feature.Type.FLUID, luminousFluidId, id -> new SimpleFluid(
                 id,
-                nexo.minecraft().fluids().lava().get().sprite(),
+                nexo.minecraft().v1211().fluids().lava().get().sprite(),
                 Color.ofArgb(0xFFFF4400)
         ) {
             @Override
@@ -76,11 +76,11 @@ public final class BlockLightTest {
                 .onClient(test -> test.await("done"))
                 .onServer(test -> {
                     WorldUnit overworld = Objects.requireNonNull(test.world());
-                    Feature.Identity<BlockBase> air = nexo.minecraft().blocks().air();
-                    Feature.Identity<BlockBase> stone = nexo.minecraft().blocks().stone();
-                    Feature.Identity<BlockBase> glowstone = nexo.minecraft().blocks().glowstone();
-                    Feature.Identity<FluidBase> water = nexo.minecraft().fluids().water();
-                    Feature.Identity<FluidBase> lava = nexo.minecraft().fluids().lava();
+                    Feature.Identity<BlockBase> air = nexo.minecraft().v1211().blocks().air();
+                    Feature.Identity<BlockBase> stone = nexo.minecraft().v1211().blocks().stone();
+                    Feature.Identity<BlockBase> glowstone = nexo.minecraft().v1211().blocks().glowstone();
+                    Feature.Identity<FluidBase> water = nexo.minecraft().v1211().fluids().water();
+                    Feature.Identity<FluidBase> lava = nexo.minecraft().v1211().fluids().lava();
 
                     Vector3i staticPos = new Vector3i(20, 70, 20);
                     Vector3i staticAdjacent = new Vector3i(21, 70, 20);
@@ -199,11 +199,11 @@ public final class BlockLightTest {
                 .onClient(test -> test.await("done"))
                 .onServer(test -> {
                     WorldUnit overworld = Objects.requireNonNull(test.world());
-                    Feature.Identity<BlockBase> air = nexo.minecraft().blocks().air();
-                    Feature.Identity<BlockBase> stone = nexo.minecraft().blocks().stone();
-                    Feature.Identity<BlockBase> piston = nexo.minecraft().blocks().piston();
-                    Feature.Identity<BlockBase> stickyPiston = nexo.minecraft().blocks().stickyPiston();
-                    Feature.Identity<BlockBase> redstoneBlock = nexo.minecraft().blocks().redstoneBlock();
+                    Feature.Identity<BlockBase> air = nexo.minecraft().v1211().blocks().air();
+                    Feature.Identity<BlockBase> stone = nexo.minecraft().v1211().blocks().stone();
+                    Feature.Identity<BlockBase> piston = nexo.minecraft().v1211().blocks().piston();
+                    Feature.Identity<BlockBase> stickyPiston = nexo.minecraft().v1211().blocks().stickyPiston();
+                    Feature.Identity<BlockBase> redstoneBlock = nexo.minecraft().v1211().blocks().redstoneBlock();
 
                     Vector3i farPos = new Vector3i(20, 80, 20);
                     Vector3i farSample = new Vector3i(38, 80, 20);

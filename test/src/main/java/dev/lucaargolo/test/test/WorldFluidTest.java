@@ -3,6 +3,7 @@ package dev.lucaargolo.test.test;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
+import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
@@ -24,22 +25,29 @@ public final class WorldFluidTest {
     private WorldFluidTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
+        Location propertiesId = NexoTestMod.id("fluid_property_aliases");
+        nexo.registerFeature(Feature.Type.TEST, propertiesId, (id, policy) -> SimpleTest.loading()
+                .server(true)
+                .clients(0)
+                .onLoad(test -> verifyProperties(nexo))
+                .build(id));
+
         Location testId = NexoTestMod.id("world_fluid_interactions");
         nexo.registerFeature(Feature.Type.TEST, testId, (id, policy) -> SimpleTest.server()
                 .onServer(test -> {
                     WorldUnit overworld = Objects.requireNonNull(test.world());
-                    WorldUnit nether = Objects.requireNonNull(test.world(nexo.minecraft().worlds().theNether().location()));
-                    Feature.Identity<FluidBase> water = nexo.minecraft().fluids().water();
-                    Feature.Identity<FluidBase> lava = nexo.minecraft().fluids().lava();
-                    Feature.Identity<BlockBase> air = nexo.minecraft().blocks().air();
-                    Feature.Identity<BlockBase> stone = nexo.minecraft().blocks().stone();
-                    Feature.Identity<BlockBase> grassBlock = nexo.minecraft().blocks().grassBlock();
-                    Feature.Identity<BlockBase> shortGrass = nexo.minecraft().blocks().shortGrass();
-                    Feature.Identity<BlockBase> oakStairs = nexo.minecraft().blocks().oakStairs();
+                    WorldUnit nether = Objects.requireNonNull(test.world(nexo.minecraft().v1211().worlds().theNether().location()));
+                    Feature.Identity<FluidBase> water = nexo.minecraft().v1211().fluids().water();
+                    Feature.Identity<FluidBase> lava = nexo.minecraft().v1211().fluids().lava();
+                    Feature.Identity<BlockBase> air = nexo.minecraft().v1211().blocks().air();
+                    Feature.Identity<BlockBase> stone = nexo.minecraft().v1211().blocks().stone();
+                    Feature.Identity<BlockBase> grassBlock = nexo.minecraft().v1211().blocks().grassBlock();
+                    Feature.Identity<BlockBase> shortGrass = nexo.minecraft().v1211().blocks().shortGrass();
+                    Feature.Identity<BlockBase> oakStairs = nexo.minecraft().v1211().blocks().oakStairs();
 
                     // 1. FluidBase sound(Key, FluidUnit)
-                    Key<Key.FluidSound> fillKey = Objects.requireNonNull(nexo.minecraft().fluidSounds().fill());
-                    Key<Key.FluidSound> emptyKey = Objects.requireNonNull(nexo.minecraft().fluidSounds().empty());
+                    Key<Key.FluidSound> fillKey = Objects.requireNonNull(nexo.minecraft().v1211().fluidSounds().fill());
+                    Key<Key.FluidSound> emptyKey = Objects.requireNonNull(nexo.minecraft().v1211().fluidSounds().empty());
                     SoundUnit waterFill = TestAssertions.assertNotNull(water.get().sound(fillKey, Objects.requireNonNull(nexo.unit(water))), "Water fill sound should not be null");
                     SoundUnit waterEmpty = TestAssertions.assertNotNull(water.get().sound(emptyKey, Objects.requireNonNull(nexo.unit(water))), "Water empty sound should not be null");
                     SoundUnit lavaFill = TestAssertions.assertNotNull(lava.get().sound(fillKey, Objects.requireNonNull(nexo.unit(lava))), "Lava fill sound should not be null");
@@ -113,6 +121,32 @@ public final class WorldFluidTest {
                     }
                 })
                 .build(id));
+    }
+
+    private static void verifyProperties(@NotNull Nexo nexo) {
+        Location canonicalId = Location.of("minecraft", "fluid/flowing_water/level");
+        Location legacyId = Location.of("minecraft", "flowing_water/level");
+        Feature.Identity<DataBase<?>> canonical = nexo.getFeature(Feature.Type.data(), canonicalId);
+        TestAssertions.assertTrue(canonical.get() instanceof DataBase.Constrained<?> data && data.values().size() == 8,
+                "The canonical flowing water level should expose the eight fluid levels");
+        TestAssertions.assertEquals(canonical, nexo.getFeature(Feature.Type.data(), legacyId), "The old ID should alias the same registered data");
+        TestAssertions.assertEquals(canonical, nexo.minecraft().v1212().feature(Feature.Type.data(), legacyId),
+                "Versioned lookup should resolve the unambiguous fluid alias");
+        TestAssertions.assertEquals(canonical, nexo.minecraft().v1212().properties().flowingWaterLevel(),
+                "The historical accessor should resolve through the fluid owner");
+        TestAssertions.assertEquals(canonical, nexo.minecraft().v1212().properties().fluidFlowingWaterLevel(),
+                "The fluid-qualified accessor should resolve the same property");
+
+        Location missingId = NexoTestMod.id("Native-incompatible/value");
+        TestAssertions.assertEquals(missingId, nexo.getFeature(Feature.Type.data(), missingId).location(),
+                "A Nexo-only location should remain available for normal data lookup");
+
+        Location blockId = Location.of("minecraft", "water/level");
+        var blockProperty = nexo.minecraft().v2640().properties().waterLevel();
+        TestAssertions.assertEquals(blockId, blockProperty.location(), "The shared historical ID should belong to the block");
+        TestAssertions.assertEquals(16, blockProperty.get().values().size(), "The block should retain its sixteen levels");
+        TestAssertions.assertEquals(null, nexo.minecraft().v2640().properties().fluidWaterLevel().orNull(),
+                "The unified fluid level should not resolve to the unrelated block property");
     }
 
 }

@@ -1,11 +1,6 @@
 package dev.lucaargolo.nexo.api.resource.font;
 
-import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.resource.Resource;
-import dev.lucaargolo.nexo.api.resource.ResourceLoader;
-import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.Objects;
@@ -55,14 +50,6 @@ public final class Font {
 
     public boolean linearFiltering() {
         return linearFiltering;
-    }
-
-    public static @Nullable Font load(@NotNull Nexo nexo, @NotNull Location path) {
-        return ResourceLoader.load(nexo, Resource.Type.FONT, path);
-    }
-
-    public static @Nullable Font load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        return ResourceLoader.load(nexo, Resource.Type.FONT, path, data);
     }
 
 }

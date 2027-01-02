@@ -71,7 +71,7 @@ public final class RaycastTest {
         Feature.Identity<SimpleBiome> biomeA = nexo.registerFeature(Feature.Type.BIOME, biomeAId, id -> SimpleBiome.builder().climate(10.0F, 0.5F).build(id));
         Location biomeBId = NexoTestMod.id("raycast_biome_b");
         Feature.Identity<SimpleBiome> biomeB = nexo.registerFeature(Feature.Type.BIOME, biomeBId, id -> SimpleBiome.builder().climate(20.0F, 0.1F).build(id));
-        Feature.Identity<BlockBase> stoneForWorld = nexo.minecraft().blocks().stone();
+        Feature.Identity<BlockBase> stoneForWorld = nexo.minecraft().v1211().blocks().stone();
         Location biomeWorldId = NexoTestMod.id("raycast_biome_world");
         if (stoneForWorld.isPresent()) {
             BiomeProvider splitBiomes = BiomeProvider.of(Set.of(biomeA, biomeB), (x, y, z, seed) -> x < 0 ? biomeA : biomeB);
@@ -98,7 +98,7 @@ public final class RaycastTest {
                     TestAssertions.assertEquals(nexoParticle.get(), pHit.particle().feature(), "ParticleHit should wrap the Nexo particle feature");
 
                     // 2. Vanilla ParticleHit on client (via ParticleMixin + ParticleEngineTypeMixin)
-                    Feature.Identity<ParticleBase> flame = nexo.minecraft().particles().flame();
+                    Feature.Identity<ParticleBase> flame = nexo.minecraft().v1211().particles().flame();
                     TestAssertions.assertTrue(flame.isPresent(), "Expected vanilla flame particle");
                     Vector3d vanillaPartPos = new Vector3d(14.5, -60.5, 10.5);
                     clientWorld.spawnParticle(flame, vanillaPartPos, new Vector3d(), 1, new Vector3d(), true);
@@ -130,14 +130,14 @@ public final class RaycastTest {
                     WorldUnit world = TestAssertions.assertNotNull(test.world(), "Expected server world");
                     EntityUnit player = test.player(0);
 
-                    Feature.Identity<BlockBase> stoneRef = nexo.minecraft().blocks().stone();
-                    Feature.Identity<BlockBase> glassRef = nexo.minecraft().blocks().glass();
-                    Feature.Identity<BlockBase> airRef = nexo.minecraft().blocks().air();
-                    Feature.Identity<FluidBase> waterRef = nexo.minecraft().fluids().water();
+                    Feature.Identity<BlockBase> stoneRef = nexo.minecraft().v1211().blocks().stone();
+                    Feature.Identity<BlockBase> glassRef = nexo.minecraft().v1211().blocks().glass();
+                    Feature.Identity<BlockBase> airRef = nexo.minecraft().v1211().blocks().air();
+                    Feature.Identity<FluidBase> waterRef = nexo.minecraft().v1211().fluids().water();
                     BlockBase stone = TestAssertions.assertNotNull(stoneRef.orElse(null), "Expected stone block");
                     BlockBase glass = TestAssertions.assertNotNull(glassRef.orElse(null), "Expected glass block");
                     TestAssertions.assertTrue(airRef.isPresent(), "Expected air block");
-                    BlockBase stoneBricks = TestAssertions.assertNotNull(nexo.minecraft().blocks().stoneBricks().orElse(null), "Expected stone_bricks block");
+                    BlockBase stoneBricks = TestAssertions.assertNotNull(nexo.minecraft().v1211().blocks().stoneBricks().orElse(null), "Expected stone_bricks block");
                     FluidBase water = TestAssertions.assertNotNull(waterRef.orElse(null), "Expected water fluid");
 
                     Vector3i stonePos = new Vector3i(4, -60, 4);
@@ -287,10 +287,10 @@ public final class RaycastTest {
 
                     // 10. Vanilla NoiseBasedChunkGenerator DecorationHit (minecraft:the_nether)
                     WorldUnit nether = TestAssertions.assertNotNull(
-                            test.world(nexo.minecraft().worlds().theNether().location()),
+                            test.world(nexo.minecraft().v1211().worlds().theNether().location()),
                             "Expected vanilla the_nether world"
                     );
-                    BlockBase quartzOre = TestAssertions.assertNotNull(nexo.minecraft().blocks().netherQuartzOre().orElse(null), "Expected nether_quartz_ore block");
+                    BlockBase quartzOre = TestAssertions.assertNotNull(nexo.minecraft().v1211().blocks().netherQuartzOre().orElse(null), "Expected nether_quartz_ore block");
                     Vector3i quartzPos = null;
                     for (int x = 0; x < 16 && quartzPos == null; x++) {
                         for (int z = 0; z < 16 && quartzPos == null; z++) {

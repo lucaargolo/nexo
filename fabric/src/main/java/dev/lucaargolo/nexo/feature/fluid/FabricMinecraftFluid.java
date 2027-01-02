@@ -25,7 +25,7 @@ public class FabricMinecraftFluid extends MinecraftFluid {
         if (variant.isBlank()) {
             return null;
         }
-        var fluidSounds = this.nexo().minecraft().fluidSounds();
+        var fluidSounds = this.nexo().minecraft().v1211().fluidSounds();
         if (type.equals(fluidSounds.fill())) {
             return this.wrapSound(FluidVariantAttributes.getFillSound(variant));
         }

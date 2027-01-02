@@ -64,7 +64,7 @@ public class MinecraftFluid extends FluidBase {
         FluidState defaultState = fluid.defaultFluidState();
         List<Feature.@NotNull Identity<? extends DataBase<?>>> initialData = new ArrayList<>();
         for (Property<?> property : fluid.getStateDefinition().getProperties()) {
-            Location location = NexoMinecraft.id(holder).withPath(l -> l.path() + "/" + property.getName());
+            Location location = NexoMinecraft.id(holder).withPath(l -> "fluid/" + l.path() + "/" + property.getName());
             Feature.Identity<DataBase<?>> data = nexo.registerFeature(Type.data(), location, id -> MinecraftPropertyData.of(id, property, defaultState::getValue));
             initialData.add(data);
         }
@@ -285,11 +285,6 @@ public class MinecraftFluid extends FluidBase {
             return this.location;
         }
 
-        /**
-         * Fluid objects are created lazily: NeoForge only allows constructing vanilla
-         * Fluids while its registries are open (inside RegisterEvent), so both the
-         * source and the flowing fluid are built on first access instead of eagerly.
-         */
         public @NotNull ExtendedFluid source() {
             if (this.source == null) {
                 this.source = createFluid(true);

@@ -12,7 +12,7 @@ import javax.imageio.spi.IIORegistry;
 import java.util.List;
 import java.util.Locale;
 
-public final class WebpImageLoader implements ResourceLoader<Image> {
+public final class WebpImageLoader implements ResourceLoader.Standalone<Image> {
 
     static {
         IIORegistry.getDefaultInstance().registerServiceProvider(new WebPImageReaderSpi());

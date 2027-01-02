@@ -20,6 +20,9 @@ dependencies {
         include it
     }
 
+    // Nexo decodes Ogg resources on servers, where Loom omits Minecraft's client-only JOrbis dependency.
+    minecraftServerRuntimeLibraries "org.jcraft:jorbis:0.0.17"
+
     runtimeOnly(project(':test'))
     runtimeOnly(project(':kibe'))
 }

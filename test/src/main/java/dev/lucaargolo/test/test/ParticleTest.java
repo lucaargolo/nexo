@@ -179,8 +179,8 @@ public final class ParticleTest {
                     );
                     TestAssertions.assertTrue(sparkParticle.get().is(VFX_TAG), "Spark particle must carry VFX_TAG");
 
-                    ParticleBase vanillaFlame = nexo.minecraft().particles().flame().orElse(null);
-                    ParticleBase vanillaDust = nexo.minecraft().particles().dust().orElse(null);
+                    ParticleBase vanillaFlame = nexo.minecraft().v1211().particles().flame().orElse(null);
+                    ParticleBase vanillaDust = nexo.minecraft().v1211().particles().dust().orElse(null);
                     TestAssertions.assertNotNull(vanillaFlame, "Vanilla minecraft:flame particle must be indexed");
                     TestAssertions.assertNotNull(vanillaDust, "Vanilla minecraft:dust particle must be indexed");
 
@@ -294,10 +294,10 @@ public final class ParticleTest {
                         );
 
                         // Vanilla particle bridge (simple + parameterized + emitter)
-                        Feature.Identity<ParticleBase> vanillaFlame = nexo.minecraft().particles().flame();
-                        Feature.Identity<ParticleBase> vanillaDust = nexo.minecraft().particles().dust();
-                        Feature.Identity<ParticleBase> vanillaEffect = nexo.minecraft().particles().entityEffect();
-                        Feature.Identity<ParticleBase> vanillaBlock = nexo.minecraft().particles().block();
+                        Feature.Identity<ParticleBase> vanillaFlame = nexo.minecraft().v1211().particles().flame();
+                        Feature.Identity<ParticleBase> vanillaDust = nexo.minecraft().v1211().particles().dust();
+                        Feature.Identity<ParticleBase> vanillaEffect = nexo.minecraft().v1211().particles().entityEffect();
+                        Feature.Identity<ParticleBase> vanillaBlock = nexo.minecraft().v1211().particles().block();
                         TestAssertions.assertTrue(vanillaFlame.isPresent(), "minecraft:flame must exist");
                         TestAssertions.assertTrue(vanillaDust.isPresent(), "minecraft:dust must exist");
                         TestAssertions.assertTrue(vanillaEffect.isPresent(), "minecraft:entity_effect must exist");

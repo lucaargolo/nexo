@@ -53,11 +53,6 @@ public class MinecraftWorld extends WorldBase {
         return new MinecraftWorld(nexo, location);
     }
 
-    /**
-     * Returns an existing world or creates and indexes a lazy reference for dynamic-registry lookup.
-     * Does not validate against the dimension registry (which is only loaded per-world), so callers must
-     * only pass locations known to exist on the running Minecraft version.
-     */
     public static @NotNull WorldBase reference(@NotNull NexoMinecraft nexo, @NotNull Location location) {
         WorldBase existing = MinecraftFeature.WORLD.lookup(location);
         if (existing != null) {

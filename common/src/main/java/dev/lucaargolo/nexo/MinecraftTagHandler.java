@@ -254,7 +254,7 @@ public final class MinecraftTagHandler {
     }
 
     private <T> boolean injectExtractabilityTags(@NotNull Map<ResourceLocation, Collection<T>> updated) {
-        var items = this.nexo.minecraft().items();
+        var items = this.nexo.minecraft().v1211().items();
         ToolProbe[] probes = {
             new ToolProbe(
                     BlockTags.MINEABLE_WITH_PICKAXE.location(),

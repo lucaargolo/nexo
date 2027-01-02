@@ -4,6 +4,9 @@ import dev.lucaargolo.nexo.api.feature.Feature;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
+import dev.lucaargolo.nexo.api.util.Location;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.properties.Property;
 import org.jetbrains.annotations.NotNull;
 
@@ -82,6 +85,29 @@ public class MinecraftPropertyData<T extends Comparable<T>> extends DataBase.Con
             @NotNull Function<Property<T>, T> provider
     ) {
         return new MinecraftPropertyData<>(identity, property, provider.apply(property));
+    }
+
+    public static @NotNull Location resolveLegacyFluidLocation(@NotNull Location location) {
+        String path = location.path();
+        int slash = path.lastIndexOf('/');
+        if (slash <= 0 || path.startsWith("fluid/")) {
+            return location;
+        }
+        ResourceLocation owner = ResourceLocation.tryBuild(location.namespace(), path.substring(0, slash));
+        if (owner == null) {
+            return location;
+        }
+        String property = path.substring(slash + 1);
+        boolean fluidHasProperty = BuiltInRegistries.FLUID.getOptional(owner)
+                .filter(fluid -> fluid.getStateDefinition().getProperty(property) != null)
+                .isPresent();
+        if (!fluidHasProperty) {
+            return location;
+        }
+        boolean blockHasProperty = BuiltInRegistries.BLOCK.getOptional(owner)
+                .filter(block -> block.getStateDefinition().getProperty(property) != null)
+                .isPresent();
+        return blockHasProperty ? location : location.withPathPrefix("fluid/");
     }
 
 }

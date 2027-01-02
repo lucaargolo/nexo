@@ -1,17 +1,17 @@
 package dev.lucaargolo.nexo.api.resource.model.loader;
 
 import com.google.gson.JsonObject;
-import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.util.Key;
+import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/**
- * Loads Minecraft 1.21.9 – 1.21.10 JSON models (adds {@code on_shelf} display transform).
- */
 public final class Minecraft1219ModelLoader extends MinecraftModelLoader {
+
+    @Override
+    public boolean supports(@NotNull MinecraftPlatform.Versioned platform) {
+        return platform.dataVersion() >= 4554 && platform.dataVersion() < 4671;
+    }
 
     @Override
     protected boolean supportsChain(@NotNull List<@NotNull JsonObject> chain) {
@@ -20,14 +20,6 @@ public final class Minecraft1219ModelLoader extends MinecraftModelLoader {
                 && !hasMultiAxisRotation(chain)
                 && !hasObjectTexture(chain)
                 && !hasShadeDirectionOverride(chain);
-    }
-
-    @Override
-    protected @Nullable Key<Key.ModelTransform> resolveTransformKey(@NotNull Nexo nexo, @NotNull String name) {
-        if ("on_shelf".equalsIgnoreCase(name)) {
-            return nexo.minecraft().modelTransforms().onShelf();
-        }
-        return baseModelTransformKey(nexo, name);
     }
 
 }

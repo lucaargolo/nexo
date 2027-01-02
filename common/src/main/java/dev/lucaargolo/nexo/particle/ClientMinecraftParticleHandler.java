@@ -393,7 +393,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
 
     private void sampleShape(@NotNull EmitterBase.Shape shape, @NotNull SplittableRandom random, @NotNull Vector3d outOffset, @NotNull Vector3d outDir) {
         if (shape instanceof EmitterBase.Shape.MeshSurface(var modelLocation)) {
-            Resource<Model> resource = nexo.getResource(Resource.Type.MODEL, modelLocation);
+            Resource<Model> resource = nexo.getResource(Resource.Type.MODEL, modelLocation, nexo.minecraft().v1211());
             if (resource != null) {
                 Model model = resource.value();
                 List<Mesh> meshes = model.meshes();
@@ -512,7 +512,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         }
 
         Material<?> material = feature.material();
-        Key<Key.RenderLayer> translucentLayer = unit.nexo().minecraft().renderLayers().translucent();
+        Key<Key.RenderLayer> translucentLayer = unit.nexo().minecraft().v1211().renderLayers().translucent();
         boolean translucent = material == null || material.blendMode() != BlendMode.DISABLED || (translucentLayer != null && translucentLayer.equals(material.layer()));
         boolean textured = material != null && material.location() != null;
 
@@ -526,7 +526,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             graphics.depthMode(translucent ? DepthMode.READ_ONLY : DepthMode.ENABLED);
             graphics.bindMaterial(Objects.requireNonNullElseGet(
                     material,
-                    () -> new Material<>(null, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().renderLayers().translucent())
+                    () -> new Material<>(null, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().v1211().renderLayers().translucent())
             ));
             graphics.begin(PrimitiveType.QUADS, textured ? VertexLayout.POSITION_COLOR_TEX : VertexLayout.POSITION_COLOR);
             if (textured) {
@@ -648,7 +648,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             graphics.depthMode(DepthMode.READ_ONLY);
             graphics.bindMaterial(Objects.requireNonNullElseGet(
                     material,
-                    () -> new Material<>(null, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().renderLayers().translucent())
+                    () -> new Material<>(null, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().v1211().renderLayers().translucent())
             ));
             graphics.begin(PrimitiveType.QUADS, textured ? VertexLayout.POSITION_COLOR_TEX : VertexLayout.POSITION_COLOR);
             int count = points.size();

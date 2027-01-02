@@ -1,17 +1,17 @@
 package dev.lucaargolo.nexo.api.resource.model.loader;
 
 import com.google.gson.JsonObject;
+import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-/**
- * Loads Minecraft 1.21.2 – 1.21.5 JSON models (adds {@code elements[].light_emission}).
- *
- * <p>{@code light_emission} is accepted here and in later loaders, but ignored because the
- * game-independent vertex format has no per-vertex emission channel.</p>
- */
 public final class Minecraft1212ModelLoader extends MinecraftModelLoader {
+
+    @Override
+    public boolean supports(@NotNull MinecraftPlatform.Versioned platform) {
+        return platform.dataVersion() >= 4080 && platform.dataVersion() < 4435;
+    }
 
     @Override
     protected boolean supportsChain(@NotNull List<@NotNull JsonObject> chain) {

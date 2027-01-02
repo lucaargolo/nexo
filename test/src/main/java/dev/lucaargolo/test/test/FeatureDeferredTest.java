@@ -66,7 +66,7 @@ public final class FeatureDeferredTest {
                     TestAssertions.assertTrue(lateBindFired.get(), "onBind must invoke immediately when already BOUND");
 
                     // 3. Cross-version absent Minecraft feature returns non-null UNBOUND Deferred
-                    Feature.Identity<BlockBase> futureBlock = nexo.minecraft().blocks().acaciaShelf();
+                    Feature.Identity<BlockBase> futureBlock = nexo.minecraft().v2641().blocks().acaciaShelf();
                     TestAssertions.assertEquals(Feature.Status.UNBOUND, futureBlock.status(), "Future version block must be UNBOUND on 1.21.1");
                     TestAssertions.assertTrue(futureBlock.isEmpty(), "Future version block must be empty");
                     TestAssertions.assertTrue(futureBlock.asOptional().isEmpty(), "asOptional() must be empty for UNBOUND");
@@ -101,8 +101,8 @@ public final class FeatureDeferredTest {
                     );
 
                     // 6. Dynamic registries (worlds & biomes) are BOUND while server is running
-                    Feature.Identity<WorldBase> overworld = nexo.minecraft().worlds().overworld();
-                    Feature.Identity<BiomeBase> plains = nexo.minecraft().biomes().plains();
+                    Feature.Identity<WorldBase> overworld = nexo.minecraft().v1211().worlds().overworld();
+                    Feature.Identity<BiomeBase> plains = nexo.minecraft().v1211().biomes().plains();
                     TestAssertions.assertEquals(Feature.Status.BOUND, overworld.status(), "Overworld must be BOUND during server test");
                     TestAssertions.assertEquals(Feature.Status.BOUND, plains.status(), "Plains biome must be BOUND during server test");
 

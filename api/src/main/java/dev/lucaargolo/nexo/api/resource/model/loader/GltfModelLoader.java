@@ -28,7 +28,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.*;
 
-public final class GltfModelLoader implements ResourceLoader<Model> {
+public final class GltfModelLoader implements ResourceLoader.Standalone<Model> {
 
     private static final @NotNull String DEFAULT_MATERIAL = "default";
 

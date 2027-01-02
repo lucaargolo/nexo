@@ -36,11 +36,11 @@ public final class BlockShapeTest {
     private BlockShapeTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
-        Key<Key.BlockShape> OUTLINE = Objects.requireNonNull(nexo.minecraft().blockShapes().outline());
-        Key<Key.BlockShape> COLLISION = Objects.requireNonNull(nexo.minecraft().blockShapes().collision());
-        Key<Key.BlockShape> OCCLUSION = Objects.requireNonNull(nexo.minecraft().blockShapes().occlusion());
-        Key<Key.BlockShape> SUPPORT = Objects.requireNonNull(nexo.minecraft().blockShapes().support());
-        Key<Key.BlockShape> INTERACTION = Objects.requireNonNull(nexo.minecraft().blockShapes().interaction());
+        Key<Key.BlockShape> OUTLINE = Objects.requireNonNull(nexo.minecraft().v1211().blockShapes().outline());
+        Key<Key.BlockShape> COLLISION = Objects.requireNonNull(nexo.minecraft().v1211().blockShapes().collision());
+        Key<Key.BlockShape> OCCLUSION = Objects.requireNonNull(nexo.minecraft().v1211().blockShapes().occlusion());
+        Key<Key.BlockShape> SUPPORT = Objects.requireNonNull(nexo.minecraft().v1211().blockShapes().support());
+        Key<Key.BlockShape> INTERACTION = Objects.requireNonNull(nexo.minecraft().v1211().blockShapes().interaction());
         Location shapedBlockId = NexoTestMod.id("shaped_block");
         Feature.Identity<BlockBase> shapedBlockRef = nexo.registerFeature(Feature.Type.BLOCK, shapedBlockId, id -> new SimpleBlock(id, null) {
             @Override
@@ -63,10 +63,10 @@ public final class BlockShapeTest {
                 .onClient(test -> test.await("done"))
                 .onServer(test -> {
                     WorldUnit overworld = Objects.requireNonNull(test.world());
-                    Feature.Identity<BlockBase> airRef = nexo.minecraft().blocks().air();
-                    Feature.Identity<BlockBase> stoneRef = nexo.minecraft().blocks().stone();
-                    Feature.Identity<BlockBase> oakSlabRef = nexo.minecraft().blocks().oakSlab();
-                    Feature.Identity<ItemBase> diamondRef = nexo.minecraft().items().diamond();
+                    Feature.Identity<BlockBase> airRef = nexo.minecraft().v1211().blocks().air();
+                    Feature.Identity<BlockBase> stoneRef = nexo.minecraft().v1211().blocks().stone();
+                    Feature.Identity<BlockBase> oakSlabRef = nexo.minecraft().v1211().blocks().oakSlab();
+                    Feature.Identity<ItemBase> diamondRef = nexo.minecraft().v1211().items().diamond();
                     BlockBase shapedBlock = shapedBlockRef.get();
                     BlockBase air = airRef.get();
                     BlockBase stone = stoneRef.get();
@@ -160,7 +160,7 @@ public final class BlockShapeTest {
         if (!(vault instanceof Vault.Slotted<ItemUnit> inventory)) {
             return false;
         }
-        ItemBase diamond = nexo.minecraft().items().diamond().orElse(null);
+        ItemBase diamond = nexo.minecraft().v1211().items().diamond().orElse(null);
         if (diamond == null) {
             return false;
         }

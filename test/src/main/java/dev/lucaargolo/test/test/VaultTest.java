@@ -56,7 +56,7 @@ public final class VaultTest {
             @Override
             public <U extends Unit<?>> @NotNull Map<String, Function<ItemUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
                 return VaultFactory.of(type, FluidUnit.class, "tank", unit -> {
-                    int capacity = Objects.requireNonNull(nexo.unit(nexo.minecraft().fluids().water())).divisor() * 4;
+                    int capacity = Objects.requireNonNull(nexo.unit(nexo.minecraft().v1211().fluids().water())).divisor() * 4;
                     return new DataFluidVault(nexo, unit, storedFluidId, storedFluidAmount, capacity);
                 });
             }
@@ -93,7 +93,7 @@ public final class VaultTest {
             @Override
             public <U extends Unit<?>> @NotNull Map<String, Function<BlockUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
                 return VaultFactory.of(type, FluidUnit.class, "tank", unit -> {
-                    int capacity = Objects.requireNonNull(nexo.unit(nexo.minecraft().fluids().water())).divisor() * 4;
+                    int capacity = Objects.requireNonNull(nexo.unit(nexo.minecraft().v1211().fluids().water())).divisor() * 4;
                     return new DataFluidVault(nexo, unit, storedFluidId, storedFluidAmount, capacity);
                 });
             }
@@ -117,10 +117,10 @@ public final class VaultTest {
                 .onServer(test -> {
                     try {
                         EntityUnit player = test.player(0);
-                        Feature.Identity<FluidBase> water = nexo.minecraft().fluids().water();
+                        Feature.Identity<FluidBase> water = nexo.minecraft().v1211().fluids().water();
                         int bucket = Objects.requireNonNull(nexo.unit(water)).divisor();
-                        Feature.Identity<ItemBase> emptyBucket = nexo.minecraft().items().bucket();
-                        Feature.Identity<ItemBase> waterBucket = nexo.minecraft().items().waterBucket();
+                        Feature.Identity<ItemBase> emptyBucket = nexo.minecraft().v1211().items().bucket();
+                        Feature.Identity<ItemBase> waterBucket = nexo.minecraft().v1211().items().waterBucket();
 
                         Vault.Slotted<ItemUnit> inventory = Objects.requireNonNull(player.slottedVault(ItemUnit.class, "inventory"));
                         inventory.clear();
@@ -227,8 +227,8 @@ public final class VaultTest {
                 .onServer(test -> {
                     try {
                         EntityUnit player = test.player(0);
-                        Feature.Identity<ItemBase> diamond = nexo.minecraft().items().diamond();
-                        Feature.Identity<ItemBase> emerald = nexo.minecraft().items().emerald();
+                        Feature.Identity<ItemBase> diamond = nexo.minecraft().v1211().items().diamond();
+                        Feature.Identity<ItemBase> emerald = nexo.minecraft().v1211().items().emerald();
 
                         // 1. Custom Nexo component-backed item vault (custom key + insert/extract persistence)
                         ItemUnit pouchUnit = Objects.requireNonNull(nexo.unit(itemPouch));
@@ -280,10 +280,10 @@ public final class VaultTest {
                 .onServer(test -> {
                     EntityUnit player = test.player(0);
                     WorldUnit world = Objects.requireNonNull(test.world());
-                    Feature.Identity<BlockBase> chest = nexo.minecraft().blocks().chest();
-                    Feature.Identity<BlockBase> air = nexo.minecraft().blocks().air();
-                    Feature.Identity<ItemBase> goldIngot = nexo.minecraft().items().goldIngot();
-                    Feature.Identity<ItemBase> ironIngot = nexo.minecraft().items().ironIngot();
+                    Feature.Identity<BlockBase> chest = nexo.minecraft().v1211().blocks().chest();
+                    Feature.Identity<BlockBase> air = nexo.minecraft().v1211().blocks().air();
+                    Feature.Identity<ItemBase> goldIngot = nexo.minecraft().v1211().items().goldIngot();
+                    Feature.Identity<ItemBase> ironIngot = nexo.minecraft().v1211().items().ironIngot();
 
                     Vector3i chestPos = new Vector3i(4, 65, 4);
                     Vector3i cratePos = new Vector3i(6, 65, 4);
@@ -337,12 +337,12 @@ public final class VaultTest {
                 .onServer(test -> {
                     EntityUnit player = test.player(0);
                     WorldUnit world = Objects.requireNonNull(test.world());
-                    Feature.Identity<BlockBase> cauldron = nexo.minecraft().blocks().cauldron();
-                    Feature.Identity<BlockBase> air = nexo.minecraft().blocks().air();
-                    Feature.Identity<FluidBase> water = nexo.minecraft().fluids().water();
+                    Feature.Identity<BlockBase> cauldron = nexo.minecraft().v1211().blocks().cauldron();
+                    Feature.Identity<BlockBase> air = nexo.minecraft().v1211().blocks().air();
+                    Feature.Identity<FluidBase> water = nexo.minecraft().v1211().fluids().water();
                     int bucket = Objects.requireNonNull(nexo.unit(water)).divisor();
-                    Feature.Identity<ItemBase> emptyBucket = nexo.minecraft().items().bucket();
-                    Feature.Identity<ItemBase> waterBucket = nexo.minecraft().items().waterBucket();
+                    Feature.Identity<ItemBase> emptyBucket = nexo.minecraft().v1211().items().bucket();
+                    Feature.Identity<ItemBase> waterBucket = nexo.minecraft().v1211().items().waterBucket();
 
                     Vault.Slotted<ItemUnit> inventory = Objects.requireNonNull(player.slottedVault(ItemUnit.class, "inventory"));
 
@@ -413,7 +413,7 @@ public final class VaultTest {
             this.fluidIdData = fluidIdData;
             this.amountData = amountData;
             this.capacity = capacity;
-            FluidUnit unit = Objects.requireNonNull(nexo.unit(nexo.minecraft().fluids().water()));
+            FluidUnit unit = Objects.requireNonNull(nexo.unit(nexo.minecraft().v1211().fluids().water()));
             this.empty = unit.decrement(unit.amount(), unit.divisor());
         }
 
@@ -487,7 +487,7 @@ public final class VaultTest {
             this.holder = holder;
             this.itemIdData = itemIdData;
             this.countData = countData;
-            this.empty = Objects.requireNonNull(nexo.unit(nexo.minecraft().items().air(), 0));
+            this.empty = Objects.requireNonNull(nexo.unit(nexo.minecraft().v1211().items().air(), 0));
         }
 
         @Override

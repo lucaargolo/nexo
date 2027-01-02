@@ -16,7 +16,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-public final class JsonLanguageLoader implements ResourceLoader<Language> {
+public final class JsonLanguageLoader implements ResourceLoader.Standalone<Language> {
 
     private static final @NotNull List<@NotNull String> EXTENSIONS = List.of(".json");
     private static final @NotNull Pattern FORMAT_SPECIFIER = Pattern.compile("%(\\d+\\$)?[\\d.]*[df]");

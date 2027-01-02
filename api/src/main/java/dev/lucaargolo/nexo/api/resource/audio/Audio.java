@@ -1,19 +1,11 @@
 package dev.lucaargolo.nexo.api.resource.audio;
 
-import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.resource.Resource;
-import dev.lucaargolo.nexo.api.resource.ResourceLoader;
-import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.Objects;
 
-/**
- * Decoded audio data normalized to signed 16-bit little-endian PCM.
- */
 public final class Audio {
 
     private final @NotNull Format format;
@@ -55,14 +47,6 @@ public final class Audio {
         return Stream.fromPCM(format, pcm);
     }
 
-    public static @Nullable Audio load(@NotNull Nexo nexo, @NotNull Location path) {
-        return ResourceLoader.load(nexo, Resource.Type.AUDIO, path);
-    }
-
-    public static @Nullable Audio load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        return ResourceLoader.load(nexo, Resource.Type.AUDIO, path, data);
-    }
-
     public interface Stream extends AutoCloseable {
 
         @Override
@@ -70,10 +54,6 @@ public final class Audio {
 
         @NotNull Format format();
 
-        /**
-         * Reads up to {@code maxBytes} of signed 16-bit little-endian PCM data.
-         * Returns an empty buffer when the end of the stream has been reached.
-         */
         @NotNull ByteBuffer read(int maxBytes) throws IOException;
 
         static @NotNull Stream fromPCM(@NotNull Format format, byte @NotNull [] pcm) {

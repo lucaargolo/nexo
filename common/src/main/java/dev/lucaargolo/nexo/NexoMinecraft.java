@@ -52,6 +52,7 @@ import dev.lucaargolo.nexo.builtin.NexoBuiltinHandler;
 import dev.lucaargolo.nexo.particle.MinecraftParticleHandler;
 import dev.lucaargolo.nexo.platform.MinecraftPlatformImpl;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
+import dev.lucaargolo.nexo.feature.data.MinecraftPropertyData;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
@@ -154,16 +155,16 @@ public abstract class NexoMinecraft implements Nexo {
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
 
     private final Map<Resource.Type<?>, Map<Location, Resource<?>>> resources = new ConcurrentHashMap<>();
-    private final Map<Resource.Type<?>, Map<Location, Resource<?>>> resourceCache = new ConcurrentHashMap<>();
+    private final Map<Resource.Type<?>, Map<MinecraftResourceType.CacheKey, Resource<?>>> resourceCache = new ConcurrentHashMap<>();
     private final Map<Resource.Type<?>, List<ResourceLoader<?>>> resourceLoaders = new ConcurrentHashMap<>();
 
     private final Map<ResourceKey<LootTable>, MinecraftLoot> wrappedLoots = new ConcurrentHashMap<>();
 
-    private final @NotNull MinecraftPlatformImpl minecraftPlatform;
+    private final @NotNull MinecraftPlatform minecraftPlatform;
 
     public NexoMinecraft() {
-        this.minecraftPlatform = Utils.loadPlatformClass(this, MinecraftPlatformImpl.class, this);
-        this.minecraftPlatform.init();
+        MinecraftPlatformImpl platform = Utils.loadPlatformClass(this, MinecraftPlatformImpl.class, this);
+        this.minecraftPlatform = platform;
         this.builtinHandler = new NexoBuiltinHandler(this);
         this.discoveryHandler = Utils.loadPlatformClass(this, NexoModDiscoveryHandler.class, this);
         this.testHandler = Utils.loadPlatformClass(this, MinecraftTestHandler.class, this);
@@ -355,7 +356,11 @@ public abstract class NexoMinecraft implements Nexo {
 
     @Override
     public @NotNull <T extends Feature<T, U>, U extends Unit<T>> Feature.Identity<T> getFeature(@NotNull Feature.Type<T, U> type, @NotNull Location location) {
-        return MinecraftFeature.of(type).identity(this, location);
+        MinecraftFeature.Type<T, ?> minecraftType = MinecraftFeature.of(type);
+        if (type.equals(Feature.Type.data()) && minecraftType.registered(location) == null) {
+            location = MinecraftPropertyData.resolveLegacyFluidLocation(location);
+        }
+        return minecraftType.identity(this, location);
     }
 
     @Override
@@ -461,12 +466,32 @@ public abstract class NexoMinecraft implements Nexo {
 
     @Override
     public @Nullable <V> Resource<V> getResource(@NotNull Resource.Type<V> type, @NotNull Location location, @NotNull Resource.Policy policy) {
-        return MinecraftResourceType.of(type).lookup(this, location, policy);
+        return MinecraftResourceType.of(type).lookup(this, location, null, policy);
+    }
+
+    @Override
+    public @Nullable <V> Resource<V> getResource(
+            @NotNull Resource.Type<V> type,
+            @NotNull Location location,
+            @NotNull Platform platform,
+            @NotNull Resource.Policy policy
+    ) {
+        return MinecraftResourceType.of(type).lookup(this, location, platform, policy);
     }
 
     @Override
     public @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location, @NotNull Resource.Policy policy) {
-        return MinecraftResourceType.of(type).register(this, location, policy);
+        return MinecraftResourceType.of(type).register(this, location, null, policy);
+    }
+
+    @Override
+    public @NotNull <V> Resource<V> registerResource(
+            @NotNull Resource.Type<V> type,
+            @NotNull Location location,
+            @NotNull Platform platform,
+            @NotNull Resource.Policy policy
+    ) {
+        return MinecraftResourceType.of(type).register(this, location, platform, policy);
     }
 
     @Override
@@ -476,7 +501,34 @@ public abstract class NexoMinecraft implements Nexo {
             byte @NotNull [] data,
             @NotNull Resource.Policy policy
     ) {
-        return MinecraftResourceType.of(type).register(this, location, data, policy);
+        return MinecraftResourceType.of(type).register(this, location, data, null, policy);
+    }
+
+    @Override
+    public @NotNull <V> Resource<V> registerResource(
+            @NotNull Resource.Type<V> type,
+            @NotNull Location location,
+            byte @NotNull [] data,
+            @NotNull Platform platform,
+            @NotNull Resource.Policy policy
+    ) {
+        return MinecraftResourceType.of(type).register(this, location, data, platform, policy);
+    }
+
+    @Override
+    public @Nullable <V> V load(@NotNull Resource.Type<V> type, @NotNull Location location, @Nullable Platform platform, @NotNull Resource.Policy policy) {
+        return this.loadFromLocation(type, location, platform, policy);
+    }
+
+    @Override
+    public @Nullable <V> V load(
+            @NotNull Resource.Type<V> type,
+            @NotNull Location location,
+            byte @NotNull [] data,
+            @Nullable Platform platform,
+            @NotNull Resource.Policy policy
+    ) {
+        return this.loadFromBytes(type, location, data, platform, policy);
     }
 
     @Override
@@ -742,8 +794,8 @@ public abstract class NexoMinecraft implements Nexo {
         return Nexo.<Map<Location, Resource<V>>>type(Map.class).cast(this.resources.computeIfAbsent(type, k -> new ConcurrentHashMap<>()));
     }
 
-    public <V> @NotNull Map<Location, Resource<V>> getResourceCache(@NotNull Resource.Type<V> type) {
-        return Nexo.<Map<Location, Resource<V>>>type(Map.class).cast(this.resourceCache.computeIfAbsent(type, k -> new ConcurrentHashMap<>()));
+    public <V> @NotNull Map<MinecraftResourceType.CacheKey, Resource<V>> getResourceCache(@NotNull Resource.Type<V> type) {
+        return Nexo.<Map<MinecraftResourceType.CacheKey, Resource<V>>>type(Map.class).cast(this.resourceCache.computeIfAbsent(type, k -> new ConcurrentHashMap<>()));
     }
 
     public void clearResourceCache() {
@@ -1019,6 +1071,153 @@ public abstract class NexoMinecraft implements Nexo {
                 this.testHandler.onLoadingComplete();
             }
         });
+    }
+
+    private <T> @Nullable T loadFromLocation(@NotNull Resource.Type<T> type, @NotNull Location path, @Nullable Platform platform, @NotNull Resource.Policy policy) {
+        List<Exception> failures = new ArrayList<>();
+        String kind = type.name();
+        List<? extends ResourceLoader<T>> loaders = this.getLoaders(type);
+        T resource = this.loadLocationResource(path, kind, loaders, platform, policy, failures);
+        if (resource != null) {
+            return resource;
+        }
+
+        for (String prefix : type.prefixes()) {
+            if (!path.path().startsWith(prefix)) {
+                resource = this.loadLocationResource(path.withPathPrefix(prefix), kind, loaders, platform, policy, failures);
+                if (resource != null) {
+                    return resource;
+                }
+            }
+        }
+
+        if (policy == Resource.Policy.STRICT && !failures.isEmpty()) {
+            throw new IllegalStateException("Failed to parse " + kind + " " + path, failures.getFirst());
+        }
+
+        LOGGER.debug("Could not find {} for location {}", kind, path);
+        return null;
+    }
+
+    private <T> @Nullable T loadLocationResource(
+            @NotNull Location path,
+            @NotNull String kind,
+            @NotNull List<? extends ResourceLoader<T>> loaders,
+            @Nullable Platform platform,
+            @NotNull Resource.Policy policy,
+            @NotNull List<@NotNull Exception> failures
+    ) {
+        for (ResourceLoader<T> loader : loaders) {
+            if (!this.isLoaderApplicable(loader, platform)) {
+                continue;
+            }
+            for (Location resolvedPath : loader.resolve(path)) {
+                byte[] data = this.loadResource(resolvedPath);
+                if (data == null) {
+                    continue;
+                }
+                T resource = this.tryLoad(loader, platform, resolvedPath, data, kind, false, policy, failures);
+                if (resource != null) {
+                    return resource;
+                }
+            }
+        }
+        return null;
+    }
+
+    private <T> @Nullable T loadFromBytes(
+            @NotNull Resource.Type<T> type,
+            @NotNull Location path,
+            byte @NotNull [] data,
+            @Nullable Platform platform,
+            @NotNull Resource.Policy policy
+    ) {
+        List<Exception> failures = new ArrayList<>();
+        String kind = type.name();
+        List<? extends ResourceLoader<T>> loaders = this.getLoaders(type);
+        boolean fallbackAll = type.fallbackAll();
+        for (ResourceLoader<T> loader : loaders) {
+            if (!this.isLoaderApplicable(loader, platform) || !loader.supports(path)) {
+                continue;
+            }
+            T resource = this.tryLoad(loader, platform, path, data, kind, fallbackAll, policy, failures);
+            if (resource != null) {
+                return resource;
+            }
+        }
+        if (fallbackAll) {
+            for (ResourceLoader<T> loader : loaders) {
+                if (!this.isLoaderApplicable(loader, platform)) {
+                    continue;
+                }
+                T resource = this.tryLoad(loader, platform, path, data, kind, true, policy, failures);
+                if (resource != null) {
+                    return resource;
+                }
+            }
+        }
+        if (policy == Resource.Policy.STRICT && !failures.isEmpty()) {
+            throw new IllegalStateException("Failed to parse " + kind + " " + path, failures.getFirst());
+        }
+        return null;
+    }
+
+    private <T> boolean isLoaderApplicable(@NotNull ResourceLoader<T> loader, @Nullable Platform platform) {
+        if (loader instanceof ResourceLoader.Standalone<T>) {
+            return true;
+        }
+        if (loader instanceof ResourceLoader.Platform<T, ?> platformLoader) {
+            return platform != null && this.matchesLoaderPlatform(platformLoader, platform);
+        }
+        return false;
+    }
+
+    private <T, P extends Nexo.Platform> boolean matchesLoaderPlatform(@NotNull ResourceLoader.Platform<T, P> loader, @NotNull Nexo.Platform platform) {
+        if (!loader.platform().isInstance(platform)) {
+            return false;
+        }
+        return loader.supports(loader.platform().cast(platform));
+    }
+
+    private <T> @Nullable T tryLoad(
+            @NotNull ResourceLoader<T> loader,
+            @Nullable Platform platform,
+            @NotNull Location path,
+            byte @NotNull [] data,
+            @NotNull String kind,
+            boolean debugOnly,
+            @NotNull Resource.Policy policy,
+            @NotNull List<@NotNull Exception> failures
+    ) {
+        try {
+            if (loader instanceof ResourceLoader.Standalone<T> standalone) {
+                return standalone.load(this, path, data, policy);
+            }
+            if (loader instanceof ResourceLoader.Platform<T, ?> platformLoader && platform != null) {
+                return this.invokePlatformLoader(platformLoader, platform, path, data, policy);
+            }
+            return null;
+        } catch (Exception e) {
+            if (policy == Resource.Policy.STRICT) {
+                failures.add(e);
+            }
+            if (debugOnly) {
+                LOGGER.debug("Failed to parse {} {} with {}: {}", kind, path, loader.getClass().getSimpleName(), e.getMessage());
+            } else {
+                LOGGER.error("Failed to parse {} {} with {}", kind, path, loader.getClass().getSimpleName(), e);
+            }
+            return null;
+        }
+    }
+
+    private <T, P extends Nexo.Platform> @Nullable T invokePlatformLoader(
+            @NotNull ResourceLoader.Platform<T, P> loader,
+            @NotNull Nexo.Platform platform,
+            @NotNull Location path,
+            byte @NotNull [] data,
+            @NotNull Resource.Policy policy
+    ) throws Exception {
+        return loader.load(this, loader.platform().cast(platform), path, data, policy);
     }
 
     private <D> @NotNull ScreenUnit<D> createScreenUnit(@NotNull ScreenBase<D> screen) {

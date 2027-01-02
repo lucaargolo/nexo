@@ -1,9 +1,5 @@
 package dev.lucaargolo.nexo.api.resource.image;
 
-import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.resource.Resource;
-import dev.lucaargolo.nexo.api.resource.ResourceLoader;
-import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -35,14 +31,6 @@ public final class Image {
     @Override
     public @NotNull String toString() {
         return "Image[bytes=" + data.length + "]";
-    }
-
-    public static @Nullable Image load(@NotNull Nexo nexo, @NotNull Location path) {
-        return ResourceLoader.load(nexo, Resource.Type.IMAGE, path);
-    }
-
-    public static @Nullable Image load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        return ResourceLoader.load(nexo, Resource.Type.IMAGE, path, data);
     }
 
 }

@@ -13,8 +13,7 @@ import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.recipe.Ingredient;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.recipe.SimpleRecipe;
-import dev.lucaargolo.nexo.api.platform.minecraft.MinecraftIdHistory;
-import dev.lucaargolo.nexo.api.platform.minecraft.color.MinecraftColor;
+import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.role.recipe.CuttingRole;
@@ -22,6 +21,7 @@ import dev.lucaargolo.nexo.api.role.recipe.ShapedCraftingRole;
 import dev.lucaargolo.nexo.api.role.recipe.ShapelessCraftingRole;
 import dev.lucaargolo.nexo.api.role.recipe.SmeltingRole;
 import dev.lucaargolo.nexo.api.role.recipe.SmithingRole;
+import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.util.Color;
@@ -41,13 +41,26 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 
-public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase>> {
+public abstract class MinecraftRecipeLoader
+        implements ResourceLoader.Platform<Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase>, MinecraftPlatform.Versioned> {
 
     private static final @NotNull Location DYED_COLOR = Location.of("minecraft", "dyed_color");
     private static final @NotNull Location DYE = Location.of("minecraft", "dye");
     private static final @NotNull Location POTION_CONTENTS = Location.of("minecraft", "potion_contents");
     private static final @NotNull Location TRIM = Location.of("minecraft", "trim");
     private static final @NotNull Location PROVIDES_TRIM_MATERIAL = Location.of("minecraft", "provides_trim_material");
+    private static final @NotNull List<@NotNull String> DYE_NAMES = List.of(
+            "white", "orange", "magenta", "light_blue",
+            "yellow", "lime", "pink", "gray",
+            "light_gray", "cyan", "purple", "blue",
+            "brown", "green", "red", "black"
+    );
+    private static final int @NotNull [] DYE_RGB = {
+        0xF9FFFE, 0xF9801D, 0xC74EBD, 0x3AB3DA,
+        0xFED83D, 0x80C71F, 0xF38BAA, 0x474F52,
+        0x9D9D97, 0x169C9C, 0x8932B8, 0x3C44AA,
+        0x835432, 0x5E7C16, 0xB02E26, 0x1D1D21
+    };
 
     protected static final @NotNull Location CRAFTING_SHAPED = Location.of("minecraft", "crafting_shaped");
     protected static final @NotNull Location CRAFTING_SHAPELESS = Location.of("minecraft", "crafting_shapeless");
@@ -74,6 +87,11 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
     protected static final @NotNull Feature.Tag TAG_BREWING = Feature.Tag.of("minecraft", "brewing");
 
     @Override
+    public @NotNull Class<MinecraftPlatform.Versioned> platform() {
+        return MinecraftPlatform.Versioned.class;
+    }
+
+    @Override
     public boolean supports(@NotNull Location path) {
         return path.path().toLowerCase(Locale.ROOT).endsWith(".json");
     }
@@ -84,13 +102,19 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
     }
 
     @Override
-    public final @Nullable Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase> load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        return load(nexo, path, data, Resource.Policy.LENIENT);
+    public final @Nullable Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase> load(
+            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull Location path,
+            byte @NotNull [] data
+    ) {
+        return load(nexo, platform, path, data, Resource.Policy.LENIENT);
     }
 
     @Override
     public final @Nullable Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase> load(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             byte @NotNull [] data,
             @NotNull Resource.Policy policy
@@ -104,11 +128,12 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         if (typeEl == null || !typeEl.isJsonPrimitive() || !typeEl.getAsJsonPrimitive().isString()) {
             return null;
         }
-        return loadRecipe(nexo, path, root, parseLocation(typeEl.getAsString()), policy);
+        return loadRecipe(nexo, platform, path, root, parseLocation(typeEl.getAsString()), policy);
     }
 
     protected abstract @Nullable Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase> loadRecipe(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject root,
             @NotNull Location recipeType,
@@ -117,6 +142,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     protected static @Nullable Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase> buildShaped(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject root,
             @NotNull Resource.Policy policy,
@@ -154,7 +180,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
             if (symbol == ' ') {
                 throw new IllegalArgumentException("Shaped recipe key cannot redefine space character: " + path);
             }
-            Ingredient<ItemUnit> ingredient = ingredientParser.parse(nexo, entry.getValue(), path, policy);
+            Ingredient<ItemUnit> ingredient = ingredientParser.parse(nexo, platform, entry.getValue(), path, policy);
             if (ingredient == null) {
                 return null;
             }
@@ -207,7 +233,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
             }
         }
 
-        ResultSpec result = resultParser.parse(nexo, root, path, policy);
+        ResultSpec result = resultParser.parse(nexo, platform, root, path, policy);
         if (result == null) {
             return null;
         }
@@ -221,6 +247,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     protected static @Nullable Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase> buildShapeless(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject root,
             @NotNull Resource.Policy policy,
@@ -233,14 +260,14 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         }
         List<Ingredient<ItemUnit>> ingredients = new ArrayList<>(ingredientsArray.size());
         for (JsonElement element : ingredientsArray) {
-            Ingredient<ItemUnit> ingredient = ingredientParser.parse(nexo, element, path, policy);
+            Ingredient<ItemUnit> ingredient = ingredientParser.parse(nexo, platform, element, path, policy);
             if (ingredient == null) {
                 return null;
             }
             ingredients.add(ingredient);
         }
 
-        ResultSpec result = resultParser.parse(nexo, root, path, policy);
+        ResultSpec result = resultParser.parse(nexo, platform, root, path, policy);
         if (result == null) {
             return null;
         }
@@ -255,17 +282,19 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     protected static @Nullable Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase> buildTransmute(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject root,
             @NotNull Resource.Policy policy,
             @NotNull IngredientParser ingredientParser,
             @NotNull ResultParser resultParser
     ) {
-        return buildTransmuteLike(nexo, path, root, policy, "input", "material", 1, 1, ingredientParser, resultParser);
+        return buildTransmuteLike(nexo, platform, path, root, policy, "input", "material", 1, 1, ingredientParser, resultParser);
     }
 
     protected static @Nullable Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase> buildCraftingDye(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject root,
             @NotNull Resource.Policy policy,
@@ -277,9 +306,9 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         if (targetEl == null || dyeEl == null) {
             throw new IllegalArgumentException("Dye recipe requires 'target' and 'dye': " + path);
         }
-        Ingredient<ItemUnit> target = ingredientParser.parse(nexo, targetEl, path, policy);
-        Ingredient<ItemUnit> dye = ingredientParser.parse(nexo, dyeEl, path, policy);
-        ResultSpec result = resultParser.parse(nexo, root, path, policy);
+        Ingredient<ItemUnit> target = ingredientParser.parse(nexo, platform, targetEl, path, policy);
+        Ingredient<ItemUnit> dye = ingredientParser.parse(nexo, platform, dyeEl, path, policy);
+        ResultSpec result = resultParser.parse(nexo, platform, root, path, policy);
         if (target == null || dye == null || result == null) {
             return null;
         }
@@ -305,6 +334,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
                 })
                 .craft((recipe, world, simulate) -> craftDye(
                         nexo,
+                        platform,
                         recipe,
                         target,
                         dye,
@@ -319,6 +349,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     protected static @Nullable Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase> buildCraftingImbue(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject root,
             @NotNull Resource.Policy policy,
@@ -330,21 +361,22 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         if (sourceEl == null || materialEl == null) {
             throw new IllegalArgumentException("Imbue recipe requires 'source' and 'material': " + path);
         }
-        Ingredient<ItemUnit> source = ingredientParser.parse(nexo, sourceEl, path, policy);
-        Ingredient<ItemUnit> material = ingredientParser.parse(nexo, materialEl, path, policy);
-        ResultSpec result = resultParser.parse(nexo, root, path, policy);
+        Ingredient<ItemUnit> source = ingredientParser.parse(nexo, platform, sourceEl, path, policy);
+        Ingredient<ItemUnit> material = ingredientParser.parse(nexo, platform, materialEl, path, policy);
+        ResultSpec result = resultParser.parse(nexo, platform, root, path, policy);
         if (source == null || material == null || result == null) {
             return null;
         }
         return identity -> SimpleRecipe.builder(ShapelessCraftingRole::new)
                 .tag(TAG_CRAFTING)
                 .matches((recipe, world) -> matchesImbue(recipe, source, material))
-                .craft((recipe, world, simulate) -> craftImbue(nexo, recipe, source, material, result, simulate))
+                .craft((recipe, world, simulate) -> craftImbue(nexo, platform, recipe, source, material, result, simulate))
                 .build(identity);
     }
 
     protected static @Nullable Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase> buildCooking(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject root,
             @NotNull Resource.Policy policy,
@@ -357,8 +389,8 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         if (ingredientEl == null) {
             throw new IllegalArgumentException("Cooking recipe is missing 'ingredient': " + path);
         }
-        Ingredient<ItemUnit> ingredient = ingredientParser.parse(nexo, ingredientEl, path, policy);
-        ResultSpec result = resultParser.parse(nexo, root, path, policy);
+        Ingredient<ItemUnit> ingredient = ingredientParser.parse(nexo, platform, ingredientEl, path, policy);
+        ResultSpec result = resultParser.parse(nexo, platform, root, path, policy);
         if (ingredient == null || result == null) {
             return null;
         }
@@ -376,6 +408,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     protected static @Nullable Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase> buildStonecutting(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject root,
             @NotNull Resource.Policy policy,
@@ -386,8 +419,8 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         if (ingredientEl == null) {
             throw new IllegalArgumentException("Stonecutting recipe is missing 'ingredient': " + path);
         }
-        Ingredient<ItemUnit> ingredient = ingredientParser.parse(nexo, ingredientEl, path, policy);
-        ResultSpec result = resultParser.parse(nexo, root, path, policy);
+        Ingredient<ItemUnit> ingredient = ingredientParser.parse(nexo, platform, ingredientEl, path, policy);
+        ResultSpec result = resultParser.parse(nexo, platform, root, path, policy);
         if (ingredient == null || result == null) {
             return null;
         }
@@ -401,6 +434,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     protected static @Nullable Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase> buildSmithingTransform(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject root,
             @NotNull Resource.Policy policy,
@@ -408,22 +442,22 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
             @NotNull IngredientParser ingredientParser,
             @NotNull ResultParser resultParser
     ) {
-        Ingredient<ItemUnit> template = parseOptionalSmithingIngredient(nexo, root.get("template"), path, policy, ingredientParser);
+        Ingredient<ItemUnit> template = parseOptionalSmithingIngredient(nexo, platform, root.get("template"), path, policy, ingredientParser);
         if ((requireTemplate && template == null) || (isNonEmptyElement(root.get("template")) && template == null)) {
             return null;
         }
-        Ingredient<ItemUnit> base = parseOptionalSmithingIngredient(nexo, root.get("base"), path, policy, ingredientParser);
+        Ingredient<ItemUnit> base = parseOptionalSmithingIngredient(nexo, platform, root.get("base"), path, policy, ingredientParser);
         if (isNonEmptyElement(root.get("base")) && base == null) {
             return null;
         }
-        Ingredient<ItemUnit> addition = parseOptionalSmithingIngredient(nexo, root.get("addition"), path, policy, ingredientParser);
+        Ingredient<ItemUnit> addition = parseOptionalSmithingIngredient(nexo, platform, root.get("addition"), path, policy, ingredientParser);
         if (isNonEmptyElement(root.get("addition")) && addition == null) {
             return null;
         }
         if (base == null && addition == null && template == null) {
             throw new IllegalArgumentException("Smithing recipe must specify at least one ingredient: " + path);
         }
-        ResultSpec result = resultParser.parse(nexo, root, path, policy);
+        ResultSpec result = resultParser.parse(nexo, platform, root, path, policy);
         if (result == null) {
             return null;
         }
@@ -431,27 +465,28 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         return identity -> SimpleRecipe.builder(SmithingRole::new)
                 .tag(TAG_SMITHING)
                 .matches((recipe, world) -> matchesSmithing(recipe, template, base, addition))
-                .craft((recipe, world, simulate) -> craftSmithing(nexo, recipe, template, base, addition, result, null, simulate))
+                .craft((recipe, world, simulate) -> craftSmithing(nexo, platform, recipe, template, base, addition, result, null, simulate))
                 .build(identity);
     }
 
     protected static @Nullable Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase> buildSmithingTrim(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject root,
             @NotNull Resource.Policy policy,
             boolean requireTemplate,
             @NotNull IngredientParser ingredientParser
     ) {
-        Ingredient<ItemUnit> template = parseOptionalSmithingIngredient(nexo, root.get("template"), path, policy, ingredientParser);
+        Ingredient<ItemUnit> template = parseOptionalSmithingIngredient(nexo, platform, root.get("template"), path, policy, ingredientParser);
         if ((requireTemplate && template == null) || (isNonEmptyElement(root.get("template")) && template == null)) {
             return null;
         }
-        Ingredient<ItemUnit> base = parseOptionalSmithingIngredient(nexo, root.get("base"), path, policy, ingredientParser);
+        Ingredient<ItemUnit> base = parseOptionalSmithingIngredient(nexo, platform, root.get("base"), path, policy, ingredientParser);
         if (isNonEmptyElement(root.get("base")) && base == null) {
             return null;
         }
-        Ingredient<ItemUnit> addition = parseOptionalSmithingIngredient(nexo, root.get("addition"), path, policy, ingredientParser);
+        Ingredient<ItemUnit> addition = parseOptionalSmithingIngredient(nexo, platform, root.get("addition"), path, policy, ingredientParser);
         if (isNonEmptyElement(root.get("addition")) && addition == null) {
             return null;
         }
@@ -467,12 +502,13 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         return identity -> SimpleRecipe.builder(SmithingRole::new)
                 .tag(TAG_SMITHING)
                 .matches((recipe, world) -> matchesSmithing(recipe, template, base, addition))
-                .craft((recipe, world, simulate) -> craftSmithing(nexo, recipe, template, base, addition, null, finalPattern, simulate))
+                .craft((recipe, world, simulate) -> craftSmithing(nexo, platform, recipe, template, base, addition, null, finalPattern, simulate))
                 .build(identity);
     }
 
     protected static @Nullable Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase> buildBrewing(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject root,
             @NotNull Resource.Policy policy
@@ -482,8 +518,8 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         if (inputEl == null || reagentEl == null) {
             throw new IllegalArgumentException("Brewing recipe requires 'input'/'base' and 'reagent'/'ingredient': " + path);
         }
-        Ingredient<ItemUnit> input = parseBrewingIngredient(nexo, inputEl, path, policy);
-        Ingredient<ItemUnit> reagent = parseBrewingIngredient(nexo, reagentEl, path, policy);
+        Ingredient<ItemUnit> input = parseBrewingIngredient(nexo, platform, inputEl, path, policy);
+        Ingredient<ItemUnit> reagent = parseBrewingIngredient(nexo, platform, reagentEl, path, policy);
         JsonObject resultRoot = root;
         JsonElement resultEl = root.get("result");
         JsonElement outputEl = root.get("output");
@@ -491,7 +527,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
             resultRoot = root.deepCopy();
             resultRoot.add("result", outputEl);
         }
-        ResultSpec result = parseFlexibleIdResult(nexo, resultRoot, path, policy);
+        ResultSpec result = parseFlexibleIdResult(nexo, platform, resultRoot, path, policy);
         if (input == null || reagent == null || result == null) {
             return null;
         }
@@ -506,26 +542,28 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     protected static @Nullable Ingredient<ItemUnit> parseObjectIngredient(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull JsonElement element,
             @NotNull Location path,
             @NotNull Resource.Policy policy,
             boolean allowTags
     ) {
-        return parseObjectIngredientInternal(nexo, element, path, policy, allowTags, false);
+        return parseObjectIngredientInternal(nexo, platform, element, path, policy, allowTags);
     }
 
     protected static @Nullable Ingredient<ItemUnit> parseLegacyObjectIngredient(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull JsonElement element,
             @NotNull Location path,
-            @NotNull Resource.Policy policy,
-            boolean legacyMetadata
+            @NotNull Resource.Policy policy
     ) {
-        return parseObjectIngredientInternal(nexo, element, path, policy, false, legacyMetadata);
+        return parseObjectIngredientInternal(nexo, platform, element, path, policy, false);
     }
 
     protected static @Nullable Ingredient<ItemUnit> parseStringIngredient(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull JsonElement element,
             @NotNull Location path,
             @NotNull Resource.Policy policy
@@ -533,9 +571,9 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         if (element.isJsonPrimitive() && element.getAsJsonPrimitive().isString()) {
             String raw = element.getAsString();
             if (raw.startsWith("#")) {
-                return resolveTagIngredient(nexo, raw.substring(1));
+                return resolveTagIngredient(nexo, platform, raw.substring(1));
             }
-            return resolveItemIngredient(nexo, raw, path, policy);
+            return resolveItemIngredient(nexo, platform, raw, path, policy);
         }
         if (element.isJsonArray()) {
             JsonArray array = element.getAsJsonArray();
@@ -550,7 +588,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
                 if (!entry.isJsonPrimitive() || !entry.getAsJsonPrimitive().isString()) {
                     return null;
                 }
-                Ingredient<ItemUnit> parsed = parseStringIngredient(nexo, entry, path, policy);
+                Ingredient<ItemUnit> parsed = parseStringIngredient(nexo, platform, entry, path, policy);
                 if (parsed != null) {
                     options.add(parsed);
                 }
@@ -565,6 +603,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     protected static @Nullable Ingredient<ItemUnit> parseBrewingIngredient(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull JsonElement element,
             @NotNull Location path,
             @NotNull Resource.Policy policy
@@ -572,22 +611,22 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         if (element.isJsonPrimitive() && element.getAsJsonPrimitive().isString()) {
             String raw = element.getAsString();
             if (raw.startsWith("#")) {
-                return resolveTagIngredient(nexo, raw.substring(1));
+                return resolveTagIngredient(nexo, platform, raw.substring(1));
             }
-            return resolveItemIngredient(nexo, raw, path, policy);
+            return resolveItemIngredient(nexo, platform, raw, path, policy);
         }
         if (element.isJsonObject()) {
             JsonObject obj = element.getAsJsonObject();
             if (obj.has("item")) {
-                Ingredient<ItemUnit> base = resolveItemIngredient(nexo, getRequiredString(obj, "item", path), path, policy);
+                Ingredient<ItemUnit> base = resolveItemIngredient(nexo, platform, getRequiredString(obj, "item", path), path, policy);
                 if (base == null) {
                     return null;
                 }
-                return applyComponentPredicates(nexo, base, obj, path, policy);
+                return applyComponentPredicates(nexo, platform, base, obj, path, policy);
             }
             if (obj.has("tag")) {
-                Ingredient<ItemUnit> base = resolveTagIngredient(nexo, getRequiredString(obj, "tag", path));
-                return applyComponentPredicates(nexo, base, obj, path, policy);
+                Ingredient<ItemUnit> base = resolveTagIngredient(nexo, platform, getRequiredString(obj, "tag", path));
+                return applyComponentPredicates(nexo, platform, base, obj, path, policy);
             }
             throw new IllegalArgumentException("Ingredient object must contain 'item' or 'tag': " + path);
         }
@@ -605,7 +644,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
                 if (!validEntry) {
                     return null;
                 }
-                Ingredient<ItemUnit> parsed = parseBrewingIngredient(nexo, entry, path, policy);
+                Ingredient<ItemUnit> parsed = parseBrewingIngredient(nexo, platform, entry, path, policy);
                 if (parsed != null) {
                     options.add(parsed);
                 }
@@ -618,26 +657,12 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         return null;
     }
 
-    protected static @Nullable ResultSpec parseItemResult(@NotNull Nexo nexo, @NotNull JsonObject root, @NotNull Location path, @NotNull Resource.Policy policy) {
-        JsonElement resultEl = root.get("result");
-        if (resultEl == null || !resultEl.isJsonObject()) {
-            return null;
-        }
-        JsonObject obj = resultEl.getAsJsonObject();
-        if (!obj.has("item")) {
-            return null;
-        }
-        String rawItem = getRequiredString(obj, "item", path);
-        int count = obj.has("count") ? obj.get("count").getAsInt() : 1;
-        return resolveResult(nexo, rawItem, count, path, policy);
-    }
-
-    protected static @Nullable ResultSpec parseLegacyItemResult(
+    protected static @Nullable ResultSpec parseItemResult(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull JsonObject root,
             @NotNull Location path,
-            @NotNull Resource.Policy policy,
-            boolean legacyMetadata
+            @NotNull Resource.Policy policy
     ) {
         JsonElement resultEl = root.get("result");
         if (resultEl == null || !resultEl.isJsonObject()) {
@@ -649,22 +674,16 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         }
         String rawItem = getRequiredString(obj, "item", path);
         int count = obj.has("count") ? obj.get("count").getAsInt() : 1;
-        Integer data = getOptionalInt(obj, "data");
-        Location requested;
-        if (legacyMetadata || data != null) {
-            requested = parseLegacyLocation(rawItem);
-            if (data != null) {
-                requested = MinecraftIdHistory.flattenLegacy(requested, data);
-            } else {
-                requested = applyOmittedLegacyMetadata(requested);
-            }
-        } else {
-            requested = parseLocation(rawItem);
-        }
-        return resolveResultAt(nexo, requested, count, path, policy);
+        return resolveResult(nexo, platform, rawItem, count, path, policy);
     }
 
-    protected static @Nullable ResultSpec parseIdResult(@NotNull Nexo nexo, @NotNull JsonObject root, @NotNull Location path, @NotNull Resource.Policy policy) {
+    protected static @Nullable ResultSpec parseIdResult(
+            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull JsonObject root,
+            @NotNull Location path,
+            @NotNull Resource.Policy policy
+    ) {
         JsonElement resultEl = root.get("result");
         if (resultEl == null || !resultEl.isJsonObject()) {
             return null;
@@ -675,68 +694,78 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         }
         String rawItem = getRequiredString(obj, "id", path);
         int count = obj.has("count") ? obj.get("count").getAsInt() : 1;
-        ResultSpec base = resolveResult(nexo, rawItem, count, path, policy);
+        ResultSpec base = resolveResult(nexo, platform, rawItem, count, path, policy);
         if (base == null) {
             return null;
         }
-        List<@NotNull ComponentPatch> components = parseComponentPatches(nexo, obj.get("components"), path, policy);
+        List<@NotNull ComponentPatch> components = parseComponentPatches(nexo, platform, obj.get("components"), path, policy);
         if (components.isEmpty()) {
             return base;
         }
         return new ResultSpec(base.item(), base.count(), components);
     }
 
-    protected static @Nullable ResultSpec parseStringResult(@NotNull Nexo nexo, @NotNull JsonObject root, @NotNull Location path, @NotNull Resource.Policy policy) {
+    protected static @Nullable ResultSpec parseStringResult(
+            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull JsonObject root,
+            @NotNull Location path,
+            @NotNull Resource.Policy policy
+    ) {
         JsonElement resultEl = root.get("result");
         if (resultEl == null || !resultEl.isJsonPrimitive() || !resultEl.getAsJsonPrimitive().isString()) {
             return null;
         }
         int count = root.has("count") ? root.get("count").getAsInt() : 1;
-        return resolveResult(nexo, resultEl.getAsString(), count, path, policy);
+        return resolveResult(nexo, platform, resultEl.getAsString(), count, path, policy);
     }
 
     protected static @Nullable ResultSpec parseFlexibleIdResult(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull JsonObject root,
             @NotNull Location path,
             @NotNull Resource.Policy policy
     ) {
-        return parseFlexibleResultInternal(nexo, root, path, policy, false);
+        return parseFlexibleResultInternal(nexo, platform, root, path, policy, false);
     }
 
     protected static @Nullable ResultSpec parseFlexibleTransmuteResult(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull JsonObject root,
             @NotNull Location path,
             @NotNull Resource.Policy policy
     ) {
-        return parseFlexibleResultInternal(nexo, root, path, policy, true);
+        return parseFlexibleResultInternal(nexo, platform, root, path, policy, true);
     }
 
     protected static @Nullable Ingredient<ItemUnit> resolveItemIngredient(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull String raw,
             @NotNull Location path,
             @NotNull Resource.Policy policy
     ) {
-        return resolveItemIngredientAt(nexo, parseLocation(raw), path, policy);
+        return resolveItemIngredientAt(nexo, platform, parseLocation(raw), path, policy);
     }
 
-    protected static @NotNull Ingredient<ItemUnit> resolveTagIngredient(@NotNull Nexo nexo, @NotNull String raw) {
+    protected static @NotNull Ingredient<ItemUnit> resolveTagIngredient(@NotNull Nexo nexo, @NotNull MinecraftPlatform.Versioned platform, @NotNull String raw) {
         String cleaned = raw.startsWith("#") ? raw.substring(1) : raw;
         Location requested = parseLocation(cleaned);
-        Feature.Tag tag = MinecraftIdHistory.resolveTag(nexo, Feature.Type.ITEM, requested);
+        Feature.Tag tag = platform.tag(Feature.Type.ITEM, requested);
         return Ingredient.itemTag(nexo, tag);
     }
 
     protected static @Nullable ResultSpec resolveResult(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull String rawItem,
             int count,
             @NotNull Location path,
             @NotNull Resource.Policy policy
     ) {
-        return resolveResultAt(nexo, parseLocation(rawItem), count, path, policy);
+        return resolveResultAt(nexo, platform, parseLocation(rawItem), count, path, policy);
     }
 
     protected static @NotNull Location parseLocation(@NotNull String raw) {
@@ -782,27 +811,23 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     private static @Nullable Ingredient<ItemUnit> parseObjectIngredientInternal(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull JsonElement element,
             @NotNull Location path,
             @NotNull Resource.Policy policy,
-            boolean allowTags,
-            boolean legacyMetadata
+            boolean allowTags
     ) {
         if (element.isJsonObject()) {
             JsonObject obj = element.getAsJsonObject();
             if (obj.has("item")) {
                 String raw = getRequiredString(obj, "item", path);
-                Integer data = getOptionalInt(obj, "data");
-                if (legacyMetadata || data != null) {
-                    return resolveLegacyItemIngredient(nexo, raw, data, path, policy);
-                }
-                return resolveItemIngredient(nexo, raw, path, policy);
+                return resolveItemIngredient(nexo, platform, raw, path, policy);
             }
             if (obj.has("tag")) {
                 if (!allowTags) {
                     return null;
                 }
-                return resolveTagIngredient(nexo, getRequiredString(obj, "tag", path));
+                return resolveTagIngredient(nexo, platform, getRequiredString(obj, "tag", path));
             }
             throw new IllegalArgumentException("Ingredient object must contain 'item' or 'tag': " + path);
         }
@@ -822,7 +847,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
                 if (!allowTags && entry.getAsJsonObject().has("tag")) {
                     return null;
                 }
-                Ingredient<ItemUnit> parsed = parseObjectIngredientInternal(nexo, entry, path, policy, allowTags, legacyMetadata);
+                Ingredient<ItemUnit> parsed = parseObjectIngredientInternal(nexo, platform, entry, path, policy, allowTags);
                 if (parsed != null) {
                     options.add(parsed);
                 }
@@ -843,58 +868,24 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         return null;
     }
 
-    private static @NotNull Location parseLegacyLocation(@NotNull String raw) {
-        Location location = parseLocation(raw);
-        if ("minecraft".equals(location.namespace()) && "grass".equals(location.path())) {
-            return Location.of("minecraft", "grass_block");
-        }
-        return location;
-    }
-
-    private static @NotNull Location applyOmittedLegacyMetadata(@NotNull Location location) {
-        if ("minecraft".equals(location.namespace()) && "tallgrass".equals(location.path())) {
-            return Location.of("minecraft", "dead_bush");
-        }
-        return location;
-    }
-
-    private static @Nullable Ingredient<ItemUnit> resolveLegacyItemIngredient(
-            @NotNull Nexo nexo,
-            @NotNull String raw,
-            @Nullable Integer data,
-            @NotNull Location path,
-            @NotNull Resource.Policy policy
-    ) {
-        Location base = parseLegacyLocation(raw);
-        if (data == null) {
-            return resolveItemIngredientAt(nexo, applyOmittedLegacyMetadata(base), path, policy);
-        }
-        if (data == 32767) {
-            List<@NotNull Location> variants = MinecraftIdHistory.flattenLegacyAll(base);
-            if (!variants.isEmpty()) {
-                List<Ingredient<ItemUnit>> options = new ArrayList<>(variants.size());
-                for (Location variant : variants) {
-                    Ingredient<ItemUnit> option = resolveItemIngredientAt(nexo, variant, path, policy);
-                    if (option != null) {
-                        options.add(option);
-                    }
-                }
-                if (!options.isEmpty()) {
-                    return options.size() == 1 ? options.getFirst() : Ingredient.anyOf(ItemUnit.class, 1, options);
-                }
-            }
-            return resolveItemIngredientAt(nexo, base, path, policy);
-        }
-        return resolveItemIngredientAt(nexo, MinecraftIdHistory.flattenLegacy(base, data), path, policy);
-    }
-
     private static @Nullable Ingredient<ItemUnit> resolveItemIngredientAt(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location requested,
             @NotNull Location path,
             @NotNull Resource.Policy policy
     ) {
-        Feature.Identity<ItemBase> identity = MinecraftIdHistory.resolve(nexo, Feature.Type.ITEM, requested);
+        Feature.Identity<ItemBase> identity = platform.feature(Feature.Type.ITEM, requested);
+        return resolveItemIngredientIdentityAt(nexo, identity, requested, path, policy);
+    }
+
+    private static @Nullable Ingredient<ItemUnit> resolveItemIngredientIdentityAt(
+            @NotNull Nexo nexo,
+            @NotNull Feature.Identity<ItemBase> identity,
+            @NotNull Location requested,
+            @NotNull Location path,
+            @NotNull Resource.Policy policy
+    ) {
         if ("minecraft".equals(requested.namespace()) && !identity.isPresent()) {
             if (policy == Resource.Policy.STRICT) {
                 throw new IllegalArgumentException("Unknown Minecraft item '" + requested + "' in " + path);
@@ -907,6 +898,19 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     private static @Nullable ResultSpec resolveResultAt(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull Location requested,
+            int count,
+            @NotNull Location path,
+            @NotNull Resource.Policy policy
+    ) {
+        Feature.Identity<ItemBase> identity = platform.feature(Feature.Type.ITEM, requested);
+        return resolveResultIdentityAt(nexo, identity, requested, count, path, policy);
+    }
+
+    private static @Nullable ResultSpec resolveResultIdentityAt(
+            @NotNull Nexo nexo,
+            @NotNull Feature.Identity<ItemBase> identity,
             @NotNull Location requested,
             int count,
             @NotNull Location path,
@@ -915,7 +919,6 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         if (count <= 0) {
             throw new IllegalArgumentException("Recipe result count must be positive (" + count + "): " + path);
         }
-        Feature.Identity<ItemBase> identity = MinecraftIdHistory.resolve(nexo, Feature.Type.ITEM, requested);
         if ("minecraft".equals(requested.namespace()) && !identity.isPresent()) {
             if (policy == Resource.Policy.STRICT) {
                 throw new IllegalArgumentException("Unknown Minecraft result item '" + requested + "' in " + path);
@@ -949,6 +952,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     private static @Nullable ResultSpec parseFlexibleResultInternal(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull JsonObject root,
             @NotNull Location path,
             @NotNull Resource.Policy policy,
@@ -960,7 +964,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         }
         if (resultEl.isJsonPrimitive() && resultEl.getAsJsonPrimitive().isString()) {
             int count = root.has("count") ? root.get("count").getAsInt() : 1;
-            return resolveResult(nexo, resultEl.getAsString(), count, path, policy);
+            return resolveResult(nexo, platform, resultEl.getAsString(), count, path, policy);
         }
         if (resultEl.isJsonObject()) {
             JsonObject obj = resultEl.getAsJsonObject();
@@ -972,15 +976,16 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
                 if (count <= 0) {
                     throw new IllegalArgumentException("Recipe result count must be positive (" + count + "): " + path);
                 }
-                List<@NotNull ComponentPatch> components = parseComponentPatches(nexo, obj.get("components"), path, policy);
+                List<@NotNull ComponentPatch> components = parseComponentPatches(nexo, platform, obj.get("components"), path, policy);
                 return new ResultSpec(null, count, components);
             }
         }
-        return parseIdResult(nexo, root, path, policy);
+        return parseIdResult(nexo, platform, root, path, policy);
     }
 
     private static @Nullable Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase> buildTransmuteLike(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject root,
             @NotNull Resource.Policy policy,
@@ -996,9 +1001,9 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         if (inputEl == null || materialEl == null) {
             throw new IllegalArgumentException("Transmute recipe requires '" + inputField + "' and '" + materialField + "': " + path);
         }
-        Ingredient<ItemUnit> input = ingredientParser.parse(nexo, inputEl, path, policy);
-        Ingredient<ItemUnit> material = ingredientParser.parse(nexo, materialEl, path, policy);
-        ResultSpec result = resultParser.parse(nexo, root, path, policy);
+        Ingredient<ItemUnit> input = ingredientParser.parse(nexo, platform, inputEl, path, policy);
+        Ingredient<ItemUnit> material = ingredientParser.parse(nexo, platform, materialEl, path, policy);
+        ResultSpec result = resultParser.parse(nexo, platform, root, path, policy);
         if (input == null || material == null || result == null) {
             return null;
         }
@@ -1042,6 +1047,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     private static @Nullable Ingredient<ItemUnit> applyComponentPredicates(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Ingredient<ItemUnit> base,
             @NotNull JsonObject obj,
             @NotNull Location path,
@@ -1059,7 +1065,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
                 throw new IllegalArgumentException("Ingredient component key must not be empty: " + path);
             }
             Location location = parseLocation(rawId);
-            Feature.Identity<DataBase<?>> identity = MinecraftIdHistory.resolve(nexo, Feature.Type.data(), location);
+            Feature.Identity<DataBase<?>> identity = resolveData(nexo, platform, location);
             if (!identity.isPresent()) {
                 if (policy == Resource.Policy.STRICT) {
                     throw new IllegalArgumentException("Unknown data component '" + location + "' in " + path);
@@ -1182,6 +1188,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     private static @Nullable Ingredient<ItemUnit> parseOptionalSmithingIngredient(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @Nullable JsonElement element,
             @NotNull Location path,
             @NotNull Resource.Policy policy,
@@ -1190,11 +1197,12 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         if (element == null || !isNonEmptyElement(element)) {
             return null;
         }
-        return parser.parse(nexo, element, path, policy);
+        return parser.parse(nexo, platform, element, path, policy);
     }
 
     private static @NotNull List<@NotNull ComponentPatch> parseComponentPatches(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @Nullable JsonElement element,
             @NotNull Location path,
             @NotNull Resource.Policy policy
@@ -1218,7 +1226,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
                 throw new IllegalArgumentException("Recipe result component key must not be empty: " + path);
             }
             Location location = parseLocation(rawId);
-            Feature.Identity<DataBase<?>> identity = MinecraftIdHistory.resolve(nexo, Feature.Type.data(), location);
+            Feature.Identity<DataBase<?>> identity = resolveData(nexo, platform, location);
             if (!identity.isPresent()) {
                 if (policy == Resource.Policy.STRICT) {
                     throw new IllegalArgumentException("Unknown data component '" + location + "' in " + path);
@@ -1293,8 +1301,8 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         }
     }
 
-    private static void copyPotionContents(@NotNull Nexo nexo, @NotNull ItemUnit source, @NotNull ItemUnit target) {
-        Feature.Identity<DataBase<?>> potionData = MinecraftIdHistory.resolve(nexo, Feature.Type.data(), POTION_CONTENTS);
+    private static void copyPotionContents(@NotNull Nexo nexo, @NotNull MinecraftPlatform.Versioned platform, @NotNull ItemUnit source, @NotNull ItemUnit target) {
+        Feature.Identity<DataBase<?>> potionData = resolveData(nexo, platform, POTION_CONTENTS);
         if (!potionData.isPresent()) {
             return;
         }
@@ -1307,19 +1315,20 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     private static void applyDyedColor(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull ItemUnit target,
             @NotNull Vault.Slotted<ItemUnit> input,
             int @NotNull [] matchedSlots,
             @NotNull ItemUnit crafted
     ) {
-        Feature.Identity<DataBase<?>> dyedColorData = MinecraftIdHistory.resolve(nexo, Feature.Type.data(), DYED_COLOR);
+        Feature.Identity<DataBase<?>> dyedColorData = resolveData(nexo, platform, DYED_COLOR);
         if (!dyedColorData.isPresent()) {
             return;
         }
         Integer existing = readDyedColorRgb(target, dyedColorData);
         List<Integer> dyeColors = new ArrayList<>();
         for (int i = 1; i < matchedSlots.length; i++) {
-            Integer dyeColor = extractDyeRgb(nexo, input.get(matchedSlots[i]));
+            Integer dyeColor = extractDyeRgb(nexo, platform, input.get(matchedSlots[i]));
             if (dyeColor != null) {
                 dyeColors.add(dyeColor);
             }
@@ -1416,8 +1425,8 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         return null;
     }
 
-    private static @Nullable Integer extractDyeRgb(@NotNull Nexo nexo, @NotNull ItemUnit dyeItem) {
-        Feature.Identity<DataBase<?>> dyeData = MinecraftIdHistory.resolve(nexo, Feature.Type.data(), DYE);
+    private static @Nullable Integer extractDyeRgb(@NotNull Nexo nexo, @NotNull MinecraftPlatform.Versioned platform, @NotNull ItemUnit dyeItem) {
+        Feature.Identity<DataBase<?>> dyeData = resolveData(nexo, platform, DYE);
         if (dyeData.isPresent()) {
             Feature.Identity<DataBase<Object>> castIdentity = Nexo.<Feature.Identity<DataBase<Object>>>type(Feature.Identity.class).cast(dyeData);
             Object actual = dyeItem.getData(castIdentity);
@@ -1434,16 +1443,10 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
                 }
             }
         }
-        MinecraftColor color = nexo.minecraft().colors().fromDye(dyeItem.feature());
-        if (color != null) {
-            return color.color().rgb();
-        }
-        String itemPath = dyeItem.feature().location().path();
-        if (itemPath.endsWith("_dye")) {
-            MinecraftColor byName = nexo.minecraft().colors().byName(itemPath.substring(0, itemPath.length() - "_dye".length()));
-            if (byName != null) {
-                return byName.color().rgb();
-            }
+        Location location = dyeItem.feature().location();
+        String itemPath = location.path();
+        if ("minecraft".equals(location.namespace()) && itemPath.endsWith("_dye")) {
+            return dyeRgbByName(itemPath.substring(0, itemPath.length() - "_dye".length()));
         }
         return null;
     }
@@ -1477,8 +1480,8 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         JsonPrimitive primitive = element.getAsJsonPrimitive();
         if (primitive.isNumber()) {
             int value = primitive.getAsInt();
-            MinecraftColor byId = nexo.minecraft().colors().byId(value);
-            return byId != null ? byId.color().rgb() : value;
+            Integer rgb = dyeRgbById(value);
+            return rgb != null ? rgb : value;
         }
         if (!primitive.isString()) {
             return null;
@@ -1492,8 +1495,16 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
             }
         }
         String name = raw.indexOf(':') >= 0 ? parseLocation(raw).path() : raw;
-        MinecraftColor byName = nexo.minecraft().colors().byName(name);
-        return byName != null ? byName.color().rgb() : null;
+        return dyeRgbByName(name);
+    }
+
+    private static @Nullable Integer dyeRgbByName(@NotNull String rawName) {
+        int index = DYE_NAMES.indexOf(rawName.toLowerCase(Locale.ROOT));
+        return index >= 0 ? DYE_RGB[index] : null;
+    }
+
+    private static @Nullable Integer dyeRgbById(int id) {
+        return id >= 0 && id < DYE_RGB.length ? DYE_RGB[id] : null;
     }
 
     private static void writeDyedColor(@NotNull Feature.Identity<DataBase<?>> dataIdentity, int rgb, @NotNull ItemUnit item) {
@@ -1752,6 +1763,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     private static boolean craftDye(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull RecipeUnit recipe,
             @NotNull Ingredient<ItemUnit> target,
             @NotNull Ingredient<ItemUnit> dye,
@@ -1778,7 +1790,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         if (crafted == null) {
             return false;
         }
-        applyDyedColor(nexo, input.get(inputSlot), input, matchedSlots, crafted);
+        applyDyedColor(nexo, platform, input.get(inputSlot), input, matchedSlots, crafted);
         if (output.insert(crafted, resultCount, true) < resultCount) {
             return false;
         }
@@ -1818,6 +1830,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     private static boolean craftImbue(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull RecipeUnit recipe,
             @NotNull Ingredient<ItemUnit> sourceIngredient,
             @NotNull Ingredient<ItemUnit> material,
@@ -1837,7 +1850,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         if (crafted == null) {
             return false;
         }
-        copyPotionContents(nexo, source, crafted);
+        copyPotionContents(nexo, platform, source, crafted);
         applyResultPatches(crafted, result);
         if (output.insert(crafted, result.count(), true) < result.count()) {
             return false;
@@ -2045,6 +2058,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
 
     private static boolean craftSmithing(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull RecipeUnit recipe,
             @Nullable Ingredient<ItemUnit> template,
             @Nullable Ingredient<ItemUnit> base,
@@ -2075,7 +2089,7 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
             return false;
         }
         if (pattern != null) {
-            applyTrim(nexo, crafted, pattern, input.isEmpty(2) ? null : input.get(2));
+            applyTrim(nexo, platform, crafted, pattern, input.isEmpty(2) ? null : input.get(2));
         }
         if (output.insert(crafted, count, true) < count) {
             return false;
@@ -2095,15 +2109,21 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         return true;
     }
 
-    private static void applyTrim(@NotNull Nexo nexo, @NotNull ItemUnit crafted, @NotNull Location pattern, @Nullable ItemUnit addition) {
+    private static void applyTrim(
+            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull ItemUnit crafted,
+            @NotNull Location pattern,
+            @Nullable ItemUnit addition
+    ) {
         if (addition == null) {
             return;
         }
-        Feature.Identity<DataBase<?>> trimData = MinecraftIdHistory.resolve(nexo, Feature.Type.data(), TRIM);
+        Feature.Identity<DataBase<?>> trimData = resolveData(nexo, platform, TRIM);
         if (!trimData.isPresent()) {
             return;
         }
-        String material = resolveTrimMaterial(nexo, addition);
+        String material = resolveTrimMaterial(nexo, platform, addition);
         if (material == null) {
             return;
         }
@@ -2124,8 +2144,8 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         }
     }
 
-    private static @Nullable String resolveTrimMaterial(@NotNull Nexo nexo, @NotNull ItemUnit addition) {
-        Feature.Identity<DataBase<?>> providesData = MinecraftIdHistory.resolve(nexo, Feature.Type.data(), PROVIDES_TRIM_MATERIAL);
+    private static @Nullable String resolveTrimMaterial(@NotNull Nexo nexo, @NotNull MinecraftPlatform.Versioned platform, @NotNull ItemUnit addition) {
+        Feature.Identity<DataBase<?>> providesData = resolveData(nexo, platform, PROVIDES_TRIM_MATERIAL);
         if (providesData.isPresent()) {
             Feature.Identity<DataBase<Object>> castIdentity = Nexo.<Feature.Identity<DataBase<Object>>>type(Feature.Identity.class).cast(providesData);
             Object actual = addition.getData(castIdentity);
@@ -2181,6 +2201,27 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
         return null;
     }
 
+    private static @NotNull Feature.Identity<DataBase<?>> resolveData(
+            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull Location location
+    ) {
+        return resolveFeature(nexo, platform, Feature.Type.data(), location);
+    }
+
+    private static <T extends Feature<T, U>, U extends Unit<T>> @NotNull Feature.Identity<T> resolveFeature(
+            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull Feature.Type<T, U> type,
+            @NotNull Location location
+    ) {
+        Feature.Identity<T> resolved = platform.feature(type, location);
+        if (resolved.isPresent() || !"minecraft".equals(location.namespace())) {
+            return resolved;
+        }
+        return nexo.getFeature(type, location);
+    }
+
     private static @Nullable Vault.Grid<ItemUnit> findInputGrid(@NotNull RecipeUnit recipe) {
         Vault<ItemUnit> direct = recipe.vault(ItemUnit.class, "input");
         if (direct instanceof Vault.Grid<ItemUnit> grid) {
@@ -2232,14 +2273,26 @@ public abstract class MinecraftRecipeLoader implements ResourceLoader<Function<F
     @FunctionalInterface
     protected interface IngredientParser {
 
-        @Nullable Ingredient<ItemUnit> parse(@NotNull Nexo nexo, @NotNull JsonElement element, @NotNull Location path, @NotNull Resource.Policy policy);
+        @Nullable Ingredient<ItemUnit> parse(
+                @NotNull Nexo nexo,
+                @NotNull MinecraftPlatform.Versioned platform,
+                @NotNull JsonElement element,
+                @NotNull Location path,
+                @NotNull Resource.Policy policy
+        );
 
     }
 
     @FunctionalInterface
     protected interface ResultParser {
 
-        @Nullable ResultSpec parse(@NotNull Nexo nexo, @NotNull JsonObject root, @NotNull Location path, @NotNull Resource.Policy policy);
+        @Nullable ResultSpec parse(
+                @NotNull Nexo nexo,
+                @NotNull MinecraftPlatform.Versioned platform,
+                @NotNull JsonObject root,
+                @NotNull Location path,
+                @NotNull Resource.Policy policy
+        );
 
     }
 

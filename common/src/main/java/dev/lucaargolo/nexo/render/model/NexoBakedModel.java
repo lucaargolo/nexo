@@ -33,12 +33,6 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
     protected final @NotNull ItemTransforms transforms;
     protected final @NotNull TextureAtlasSprite particle;
 
-    /*
-     * BlockState is immutable and fully describes the value passed to a static block renderer. The
-     * cache belongs to this baked-model instance, so it is discarded with the texture/model reload
-     * that created the instance. ItemStack values remain uncached because their mutable components
-     * can change while the same stack is rendered.
-     */
     private final @NotNull Map<BlockState, BakedMinecraftGraphics3D> bakedByState = new ConcurrentHashMap<>();
 
     public NexoBakedModel(
@@ -105,7 +99,7 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
     }
 
     public final @Nullable Vector3f guiLight() {
-        Key<Key.ModelLight> gui = model.nexo.minecraft().modelLights().gui();
+        Key<Key.ModelLight> gui = model.nexo.minecraft().v1211().modelLights().gui();
         return gui != null ? model.renderer.light(gui) : null;
     }
 
@@ -117,7 +111,7 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
     }
 
     private @NotNull BakedMinecraftGraphics3D bakeUncached(@NotNull M value) {
-        Key<Key.ModelLight> blockKey = model.nexo.minecraft().modelLights().block();
+        Key<Key.ModelLight> blockKey = model.nexo.minecraft().v1211().modelLights().block();
         Vector3f blockLight = model.type == BlockState.class && blockKey != null ? model.renderer.light(blockKey) : null;
         return BakedMinecraftGraphics3D.bake(model.nexo, model.renderer, model.factory.apply(value), textureGetter, modelTransform, blockLight);
     }

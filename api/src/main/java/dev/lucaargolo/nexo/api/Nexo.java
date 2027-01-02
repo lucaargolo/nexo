@@ -64,6 +64,32 @@ public interface Nexo {
 
     byte @Nullable [] loadResource(@NotNull Location location);
 
+    default @Nullable <V> V load(@NotNull Resource.Type<V> type, @NotNull Location location) {
+        return load(type, location, null, Resource.Policy.LENIENT);
+    }
+
+    default @Nullable <V> V load(@NotNull Resource.Type<V> type, @NotNull Location location, @Nullable Platform platform) {
+        return load(type, location, platform, Resource.Policy.LENIENT);
+    }
+
+    @Nullable <V> V load(@NotNull Resource.Type<V> type, @NotNull Location location, @Nullable Platform platform, @NotNull Resource.Policy policy);
+
+    default @Nullable <V> V load(@NotNull Resource.Type<V> type, @NotNull Location location, byte @NotNull [] data) {
+        return load(type, location, data, null, Resource.Policy.LENIENT);
+    }
+
+    default @Nullable <V> V load(@NotNull Resource.Type<V> type, @NotNull Location location, byte @NotNull [] data, @Nullable Platform platform) {
+        return load(type, location, data, platform, Resource.Policy.LENIENT);
+    }
+
+    @Nullable <V> V load(
+            @NotNull Resource.Type<V> type,
+            @NotNull Location location,
+            byte @NotNull [] data,
+            @Nullable Platform platform,
+            @NotNull Resource.Policy policy
+    );
+
     @ApiStatus.Internal
     boolean validate(@NotNull Platform platform);
 
@@ -163,17 +189,51 @@ public interface Nexo {
 
     @Nullable <V> Resource<V> getResource(@NotNull Resource.Type<V> type, @NotNull Location location, @NotNull Resource.Policy policy);
 
+    default @Nullable <V> Resource<V> getResource(@NotNull Resource.Type<V> type, @NotNull Location location, @NotNull Platform platform) {
+        return getResource(type, location, platform, Resource.Policy.LENIENT);
+    }
+
+    @Nullable <V> Resource<V> getResource(@NotNull Resource.Type<V> type, @NotNull Location location, @NotNull Platform platform, @NotNull Resource.Policy policy);
+
     default @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location) {
         return registerResource(type, location, Resource.Policy.LENIENT);
     }
 
     @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location, @NotNull Resource.Policy policy);
 
+    default @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location, @NotNull Platform platform) {
+        return registerResource(type, location, platform, Resource.Policy.LENIENT);
+    }
+
+    @NotNull <V> Resource<V> registerResource(
+            @NotNull Resource.Type<V> type,
+            @NotNull Location location,
+            @NotNull Platform platform,
+            @NotNull Resource.Policy policy
+    );
+
     default @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location, byte @NotNull [] data) {
         return registerResource(type, location, data, Resource.Policy.LENIENT);
     }
 
     @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location, byte @NotNull [] data, @NotNull Resource.Policy policy);
+
+    default @NotNull <V> Resource<V> registerResource(
+            @NotNull Resource.Type<V> type,
+            @NotNull Location location,
+            byte @NotNull [] data,
+            @NotNull Platform platform
+    ) {
+        return registerResource(type, location, data, platform, Resource.Policy.LENIENT);
+    }
+
+    @NotNull <V> Resource<V> registerResource(
+            @NotNull Resource.Type<V> type,
+            @NotNull Location location,
+            byte @NotNull [] data,
+            @NotNull Platform platform,
+            @NotNull Resource.Policy policy
+    );
 
     <V> void registerLoader(@NotNull Resource.Type<V> type, @NotNull ResourceLoader<V> loader);
 

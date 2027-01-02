@@ -32,9 +32,9 @@ public final class BlockSignalTest {
     private BlockSignalTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
-        Key<Key.Signal> REDSTONE_WEAK = Objects.requireNonNull(nexo.minecraft().signals().redstoneWeak());
-        Key<Key.Signal> REDSTONE_STRONG = Objects.requireNonNull(nexo.minecraft().signals().redstoneStrong());
-        Key<Key.Signal> ANALOG = Objects.requireNonNull(nexo.minecraft().signals().analog());
+        Key<Key.Signal> REDSTONE_WEAK = Objects.requireNonNull(nexo.minecraft().v1211().signals().redstoneWeak());
+        Key<Key.Signal> REDSTONE_STRONG = Objects.requireNonNull(nexo.minecraft().v1211().signals().redstoneStrong());
+        Key<Key.Signal> ANALOG = Objects.requireNonNull(nexo.minecraft().v1211().signals().analog());
         Location analogLevelId = NexoTestMod.id("analog_emitter_level");
         Feature.Identity<IntegerData> analogLevel = nexo.registerFeature(Feature.Type.data(), analogLevelId, id -> new IntegerData(id, 0));
 
@@ -83,13 +83,13 @@ public final class BlockSignalTest {
                 .onClient(test -> test.await("done"))
                 .onServer(test -> {
                     WorldUnit overworld = Objects.requireNonNull(test.world());
-                    Feature.Identity<BlockBase> air = nexo.minecraft().blocks().air();
-                    Feature.Identity<BlockBase> stone = nexo.minecraft().blocks().stone();
-                    Feature.Identity<BlockBase> redstoneBlock = nexo.minecraft().blocks().redstoneBlock();
-                    Feature.Identity<BlockBase> chest = nexo.minecraft().blocks().chest();
-                    Feature.Identity<BlockBase> comparator = nexo.minecraft().blocks().comparator();
-                    Feature.Identity<BlockBase> redstoneWire = nexo.minecraft().blocks().redstoneWire();
-                    Feature.Identity<ItemBase> diamond = nexo.minecraft().items().diamond();
+                    Feature.Identity<BlockBase> air = nexo.minecraft().v1211().blocks().air();
+                    Feature.Identity<BlockBase> stone = nexo.minecraft().v1211().blocks().stone();
+                    Feature.Identity<BlockBase> redstoneBlock = nexo.minecraft().v1211().blocks().redstoneBlock();
+                    Feature.Identity<BlockBase> chest = nexo.minecraft().v1211().blocks().chest();
+                    Feature.Identity<BlockBase> comparator = nexo.minecraft().v1211().blocks().comparator();
+                    Feature.Identity<BlockBase> redstoneWire = nexo.minecraft().v1211().blocks().redstoneWire();
+                    Feature.Identity<ItemBase> diamond = nexo.minecraft().v1211().items().diamond();
 
                     Duration timeout = Duration.ofSeconds(5);
                     Vector3i base = new Vector3i(10, 70, 10);

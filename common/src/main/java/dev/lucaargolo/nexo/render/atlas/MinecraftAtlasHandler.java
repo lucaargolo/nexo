@@ -49,7 +49,6 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
     private final Map<Integer, Location> colorSprites = new ConcurrentHashMap<>();
     private final Map<Location, Location> atlasLookup = new LinkedHashMap<>();
 
-    /* Encoded data is retained for future reloads; NativeImages belong to their DynamicTexture. */
     private final Map<Location, byte[]> imagesToRegister = new LinkedHashMap<>();
 
     private final NexoMinecraft nexo;
@@ -70,7 +69,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
         this.nexo.clearResourceCache();
         TextureManager manager = Minecraft.getInstance().getTextureManager();
         imagesToRegister.forEach((location, data) -> {
-            Image reloaded = Image.load(this.nexo, location);
+            Image reloaded = this.nexo.load(Resource.Type.IMAGE, location);
             registerTexture(manager, location, reloaded != null ? reloaded.data() : data);
         });
 
@@ -255,7 +254,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
         int width = image.getWidth();
         int height = image.getHeight();
 
-        var layers = nexo.minecraft().renderLayers();
+        var layers = nexo.minecraft().v1211().renderLayers();
         Key<Key.RenderLayer> inferred = Objects.requireNonNull(layers.solid());
         scan:
         for (int y = 0; y < height; y++) {

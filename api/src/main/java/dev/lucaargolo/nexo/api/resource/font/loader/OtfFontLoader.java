@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 import java.util.Locale;
 
-public final class OtfFontLoader implements ResourceLoader<Font> {
+public final class OtfFontLoader implements ResourceLoader.Standalone<Font> {
 
     @Override
     public boolean supports(@NotNull Location path) {

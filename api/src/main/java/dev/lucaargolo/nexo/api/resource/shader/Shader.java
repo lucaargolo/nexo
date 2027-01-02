@@ -1,9 +1,5 @@
 package dev.lucaargolo.nexo.api.resource.shader;
 
-import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.resource.Resource;
-import dev.lucaargolo.nexo.api.resource.ResourceLoader;
-import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -141,14 +137,6 @@ public final class Shader {
     @Override
     public @NotNull String toString() {
         return "Shader[bytes=" + data.length + ", defaults=" + defaults.size() + ", samplers=" + samplers.size() + "]";
-    }
-
-    public static @Nullable Shader load(@NotNull Nexo nexo, @NotNull Location path) {
-        return ResourceLoader.load(nexo, Resource.Type.SHADER, path);
-    }
-
-    public static @Nullable Shader load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        return ResourceLoader.load(nexo, Resource.Type.SHADER, path, data);
     }
 
     public sealed interface UniformDefault permits Ints, Floats {}

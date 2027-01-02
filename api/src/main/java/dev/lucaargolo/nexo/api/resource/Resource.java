@@ -3,22 +3,22 @@ package dev.lucaargolo.nexo.api.resource;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
-import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft114LootLoader;
-import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft117LootLoader;
+import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft1140LootLoader;
+import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft1170LootLoader;
 import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft1205LootLoader;
-import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft120LootLoader;
+import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft1200LootLoader;
 import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft1212LootLoader;
-import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft19LootLoader;
-import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft263LootLoader;
+import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft190LootLoader;
+import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft2630LootLoader;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
-import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft112RecipeLoader;
-import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft113RecipeLoader;
-import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft114RecipeLoader;
-import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft116RecipeLoader;
+import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft1120RecipeLoader;
+import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft1130RecipeLoader;
+import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft1140RecipeLoader;
+import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft1160RecipeLoader;
 import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft1205RecipeLoader;
-import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft120RecipeLoader;
+import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft1200RecipeLoader;
 import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft1212RecipeLoader;
-import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft264RecipeLoader;
+import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft2630RecipeLoader;
 import dev.lucaargolo.nexo.api.resource.audio.Audio;
 import dev.lucaargolo.nexo.api.resource.audio.loader.Mp3AudioLoader;
 import dev.lucaargolo.nexo.api.resource.audio.loader.OggAudioLoader;
@@ -40,20 +40,20 @@ import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft12111ModelLoader;
 import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft1212ModelLoader;
 import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft1216ModelLoader;
 import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft1219ModelLoader;
-import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft18ModelLoader;
-import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft19ModelLoader;
-import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft261ModelLoader;
-import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft263ModelLoader;
+import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft180ModelLoader;
+import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft190ModelLoader;
+import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft2610ModelLoader;
+import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft2630ModelLoader;
 import dev.lucaargolo.nexo.api.resource.model.loader.ObjModelLoader;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
-import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft115ShaderLoader;
-import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft117ShaderLoader;
+import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft1150ShaderLoader;
+import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft1170ShaderLoader;
 import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft12111ShaderLoader;
 import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft1212ShaderLoader;
 import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft1215ShaderLoader;
 import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft1216ShaderLoader;
-import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft17ShaderLoader;
-import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft264ShaderLoader;
+import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft172ShaderLoader;
+import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft2640ShaderLoader;
 import dev.lucaargolo.nexo.api.resource.shader.loader.NexoShaderLoader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.ApiStatus;
@@ -127,15 +127,15 @@ public final class Resource<V> {
                 false,
                 Model::data,
                 List.of(
-                        new Minecraft18ModelLoader(),
-                        new Minecraft19ModelLoader(),
+                        new Minecraft180ModelLoader(),
+                        new Minecraft190ModelLoader(),
                         new Minecraft1152ModelLoader(),
                         new Minecraft1212ModelLoader(),
                         new Minecraft1216ModelLoader(),
                         new Minecraft1219ModelLoader(),
                         new Minecraft12111ModelLoader(),
-                        new Minecraft261ModelLoader(),
-                        new Minecraft263ModelLoader(),
+                        new Minecraft2610ModelLoader(),
+                        new Minecraft2630ModelLoader(),
                         new ObjModelLoader(),
                         new GltfModelLoader()
                 )
@@ -157,14 +157,14 @@ public final class Resource<V> {
                 false,
                 Shader::data,
                 List.of(
-                        new Minecraft17ShaderLoader(),
-                        new Minecraft115ShaderLoader(),
-                        new Minecraft117ShaderLoader(),
+                        new Minecraft172ShaderLoader(),
+                        new Minecraft1150ShaderLoader(),
+                        new Minecraft1170ShaderLoader(),
                         new Minecraft1212ShaderLoader(),
                         new Minecraft1215ShaderLoader(),
                         new Minecraft1216ShaderLoader(),
                         new Minecraft12111ShaderLoader(),
-                        new Minecraft264ShaderLoader(),
+                        new Minecraft2640ShaderLoader(),
                         new NexoShaderLoader()
                 )
         );
@@ -203,14 +203,14 @@ public final class Resource<V> {
                 false,
                 value -> null,
                 List.of(
-                        new Minecraft112RecipeLoader(),
-                        new Minecraft113RecipeLoader(),
-                        new Minecraft114RecipeLoader(),
-                        new Minecraft116RecipeLoader(),
-                        new Minecraft120RecipeLoader(),
+                        new Minecraft1120RecipeLoader(),
+                        new Minecraft1130RecipeLoader(),
+                        new Minecraft1140RecipeLoader(),
+                        new Minecraft1160RecipeLoader(),
+                        new Minecraft1200RecipeLoader(),
                         new Minecraft1205RecipeLoader(),
                         new Minecraft1212RecipeLoader(),
-                        new Minecraft264RecipeLoader()
+                        new Minecraft2630RecipeLoader()
                 )
         );
 
@@ -221,13 +221,13 @@ public final class Resource<V> {
                 false,
                 value -> null,
                 List.of(
-                        new Minecraft19LootLoader(),
-                        new Minecraft114LootLoader(),
-                        new Minecraft117LootLoader(),
-                        new Minecraft120LootLoader(),
+                        new Minecraft190LootLoader(),
+                        new Minecraft1140LootLoader(),
+                        new Minecraft1170LootLoader(),
+                        new Minecraft1200LootLoader(),
                         new Minecraft1205LootLoader(),
                         new Minecraft1212LootLoader(),
-                        new Minecraft263LootLoader()
+                        new Minecraft2630LootLoader()
                 )
         );
 

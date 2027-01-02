@@ -19,7 +19,7 @@ import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.loot.SimpleLoot;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.world.biome.BiomeBase;
-import dev.lucaargolo.nexo.api.platform.minecraft.MinecraftIdHistory;
+import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.role.Role;
@@ -56,7 +56,7 @@ import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 import java.util.random.RandomGenerator;
 
-public abstract class MinecraftLootLoader implements ResourceLoader<Function<Feature.@NotNull Identity<?>, @Nullable LootBase>> {
+public abstract class MinecraftLootLoader implements ResourceLoader.Platform<Function<Feature.@NotNull Identity<?>, @Nullable LootBase>, MinecraftPlatform.Versioned> {
 
     private static final @NotNull Set<@NotNull String> KNOWN_PASSTHROUGH_CONDITIONS = Set.of(
             "entity_scores",
@@ -205,6 +205,11 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
     protected static final @NotNull Location FUNC_FILTERED = Location.of("minecraft", "filtered");
 
     @Override
+    public @NotNull Class<MinecraftPlatform.Versioned> platform() {
+        return MinecraftPlatform.Versioned.class;
+    }
+
+    @Override
     public boolean supports(@NotNull Location path) {
         return path.path().toLowerCase(Locale.ROOT).endsWith(".json");
     }
@@ -215,13 +220,19 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
     }
 
     @Override
-    public final @Nullable Function<Feature.@NotNull Identity<?>, @Nullable LootBase> load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        return load(nexo, path, data, Resource.Policy.LENIENT);
+    public final @Nullable Function<Feature.@NotNull Identity<?>, @Nullable LootBase> load(
+            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull Location path,
+            byte @NotNull [] data
+    ) {
+        return load(nexo, platform, path, data, Resource.Policy.LENIENT);
     }
 
     @Override
-    public final @Nullable Function<Feature.@NotNull Identity<?>, @Nullable LootBase> load(
+    public @Nullable Function<Feature.@NotNull Identity<?>, @Nullable LootBase> load(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             byte @NotNull [] data,
             @NotNull Resource.Policy policy
@@ -234,7 +245,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         if (!supportsTable(root)) {
             return null;
         }
-        return parseTable(nexo, path, root, policy);
+        return parseTable(nexo, platform, path, root, policy);
     }
 
     protected abstract boolean supportsTable(@NotNull JsonObject root);
@@ -273,6 +284,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
 
     protected @Nullable Function<Feature.@NotNull Identity<?>, @Nullable LootBase> parseTable(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject root,
             @NotNull Resource.Policy policy
@@ -283,7 +295,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         }
 
         List<StackModifier> tableModifiers = supportsTopLevelFunctions()
-                ? parseModifiers(nexo, path, root, policy)
+                ? parseModifiers(nexo, platform, path, root, policy)
                 : List.of();
         if (tableModifiers == null) {
             return null;
@@ -298,7 +310,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 if (!poolEl.isJsonObject()) {
                     throw new IllegalArgumentException("Loot pool must be an object: " + path);
                 }
-                PoolSpec pool = parsePool(nexo, path, poolEl.getAsJsonObject(), tableModifiers, policy);
+                PoolSpec pool = parsePool(nexo, platform, path, poolEl.getAsJsonObject(), tableModifiers, policy);
                 if (pool != null) {
                     poolSpecs.add(pool);
                 }
@@ -329,6 +341,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
 
     private @Nullable PoolSpec parsePool(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject poolObj,
             @NotNull List<@NotNull StackModifier> tableModifiers,
@@ -341,11 +354,11 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         NumberProvider rolls = parseNumberProvider(rollsEl, path, policy);
         NumberProvider bonusRolls = poolObj.has("bonus_rolls") ? parseNumberProvider(poolObj.get("bonus_rolls"), path, policy) : random -> 0;
 
-        LootCondition poolCondition = parseConditions(nexo, path, poolObj, policy);
+        LootCondition poolCondition = parseConditions(nexo, platform, path, poolObj, policy);
         if (poolCondition == null) {
             return null;
         }
-        List<StackModifier> poolModifiers = parseModifiers(nexo, path, poolObj, policy);
+        List<StackModifier> poolModifiers = parseModifiers(nexo, platform, path, poolObj, policy);
         if (poolModifiers == null) {
             return null;
         }
@@ -362,7 +375,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             if (!entryEl.isJsonObject()) {
                 throw new IllegalArgumentException("Loot entry must be an object: " + path);
             }
-            parsePoolEntry(nexo, path, entryEl.getAsJsonObject(), combinedModifiers, policy, entries);
+            parsePoolEntry(nexo, platform, path, entryEl.getAsJsonObject(), combinedModifiers, policy, entries);
         }
         if (entries.isEmpty()) {
             return null;
@@ -372,17 +385,19 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
 
     private void parsePoolEntry(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject entryObj,
             @NotNull List<@NotNull StackModifier> parentModifiers,
             @NotNull Resource.Policy policy,
             @NotNull List<@NotNull EntrySpec> out
     ) {
-        parsePoolEntry(nexo, path, entryObj, parentModifiers, policy, null, 1, out);
+        parsePoolEntry(nexo, platform, path, entryObj, parentModifiers, policy, null, 1, out);
     }
 
     private void parsePoolEntry(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject entryObj,
             @NotNull List<@NotNull StackModifier> parentModifiers,
@@ -397,7 +412,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             if (baseWeight <= 0) {
                 throw new IllegalArgumentException("Loot entry weight must be positive: " + path);
             }
-            LootCondition groupCondition = parseConditions(nexo, path, entryObj, policy);
+            LootCondition groupCondition = parseConditions(nexo, platform, path, entryObj, policy);
             if (groupCondition == null) {
                 return;
             }
@@ -407,7 +422,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 childCondition = (loot, world, random) -> outerCondition.test(loot, world, random)
                         && groupCondition.test(loot, world, random);
             }
-            List<StackModifier> groupModifiers = parseModifiers(nexo, path, entryObj, policy);
+            List<StackModifier> groupModifiers = parseModifiers(nexo, platform, path, entryObj, policy);
             if (groupModifiers == null) {
                 return;
             }
@@ -424,11 +439,11 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 if (!childEl.isJsonObject()) {
                     throw new IllegalArgumentException("Composite loot child must be an object: " + path);
                 }
-                parsePoolEntry(nexo, path, childEl.getAsJsonObject(), frozenModifiers, policy, childCondition, childMultiplier, out);
+                parsePoolEntry(nexo, platform, path, childEl.getAsJsonObject(), frozenModifiers, policy, childCondition, childMultiplier, out);
             }
             return;
         }
-        EntrySpec entry = parseEntry(nexo, path, entryObj, parentModifiers, policy, inheritedCondition, weightMultiplier);
+        EntrySpec entry = parseEntry(nexo, platform, path, entryObj, parentModifiers, policy, inheritedCondition, weightMultiplier);
         if (entry != null) {
             out.add(entry);
         }
@@ -436,16 +451,18 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
 
     private @Nullable EntrySpec parseEntry(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject entryObj,
             @NotNull List<@NotNull StackModifier> parentModifiers,
             @NotNull Resource.Policy policy
     ) {
-        return parseEntry(nexo, path, entryObj, parentModifiers, policy, null, 1);
+        return parseEntry(nexo, platform, path, entryObj, parentModifiers, policy, null, 1);
     }
 
     private @Nullable EntrySpec parseEntry(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject entryObj,
             @NotNull List<@NotNull StackModifier> parentModifiers,
@@ -464,7 +481,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             throw new IllegalArgumentException("Loot entry weight must be positive: " + path);
         }
 
-        LootCondition condition = parseConditions(nexo, path, entryObj, policy);
+        LootCondition condition = parseConditions(nexo, platform, path, entryObj, policy);
         if (condition == null) {
             return null;
         }
@@ -474,7 +491,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             condition = (loot, world, random) -> inheritedCondition.test(loot, world, random)
                     && childCondition.test(loot, world, random);
         }
-        List<StackModifier> entryModifiers = parseModifiers(nexo, path, entryObj, policy);
+        List<StackModifier> entryModifiers = parseModifiers(nexo, platform, path, entryObj, policy);
         if (entryModifiers == null) {
             return null;
         }
@@ -485,7 +502,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
 
         if (entryType.equals(ENTRY_ITEM)) {
             Location requested = parseLocation(getRequiredString(entryObj, "name", path));
-            Feature.Identity<ItemBase> item = MinecraftIdHistory.resolve(nexo, Feature.Type.ITEM, requested);
+            Feature.Identity<ItemBase> item = platform.feature(Feature.Type.ITEM, requested);
             if ("minecraft".equals(requested.namespace()) && !item.isPresent()) {
                 if (policy == Resource.Policy.STRICT) {
                     throw new IllegalArgumentException("Unknown Minecraft loot item '" + requested + "' in " + path);
@@ -502,7 +519,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         }
 
         if (entryType.equals(ENTRY_LOOT_TABLE)) {
-            return parseLootTableEntry(nexo, path, entryObj, weight, condition, policy);
+            return parseLootTableEntry(nexo, platform, path, entryObj, weight, condition, policy);
         }
 
         if (entryType.equals(ENTRY_TAG)) {
@@ -520,7 +537,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 rawTag = rawTag.substring(1);
             }
             Location requested = parseLocation(rawTag);
-            Feature.Tag tag = MinecraftIdHistory.resolveTag(nexo, Feature.Type.ITEM, requested);
+            Feature.Tag tag = platform.tag(Feature.Type.ITEM, requested);
             boolean expand = entryObj.has("expand") && entryObj.get("expand").getAsBoolean();
             SimpleLoot.GenerateAction action = (loot, world, random, simulate) -> {
                 Collection<ItemBase> items = nexo.getFeatures(Feature.Type.ITEM, tag);
@@ -559,7 +576,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 if (!childEl.isJsonObject()) {
                     throw new IllegalArgumentException("Composite loot child must be an object: " + path);
                 }
-                EntrySpec child = parseEntry(nexo, path, childEl.getAsJsonObject(), frozenModifiers, policy);
+                EntrySpec child = parseEntry(nexo, platform, path, childEl.getAsJsonObject(), frozenModifiers, policy);
                 if (child != null) {
                     children.add(child);
                 }
@@ -618,7 +635,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             }
             if (dynamicName != null && "minecraft".equals(dynamicName.namespace()) && "sherds".equals(dynamicName.path())) {
                 return new EntrySpec(weight, condition, (loot, world, random, simulate) ->
-                        emitDynamicSherds(nexo, loot, world, random, frozenModifiers, simulate));
+                        emitDynamicSherds(nexo, platform, loot, world, random, frozenModifiers, simulate));
             }
             if (policy == Resource.Policy.STRICT) {
                 throw new IllegalArgumentException("Dynamic loot entry is not supported under STRICT policy: " + path);
@@ -634,6 +651,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
 
     private @Nullable EntrySpec parseLootTableEntry(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject entryObj,
             int weight,
@@ -648,14 +666,14 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         }
         if (targetEl.isJsonPrimitive() && targetEl.getAsJsonPrimitive().isString()) {
             Location nestedId = parseLocation(targetEl.getAsString());
-            Feature.Identity<LootBase> nested = MinecraftIdHistory.resolve(nexo, Feature.Type.LOOT, nestedId);
+            Feature.Identity<LootBase> nested = platform.feature(Feature.Type.LOOT, nestedId);
             return new EntrySpec(weight, condition, (loot, world, random, simulate) -> {
                 LootBase resolved = nested.orNull();
                 return resolved != null && resolved.generate(loot, world, random, simulate);
             });
         }
         if (supportsInlineLootTableValue() && targetEl.isJsonObject()) {
-            Function<Feature.Identity<?>, LootBase> inlineFactory = parseTable(nexo, path, targetEl.getAsJsonObject(), policy);
+            Function<Feature.Identity<?>, LootBase> inlineFactory = parseTable(nexo, platform, path, targetEl.getAsJsonObject(), policy);
             if (inlineFactory == null) {
                 return null;
             }
@@ -667,7 +685,13 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         throw new IllegalArgumentException("Invalid loot_table entry target in " + path);
     }
 
-    private @Nullable LootCondition parseConditions(@NotNull Nexo nexo, @NotNull Location path, @NotNull JsonObject container, @NotNull Resource.Policy policy) {
+    private @Nullable LootCondition parseConditions(
+            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull Location path,
+            @NotNull JsonObject container,
+            @NotNull Resource.Policy policy
+    ) {
         List<JsonElement> rawConditions = new ArrayList<>();
         collectConditionElements(container.get("conditions"), rawConditions);
         if (supportsStreamlinedKeys()) {
@@ -678,7 +702,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         }
         List<LootCondition> parsed = new ArrayList<>(rawConditions.size());
         for (JsonElement condEl : rawConditions) {
-            LootCondition cond = parseConditionElement(nexo, path, condEl, policy);
+            LootCondition cond = parseConditionElement(nexo, platform, path, condEl, policy);
             if (cond == null) {
                 return null;
             }
@@ -697,6 +721,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
 
     private @Nullable LootCondition parseConditionElement(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonElement element,
             @NotNull Resource.Policy policy
@@ -704,15 +729,21 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         if (element.isJsonPrimitive() && element.getAsJsonPrimitive().isString()) {
             JsonObject wrapper = new JsonObject();
             wrapper.addProperty("condition", element.getAsString());
-            return parseCondition(nexo, path, wrapper, policy);
+            return parseCondition(nexo, platform, path, wrapper, policy);
         }
         if (element.isJsonObject()) {
-            return parseCondition(nexo, path, element.getAsJsonObject(), policy);
+            return parseCondition(nexo, platform, path, element.getAsJsonObject(), policy);
         }
         throw new IllegalArgumentException("Loot condition must be an object or string: " + path);
     }
 
-    private @Nullable LootCondition parseCondition(@NotNull Nexo nexo, @NotNull Location path, @NotNull JsonObject condObj, @NotNull Resource.Policy policy) {
+    private @Nullable LootCondition parseCondition(
+            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull Location path,
+            @NotNull JsonObject condObj,
+            @NotNull Resource.Policy policy
+    ) {
         String rawType = getOptionalString(condObj, "condition");
         if (rawType == null) {
             rawType = getOptionalString(condObj, "type");
@@ -736,7 +767,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             if (termEl == null || (!termEl.isJsonObject() && !(termEl.isJsonPrimitive() && termEl.getAsJsonPrimitive().isString()))) {
                 throw new IllegalArgumentException("inverted condition is missing 'term' condition: " + path);
             }
-            LootCondition inner = parseConditionElement(nexo, path, termEl, policy);
+            LootCondition inner = parseConditionElement(nexo, platform, path, termEl, policy);
             return inner == null ? null : (loot, world, random) -> !inner.test(loot, world, random);
         }
 
@@ -744,7 +775,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             if (type.equals(COND_ANY_OF) && !supportsAnyAllOf()) {
                 return null;
             }
-            List<LootCondition> terms = parseTermList(nexo, path, condObj, policy);
+            List<LootCondition> terms = parseTermList(nexo, platform, path, condObj, policy);
             if (terms == null) {
                 return null;
             }
@@ -762,7 +793,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             if (!supportsAnyAllOf()) {
                 return null;
             }
-            List<LootCondition> terms = parseTermList(nexo, path, condObj, policy);
+            List<LootCondition> terms = parseTermList(nexo, platform, path, condObj, policy);
             if (terms == null) {
                 return null;
             }
@@ -796,19 +827,19 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             JsonObject predicate = condObj.has("predicate") && condObj.get("predicate").isJsonObject()
                     ? condObj.getAsJsonObject("predicate")
                     : null;
-            ItemMatcher matcher = parseItemMatcher(nexo, predicate, path, policy);
+            ItemMatcher matcher = parseItemMatcher(nexo, platform, predicate, path, policy);
             return (loot, world, random) -> {
                 ItemUnit tool = toolOf(loot);
-                return tool != null && matcher.test(nexo, tool, tool.amount());
+                return tool != null && matcher.test(tool, tool.amount());
             };
         }
 
         if (type.equals(COND_TOOL_CAN_SILK_TOUCH)) {
-            return (loot, world, random) -> enchantmentLevel(nexo, toolOf(loot), SILK_TOUCH) > 0;
+            return (loot, world, random) -> enchantmentLevel(platform, toolOf(loot), SILK_TOUCH) > 0;
         }
 
         if (type.equals(COND_TOOL_CAN_SHEAR)) {
-            Feature.Identity<ItemBase> shears = MinecraftIdHistory.resolve(nexo, Feature.Type.ITEM, Location.of("minecraft", "shears"));
+            Feature.Identity<ItemBase> shears = platform.feature(Feature.Type.ITEM, Location.of("minecraft", "shears"));
             return (loot, world, random) -> {
                 ItemUnit tool = toolOf(loot);
                 if (tool == null) {
@@ -835,16 +866,16 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                     return false;
                 }
                 BlockUnit block = role.block();
-                if (!frozenBlocks.isEmpty() && !matchesBlockSpecs(nexo, block, frozenBlocks)) {
+                if (!frozenBlocks.isEmpty() && !matchesBlockSpecs(platform, block, frozenBlocks)) {
                     return false;
                 }
-                return frozenState.isEmpty() || matchesBlockProperties(nexo, block, frozenState);
+                return frozenState.isEmpty() || matchesBlockProperties(platform, block, frozenState);
             };
         }
 
         if (type.equals(COND_BLOCK_STATE_PROPERTY)) {
             Location blockId = parseLocation(getRequiredString(condObj, "block", path));
-            Feature.Identity<BlockBase> expected = MinecraftIdHistory.resolve(nexo, Feature.Type.BLOCK, blockId);
+            Feature.Identity<BlockBase> expected = platform.feature(Feature.Type.BLOCK, blockId);
             Map<String, JsonElement> frozenProperties = parsePropertyMap(condObj.get("properties"));
             return (loot, world, random) -> {
                 if (!(loot.role() instanceof BlockLootRole role) || role.block() == null) {
@@ -857,7 +888,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 if (!blockMatches) {
                     return false;
                 }
-                return matchesBlockProperties(nexo, block, frozenProperties);
+                return matchesBlockProperties(platform, block, frozenProperties);
             };
         }
 
@@ -887,7 +918,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             FloatProvider chance = parseFloatProvider(chanceEl, path, policy);
             float multiplier = condObj.has("looting_multiplier") ? condObj.get("looting_multiplier").getAsFloat() : 0.0F;
             return (loot, world, random) -> {
-                int level = enchantmentLevel(nexo, loot, LOOTING);
+                int level = enchantmentLevel(platform, loot, LOOTING);
                 float value = chance.sample(random) + level * multiplier;
                 return random.nextFloat() < value;
             };
@@ -906,7 +937,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             LevelChance enchantedChance = enchantedEl != null && !enchantedEl.isJsonNull() ? parseLevelChance(enchantedEl, path, policy) : null;
             LevelChance finalUnenchantedChance = parsedUnenchanted != null ? parsedUnenchanted : (level, random) -> 0.0F;
             return (loot, world, random) -> {
-                int level = enchantment != null ? enchantmentLevel(nexo, loot, enchantment) : 0;
+                int level = enchantment != null ? enchantmentLevel(platform, loot, enchantment) : 0;
                 float chance = level > 0 && enchantedChance != null
                         ? enchantedChance.sample(level, random)
                         : finalUnenchantedChance.sample(0, random);
@@ -933,7 +964,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                     ? parseLocation(condObj.get("enchantment").getAsString())
                     : null;
             return (loot, world, random) -> {
-                int level = enchantment != null ? enchantmentLevel(nexo, loot, enchantment) : 0;
+                int level = enchantment != null ? enchantmentLevel(platform, loot, enchantment) : 0;
                 int index = Math.min(Math.max(0, level), frozenChances.size() - 1);
                 return random.nextFloat() < frozenChances.get(index);
             };
@@ -1069,10 +1100,10 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                     if (block == null) {
                         return false;
                     }
-                    if (!frozenBlockSpecs.isEmpty() && !matchesBlockSpecs(nexo, block, frozenBlockSpecs)) {
+                    if (!frozenBlockSpecs.isEmpty() && !matchesBlockSpecs(platform, block, frozenBlockSpecs)) {
                         return false;
                     }
-                    if (!frozenBlockState.isEmpty() && !matchesBlockProperties(nexo, block, frozenBlockState)) {
+                    if (!frozenBlockState.isEmpty() && !matchesBlockProperties(platform, block, frozenBlockState)) {
                         return false;
                     }
                 }
@@ -1086,7 +1117,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                     }
                     boolean matched = false;
                     for (String rawBiome : frozenBiomes) {
-                        if (matchesBiome(nexo, biome, rawBiome)) {
+                        if (matchesBiome(platform, biome, rawBiome)) {
                             matched = true;
                             break;
                         }
@@ -1110,6 +1141,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
 
     private @Nullable List<@NotNull LootCondition> parseTermList(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject condObj,
             @NotNull Resource.Policy policy
@@ -1123,7 +1155,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             if (!termEl.isJsonObject() && !(termEl.isJsonPrimitive() && termEl.getAsJsonPrimitive().isString())) {
                 throw new IllegalArgumentException("Condition term must be an object or string: " + path);
             }
-            LootCondition parsed = parseConditionElement(nexo, path, termEl, policy);
+            LootCondition parsed = parseConditionElement(nexo, platform, path, termEl, policy);
             if (parsed == null) {
                 return null;
             }
@@ -1134,6 +1166,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
 
     private @Nullable List<@NotNull StackModifier> parseModifiers(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonObject container,
             @NotNull Resource.Policy policy
@@ -1149,7 +1182,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         }
         List<StackModifier> modifiers = new ArrayList<>(rawFunctions.size());
         for (JsonObject funcObj : rawFunctions) {
-            StackModifier modifier = parseModifier(nexo, path, funcObj, policy);
+            StackModifier modifier = parseModifier(nexo, platform, path, funcObj, policy);
             if (modifier == null) {
                 return null;
             }
@@ -1158,7 +1191,13 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         return List.copyOf(modifiers);
     }
 
-    private @Nullable StackModifier parseModifier(@NotNull Nexo nexo, @NotNull Location path, @NotNull JsonObject funcObj, @NotNull Resource.Policy policy) {
+    private @Nullable StackModifier parseModifier(
+            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull Location path,
+            @NotNull JsonObject funcObj,
+            @NotNull Resource.Policy policy
+    ) {
         String rawType = getOptionalString(funcObj, "function");
         if (rawType == null) {
             rawType = getOptionalString(funcObj, "type");
@@ -1167,7 +1206,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             throw new IllegalArgumentException("Missing string field 'function' in " + path);
         }
         Location type = parseLocation(rawType);
-        LootCondition condition = parseConditions(nexo, path, funcObj, policy);
+        LootCondition condition = parseConditions(nexo, platform, path, funcObj, policy);
         if (condition == null) {
             return null;
         }
@@ -1227,7 +1266,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 return null;
             }
             Location requested = parseLocation(getRequiredString(funcObj, "item", path));
-            Feature.Identity<ItemBase> replacement = MinecraftIdHistory.resolve(nexo, Feature.Type.ITEM, requested);
+            Feature.Identity<ItemBase> replacement = platform.feature(Feature.Type.ITEM, requested);
             if ("minecraft".equals(requested.namespace()) && !replacement.isPresent()) {
                 if (policy == Resource.Policy.STRICT) {
                     throw new IllegalArgumentException("Unknown Minecraft item '" + requested + "' in set_item of " + path);
@@ -1253,7 +1292,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                     return stack;
                 }
                 BlockUnit block = role.block();
-                return stack.withTransform(item -> copyBlockData(nexo, block, item, include, exclude));
+                return stack.withTransform(item -> copyBlockData(platform, block, item, include, exclude));
             };
         }
 
@@ -1297,7 +1336,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 BlockUnit block = role.block();
                 if (frozenOperations.isEmpty()) {
                     return stack.withTransform(item -> {
-                        ItemUnit current = copyBlockData(nexo, block, item, List.of(), List.of());
+                        ItemUnit current = copyBlockData(platform, block, item, List.of(), List.of());
                         for (Feature.Identity<? extends DataBase<?>> rawId : block.feature().initialData()) {
                             DataBase<?> data = rawId.orElse(null);
                             if (!(data instanceof DataBase.Constrained<?>)) {
@@ -1315,7 +1354,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 return stack.withTransform(item -> {
                     ItemUnit current = item;
                     for (CopyOperation operation : frozenOperations) {
-                        Feature.Identity<DataBase<?>> sourceId = resolveBlockData(nexo, block, operation.source());
+                        Feature.Identity<DataBase<?>> sourceId = resolveBlockData(platform, block, operation.source());
                         if (sourceId == null) {
                             continue;
                         }
@@ -1325,7 +1364,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                         }
                         Feature.Identity<DataBase<?>> targetId = operation.target().equals(operation.source())
                                 ? sourceId
-                                : resolveItemData(nexo, current.feature(), operation.target());
+                                : resolveItemData(platform, current.feature(), operation.target());
                         if (targetId == null) {
                             continue;
                         }
@@ -1368,7 +1407,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 BlockBase blockFeature = block.feature();
                 Location effectiveBlock = blockFeature.location();
                 if (blockLocation != null) {
-                    Feature.Identity<BlockBase> expected = MinecraftIdHistory.resolve(nexo, Feature.Type.BLOCK, blockLocation);
+                    Feature.Identity<BlockBase> expected = platform.feature(Feature.Type.BLOCK, blockLocation);
                     if (expected.isPresent() && expected.orNull() != blockFeature) {
                         return stack;
                     }
@@ -1377,7 +1416,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                     ItemUnit current = item;
                     if (!frozenProperties.isEmpty()) {
                         for (String property : frozenProperties) {
-                            Feature.Identity<DataBase<?>> dataId = resolvePropertyData(nexo, blockFeature, effectiveBlock, property);
+                            Feature.Identity<DataBase<?>> dataId = resolvePropertyData(platform, blockFeature, effectiveBlock, property);
                             if (dataId == null) {
                                 continue;
                             }
@@ -1419,7 +1458,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 if (!condition.test(loot, world, random) || frozenComponents.isEmpty()) {
                     return stack;
                 }
-                return stack.withTransform(item -> applyComponents(nexo, item, frozenComponents, policy));
+                return stack.withTransform(item -> applyComponents(platform, item, frozenComponents, policy));
             };
         }
 
@@ -1428,8 +1467,8 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                     && "item_name".equals(funcObj.get("target").getAsString());
             JsonElement nameEl = funcObj.get("name");
             Feature.Identity<DataBase<?>> nameId = itemName
-                    ? nexo.minecraft().data().itemName()
-                    : nexo.minecraft().data().customName();
+                    ? resolveData(platform, "item_name")
+                    : resolveData(platform, "custom_name");
             return (loot, world, random, stack) -> {
                 if (!condition.test(loot, world, random)) {
                     return stack;
@@ -1452,7 +1491,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         if (type.equals(FUNC_COPY_NAME)) {
             String source = getOptionalString(funcObj, "source");
             String frozenSource = source != null ? source : "block_entity";
-            Feature.Identity<DataBase<?>> nameId = nexo.minecraft().data().customName();
+            Feature.Identity<DataBase<?>> nameId = resolveData(platform, "custom_name");
             return (loot, world, random, stack) -> {
                 if (!condition.test(loot, world, random)) {
                     return stack;
@@ -1481,7 +1520,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 }
             }
             boolean append = "append".equals(mode);
-            Feature.Identity<DataBase<?>> loreId = nexo.minecraft().data().lore();
+            Feature.Identity<DataBase<?>> loreId = resolveData(platform, "lore");
             return (loot, world, random, stack) -> {
                 if (!condition.test(loot, world, random) || loreEl == null || loreEl.isJsonNull()) {
                     return stack;
@@ -1497,8 +1536,8 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             }
             FloatProvider damage = parseFloatProvider(damageEl, path, policy);
             boolean add = funcObj.has("add") && funcObj.get("add").getAsBoolean();
-            Feature.Identity<DataBase<?>> damageId = nexo.minecraft().data().damage();
-            Feature.Identity<DataBase<?>> maxDamageId = nexo.minecraft().data().maxDamage();
+            Feature.Identity<DataBase<?>> damageId = resolveData(platform, "damage");
+            Feature.Identity<DataBase<?>> maxDamageId = resolveData(platform, "max_damage");
             return (loot, world, random, stack) -> {
                 if (!condition.test(loot, world, random)) {
                     return stack;
@@ -1513,16 +1552,8 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             if (dataEl == null) {
                 throw new IllegalArgumentException("set_data function is missing 'data': " + path);
             }
-            NumberProvider dataProvider = parseNumberProvider(dataEl, path, policy);
-            return (loot, world, random, stack) -> {
-                if (!condition.test(loot, world, random)) {
-                    return stack;
-                }
-                int dataValue = dataProvider.sample(random);
-                Location flattened = MinecraftIdHistory.flattenLegacy(stack.item().location(), dataValue);
-                Feature.Identity<ItemBase> resolved = MinecraftIdHistory.resolve(nexo, Feature.Type.ITEM, flattened);
-                return resolved.isPresent() ? stack.withItem(resolved) : stack;
-            };
+            parseNumberProvider(dataEl, path, policy);
+            return (loot, world, random, stack) -> stack;
         }
 
         if (type.equals(FUNC_SET_POTION)) {
@@ -1534,7 +1565,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 throw new IllegalArgumentException("set_potion function is missing 'id': " + path);
             }
             String potionId = normalizeId(rawId);
-            Feature.Identity<DataBase<?>> potionData = resolveData(nexo, "potion_contents");
+            Feature.Identity<DataBase<?>> potionData = resolveData(platform, "potion_contents");
             List<JsonElement> candidates = buildPotionCandidates(funcObj, potionId);
             return (loot, world, random, stack) -> {
                 if (!condition.test(loot, world, random)) {
@@ -1556,7 +1587,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             }
             List<Map.Entry<Location, NumberProvider>> frozenLevels = List.copyOf(levels);
             boolean add = funcObj.has("add") && funcObj.get("add").getAsBoolean();
-            Feature.Identity<DataBase<?>> enchantmentsData = resolveData(nexo, "enchantments");
+            Feature.Identity<DataBase<?>> enchantmentsData = resolveData(platform, "enchantments");
             return (loot, world, random, stack) -> {
                 if (!condition.test(loot, world, random)) {
                     return stack;
@@ -1565,13 +1596,13 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 for (Map.Entry<Location, NumberProvider> entry : frozenLevels) {
                     sampled.put(entry.getKey(), Math.max(0, entry.getValue().sample(random)));
                 }
-                return stack.withTransform(item -> applyEnchantments(nexo, item, enchantmentsData, sampled, add, policy, path));
+                return stack.withTransform(item -> applyEnchantments(platform, item, enchantmentsData, sampled, add, policy, path));
             };
         }
 
         if (type.equals(FUNC_SET_STEW_EFFECT)) {
             List<StewEffectEntry> effects = parseStewEffects(funcObj, path, policy);
-            Feature.Identity<DataBase<?>> stewData = resolveData(nexo, "suspicious_stew_effects");
+            Feature.Identity<DataBase<?>> stewData = resolveData(platform, "suspicious_stew_effects");
             return (loot, world, random, stack) -> {
                 if (!condition.test(loot, world, random)) {
                     return stack;
@@ -1594,7 +1625,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 throw new IllegalArgumentException("set_instrument function is missing 'instrument': " + path);
             }
             String instrumentId = resolveInstrumentId(rawInstrument);
-            Feature.Identity<DataBase<?>> instrumentData = resolveData(nexo, "instrument");
+            Feature.Identity<DataBase<?>> instrumentData = resolveData(platform, "instrument");
             JsonObject instrumentObject = new JsonObject();
             instrumentObject.addProperty("instrument", instrumentId);
             List<JsonElement> candidates = List.of(new JsonPrimitive(instrumentId), instrumentObject);
@@ -1610,7 +1641,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         if (type.equals(FUNC_SET_OMINOUS_BOTTLE_AMPLIFIER)) {
             JsonElement amplifierEl = funcObj.get("amplifier");
             NumberProvider amplifier = amplifierEl != null ? parseNumberProvider(amplifierEl, path, policy) : random -> 0;
-            Feature.Identity<DataBase<?>> amplifierData = resolveData(nexo, "ominous_bottle_amplifier");
+            Feature.Identity<DataBase<?>> amplifierData = resolveData(platform, "ominous_bottle_amplifier");
             return (loot, world, random, stack) -> {
                 if (!condition.test(loot, world, random)) {
                     return stack;
@@ -1627,7 +1658,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 if (!condition.test(loot, world, random)) {
                     return stack;
                 }
-                Feature.Identity<ItemBase> smelted = findSmeltingResult(nexo, stack.item());
+                Feature.Identity<ItemBase> smelted = findSmeltingResult(nexo, platform, stack.item());
                 return smelted != null ? stack.withItem(smelted) : stack;
             };
         }
@@ -1653,7 +1684,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                     if (!condition.test(loot, world, random)) {
                         return stack;
                     }
-                    int rounds = Math.max(0, extra + enchantmentLevel(nexo, loot, enchantment));
+                    int rounds = Math.max(0, extra + enchantmentLevel(platform, loot, enchantment));
                     int added = 0;
                     for (int index = 0; index < rounds; index++) {
                         if (random.nextFloat() < probability) {
@@ -1669,7 +1700,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                     if (!condition.test(loot, world, random)) {
                         return stack;
                     }
-                    int bonus = enchantmentLevel(nexo, loot, enchantment);
+                    int bonus = enchantmentLevel(platform, loot, enchantment);
                     if (bonus <= 0 || multiplier <= 0) {
                         return stack;
                     }
@@ -1682,7 +1713,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                     if (!condition.test(loot, world, random)) {
                         return stack;
                     }
-                    int bonus = enchantmentLevel(nexo, loot, enchantment);
+                    int bonus = enchantmentLevel(platform, loot, enchantment);
                     if (bonus <= 0) {
                         return stack;
                     }
@@ -1714,7 +1745,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 if (!condition.test(loot, world, random)) {
                     return stack;
                 }
-                int level = enchantmentLevel(nexo, loot, LOOTING);
+                int level = enchantmentLevel(platform, loot, LOOTING);
                 if (level <= 0) {
                     return stack;
                 }
@@ -1740,7 +1771,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 if (!condition.test(loot, world, random)) {
                     return stack;
                 }
-                int level = enchantmentLevel(nexo, loot, enchantment);
+                int level = enchantmentLevel(platform, loot, enchantment);
                 if (level <= 0) {
                     return stack;
                 }
@@ -1754,7 +1785,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         }
 
         if (type.equals(FUNC_SEQUENCE)) {
-            List<StackModifier> sequence = parseModifiers(nexo, path, funcObj, policy);
+            List<StackModifier> sequence = parseModifiers(nexo, platform, path, funcObj, policy);
             if (sequence == null) {
                 return null;
             }
@@ -1774,17 +1805,17 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             JsonObject filterObj = funcObj.has("item_filter") && funcObj.get("item_filter").isJsonObject()
                     ? funcObj.getAsJsonObject("item_filter")
                     : null;
-            ItemMatcher matcher = parseItemMatcher(nexo, filterObj, path, policy);
+            ItemMatcher matcher = parseItemMatcher(nexo, platform, filterObj, path, policy);
             JsonElement onPassEl = funcObj.has("modifier") ? funcObj.get("modifier") : funcObj.get("on_pass");
             JsonElement onFailEl = funcObj.get("on_fail");
             List<StackModifier> onPass = onPassEl != null && !onPassEl.isJsonNull()
-                    ? parseNestedModifiers(nexo, path, onPassEl, policy)
+                    ? parseNestedModifiers(nexo, platform, path, onPassEl, policy)
                     : List.of();
             if (onPass == null) {
                 return null;
             }
             List<StackModifier> onFail = onFailEl != null && !onFailEl.isJsonNull()
-                    ? parseNestedModifiers(nexo, path, onFailEl, policy)
+                    ? parseNestedModifiers(nexo, platform, path, onFailEl, policy)
                     : List.of();
             if (onFail == null) {
                 return null;
@@ -1796,7 +1827,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                     return stack;
                 }
                 ItemUnit probe = materializeStack(nexo, stack);
-                boolean matched = probe != null && matcher.test(nexo, probe, stack.count());
+                boolean matched = probe != null && matcher.test(probe, stack.count());
                 List<StackModifier> modifiers = matched ? frozenOnPass : frozenOnFail;
                 MutableStack current = stack;
                 for (StackModifier modifier : modifiers) {
@@ -1818,13 +1849,14 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
 
     private @Nullable List<@NotNull StackModifier> parseNestedModifiers(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull Location path,
             @NotNull JsonElement element,
             @NotNull Resource.Policy policy
     ) {
         JsonObject wrapper = new JsonObject();
         wrapper.add("functions", element);
-        return parseModifiers(nexo, path, wrapper, policy);
+        return parseModifiers(nexo, platform, path, wrapper, policy);
     }
 
     protected static boolean hasTopLevelType(@NotNull JsonObject root) {
@@ -2230,6 +2262,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
 
     private static void parseItemPredicate(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull JsonElement itemsEl,
             @NotNull List<Feature.@NotNull Identity<ItemBase>> items,
             @NotNull List<Feature.@NotNull Tag> tags
@@ -2237,27 +2270,32 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         if (itemsEl.isJsonPrimitive() && itemsEl.getAsJsonPrimitive().isString()) {
             String raw = itemsEl.getAsString();
             if (raw.startsWith("#")) {
-                tags.add(MinecraftIdHistory.resolveTag(nexo, Feature.Type.ITEM, parseLocation(raw.substring(1))));
+                tags.add(platform.tag(Feature.Type.ITEM, parseLocation(raw.substring(1))));
             } else {
-                items.add(MinecraftIdHistory.resolve(nexo, Feature.Type.ITEM, parseLocation(raw)));
+                items.add(platform.feature(Feature.Type.ITEM, parseLocation(raw)));
             }
         } else if (itemsEl.isJsonArray()) {
             for (JsonElement entry : itemsEl.getAsJsonArray()) {
-                parseItemPredicate(nexo, entry, items, tags);
+                parseItemPredicate(nexo, platform, entry, items, tags);
             }
         }
     }
 
-    private static void parseTagPredicate(@NotNull Nexo nexo, @NotNull JsonElement tagEl, @NotNull List<Feature.@NotNull Tag> tags) {
+    private static void parseTagPredicate(
+            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull JsonElement tagEl,
+            @NotNull List<Feature.@NotNull Tag> tags
+    ) {
         if (tagEl.isJsonPrimitive() && tagEl.getAsJsonPrimitive().isString()) {
             String raw = tagEl.getAsString();
             if (raw.startsWith("#")) {
                 raw = raw.substring(1);
             }
-            tags.add(MinecraftIdHistory.resolveTag(nexo, Feature.Type.ITEM, parseLocation(raw)));
+            tags.add(platform.tag(Feature.Type.ITEM, parseLocation(raw)));
         } else if (tagEl.isJsonArray()) {
             for (JsonElement entry : tagEl.getAsJsonArray()) {
-                parseTagPredicate(nexo, entry, tags);
+                parseTagPredicate(nexo, platform, entry, tags);
             }
         }
     }
@@ -2306,7 +2344,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
     }
 
     private static @NotNull ItemUnit copyBlockData(
-            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull BlockUnit block,
             @NotNull ItemUnit item,
             @NotNull List<@NotNull Location> include,
@@ -2318,7 +2356,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 if (exclude.contains(loc)) {
                     continue;
                 }
-                Feature.Identity<DataBase<?>> dataId = MinecraftIdHistory.resolve(nexo, Feature.Type.data(), loc);
+                Feature.Identity<DataBase<?>> dataId = resolveFeature(platform, Feature.Type.data(), loc);
                 current = copySingleData(block, current, dataId);
             }
             return current;
@@ -2700,7 +2738,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
     }
 
     private static @Nullable Feature.Identity<DataBase<?>> resolvePropertyData(
-            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @Nullable BlockBase block,
             @NotNull Location blockLocation,
             @NotNull String property
@@ -2722,7 +2760,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             }
         }
         for (Location candidate : propertyCandidates(blockLocation, property)) {
-            Feature.Identity<DataBase<?>> id = MinecraftIdHistory.resolve(nexo, Feature.Type.data(), candidate);
+            Feature.Identity<DataBase<?>> id = resolveFeature(platform, Feature.Type.data(), candidate);
             if (!id.isPresent()) {
                 continue;
             }
@@ -2880,7 +2918,11 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         return typed.serialize(value);
     }
 
-    private static @Nullable Feature.Identity<DataBase<?>> resolveNamedData(@NotNull Nexo nexo, @Nullable Feature<?, ?> feature, @NotNull String raw) {
+    private static @Nullable Feature.Identity<DataBase<?>> resolveNamedData(
+            @NotNull MinecraftPlatform.Versioned platform,
+            @Nullable Feature<?, ?> feature,
+            @NotNull String raw
+    ) {
         String normalized = raw;
         int bracket = normalized.indexOf('[');
         if (bracket >= 0) {
@@ -2892,7 +2934,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         if (normalized.indexOf(':') >= 0) {
             try {
                 Location parsed = Location.parse(normalized);
-                Feature.Identity<DataBase<?>> direct = MinecraftIdHistory.resolve(nexo, Feature.Type.data(), parsed);
+                Feature.Identity<DataBase<?>> direct = resolveFeature(platform, Feature.Type.data(), parsed);
                 if (direct.isPresent()) {
                     return direct;
                 }
@@ -2922,7 +2964,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         for (String namespace : namespaces) {
             try {
                 Location candidate = Location.of(namespace, normalized);
-                Feature.Identity<DataBase<?>> id = MinecraftIdHistory.resolve(nexo, Feature.Type.data(), candidate);
+                Feature.Identity<DataBase<?>> id = resolveFeature(platform, Feature.Type.data(), candidate);
                 if (id.isPresent()) {
                     return id;
                 }
@@ -2933,8 +2975,12 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         return null;
     }
 
-    private static @Nullable Feature.Identity<DataBase<?>> resolveBlockData(@NotNull Nexo nexo, @NotNull BlockUnit block, @NotNull String raw) {
-        Feature.Identity<DataBase<?>> resolved = resolveNamedData(nexo, block.feature(), raw);
+    private static @Nullable Feature.Identity<DataBase<?>> resolveBlockData(
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull BlockUnit block,
+            @NotNull String raw
+    ) {
+        Feature.Identity<DataBase<?>> resolved = resolveNamedData(platform, block.feature(), raw);
         if (resolved != null) {
             return resolved;
         }
@@ -2961,8 +3007,12 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         return null;
     }
 
-    private static @Nullable Feature.Identity<DataBase<?>> resolveItemData(@NotNull Nexo nexo, @NotNull ItemBase item, @NotNull String raw) {
-        return resolveNamedData(nexo, item, raw);
+    private static @Nullable Feature.Identity<DataBase<?>> resolveItemData(
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull ItemBase item,
+            @NotNull String raw
+    ) {
+        return resolveNamedData(platform, item, raw);
     }
 
     private static @NotNull Object mergeDataValues(@NotNull Object existing, @NotNull Object incoming, @NotNull String operation) {
@@ -3000,7 +3050,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
     }
 
     private static @NotNull ItemUnit applyComponents(
-            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull ItemUnit item,
             @NotNull List<Map.Entry<String, JsonElement>> components,
             @NotNull Resource.Policy policy
@@ -3019,7 +3069,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 }
                 continue;
             }
-            Feature.Identity<DataBase<?>> dataId = MinecraftIdHistory.resolve(nexo, Feature.Type.data(), location);
+            Feature.Identity<DataBase<?>> dataId = resolveFeature(platform, Feature.Type.data(), location);
             DataBase<?> data = dataId.orNull();
             if (data == null) {
                 continue;
@@ -3136,24 +3186,24 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         return setRawDataSafely(item, damageId, damage);
     }
 
-    private static int enchantmentLevel(@NotNull Nexo nexo, @NotNull LootUnit loot, @Nullable Location enchantment) {
-        return enchantmentLevel(nexo, toolOf(loot), enchantment);
+    private static int enchantmentLevel(@NotNull MinecraftPlatform.Versioned platform, @NotNull LootUnit loot, @Nullable Location enchantment) {
+        return enchantmentLevel(platform, toolOf(loot), enchantment);
     }
 
-    private static int enchantmentLevel(@NotNull Nexo nexo, @Nullable ItemUnit item, @Nullable Location enchantment) {
+    private static int enchantmentLevel(@NotNull MinecraftPlatform.Versioned platform, @Nullable ItemUnit item, @Nullable Location enchantment) {
         if (item == null || enchantment == null) {
             return 0;
         }
-        Map<Location, Integer> levels = readEnchantmentLevels(nexo, item, ENCHANTMENTS);
+        Map<Location, Integer> levels = readEnchantmentLevels(platform, item, ENCHANTMENTS);
         return findEnchantmentLevel(levels, enchantment);
     }
 
     private static @NotNull Map<@NotNull Location, @NotNull Integer> readEnchantmentLevels(
-            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull ItemUnit item,
             @NotNull Location dataLocation
     ) {
-        Feature.Identity<DataBase<?>> dataId = MinecraftIdHistory.resolve(nexo, Feature.Type.data(), dataLocation);
+        Feature.Identity<DataBase<?>> dataId = resolveFeature(platform, Feature.Type.data(), dataLocation);
         DataBase<?> data = dataId.orNull();
         if (data == null) {
             return Map.of();
@@ -3246,12 +3296,12 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
     }
 
     private static boolean matchesEnchantmentRequirement(
-            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull ItemUnit item,
             @NotNull EnchantmentRequirement requirement,
             @NotNull Resource.Policy policy
     ) {
-        Map<Location, Integer> levels = readEnchantmentLevels(nexo, item, requirement.data());
+        Map<Location, Integer> levels = readEnchantmentLevels(platform, item, requirement.data());
         if (levels.isEmpty()) {
             return false;
         }
@@ -3377,24 +3427,25 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
 
     private static @NotNull ItemMatcher parseItemMatcher(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @Nullable JsonObject predicate,
             @NotNull Location path,
             @NotNull Resource.Policy policy
     ) {
         if (predicate == null) {
-            return (currentNexo, item, count) -> true;
+            return (item, count) -> true;
         }
         List<Feature.Identity<ItemBase>> allowedItems = new ArrayList<>();
         List<Feature.Tag> allowedTags = new ArrayList<>();
         boolean hasItems = predicate.has("items") || predicate.has("item") || predicate.has("tag");
         if (predicate.has("items")) {
-            parseItemPredicate(nexo, predicate.get("items"), allowedItems, allowedTags);
+            parseItemPredicate(nexo, platform, predicate.get("items"), allowedItems, allowedTags);
         }
         if (predicate.has("item")) {
-            parseItemPredicate(nexo, predicate.get("item"), allowedItems, allowedTags);
+            parseItemPredicate(nexo, platform, predicate.get("item"), allowedItems, allowedTags);
         }
         if (predicate.has("tag")) {
-            parseTagPredicate(nexo, predicate.get("tag"), allowedTags);
+            parseTagPredicate(nexo, platform, predicate.get("tag"), allowedTags);
         }
         Bounds countBounds = predicate.has("count") ? parseBounds(predicate.get("count"), path) : null;
         List<ComponentCheck> componentChecks = new ArrayList<>();
@@ -3437,7 +3488,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         List<Feature.Tag> frozenTags = List.copyOf(allowedTags);
         List<ComponentCheck> frozenComponents = List.copyOf(componentChecks);
         List<EnchantmentRequirement> frozenEnchantments = List.copyOf(enchantmentRequirements);
-        return (currentNexo, item, count) -> {
+        return (item, count) -> {
             if (hasItems) {
                 boolean matched = false;
                 for (Feature.Identity<ItemBase> allowed : frozenItems) {
@@ -3474,7 +3525,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                     }
                     return false;
                 }
-                Feature.Identity<DataBase<?>> dataId = MinecraftIdHistory.resolve(currentNexo, Feature.Type.data(), location);
+                Feature.Identity<DataBase<?>> dataId = resolveFeature(platform, Feature.Type.data(), location);
                 Object actual = getRawDataSafe(item, dataId);
                 if (negated || check.value().isJsonNull()) {
                     if (actual != null) {
@@ -3505,7 +3556,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 }
             }
             for (EnchantmentRequirement requirement : frozenEnchantments) {
-                if (!matchesEnchantmentRequirement(currentNexo, item, requirement, policy)) {
+                if (!matchesEnchantmentRequirement(platform, item, requirement, policy)) {
                     return false;
                 }
             }
@@ -3626,8 +3677,20 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         return level -> 0.0F;
     }
 
-    private static @NotNull Feature.Identity<DataBase<?>> resolveData(@NotNull Nexo nexo, @NotNull String path) {
-        return MinecraftIdHistory.resolve(nexo, Feature.Type.data(), Location.of("minecraft", path));
+    private static @NotNull Feature.Identity<DataBase<?>> resolveData(@NotNull MinecraftPlatform.Versioned platform, @NotNull String path) {
+        return resolveFeature(platform, Feature.Type.data(), Location.of("minecraft", path));
+    }
+
+    private static <T extends Feature<T, U>, U extends Unit<T>> @NotNull Feature.Identity<T> resolveFeature(
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull Feature.Type<T, U> type,
+            @NotNull Location location
+    ) {
+        Feature.Identity<T> resolved = platform.feature(type, location);
+        if (resolved.isPresent() || !"minecraft".equals(location.namespace())) {
+            return resolved;
+        }
+        return platform.nexo().getFeature(type, location);
     }
 
     private static @NotNull String normalizeId(@NotNull String raw) {
@@ -3801,7 +3864,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
     }
 
     private static @NotNull ItemUnit applyEnchantments(
-            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull ItemUnit item,
             @NotNull Feature.Identity<DataBase<?>> enchantmentsData,
             @NotNull Map<@NotNull Location, @NotNull Integer> sampled,
@@ -3811,7 +3874,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
     ) {
         Map<Location, Integer> merged = new LinkedHashMap<>();
         if (add) {
-            merged.putAll(readEnchantmentLevels(nexo, item, ENCHANTMENTS));
+            merged.putAll(readEnchantmentLevels(platform, item, ENCHANTMENTS));
         }
         for (Map.Entry<Location, Integer> entry : sampled.entrySet()) {
             Location key = entry.getKey();
@@ -3870,19 +3933,19 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         return Map.copyOf(properties);
     }
 
-    private static boolean matchesBlockSpecs(@NotNull Nexo nexo, @NotNull BlockUnit block, @NotNull List<@NotNull String> specs) {
+    private static boolean matchesBlockSpecs(@NotNull MinecraftPlatform.Versioned platform, @NotNull BlockUnit block, @NotNull List<@NotNull String> specs) {
         BlockBase feature = block.feature();
         for (String raw : specs) {
             try {
                 if (raw.startsWith("#")) {
-                    Feature.Tag tag = MinecraftIdHistory.resolveTag(nexo, Feature.Type.BLOCK, parseLocation(raw.substring(1)));
+                    Feature.Tag tag = platform.tag(Feature.Type.BLOCK, parseLocation(raw.substring(1)));
                     if (feature.is(tag)) {
                         return true;
                     }
                     continue;
                 }
                 Location location = parseLocation(raw);
-                Feature.Identity<BlockBase> expected = MinecraftIdHistory.resolve(nexo, Feature.Type.BLOCK, location);
+                Feature.Identity<BlockBase> expected = platform.feature(Feature.Type.BLOCK, location);
                 if (expected.orNull() == feature || (expected.isEmpty() && feature.location().equals(location))) {
                     return true;
                 }
@@ -3893,10 +3956,14 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         return false;
     }
 
-    private static boolean matchesBlockProperties(@NotNull Nexo nexo, @NotNull BlockUnit block, @NotNull Map<@NotNull String, @NotNull JsonElement> properties) {
+    private static boolean matchesBlockProperties(
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull BlockUnit block,
+            @NotNull Map<@NotNull String, @NotNull JsonElement> properties
+    ) {
         BlockBase actualBlock = block.feature();
         for (Map.Entry<String, JsonElement> entry : properties.entrySet()) {
-            Feature.Identity<DataBase<?>> dataId = resolvePropertyData(nexo, actualBlock, actualBlock.location(), entry.getKey());
+            Feature.Identity<DataBase<?>> dataId = resolvePropertyData(platform, actualBlock, actualBlock.location(), entry.getKey());
             if (dataId == null) {
                 return false;
             }
@@ -3947,6 +4014,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
 
     private static boolean emitDynamicSherds(
             @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
             @NotNull LootUnit loot,
             @Nullable WorldUnit world,
             @NotNull RandomGenerator random,
@@ -3957,7 +4025,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             return false;
         }
         BlockUnit block = role.block();
-        Feature.Identity<DataBase<?>> potDataId = resolveData(nexo, "pot_decorations");
+        Feature.Identity<DataBase<?>> potDataId = resolveData(platform, "pot_decorations");
         DataBase<?> potData = potDataId.orNull();
         if (potData == null) {
             return false;
@@ -3985,7 +4053,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
             if ("minecraft".equals(location.namespace()) && (location.path().equals("brick") || location.path().equals("air"))) {
                 continue;
             }
-            Feature.Identity<ItemBase> item = MinecraftIdHistory.resolve(nexo, Feature.Type.ITEM, location);
+            Feature.Identity<ItemBase> item = resolveFeature(platform, Feature.Type.ITEM, location);
             if (!item.isPresent()) {
                 continue;
             }
@@ -4030,12 +4098,16 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         }
     }
 
-    private static @Nullable Feature.Identity<ItemBase> findSmeltingResult(@NotNull Nexo nexo, @NotNull Feature.Identity<ItemBase> source) {
+    private static @Nullable Feature.Identity<ItemBase> findSmeltingResult(
+            @NotNull Nexo nexo,
+            @NotNull MinecraftPlatform.Versioned platform,
+            @NotNull Feature.Identity<ItemBase> source
+    ) {
         ItemBase sourceFeature = source.orNull();
         if (sourceFeature == null) {
             return null;
         }
-        ItemUnit empty = nexo.unit(nexo.minecraft().items().air(), 0);
+        ItemUnit empty = nexo.unit(platform.feature(Feature.Type.ITEM, Location.of("minecraft", "air")), 0);
         if (empty != null) {
             ItemUnit input = nexo.unit(sourceFeature.identity(), 1);
             if (input != null) {
@@ -4061,10 +4133,10 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
                 }
             }
         }
-        return smeltFallback(nexo, sourceFeature.location());
+        return smeltFallback(platform, sourceFeature.location());
     }
 
-    private static @Nullable Feature.Identity<ItemBase> smeltFallback(@NotNull Nexo nexo, @NotNull Location source) {
+    private static @Nullable Feature.Identity<ItemBase> smeltFallback(@NotNull MinecraftPlatform.Versioned platform, @NotNull Location source) {
         if (!"minecraft".equals(source.namespace())) {
             return null;
         }
@@ -4072,7 +4144,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         if (result == null) {
             return null;
         }
-        Feature.Identity<ItemBase> identity = MinecraftIdHistory.resolve(nexo, Feature.Type.ITEM, Location.of("minecraft", result));
+        Feature.Identity<ItemBase> identity = platform.feature(Feature.Type.ITEM, Location.of("minecraft", result));
         return identity.isPresent() ? identity : null;
     }
 
@@ -4125,14 +4197,14 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
         return null;
     }
 
-    private static boolean matchesBiome(@NotNull Nexo nexo, @NotNull BiomeBase biome, @NotNull String raw) {
+    private static boolean matchesBiome(@NotNull MinecraftPlatform.Versioned platform, @NotNull BiomeBase biome, @NotNull String raw) {
         try {
             if (raw.startsWith("#")) {
-                Feature.Tag tag = MinecraftIdHistory.resolveTag(nexo, Feature.Type.BIOME, parseLocation(raw.substring(1)));
+                Feature.Tag tag = platform.tag(Feature.Type.BIOME, parseLocation(raw.substring(1)));
                 return biome.is(tag);
             }
             Location location = parseLocation(raw);
-            Feature.Identity<BiomeBase> expected = MinecraftIdHistory.resolve(nexo, Feature.Type.BIOME, location);
+            Feature.Identity<BiomeBase> expected = platform.feature(Feature.Type.BIOME, location);
             return expected.orNull() == biome || (expected.isEmpty() && biome.location().equals(location));
         } catch (IllegalArgumentException ignored) {
             return false;
@@ -4170,7 +4242,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader<Function<Fea
     @FunctionalInterface
     private interface ItemMatcher {
 
-        boolean test(@NotNull Nexo nexo, @NotNull ItemUnit item, int count);
+        boolean test(@NotNull ItemUnit item, int count);
 
     }
 

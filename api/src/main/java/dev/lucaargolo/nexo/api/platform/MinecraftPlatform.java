@@ -1,51 +1,94 @@
 package dev.lucaargolo.nexo.api.platform;
 
 import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.platform.minecraft.color.MinecraftColors;
-import dev.lucaargolo.nexo.api.platform.minecraft.feature.block.MinecraftBlocks;
-import dev.lucaargolo.nexo.api.platform.minecraft.feature.data.MinecraftAttributes;
-import dev.lucaargolo.nexo.api.platform.minecraft.feature.data.MinecraftData;
-import dev.lucaargolo.nexo.api.platform.minecraft.feature.data.MinecraftProperties;
-import dev.lucaargolo.nexo.api.platform.minecraft.feature.entity.MinecraftEntities;
-import dev.lucaargolo.nexo.api.platform.minecraft.feature.fluid.MinecraftFluids;
-import dev.lucaargolo.nexo.api.platform.minecraft.feature.item.MinecraftItemCategories;
-import dev.lucaargolo.nexo.api.platform.minecraft.feature.item.MinecraftItems;
-import dev.lucaargolo.nexo.api.platform.minecraft.feature.loot.MinecraftLoots;
-import dev.lucaargolo.nexo.api.platform.minecraft.feature.particle.MinecraftParticles;
-import dev.lucaargolo.nexo.api.platform.minecraft.feature.sound.MinecraftSounds;
-import dev.lucaargolo.nexo.api.platform.minecraft.feature.world.MinecraftWorlds;
-import dev.lucaargolo.nexo.api.platform.minecraft.feature.world.biome.MinecraftBiomes;
-import dev.lucaargolo.nexo.api.platform.minecraft.feature.world.decoration.MinecraftDecorations;
-import dev.lucaargolo.nexo.api.platform.minecraft.feature.world.structure.MinecraftStructures;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockColors;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockMobilities;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockShapes;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockSounds;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.fluid.MinecraftFluidSounds;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.item.MinecraftItemRarities;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.render.MinecraftModelLights;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.render.MinecraftModelTransforms;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.render.MinecraftRenderLayers;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.sound.MinecraftSoundChannels;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.world.MinecraftLightLayers;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.world.MinecraftSignals;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.world.biome.MinecraftBiomeColors;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.world.biome.MinecraftBiomePrecipitations;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.world.biome.MinecraftBiomeSounds;
-import dev.lucaargolo.nexo.api.platform.minecraft.key.world.biome.MinecraftSpawnCategories;
-import dev.lucaargolo.nexo.api.platform.minecraft.resource.font.MinecraftFonts;
-import dev.lucaargolo.nexo.api.platform.minecraft.resource.image.MinecraftImages;
-import dev.lucaargolo.nexo.api.platform.minecraft.resource.language.MinecraftLanguages;
-import dev.lucaargolo.nexo.api.platform.minecraft.resource.model.MinecraftModels;
-import dev.lucaargolo.nexo.api.platform.minecraft.resource.shader.MinecraftShaders;
-import dev.lucaargolo.nexo.api.platform.minecraft.tag.block.MinecraftBlockTags;
-import dev.lucaargolo.nexo.api.platform.minecraft.tag.entity.MinecraftEntityTags;
-import dev.lucaargolo.nexo.api.platform.minecraft.tag.fluid.MinecraftFluidTags;
-import dev.lucaargolo.nexo.api.platform.minecraft.tag.item.MinecraftItemTags;
-import dev.lucaargolo.nexo.api.platform.minecraft.tag.recipe.MinecraftRecipeTags;
-import dev.lucaargolo.nexo.api.platform.minecraft.tag.world.biome.MinecraftBiomeTags;
-import dev.lucaargolo.nexo.api.platform.minecraft.tag.world.structure.MinecraftStructureTags;
-import dev.lucaargolo.nexo.api.platform.minecraft.tool.MinecraftTools;
+import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft100Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft110Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft121Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft124Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft125Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft131Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft132Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft142Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft144Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft146Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft150Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft151Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft152Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft161Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft162Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft164Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft172Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft174Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft175Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft176Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft178Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft179Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1710Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft180Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft181Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft182Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft184Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft185Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft186Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft188Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft189Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft190Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft191Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft193Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1100Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1101Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1102Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1110Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1111Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1120Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1121Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1122Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1130Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1131Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1140Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1141Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1142Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1143Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1144Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1150Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1152Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1160Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1162Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1164Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1170Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1171Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1180Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1181Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1182Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1190Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1191Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1192Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1193Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1194Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1200Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1201Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1202Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1203Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1205Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1210Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1211Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1212Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1213Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1214Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1215Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1216Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1217Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft1219Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft12111Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft2610Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft2612Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft2620Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft2630Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft2640Platform;
+import dev.lucaargolo.nexo.api.platform.minecraft.Minecraft2641Platform;
+import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
@@ -60,94 +103,187 @@ public interface MinecraftPlatform extends Nexo.Platform {
         return loader().equalsIgnoreCase(loader);
     }
 
-    @NotNull MinecraftBlocks blocks();
+    @NotNull Minecraft100Platform v100();
 
-    @NotNull MinecraftData data();
+    @NotNull Minecraft110Platform v110();
 
-    @NotNull MinecraftAttributes attributes();
+    @NotNull Minecraft121Platform v121();
 
-    @NotNull MinecraftProperties properties();
+    @NotNull Minecraft124Platform v124();
 
-    @NotNull MinecraftItems items();
+    @NotNull Minecraft125Platform v125();
 
-    @NotNull MinecraftFluids fluids();
+    @NotNull Minecraft131Platform v131();
 
-    @NotNull MinecraftItemCategories itemCategories();
+    @NotNull Minecraft132Platform v132();
 
-    @NotNull MinecraftEntities entities();
+    @NotNull Minecraft142Platform v142();
 
-    @NotNull MinecraftSounds sounds();
+    @NotNull Minecraft144Platform v144();
 
-    @NotNull MinecraftParticles particles();
+    @NotNull Minecraft146Platform v146();
 
-    @NotNull MinecraftLoots loots();
+    @NotNull Minecraft150Platform v150();
 
-    @NotNull MinecraftBiomes biomes();
+    @NotNull Minecraft151Platform v151();
 
-    @NotNull MinecraftDecorations decorations();
+    @NotNull Minecraft152Platform v152();
 
-    @NotNull MinecraftStructures structures();
+    @NotNull Minecraft161Platform v161();
 
-    @NotNull MinecraftWorlds worlds();
+    @NotNull Minecraft162Platform v162();
 
-    @NotNull MinecraftBlockShapes blockShapes();
+    @NotNull Minecraft164Platform v164();
 
-    @NotNull MinecraftBlockSounds blockSounds();
+    @NotNull Minecraft172Platform v172();
 
-    @NotNull MinecraftBlockColors blockColors();
+    @NotNull Minecraft174Platform v174();
 
-    @NotNull MinecraftBlockMobilities blockMobilities();
+    @NotNull Minecraft175Platform v175();
 
-    @NotNull MinecraftItemRarities itemRarities();
+    @NotNull Minecraft176Platform v176();
 
-    @NotNull MinecraftFluidSounds fluidSounds();
+    @NotNull Minecraft178Platform v178();
 
-    @NotNull MinecraftSoundChannels soundChannels();
+    @NotNull Minecraft179Platform v179();
 
-    @NotNull MinecraftBiomeColors biomeColors();
+    @NotNull Minecraft1710Platform v1710();
 
-    @NotNull MinecraftBiomeSounds biomeSounds();
+    @NotNull Minecraft180Platform v180();
 
-    @NotNull MinecraftBiomePrecipitations biomePrecipitations();
+    @NotNull Minecraft181Platform v181();
 
-    @NotNull MinecraftSpawnCategories spawnCategories();
+    @NotNull Minecraft182Platform v182();
 
-    @NotNull MinecraftRenderLayers renderLayers();
+    @NotNull Minecraft184Platform v184();
 
-    @NotNull MinecraftModelTransforms modelTransforms();
+    @NotNull Minecraft185Platform v185();
 
-    @NotNull MinecraftModelLights modelLights();
+    @NotNull Minecraft186Platform v186();
 
-    @NotNull MinecraftLightLayers lightLayers();
+    @NotNull Minecraft188Platform v188();
 
-    @NotNull MinecraftSignals signals();
+    @NotNull Minecraft189Platform v189();
 
-    @NotNull MinecraftShaders shaders();
+    @NotNull Minecraft190Platform v190();
 
-    @NotNull MinecraftImages images();
+    @NotNull Minecraft191Platform v191();
 
-    @NotNull MinecraftModels models();
+    @NotNull Minecraft193Platform v193();
 
-    @NotNull MinecraftFonts fonts();
+    @NotNull Minecraft1100Platform v1100();
 
-    @NotNull MinecraftLanguages languages();
+    @NotNull Minecraft1101Platform v1101();
 
-    @NotNull MinecraftBlockTags blockTags();
+    @NotNull Minecraft1102Platform v1102();
 
-    @NotNull MinecraftItemTags itemTags();
+    @NotNull Minecraft1110Platform v1110();
 
-    @NotNull MinecraftFluidTags fluidTags();
+    @NotNull Minecraft1111Platform v1111();
 
-    @NotNull MinecraftEntityTags entityTags();
+    @NotNull Minecraft1120Platform v1120();
 
-    @NotNull MinecraftRecipeTags recipeTags();
+    @NotNull Minecraft1121Platform v1121();
 
-    @NotNull MinecraftBiomeTags biomeTags();
+    @NotNull Minecraft1122Platform v1122();
 
-    @NotNull MinecraftStructureTags structureTags();
+    @NotNull Minecraft1130Platform v1130();
 
-    @NotNull MinecraftColors colors();
+    @NotNull Minecraft1131Platform v1131();
 
-    @NotNull MinecraftTools tools();
+    @NotNull Minecraft1140Platform v1140();
+
+    @NotNull Minecraft1141Platform v1141();
+
+    @NotNull Minecraft1142Platform v1142();
+
+    @NotNull Minecraft1143Platform v1143();
+
+    @NotNull Minecraft1144Platform v1144();
+
+    @NotNull Minecraft1150Platform v1150();
+
+    @NotNull Minecraft1152Platform v1152();
+
+    @NotNull Minecraft1160Platform v1160();
+
+    @NotNull Minecraft1162Platform v1162();
+
+    @NotNull Minecraft1164Platform v1164();
+
+    @NotNull Minecraft1170Platform v1170();
+
+    @NotNull Minecraft1171Platform v1171();
+
+    @NotNull Minecraft1180Platform v1180();
+
+    @NotNull Minecraft1181Platform v1181();
+
+    @NotNull Minecraft1182Platform v1182();
+
+    @NotNull Minecraft1190Platform v1190();
+
+    @NotNull Minecraft1191Platform v1191();
+
+    @NotNull Minecraft1192Platform v1192();
+
+    @NotNull Minecraft1193Platform v1193();
+
+    @NotNull Minecraft1194Platform v1194();
+
+    @NotNull Minecraft1200Platform v1200();
+
+    @NotNull Minecraft1201Platform v1201();
+
+    @NotNull Minecraft1202Platform v1202();
+
+    @NotNull Minecraft1203Platform v1203();
+
+    @NotNull Minecraft1205Platform v1205();
+
+    @NotNull Minecraft1210Platform v1210();
+
+    @NotNull Minecraft1211Platform v1211();
+
+    @NotNull Minecraft1212Platform v1212();
+
+    @NotNull Minecraft1213Platform v1213();
+
+    @NotNull Minecraft1214Platform v1214();
+
+    @NotNull Minecraft1215Platform v1215();
+
+    @NotNull Minecraft1216Platform v1216();
+
+    @NotNull Minecraft1217Platform v1217();
+
+    @NotNull Minecraft1219Platform v1219();
+
+    @NotNull Minecraft12111Platform v12111();
+
+    @NotNull Minecraft2610Platform v2610();
+
+    @NotNull Minecraft2612Platform v2612();
+
+    @NotNull Minecraft2620Platform v2620();
+
+    @NotNull Minecraft2630Platform v2630();
+
+    @NotNull Minecraft2640Platform v2640();
+
+    @NotNull Minecraft2641Platform v2641();
+
+    @ApiStatus.NonExtendable
+    interface Versioned extends Nexo.Platform {
+
+        int dataVersion();
+
+        int assetVersion();
+
+        <T extends Feature<T, U>, U extends Unit<T>> @NotNull Feature.Identity<T> feature(@NotNull Feature.Type<T, U> type, @NotNull Location location);
+
+        <T extends Feature<T, U>, U extends Unit<T>> @NotNull Feature.Tag tag(@NotNull Feature.Type<T, U> type, @NotNull Location location);
+
+    }
 
 }

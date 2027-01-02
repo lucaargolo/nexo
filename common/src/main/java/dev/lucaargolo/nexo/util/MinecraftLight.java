@@ -63,10 +63,10 @@ public final class MinecraftLight {
     }
 
     public static @Nullable LightLayer toLightLayer(@NotNull Nexo nexo, @NotNull Key<Key.LightLayer> key) {
-        if (key.equals(nexo.minecraft().lightLayers().block())) {
+        if (key.equals(nexo.minecraft().v1211().lightLayers().block())) {
             return LightLayer.BLOCK;
         }
-        if (key.equals(nexo.minecraft().lightLayers().sky())) {
+        if (key.equals(nexo.minecraft().v1211().lightLayers().sky())) {
             return LightLayer.SKY;
         }
         return null;

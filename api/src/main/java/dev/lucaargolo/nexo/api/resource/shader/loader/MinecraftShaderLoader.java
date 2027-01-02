@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -27,7 +28,7 @@ import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public abstract class MinecraftShaderLoader implements ResourceLoader<Shader> {
+public abstract class MinecraftShaderLoader implements ResourceLoader.Platform<Shader, MinecraftPlatform.Versioned> {
 
     private static final @NotNull Pattern LEGACY_VERSION_HINT = Pattern.compile("(?m)^[ \\t]*#[ \\t]*version[ \\t]+1[012]0\\b");
     private static final @NotNull Pattern LEGACY_SYNTAX_HINT = Pattern.compile(
@@ -106,6 +107,14 @@ public abstract class MinecraftShaderLoader implements ResourceLoader<Shader> {
             "gl_VertexIndex", "gl_VertexID",
             "gl_InstanceIndex", "gl_InstanceID"
     );
+
+    @Override
+    public @NotNull Class<MinecraftPlatform.Versioned> platform() {
+        return MinecraftPlatform.Versioned.class;
+    }
+
+    @Override
+    public abstract @Nullable Shader load(@NotNull Nexo nexo, @NotNull MinecraftPlatform.Versioned platform, @NotNull Location path, byte @NotNull [] data);
 
     protected static @Nullable JsonShaderDescriptor parseJsonDescriptor(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
         JsonElement parsed;

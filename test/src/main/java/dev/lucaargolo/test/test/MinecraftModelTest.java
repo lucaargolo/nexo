@@ -89,13 +89,13 @@ public final class MinecraftModelTest {
         if (nexo.getPlatform().is("minecraft")) {
             registerBlock(nexo, category, BLOCK_MINECRAFT_PARENT, model(nexo, NexoTestMod.id("models/block_custom_parent_minecraft.json")));
             registerBlock(nexo, category, BLOCK_MINECRAFT_PARENT_CHAIN, model(nexo, NexoTestMod.id("models/block_custom_parent_minecraft_chain.json")));
-            registerBlock(nexo, category, BLOCK_MINECRAFT_BUILTIN, TestAssertions.assertNotNull(nexo.minecraft().models().blockHeavyCore(), "Missing block/heavy_core model"));
-            registerBlock(nexo, category, BLOCK_MINECRAFT_BUILTIN_CHAIN, TestAssertions.assertNotNull(nexo.minecraft().models().blockDiamondBlock(), "Missing block/diamond_block model"));
+            registerBlock(nexo, category, BLOCK_MINECRAFT_BUILTIN, TestAssertions.assertNotNull(nexo.minecraft().v1211().models().blockHeavyCore(), "Missing block/heavy_core model"));
+            registerBlock(nexo, category, BLOCK_MINECRAFT_BUILTIN_CHAIN, TestAssertions.assertNotNull(nexo.minecraft().v1211().models().blockDiamondBlock(), "Missing block/diamond_block model"));
 
             registerItem(nexo, category, ITEM_MINECRAFT_PARENT, model(nexo, NexoTestMod.id("models/item_custom_parent_minecraft.json")));
             registerItem(nexo, category, ITEM_MINECRAFT_PARENT_CHAIN, model(nexo, NexoTestMod.id("models/item_custom_parent_minecraft_chain.json")));
-            registerItem(nexo, category, ITEM_MINECRAFT_BUILTIN, TestAssertions.assertNotNull(nexo.minecraft().models().itemSpyglassInHand(), "Missing item/spyglass_in_hand model"));
-            registerItem(nexo, category, ITEM_MINECRAFT_BUILTIN_CHAIN, TestAssertions.assertNotNull(nexo.minecraft().models().itemDiamondSword(), "Missing item/diamond_sword model"));
+            registerItem(nexo, category, ITEM_MINECRAFT_BUILTIN, TestAssertions.assertNotNull(nexo.minecraft().v1211().models().itemSpyglassInHand(), "Missing item/spyglass_in_hand model"));
+            registerItem(nexo, category, ITEM_MINECRAFT_BUILTIN_CHAIN, TestAssertions.assertNotNull(nexo.minecraft().v1211().models().itemDiamondSword(), "Missing item/diamond_sword model"));
         }
 
         Feature.Identity<ScreenBase<Text>> itemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("model_items_screen"), 4);
@@ -253,7 +253,7 @@ public final class MinecraftModelTest {
     }
 
     private static void assertPortableItemTransforms(@NotNull Nexo nexo) {
-        var transforms = nexo.minecraft().modelTransforms();
+        var transforms = nexo.minecraft().v1211().modelTransforms();
         Key<Key.ModelTransform> gui = TestAssertions.assertNotNull(transforms.gui(), "Missing minecraft gui transform key");
         Key<Key.ModelTransform> thirdpersonRighthand = TestAssertions.assertNotNull(transforms.thirdpersonRighthand(), "Missing minecraft thirdperson_righthand transform key");
         Key<Key.ModelTransform> firstpersonRighthand = TestAssertions.assertNotNull(transforms.firstpersonRighthand(), "Missing minecraft firstperson_righthand transform key");
@@ -279,7 +279,7 @@ public final class MinecraftModelTest {
     }
 
     private static void assertMinecraftItemTransforms(@NotNull Nexo nexo) {
-        var transforms = nexo.minecraft().modelTransforms();
+        var transforms = nexo.minecraft().v1211().modelTransforms();
         Key<Key.ModelTransform> thirdpersonRighthand = TestAssertions.assertNotNull(transforms.thirdpersonRighthand(), "Missing minecraft thirdperson_righthand transform key");
         Key<Key.ModelTransform> firstpersonRighthand = TestAssertions.assertNotNull(transforms.firstpersonRighthand(), "Missing minecraft firstperson_righthand transform key");
 
@@ -293,7 +293,10 @@ public final class MinecraftModelTest {
     }
 
     private static @NotNull Model loadModel(@NotNull Nexo nexo, @NotNull Location location) {
-        Resource<Model> resource = TestAssertions.assertNotNull(nexo.getResource(Resource.Type.MODEL, location), "Missing model resource " + location);
+        Resource<Model> resource = TestAssertions.assertNotNull(
+                nexo.getResource(Resource.Type.MODEL, location, nexo.minecraft().v1211()),
+                "Missing model resource " + location
+        );
         return TestAssertions.assertNotNull(resource.value(), "Model failed to load: " + location);
     }
 

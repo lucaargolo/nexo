@@ -24,7 +24,7 @@ public final class ModelTestHelper {
     private ModelTestHelper() {}
 
     public static @NotNull Resource<Model> model(@NotNull Nexo nexo, @NotNull Location location) {
-        return requireNonNull(nexo.getResource(Resource.Type.MODEL, location), "Missing model resource: " + location);
+        return requireNonNull(nexo.getResource(Resource.Type.MODEL, location, nexo.minecraft().v1211()), "Missing model resource: " + location);
     }
 
     public static void registerBlock(

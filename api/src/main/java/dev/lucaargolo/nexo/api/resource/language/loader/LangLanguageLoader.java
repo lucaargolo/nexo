@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.resource.language.loader;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -14,17 +15,24 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/**
- * Loads legacy Minecraft 1.0 – 1.12.2 {@code .lang} key=value language files.
- */
-public final class LangLanguageLoader implements ResourceLoader<Language> {
+public final class LangLanguageLoader implements ResourceLoader.Platform<Language, MinecraftPlatform.Versioned> {
 
     private static final @NotNull List<@NotNull String> EXTENSIONS = List.of(".lang");
     private static final @NotNull Pattern FORMAT_SPECIFIER = Pattern.compile("%(\\d+\\$)?[\\d.]*[df]");
 
     @Override
+    public @NotNull Class<MinecraftPlatform.Versioned> platform() {
+        return MinecraftPlatform.Versioned.class;
+    }
+
+    @Override
     public boolean supports(@NotNull Location path) {
         return path.path().toLowerCase(Locale.ROOT).endsWith(".lang");
+    }
+
+    @Override
+    public boolean supports(@NotNull MinecraftPlatform.Versioned platform) {
+        return platform.dataVersion() < 1451;
     }
 
     @Override
@@ -33,7 +41,7 @@ public final class LangLanguageLoader implements ResourceLoader<Language> {
     }
 
     @Override
-    public @NotNull Language load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
+    public @NotNull Language load(@NotNull Nexo nexo, @NotNull MinecraftPlatform.Versioned platform, @NotNull Location path, byte @NotNull [] data) {
         String locale = parseLocale(path);
         String content = new String(data, StandardCharsets.UTF_8);
         if (content.startsWith("\uFEFF")) {

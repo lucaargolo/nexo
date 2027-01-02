@@ -12,7 +12,7 @@ import java.nio.ByteOrder;
 import java.util.List;
 import java.util.Locale;
 
-public final class WavAudioLoader implements ResourceLoader<Audio> {
+public final class WavAudioLoader implements ResourceLoader.Standalone<Audio> {
 
     private static final int FORMAT_PCM = 1;
     private static final int FORMAT_IEEE_FLOAT = 3;

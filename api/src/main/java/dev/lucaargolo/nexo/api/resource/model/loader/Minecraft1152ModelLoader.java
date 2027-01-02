@@ -1,14 +1,17 @@
 package dev.lucaargolo.nexo.api.resource.model.loader;
 
 import com.google.gson.JsonObject;
+import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-/**
- * Loads Minecraft 1.15.2 – 1.21.1 JSON models (adds {@code gui_light}).
- */
 public final class Minecraft1152ModelLoader extends MinecraftModelLoader {
+
+    @Override
+    public boolean supports(@NotNull MinecraftPlatform.Versioned platform) {
+        return platform.dataVersion() >= 2227 && platform.dataVersion() < 4080;
+    }
 
     @Override
     protected boolean supportsChain(@NotNull List<@NotNull JsonObject> chain) {

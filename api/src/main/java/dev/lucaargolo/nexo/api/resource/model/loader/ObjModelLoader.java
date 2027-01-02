@@ -16,7 +16,7 @@ import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
-public final class ObjModelLoader implements ResourceLoader<Model> {
+public final class ObjModelLoader implements ResourceLoader.Standalone<Model> {
 
     @Override
     public boolean supports(@NotNull Location path) {

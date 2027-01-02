@@ -43,9 +43,9 @@ public final class TagTest {
     private TagTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
-        Feature.Tag mineablePickaxe = Objects.requireNonNull(nexo.minecraft().blockTags().mineablePickaxe());
-        Feature.Tag planks = Objects.requireNonNull(nexo.minecraft().itemTags().planks());
-        Feature.Tag blasting = Objects.requireNonNull(nexo.minecraft().recipeTags().blasting());
+        Feature.Tag mineablePickaxe = Objects.requireNonNull(nexo.minecraft().v1211().blockTags().mineablePickaxe());
+        Feature.Tag planks = Objects.requireNonNull(nexo.minecraft().v1211().itemTags().planks());
+        Feature.Tag blasting = Objects.requireNonNull(nexo.minecraft().v1211().recipeTags().blasting());
 
         Resource<Model> blockModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
         Resource<Model> itemModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom.json"));
@@ -69,7 +69,7 @@ public final class TagTest {
         // External tag additions (custom + vanilla + optional missing)
         nexo.tag(Feature.Type.ITEM, CHILD_ITEMS, tag -> tag
                 .add(itemBRef)
-                .add(nexo.minecraft().items().diamond())
+                .add(nexo.minecraft().v1211().items().diamond())
                 .addOptional(Location.of("nonexistent_mod", "missing_gem"))
         );
 
@@ -78,7 +78,7 @@ public final class TagTest {
                 .addTag(CHILD_ITEMS)
                 .addTag(planks)
                 .addOptionalTag(Feature.Tag.of("nonexistent_mod", "missing_tag"))
-                .remove(nexo.minecraft().items().oakPlanks())
+                .remove(nexo.minecraft().v1211().items().oakPlanks())
         );
 
         // Direct/non-registry nested recipe tag
@@ -92,7 +92,7 @@ public final class TagTest {
             }
             event.tag(Feature.Type.ITEM, EVENT_ITEMS, tag -> tag
                     .add(itemARef)
-                    .add(nexo.minecraft().items().emerald())
+                    .add(nexo.minecraft().v1211().items().emerald())
             );
             return true;
         });
@@ -112,12 +112,12 @@ public final class TagTest {
                     TestAssertions.assertTrue(nexo.getFeatures(Feature.Type.BLOCK, CUSTOM_BLOCKS).contains(taggedBlock), "getFeatures(BLOCK, CUSTOM_BLOCKS) must contain taggedBlock");
 
                     // 2. Vanilla + custom items in child tag
-                    Feature.Identity<ItemBase> diamondRef = nexo.minecraft().items().diamond();
-                    Feature.Identity<ItemBase> emeraldRef = nexo.minecraft().items().emerald();
+                    Feature.Identity<ItemBase> diamondRef = nexo.minecraft().v1211().items().diamond();
+                    Feature.Identity<ItemBase> emeraldRef = nexo.minecraft().v1211().items().emerald();
                     ItemBase diamond = TestAssertions.assertNotNull(diamondRef.orElse(null), "Vanilla items must be indexed: minecraft:diamond");
-                    ItemBase oakPlanks = TestAssertions.assertNotNull(nexo.minecraft().items().oakPlanks().orElse(null), "Vanilla items must be indexed: minecraft:oak_planks");
+                    ItemBase oakPlanks = TestAssertions.assertNotNull(nexo.minecraft().v1211().items().oakPlanks().orElse(null), "Vanilla items must be indexed: minecraft:oak_planks");
                     ItemBase sprucePlanks = TestAssertions.assertNotNull(
-                            nexo.minecraft().items().sprucePlanks().orElse(null),
+                            nexo.minecraft().v1211().items().sprucePlanks().orElse(null),
                             "Vanilla items must be indexed: minecraft:spruce_planks"
                     );
                     ItemBase emerald = TestAssertions.assertNotNull(emeraldRef.orElse(null), "Vanilla items must be indexed: minecraft:emerald");

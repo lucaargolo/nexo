@@ -787,7 +787,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
         if (live == null || !canRead(mcPos)) {
             return 0.0F;
         }
-        var signals = this.nexo.minecraft().signals();
+        var signals = this.nexo.minecraft().v1211().signals();
         if (type.equals(signals.analog())) {
             return MinecraftSignal.fromRedstone(live.getBlockState(mcPos).getAnalogOutputSignal(live, mcPos));
         }

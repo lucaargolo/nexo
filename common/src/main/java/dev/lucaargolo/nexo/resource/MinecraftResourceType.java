@@ -3,7 +3,6 @@ package dev.lucaargolo.nexo.resource;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.resource.Resource;
-import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.audio.Audio;
 import dev.lucaargolo.nexo.api.resource.font.Font;
 import dev.lucaargolo.nexo.api.resource.image.Image;
@@ -77,42 +76,54 @@ public final class MinecraftResourceType<V> {
         this(type, onRegister, true);
     }
 
-    public @NotNull Resource<V> lookup(@NotNull NexoMinecraft nexo, @NotNull Location location, @NotNull Resource.Policy policy) {
+    public @NotNull Resource<V> lookup(@NotNull NexoMinecraft nexo, @NotNull Location location, @Nullable Nexo.Platform platform, @NotNull Resource.Policy policy) {
         Resource<V> registered = nexo.getResources(this.type).get(location);
         if (registered != null) {
             return registered;
         }
-        Map<Location, Resource<V>> cache = nexo.getResourceCache(this.type);
-        Resource<V> cached = cache.get(location);
+        Map<CacheKey, Resource<V>> cache = nexo.getResourceCache(this.type);
+        CacheKey key = new CacheKey(location, platform);
+        Resource<V> cached = cache.get(key);
         if (cached != null) {
             if (policy == Resource.Policy.STRICT && !cached.resolved()) {
-                V loaded = ResourceLoader.load(nexo, this.type, location, policy);
+                V loaded = nexo.load(this.type, location, platform, policy);
                 if (loaded == null) {
                     throw new IllegalStateException("Could not load " + this.type.name() + " " + location);
                 }
                 Resource<V> resolved = new Resource<>(this.type, location, loaded, null);
-                cache.put(location, resolved);
+                cache.put(key, resolved);
                 return resolved;
             }
             return cached;
         }
 
-        V loaded = ResourceLoader.load(nexo, this.type, location, policy);
+        V loaded = nexo.load(this.type, location, platform, policy);
         if (loaded == null && policy == Resource.Policy.STRICT) {
             throw new IllegalStateException("Could not load " + this.type.name() + " " + location);
         }
-        return cache.computeIfAbsent(location, key -> loaded != null
+        return cache.computeIfAbsent(key, ignored -> loaded != null
                 ? new Resource<>(this.type, location, loaded, null)
-                : new Resource<>(this.type, location, null, () -> ResourceLoader.load(nexo, this.type, location, policy))
+                : new Resource<>(this.type, location, null, () -> nexo.load(this.type, location, platform, policy))
         );
     }
 
-    public @NotNull Resource<V> register(@NotNull NexoMinecraft nexo, @NotNull Location location, @NotNull Resource.Policy policy) {
-        return register(nexo, location, ResourceLoader.load(nexo, this.type, location, policy));
+    public @NotNull Resource<V> register(
+            @NotNull NexoMinecraft nexo,
+            @NotNull Location location,
+            @Nullable Nexo.Platform platform,
+            @NotNull Resource.Policy policy
+    ) {
+        return register(nexo, location, nexo.load(this.type, location, platform, policy));
     }
 
-    public @NotNull Resource<V> register(@NotNull NexoMinecraft nexo, @NotNull Location location, byte @NotNull [] data, @NotNull Resource.Policy policy) {
-        return register(nexo, location, ResourceLoader.load(nexo, this.type, location, data, policy));
+    public @NotNull Resource<V> register(
+            @NotNull NexoMinecraft nexo,
+            @NotNull Location location,
+            byte @NotNull [] data,
+            @Nullable Nexo.Platform platform,
+            @NotNull Resource.Policy policy
+    ) {
+        return register(nexo, location, nexo.load(this.type, location, data, platform, policy));
     }
 
     private @NotNull Resource<V> register(@NotNull NexoMinecraft nexo, @NotNull Location location, @Nullable V loaded) {
@@ -122,7 +133,7 @@ public final class MinecraftResourceType<V> {
 
         Resource<V> resource = new Resource<>(this.type, location, loaded, null);
         nexo.getResources(this.type).put(location, resource);
-        nexo.getResourceCache(this.type).remove(location);
+        nexo.getResourceCache(this.type).keySet().removeIf(key -> key.location().equals(location));
         this.onRegister.accept(nexo, resource);
         return resource;
     }
@@ -135,5 +146,7 @@ public final class MinecraftResourceType<V> {
         Class<MinecraftResourceType<V>> clazz = Nexo.type(MinecraftResourceType.class);
         return clazz.cast(t);
     }
+
+    public record CacheKey(@NotNull Location location, @Nullable Nexo.Platform platform) {}
 
 }

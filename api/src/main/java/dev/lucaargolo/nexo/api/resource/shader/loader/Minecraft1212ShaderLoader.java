@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.resource.shader.loader;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -9,10 +10,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Loads Minecraft 1.21.2 – 1.21.4 core shader {@code .json} descriptors adding {@code defines}
- * ({@code flags}/{@code values}), {@code ModelOffset}, and namespaced {@code #moj_import}.
- */
 public final class Minecraft1212ShaderLoader extends MinecraftShaderLoader {
 
     private static final @NotNull List<@NotNull String> EXTENSIONS = List.of(".json");
@@ -23,12 +20,17 @@ public final class Minecraft1212ShaderLoader extends MinecraftShaderLoader {
     }
 
     @Override
+    public boolean supports(@NotNull MinecraftPlatform.Versioned platform) {
+        return platform.dataVersion() >= 4080 && platform.dataVersion() < 4325;
+    }
+
+    @Override
     public @NotNull List<@NotNull String> extensions() {
         return EXTENSIONS;
     }
 
     @Override
-    public @Nullable Shader load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
+    public @Nullable Shader load(@NotNull Nexo nexo, @NotNull MinecraftPlatform.Versioned platform, @NotNull Location path, byte @NotNull [] data) {
         if (!supports(path)) {
             return null;
         }

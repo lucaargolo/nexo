@@ -78,21 +78,21 @@ public final class WorldGenerationTest {
                 (id, policy) -> SimpleLoot.builder(BlockLootRole::new).pool(LootPool.builder().rolls(1).entry(LootEntry.item("drops", ruby, 1)).build()).build(id)
         );
         nexo.registerFeature(Feature.Type.DECORATION, rubyVeinsId, (id, policy) -> OreDecoration.builder()
-                .target(requireNonNull(nexo.minecraft().blockTags().stoneOreReplaceables()), ore)
-                .target(requireNonNull(nexo.minecraft().blockTags().deepslateOreReplaceables()), ore)
+                .target(requireNonNull(nexo.minecraft().v1211().blockTags().stoneOreReplaceables()), ore)
+                .target(requireNonNull(nexo.minecraft().v1211().blockTags().deepslateOreReplaceables()), ore)
                 .veinSize(7)
                 .airExposureDiscard(0.25F)
                 .placement(DecorationBase.Placement.uniform(12))
                 .biome(GROVE)
-                .biomeTag(requireNonNull(nexo.minecraft().biomeTags().isOverworld()))
+                .biomeTag(requireNonNull(nexo.minecraft().v1211().biomeTags().isOverworld()))
                 .build(id));
 
-        Location forest = nexo.minecraft().biomes().forest().location();
-        Location overworld = nexo.minecraft().worlds().overworld().location();
-        Feature.Identity<BlockBase> stone = nexo.minecraft().blocks().stone();
-        Feature.Identity<BlockBase> dirt = nexo.minecraft().blocks().dirt();
-        Feature.Identity<BlockBase> grass = nexo.minecraft().blocks().grassBlock();
-        Feature.Identity<BlockBase> poppy = nexo.minecraft().blocks().poppy();
+        Location forest = nexo.minecraft().v1211().biomes().forest().location();
+        Location overworld = nexo.minecraft().v1211().worlds().overworld().location();
+        Feature.Identity<BlockBase> stone = nexo.minecraft().v1211().blocks().stone();
+        Feature.Identity<BlockBase> dirt = nexo.minecraft().v1211().blocks().dirt();
+        Feature.Identity<BlockBase> grass = nexo.minecraft().v1211().blocks().grassBlock();
+        Feature.Identity<BlockBase> poppy = nexo.minecraft().v1211().blocks().poppy();
         nexo.registerResource(Resource.Type.IMAGE, id("ruby_log"));
         nexo.registerResource(Resource.Type.IMAGE, id("ruby_log_top"));
         nexo.registerResource(Resource.Type.IMAGE, id("ruby_leaves"));
@@ -102,14 +102,14 @@ public final class WorldGenerationTest {
         Feature.Identity<SimpleBlock> leaves = nexo.registerFeature(Feature.Type.BLOCK, rubyLeavesId, (id, policy) -> new SimpleBlock(id, ModelTestHelper.model(nexo, id("models/ruby_leaves.json"))));
         nexo.registerFeature(Feature.Type.ITEM, trunk.location(), (id, policy) -> new BlockItem(id, trunk, category));
         nexo.registerFeature(Feature.Type.ITEM, leaves.location(), (id, policy) -> new BlockItem(id, leaves, category));
-        nexo.tag(trunk, requireNonNull(nexo.minecraft().blockTags().logs()));
-        nexo.tag(leaves, requireNonNull(nexo.minecraft().blockTags().leaves()));
+        nexo.tag(trunk, requireNonNull(nexo.minecraft().v1211().blockTags().logs()));
+        nexo.tag(leaves, requireNonNull(nexo.minecraft().v1211().blockTags().leaves()));
         Feature.Identity<SimpleBiome> grove = nexo.registerFeature(Feature.Type.BIOME, GROVE, (id, policy) -> SimpleBiome.builder()
                 .climate(15.0F, 0.8F)
-                .color(requireNonNull(nexo.minecraft().biomeColors().foliage()), Color.ofRgb(0xD15A73))
-                .color(requireNonNull(nexo.minecraft().biomeColors().grass()), Color.ofRgb(0x87DBAC))
+                .color(requireNonNull(nexo.minecraft().v1211().biomeColors().foliage()), Color.ofRgb(0xD15A73))
+                .color(requireNonNull(nexo.minecraft().v1211().biomeColors().grass()), Color.ofRgb(0x87DBAC))
                 .surface(grass, dirt, 3)
-                .spawn(nexo.minecraft().entities().sheep().location(), requireNonNull(nexo.minecraft().spawnCategories().creature()), 12, 2, 4)
+                .spawn(nexo.minecraft().v1211().entities().sheep().location(), requireNonNull(nexo.minecraft().v1211().spawnCategories().creature()), 12, 2, 4)
                 .inject(new BiomeBase.Placement.Replace(overworld, forest, 0.15))
                 .build(id));
         Location rubyTreeId = id("ruby_tree");
@@ -122,12 +122,12 @@ public final class WorldGenerationTest {
                 .biome(GROVE)
                 .build(id));
 
-        Feature.Identity<FluidBase> water = nexo.minecraft().fluids().water();
+        Feature.Identity<FluidBase> water = nexo.minecraft().v1211().fluids().water();
         Location rubyFlowersId = id("ruby_flowers");
         nexo.registerFeature(Feature.Type.DECORATION, rubyFlowersId, (id, policy) -> PatchDecoration.builder(poppy)
                 .tries(16)
                 .spread(4, 2)
-                .groundTag(requireNonNull(nexo.minecraft().blockTags().dirt()))
+                .groundTag(requireNonNull(nexo.minecraft().v1211().blockTags().dirt()))
                 .placement(DecorationBase.Placement.surface(1))
                 .biome(GROVE)
                 .build(id));
@@ -135,7 +135,7 @@ public final class WorldGenerationTest {
         nexo.registerFeature(
                 Feature.Type.DECORATION,
                 rubySpringsId,
-                (id, policy) -> SpringDecoration.builder(water, requireNonNull(nexo.minecraft().blockTags().stoneOreReplaceables()))
+                (id, policy) -> SpringDecoration.builder(water, requireNonNull(nexo.minecraft().v1211().blockTags().stoneOreReplaceables()))
                         .placement(DecorationBase.Placement.triangle(2, -16, 16))
                         .biome(GROVE)
                         .build(id)
@@ -161,11 +161,11 @@ public final class WorldGenerationTest {
                 .terrainGenerator(caverns)
                 .build(id));
 
-        Feature.Identity<BlockBase> bricks = nexo.minecraft().blocks().stoneBricks();
-        Feature.Identity<BlockBase> chest = nexo.minecraft().blocks().chest();
-        Feature.Identity<BlockBase> air = nexo.minecraft().blocks().air();
-        Feature.Identity<BlockBase> trim = nexo.minecraft().blocks().polishedDeepslate();
-        Feature.Identity<BlockBase> paving = nexo.minecraft().blocks().andesite();
+        Feature.Identity<BlockBase> bricks = nexo.minecraft().v1211().blocks().stoneBricks();
+        Feature.Identity<BlockBase> chest = nexo.minecraft().v1211().blocks().chest();
+        Feature.Identity<BlockBase> air = nexo.minecraft().v1211().blocks().air();
+        Feature.Identity<BlockBase> trim = nexo.minecraft().v1211().blocks().polishedDeepslate();
+        Feature.Identity<BlockBase> paving = nexo.minecraft().v1211().blocks().andesite();
         Location treasureId = id("castle_treasure");
         Feature.Identity<SimpleLoot> treasure = nexo.registerFeature(
                         Feature.Type.LOOT,
@@ -260,7 +260,7 @@ public final class WorldGenerationTest {
                         .build(id)
         );
 
-        Feature.Identity<BlockBase> glass = nexo.minecraft().blocks().glass();
+        Feature.Identity<BlockBase> glass = nexo.minecraft().v1211().blocks().glass();
         Location timelineLayer1Id = id("test_timeline_layer1");
         Feature.Identity<SimpleDecoration> timelineLayer1 = nexo.registerFeature(Feature.Type.DECORATION, timelineLayer1Id, (id, policy) -> SimpleDecoration.builder((world, pos, random) -> {
             world.setBlock(new Vector3i((pos.x & ~15) + 4, -1, (pos.z & ~15) + 4), requireNonNull(nexo.unit(glass)));
@@ -374,9 +374,9 @@ public final class WorldGenerationTest {
             assertTrue(plain.getDecoration(timelinePos) == null, "Timeline should be empty after restoring all layers");
 
             // Vanilla decoration previous() & restore() (nether_quartz_ore in minecraft:the_nether)
-            WorldUnit nether = assertNotNull(ctx.world(nexo.minecraft().worlds().theNether().location()), "Missing vanilla the_nether world");
-            BlockBase quartzOre = nexo.minecraft().blocks().netherQuartzOre().get();
-            BlockBase netherrack = nexo.minecraft().blocks().netherrack().get();
+            WorldUnit nether = assertNotNull(ctx.world(nexo.minecraft().v1211().worlds().theNether().location()), "Missing vanilla the_nether world");
+            BlockBase quartzOre = nexo.minecraft().v1211().blocks().netherQuartzOre().get();
+            BlockBase netherrack = nexo.minecraft().v1211().blocks().netherrack().get();
             Vector3i quartzPos = null;
             for (int x = 16; x < 32 && quartzPos == null; x++) {
                 for (int z = 16; z < 32 && quartzPos == null; z++) {

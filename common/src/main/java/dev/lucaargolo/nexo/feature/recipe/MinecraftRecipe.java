@@ -321,7 +321,7 @@ public final class MinecraftRecipe extends RecipeBase {
         }
         if (recipe.has(SmeltingRole.class)) {
             SmeltingRole smelting = recipe.get(SmeltingRole.class);
-            var recipeTags = nexo.minecraft().recipeTags();
+            var recipeTags = nexo.minecraft().v1211().recipeTags();
             Feature.Tag blasting = recipeTags.blasting();
             if (blasting != null && recipe.is(blasting)) {
                 return new NexoBlastingRecipe(nexo, recipe, smelting.duration());

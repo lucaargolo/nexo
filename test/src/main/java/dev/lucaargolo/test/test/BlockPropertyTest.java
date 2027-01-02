@@ -8,7 +8,6 @@ import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.item.SimpleItem;
 import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
-import dev.lucaargolo.nexo.api.platform.minecraft.tool.MinecraftTools;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
@@ -34,10 +33,10 @@ public final class BlockPropertyTest {
     private BlockPropertyTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
-        Key<Key.BlockMobility> blockMobility = Objects.requireNonNull(nexo.minecraft().blockMobilities().block());
-        Feature.Identity<BlockBase> obsidianRef = nexo.minecraft().blocks().obsidian();
+        Key<Key.BlockMobility> blockMobility = Objects.requireNonNull(nexo.minecraft().v1211().blockMobilities().block());
+        Feature.Identity<BlockBase> obsidianRef = nexo.minecraft().v1211().blocks().obsidian();
         BlockBase obsidian = obsidianRef.get();
-        BlockBase stone = nexo.minecraft().blocks().stone().get();
+        BlockBase stone = nexo.minecraft().v1211().blocks().stone().get();
         Location copiedBlockId = NexoTestMod.id("copied_obsidian_block");
         Feature.Identity<BlockBase> copiedBlockRef = nexo.registerFeature(Feature.Type.BLOCK, copiedBlockId, id -> new SimpleBlock(id, null, obsidianRef));
         Location customBlockId = NexoTestMod.id("custom_property_block");
@@ -59,7 +58,14 @@ public final class BlockPropertyTest {
 
             @Override
             public float extractability(@NotNull BlockUnit block, @Nullable EntityUnit entity, @Nullable ItemUnit item) {
-                return nexo.minecraft().tools().pickaxe().extractability(item, MinecraftTools.Tier.IRON);
+                if (item == null) {
+                    return 0.0F;
+                }
+                String path = item.feature().location().path();
+                return switch (path) {
+                    case "iron_pickaxe", "diamond_pickaxe", "netherite_pickaxe" -> 6.0F;
+                    default -> 0.0F;
+                };
             }
         });
         Location superPickaxeId = NexoTestMod.id("super_pickaxe");
@@ -77,14 +83,14 @@ public final class BlockPropertyTest {
         nexo.registerFeature(Feature.Type.TEST, testId, id -> SimpleTest.server()
                 .onServer(test -> {
                     WorldUnit world = TestAssertions.assertNotNull(test.world(), "overworld");
-                    var blocks = nexo.minecraft().blocks();
-                    var items = nexo.minecraft().items();
-                    var blockTags = nexo.minecraft().blockTags();
-                    Key<Key.BlockColor> mapColor = Objects.requireNonNull(nexo.minecraft().blockColors().map());
-                    Key<Key.BlockSound> breakSound = Objects.requireNonNull(nexo.minecraft().blockSounds().breakSound());
-                    Key<Key.BlockMobility> normalMobility = Objects.requireNonNull(nexo.minecraft().blockMobilities().normal());
-                    Key<Key.BlockMobility> destroyMobility = Objects.requireNonNull(nexo.minecraft().blockMobilities().destroy());
-                    Key<Key.BlockMobility> pushOnlyMobility = Objects.requireNonNull(nexo.minecraft().blockMobilities().pushOnly());
+                    var blocks = nexo.minecraft().v1211().blocks();
+                    var items = nexo.minecraft().v1211().items();
+                    var blockTags = nexo.minecraft().v1211().blockTags();
+                    Key<Key.BlockColor> mapColor = Objects.requireNonNull(nexo.minecraft().v1211().blockColors().map());
+                    Key<Key.BlockSound> breakSound = Objects.requireNonNull(nexo.minecraft().v1211().blockSounds().breakSound());
+                    Key<Key.BlockMobility> normalMobility = Objects.requireNonNull(nexo.minecraft().v1211().blockMobilities().normal());
+                    Key<Key.BlockMobility> destroyMobility = Objects.requireNonNull(nexo.minecraft().v1211().blockMobilities().destroy());
+                    Key<Key.BlockMobility> pushOnlyMobility = Objects.requireNonNull(nexo.minecraft().v1211().blockMobilities().pushOnly());
 
                     BlockBase bedrock = blocks.bedrock().get();
                     BlockBase dirt = blocks.dirt().get();
@@ -180,15 +186,6 @@ public final class BlockPropertyTest {
                     TestAssertions.assertTrue(customBlock.is(mineablePickaxe), "custom block should have mineable/pickaxe");
                     TestAssertions.assertTrue(customBlock.is(needsIron), "custom block should have needs_iron_tool");
                     TestAssertions.assertTrue(!customBlock.is(needsDiamond), "custom block should not have needs_diamond_tool");
-
-                    // 5. MinecraftTools helper checks across tool types and tiers
-                    var tools = nexo.minecraft().tools();
-                    TestAssertions.assertTrue(tools.pickaxe().matches(ironPick, MinecraftTools.Tier.IRON), "iron pickaxe matches iron tier");
-                    TestAssertions.assertTrue(!tools.pickaxe().matches(stonePick, MinecraftTools.Tier.IRON), "stone pickaxe does not match iron tier");
-                    TestAssertions.assertTrue(!tools.pickaxe().matches(ironAxe, MinecraftTools.Tier.IRON), "iron axe does not match pickaxe");
-                    TestAssertions.assertTrue(tools.axe().matches(ironAxe, MinecraftTools.Tier.IRON), "iron axe matches iron tier");
-                    assertNear(1.0F, tools.shovel().extractability(null), "shovel non-required bare hand");
-                    assertNear(2.0F, tools.shovel().extractability(woodenShovel), "shovel non-required wooden shovel");
                 })
                 .build(id));
     }

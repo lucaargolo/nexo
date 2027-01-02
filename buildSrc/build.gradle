@@ -19,8 +19,9 @@ dependencies {
     implementation 'net.ltgt.errorprone:net.ltgt.errorprone.gradle.plugin:4.4.0'
     implementation 'com.puppycrawl.tools:checkstyle:10.21.4'
     implementation 'com.google.code.gson:gson:2.11.0'
-    api 'org.ow2.asm:asm:9.7.1'
-    api 'org.ow2.asm:asm-tree:9.7.1'
+    api 'org.ow2.asm:asm:9.8'
+    api 'org.ow2.asm:asm-tree:9.8'
+    implementation 'org.ow2.asm:asm-analysis:9.8'
     checkstyle "com.puppycrawl.tools:checkstyle:${checkstyle.toolVersion}"
     checkstyle sourceSets.main.output
 }
@@ -31,5 +32,7 @@ tasks.named('checkstyleMain') {
 }
 
 tasks.named('compileJava') {
+    // The generator launches these classes in Minecraft's JVM, which can be older than Gradle's JVM.
+    options.release = 17
     finalizedBy 'checkstyleMain'
 }

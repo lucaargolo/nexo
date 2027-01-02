@@ -55,7 +55,7 @@ public final class NeoForgeNexoBakedModel<M, U> extends NexoBakedModel<M, U> {
         Set<Key<Key.RenderLayer>> layers = new LinkedHashSet<>();
         model.renderer.materials().values().forEach(material -> layers.add(MinecraftRenderLayer.resolve(model.nexo, material)));
         if (layers.isEmpty()) {
-            Key<Key.RenderLayer> solid = model.nexo.minecraft().renderLayers().solid();
+            Key<Key.RenderLayer> solid = model.nexo.minecraft().v1211().renderLayers().solid();
             if (solid != null) {
                 layers.add(solid);
             }

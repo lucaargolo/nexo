@@ -49,16 +49,16 @@ public final class AttributeModifierTest {
                             "nexo:data_modifiers must not be exposed as a DataBase feature"
                     );
 
-                    // 1. Vanilla attributes via MinecraftPlatform.data()
-                    Feature.Identity<DataBase<Double>> maxHealth = nexo.minecraft().attributes().maxHealth();
-                    Feature.Identity<DataBase<Double>> movementSpeed = nexo.minecraft().attributes().movementSpeed();
-                    Feature.Identity<DataBase<Double>> interactionRange = nexo.minecraft().attributes().blockInteractionRange();
+                    // 1. Vanilla attributes via MinecraftPlatform.attributes()
+                    Feature.Identity<DataBase<Double>> maxHealth = nexo.minecraft().v2641().attributes().maxHealth();
+                    Feature.Identity<DataBase<Double>> movementSpeed = nexo.minecraft().v2641().attributes().movementSpeed();
+                    Feature.Identity<DataBase<Double>> interactionRange = nexo.minecraft().v2641().attributes().blockInteractionRange();
                     TestAssertions.assertTrue(maxHealth.isPresent(), "minecraft:generic/max_health must be indexed");
                     TestAssertions.assertTrue(movementSpeed.isPresent(), "minecraft:generic/movement_speed must be indexed");
                     TestAssertions.assertTrue(interactionRange.isPresent(), "minecraft:player/block_interaction_range must be indexed");
 
                     // 2. EntityBase.initialData() and EntityUnit.data() expose living entity attributes
-                    EntityBase playerType = TestAssertions.assertNotNull(nexo.minecraft().entities().player().orElse(null), "minecraft:player entity must be indexed");
+                    EntityBase playerType = TestAssertions.assertNotNull(nexo.minecraft().v1211().entities().player().orElse(null), "minecraft:player entity must be indexed");
                     TestAssertions.assertTrue(playerType.initialData().contains(maxHealth), "Player initialData() must include max_health");
                     TestAssertions.assertTrue(player.data().contains(maxHealth.get()), "Player unit data() must include max_health");
 
@@ -208,7 +208,7 @@ public final class AttributeModifierTest {
                     }
 
                     // 7. Generic modifiers on ItemUnit + WorldUnit + Universe
-                    Feature.Identity<ItemBase> diamond = nexo.minecraft().items().diamond();
+                    Feature.Identity<ItemBase> diamond = nexo.minecraft().v1211().items().diamond();
                     TestAssertions.assertTrue(diamond.isPresent(), "minecraft:diamond must be indexed");
                     ItemUnit stack = TestAssertions.assertNotNull(nexo.unit(diamond), "diamond unit");
                     stack.setData(powerData, 10);
@@ -255,8 +255,8 @@ public final class AttributeModifierTest {
                     universe.setData(powerData, null);
                 })
                 .onClient(unit -> {
-                    Feature.Identity<DataBase<Double>> maxHealth = nexo.minecraft().attributes().maxHealth();
-                    Feature.Identity<DataBase<Double>> movementSpeed = nexo.minecraft().attributes().movementSpeed();
+                    Feature.Identity<DataBase<Double>> maxHealth = nexo.minecraft().v2641().attributes().maxHealth();
+                    Feature.Identity<DataBase<Double>> movementSpeed = nexo.minecraft().v2641().attributes().movementSpeed();
                     TestAssertions.assertTrue(maxHealth.isPresent(), "Client must have max_health indexed");
                     TestAssertions.assertTrue(movementSpeed.isPresent(), "Client must have movement_speed indexed");
 

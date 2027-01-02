@@ -1,13 +1,9 @@
 package dev.lucaargolo.nexo.api.resource.model;
 
-import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Mesh;
 import dev.lucaargolo.nexo.api.render.Transform;
-import dev.lucaargolo.nexo.api.resource.Resource;
-import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.util.Key;
-import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
@@ -133,14 +129,6 @@ public final class Model {
     public @Nullable Vector3f light(@NotNull Key<Key.ModelLight> key) {
         Vector3f light = lights.get(key);
         return light == null ? null : new Vector3f(light);
-    }
-
-    public static @Nullable Model load(@NotNull Nexo nexo, @NotNull Location path) {
-        return ResourceLoader.load(nexo, Resource.Type.MODEL, path);
-    }
-
-    public static @Nullable Model load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        return ResourceLoader.load(nexo, Resource.Type.MODEL, path, data);
     }
 
 }

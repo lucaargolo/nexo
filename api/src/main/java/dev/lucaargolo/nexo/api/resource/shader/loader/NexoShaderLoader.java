@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-public final class NexoShaderLoader implements ResourceLoader<Shader> {
+public final class NexoShaderLoader implements ResourceLoader.Standalone<Shader> {
 
     private static final @NotNull List<@NotNull String> EXTENSIONS = List.of(".vsh");
 

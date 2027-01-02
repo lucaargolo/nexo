@@ -117,7 +117,7 @@ public class MinecraftItem extends ItemBase {
     @Override
     public @Nullable Key<Key.ItemRarity> rarity() {
         Rarity rarity = identity(this).value().components().getOrDefault(DataComponents.RARITY, Rarity.COMMON);
-        var rarities = this.nexo.minecraft().itemRarities();
+        var rarities = this.nexo.minecraft().v1211().itemRarities();
         return switch (rarity) {
             case COMMON -> rarities.common();
             case UNCOMMON -> rarities.uncommon();
@@ -268,7 +268,7 @@ public class MinecraftItem extends ItemBase {
     }
 
     private static @NotNull Rarity toRarity(@NotNull NexoMinecraft nexo, @NotNull Key<Key.ItemRarity> rarity) {
-        var rarities = nexo.minecraft().itemRarities();
+        var rarities = nexo.minecraft().v1211().itemRarities();
         if (rarity.equals(rarities.uncommon())) {
             return Rarity.UNCOMMON;
         }

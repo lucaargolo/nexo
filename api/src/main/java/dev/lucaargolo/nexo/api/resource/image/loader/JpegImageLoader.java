@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 import java.util.Locale;
 
-public final class JpegImageLoader implements ResourceLoader<Image> {
+public final class JpegImageLoader implements ResourceLoader.Standalone<Image> {
 
     @Override
     public boolean supports(@NotNull Location path) {

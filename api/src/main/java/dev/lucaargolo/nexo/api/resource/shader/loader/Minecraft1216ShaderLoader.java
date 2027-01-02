@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.resource.shader.loader;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -10,10 +11,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * Loads Minecraft 1.21.6 – 1.21.10 paired {@code .vsh}/{@code .fsh} core shaders using {@code std140} UBO blocks
- * ({@code DynamicTransforms}, {@code Projection}, {@code Globals}, {@code Fog}).
- */
 public final class Minecraft1216ShaderLoader extends MinecraftShaderLoader {
 
     private static final @NotNull List<@NotNull String> EXTENSIONS = List.of(".vsh", ".fsh");
@@ -25,12 +22,17 @@ public final class Minecraft1216ShaderLoader extends MinecraftShaderLoader {
     }
 
     @Override
+    public boolean supports(@NotNull MinecraftPlatform.Versioned platform) {
+        return platform.dataVersion() >= 4435 && platform.dataVersion() < 4671;
+    }
+
+    @Override
     public @NotNull List<@NotNull String> extensions() {
         return EXTENSIONS;
     }
 
     @Override
-    public @Nullable Shader load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
+    public @Nullable Shader load(@NotNull Nexo nexo, @NotNull MinecraftPlatform.Versioned platform, @NotNull Location path, byte @NotNull [] data) {
         StagePair pair = loadStagePair(nexo, path, data, List.of("shaders/core/screenquad.vsh", "shaders/core/blit_screen.vsh"));
         if (pair == null) {
             return null;

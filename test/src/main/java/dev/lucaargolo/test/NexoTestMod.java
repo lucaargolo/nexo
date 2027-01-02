@@ -22,6 +22,7 @@ import dev.lucaargolo.test.test.ParticleTest;
 import dev.lucaargolo.test.test.RaycastTest;
 import dev.lucaargolo.test.test.RecipeLoaderTest;
 import dev.lucaargolo.test.test.RecipeTest;
+import dev.lucaargolo.test.test.ResourcePlatformTest;
 import dev.lucaargolo.test.test.ScreenTest;
 import dev.lucaargolo.test.test.ShaderLoaderTest;
 import dev.lucaargolo.test.test.SoundTest;
@@ -48,6 +49,7 @@ public class NexoTestMod {
         GltfModelTest.register(nexo, category);
         RecipeTest.register(nexo, category);
         RecipeLoaderTest.register(nexo, category);
+        ResourcePlatformTest.register(nexo, category);
         LootTest.register(nexo, category);
         LootLoaderTest.register(nexo, category);
         SoundTest.register(nexo, category);

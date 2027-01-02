@@ -32,11 +32,11 @@ public final class TestVaults {
     private TestVaults() {}
 
     public static @NotNull ItemUnit emptyItem(@NotNull Nexo nexo) {
-        return Objects.requireNonNull(nexo.unit(nexo.minecraft().items().air(), 0));
+        return Objects.requireNonNull(nexo.unit(nexo.minecraft().v1211().items().air(), 0));
     }
 
     public static @NotNull FluidUnit emptyFluid(@NotNull Nexo nexo) {
-        return Objects.requireNonNull(nexo.unit(nexo.minecraft().fluids().empty()));
+        return Objects.requireNonNull(nexo.unit(nexo.minecraft().v1211().fluids().empty()));
     }
 
     public static final class DataItemGridVault implements Vault.Grid<ItemUnit> {

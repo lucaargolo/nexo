@@ -1,12 +1,15 @@
 package dev.lucaargolo.nexo.api.feature.loot.loader;
 
 import com.google.gson.JsonObject;
+import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Loads Minecraft 1.21.2 – 26.2.x JSON loot tables (adds {@code enchanted_count_increase} and {@code enchantment_active_check}).
- */
 public final class Minecraft1212LootLoader extends MinecraftLootLoader {
+
+    @Override
+    public boolean supports(@NotNull MinecraftPlatform.Versioned platform) {
+        return platform.dataVersion() >= 4080 && platform.dataVersion() < 5023;
+    }
 
     @Override
     protected boolean supportsTable(@NotNull JsonObject root) {

@@ -21,6 +21,7 @@ neoForge {
 tasks.register('generateMinecraft', GenerateMinecraftTask) {
     dependsOn('createMinecraftArtifacts')
     minecraftVersion = minecraft_version
+    minecraftVersions = minecraft_versions
     currentJavaVersion = java_version as int
     commonClasspath.from(configurations.runtimeClasspath)
     commonClasspath.from(fileTree(layout.buildDirectory.dir('moddev/artifacts')) {

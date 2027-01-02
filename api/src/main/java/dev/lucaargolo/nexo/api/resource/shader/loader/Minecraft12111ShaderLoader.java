@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.resource.shader.loader;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -11,10 +12,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * Loads Minecraft 1.21.11 – 26.3.x paired {@code .vsh}/{@code .fsh} core shaders adding {@code #include},
- * {@code GL_ARB_separate_shader_objects}, and {@code layout(location = N) in/out} stage bindings.
- */
 public final class Minecraft12111ShaderLoader extends MinecraftShaderLoader {
 
     private static final @NotNull List<@NotNull String> EXTENSIONS = List.of(".vsh", ".fsh");
@@ -26,12 +23,17 @@ public final class Minecraft12111ShaderLoader extends MinecraftShaderLoader {
     }
 
     @Override
+    public boolean supports(@NotNull MinecraftPlatform.Versioned platform) {
+        return platform.dataVersion() >= 4671 && platform.dataVersion() < 5136;
+    }
+
+    @Override
     public @NotNull List<@NotNull String> extensions() {
         return EXTENSIONS;
     }
 
     @Override
-    public @Nullable Shader load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
+    public @Nullable Shader load(@NotNull Nexo nexo, @NotNull MinecraftPlatform.Versioned platform, @NotNull Location path, byte @NotNull [] data) {
         StagePair pair = loadStagePair(nexo, path, data, List.of("shaders/core/screenquad.vsh", "shaders/core/blit_screen.vsh"));
         if (pair == null) {
             return null;
