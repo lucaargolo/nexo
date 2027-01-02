@@ -342,6 +342,7 @@ public final class Minecraft1205PlatformImpl extends VersionedMinecraftPlatformI
 
     static void applyParticlesMap(@NotNull Map<@NotNull String, @NotNull String> map) {
         Minecraft1203PlatformImpl.applyParticlesMap(map);
+        removeAll(map, "ambient_entity_effect", "gust_emitter");
         putSame(map,
                 "dust_pillar", "gust_emitter_large", "gust_emitter_small", "infested", "item_cobweb", "ominous_spawning", "raid_omen", "small_gust",
                 "trial_omen", "trial_spawner_detection_ominous", "vault_connection"
@@ -2691,7 +2692,7 @@ public final class Minecraft1205PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> badOmen121() {
-            return null;
+            return get("textures/mob_effect/bad_omen.png");
         }
 
         @Override

@@ -82,11 +82,11 @@ public interface Minecraft1110Platform extends MinecraftPlatform.Versioned {
 
         @NotNull SoundsItem item();
 
-        @NotNull Minecraft172Platform.SoundsMusic music();
+        @NotNull Minecraft190Platform.SoundsMusic music();
 
         @NotNull Minecraft172Platform.SoundsMusicDisc musicDisc();
 
-        @NotNull Minecraft172Platform.SoundsUi ui();
+        @NotNull Minecraft100Platform.SoundsUi ui();
 
         @NotNull Minecraft190Platform.SoundsWeather weather();
 

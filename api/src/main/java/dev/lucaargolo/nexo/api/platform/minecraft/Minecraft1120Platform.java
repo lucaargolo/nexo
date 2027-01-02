@@ -85,7 +85,7 @@ public interface Minecraft1120Platform extends MinecraftPlatform.Versioned {
 
         @NotNull Minecraft1110Platform.SoundsItem item();
 
-        @NotNull Minecraft172Platform.SoundsMusic music();
+        @NotNull Minecraft190Platform.SoundsMusic music();
 
         @NotNull Minecraft172Platform.SoundsMusicDisc musicDisc();
 
@@ -557,7 +557,7 @@ public interface Minecraft1120Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface SoundsUi extends Minecraft172Platform.SoundsUi {
+    interface SoundsUi extends Minecraft100Platform.SoundsUi {
 
         @NotNull Feature.Identity<SoundBase> toastChallengeComplete();
 

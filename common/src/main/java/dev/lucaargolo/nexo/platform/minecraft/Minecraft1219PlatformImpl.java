@@ -3496,7 +3496,7 @@ public final class Minecraft1219PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> ironChain() {
-            return null;
+            return get("textures/block/chain.png");
         }
 
         @Override
@@ -3795,7 +3795,7 @@ public final class Minecraft1219PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> ironChain() {
-            return null;
+            return get("textures/item/chain.png");
         }
 
         @Override

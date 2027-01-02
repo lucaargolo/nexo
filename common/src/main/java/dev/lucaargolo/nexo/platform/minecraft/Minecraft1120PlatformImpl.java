@@ -286,14 +286,14 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.FLUID, buildMap(4, Minecraft100PlatformImpl::applyFluidsMap));
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft1120PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(96, Minecraft1120PlatformImpl::applyEntitiesMap));
-        result.put(Feature.Type.SOUND, buildMap(683, Minecraft1120PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(75, Minecraft1110PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.SOUND, buildMap(685, Minecraft1120PlatformImpl::applySoundsMap));
+        result.put(Feature.Type.PARTICLE, buildMap(77, Minecraft1110PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(517, Minecraft1120PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(88, Minecraft190PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(98, Minecraft1120PlatformImpl::applyDecorationsMap));
         result.put(Feature.Type.STRUCTURE, buildMap(12, Minecraft1110PlatformImpl::applyStructuresMap));
         result.put(Feature.Type.WORLD, buildMap(3, Minecraft100PlatformImpl::applyWorldsMap));
-        result.put(Feature.Type.COMMAND, buildMap(59, Minecraft1120PlatformImpl::applyCommandsMap));
+        result.put(Feature.Type.COMMAND, buildMap(61, Minecraft1120PlatformImpl::applyCommandsMap));
         result.put(Feature.Type.data(), buildMap(12, Minecraft1120PlatformImpl::applyDataMap));
         return Map.copyOf(result);
     }
@@ -415,7 +415,7 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
         private @Nullable Minecraft190Platform.SoundsEnchant enchant;
         private @Nullable SoundsEntity entity;
         private @Nullable Minecraft1110Platform.SoundsItem item;
-        private @Nullable Minecraft172Platform.SoundsMusic music;
+        private @Nullable Minecraft190Platform.SoundsMusic music;
         private @Nullable Minecraft172Platform.SoundsMusicDisc musicDisc;
         private @Nullable SoundsUi ui;
         private @Nullable Minecraft190Platform.SoundsWeather weather;
@@ -465,9 +465,9 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
         }
 
         @Override
-        public @NotNull Minecraft172Platform.SoundsMusic music() {
+        public @NotNull Minecraft190Platform.SoundsMusic music() {
             if (this.music == null) {
-                this.music = new Minecraft172PlatformImpl.SoundsMusicImpl(this.nexo);
+                this.music = new Minecraft190PlatformImpl.SoundsMusicImpl(this.nexo);
             }
             return this.music;
         }
@@ -1762,7 +1762,7 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
 
     }
 
-    static class SoundsUiImpl extends Minecraft172PlatformImpl.SoundsUiImpl implements SoundsUi {
+    static class SoundsUiImpl extends Minecraft100PlatformImpl.SoundsUiImpl implements SoundsUi {
 
         public SoundsUiImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
@@ -2103,242 +2103,242 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> concreteBlack() {
-            return null;
+            return get("textures/block/black_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> concreteBlue() {
-            return null;
+            return get("textures/block/blue_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> concreteBrown() {
-            return null;
+            return get("textures/block/brown_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> concreteCyan() {
-            return null;
+            return get("textures/block/cyan_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> concreteGray() {
-            return null;
+            return get("textures/block/gray_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> concreteGreen() {
-            return null;
+            return get("textures/block/green_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> concreteLightBlue() {
-            return null;
+            return get("textures/block/light_blue_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> concreteLime() {
-            return null;
+            return get("textures/block/lime_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> concreteMagenta() {
-            return null;
+            return get("textures/block/magenta_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> concreteOrange() {
-            return null;
+            return get("textures/block/orange_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePink() {
-            return null;
+            return get("textures/block/pink_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderBlack() {
-            return null;
+            return get("textures/block/black_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderBlue() {
-            return null;
+            return get("textures/block/blue_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderBrown() {
-            return null;
+            return get("textures/block/brown_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderCyan() {
-            return null;
+            return get("textures/block/cyan_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderGray() {
-            return null;
+            return get("textures/block/gray_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderGreen() {
-            return null;
+            return get("textures/block/green_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderLightBlue() {
-            return null;
+            return get("textures/block/light_blue_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderLime() {
-            return null;
+            return get("textures/block/lime_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderMagenta() {
-            return null;
+            return get("textures/block/magenta_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderOrange() {
-            return null;
+            return get("textures/block/orange_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderPink() {
-            return null;
+            return get("textures/block/pink_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderPurple() {
-            return null;
+            return get("textures/block/purple_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderRed() {
-            return null;
+            return get("textures/block/red_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderSilver() {
-            return null;
+            return get("textures/block/light_gray_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderWhite() {
-            return null;
+            return get("textures/block/white_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePowderYellow() {
-            return null;
+            return get("textures/block/yellow_concrete_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> concretePurple() {
-            return null;
+            return get("textures/block/purple_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> concreteRed() {
-            return null;
+            return get("textures/block/red_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> concreteSilver() {
-            return null;
+            return get("textures/block/light_gray_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> concreteWhite() {
-            return null;
+            return get("textures/block/white_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> concreteYellow() {
-            return null;
+            return get("textures/block/yellow_concrete.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaBlack() {
-            return null;
+            return get("textures/block/black_glazed_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaBlue() {
-            return null;
+            return get("textures/block/blue_glazed_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaBrown() {
-            return null;
+            return get("textures/block/brown_glazed_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaCyan() {
-            return null;
+            return get("textures/block/cyan_glazed_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaGray() {
-            return null;
+            return get("textures/block/gray_glazed_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaGreen() {
-            return null;
+            return get("textures/block/green_glazed_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaLightBlue() {
-            return null;
+            return get("textures/block/light_blue_glazed_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaLime() {
-            return null;
+            return get("textures/block/lime_glazed_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaMagenta() {
-            return null;
+            return get("textures/block/magenta_glazed_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaOrange() {
-            return null;
+            return get("textures/block/orange_glazed_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaPink() {
-            return null;
+            return get("textures/block/pink_glazed_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaPurple() {
-            return null;
+            return get("textures/block/purple_glazed_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaRed() {
-            return null;
+            return get("textures/block/red_glazed_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaSilver() {
-            return null;
+            return get("textures/block/light_gray_glazed_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaWhite() {
-            return null;
+            return get("textures/block/white_glazed_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> glazedTerracottaYellow() {
-            return null;
+            return get("textures/block/yellow_glazed_terracotta.png");
         }
 
     }
@@ -2416,7 +2416,7 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> bedSilver() {
-            return null;
+            return get("textures/entity/bed/light_gray.png");
         }
 
         @Override
@@ -2431,7 +2431,7 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> illagerIllusionist() {
-            return null;
+            return get("textures/entity/illager/illusioner.png");
         }
 
         @Override
@@ -2745,17 +2745,17 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Model> silverConcrete() {
-            return null;
+            return get("models/block/light_gray_concrete.json");
         }
 
         @Override
         public @Nullable Resource<Model> silverConcretePowder() {
-            return null;
+            return get("models/block/light_gray_concrete_powder.json");
         }
 
         @Override
         public @Nullable Resource<Model> silverGlazedTerracotta() {
-            return null;
+            return get("models/block/light_gray_glazed_terracotta.json");
         }
 
         @Override
@@ -3003,22 +3003,17 @@ public final class Minecraft1120PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Model> silverConcrete() {
-            return null;
+            return get("models/item/light_gray_concrete.json");
         }
 
         @Override
         public @Nullable Resource<Model> silverConcretePowder() {
-            return null;
+            return get("models/item/light_gray_concrete_powder.json");
         }
 
         @Override
         public @Nullable Resource<Model> silverGlazedTerracotta() {
             return get("models/item/light_gray_glazed_terracotta.json");
-        }
-
-        @Override
-        public @Nullable Resource<Model> totem() {
-            return null;
         }
 
         @Override

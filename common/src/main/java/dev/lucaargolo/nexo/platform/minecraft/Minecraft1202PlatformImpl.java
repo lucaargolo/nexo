@@ -283,7 +283,7 @@ public final class Minecraft1202PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(14, Minecraft1193PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(124, Minecraft1194PlatformImpl::applyEntitiesMap));
         result.put(Feature.Type.SOUND, buildMap(1485, Minecraft1202PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(94, Minecraft1200PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.PARTICLE, buildMap(95, Minecraft1200PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(1091, Minecraft1200PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(64, Minecraft1200PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(232, Minecraft1202PlatformImpl::applyDecorationsMap));

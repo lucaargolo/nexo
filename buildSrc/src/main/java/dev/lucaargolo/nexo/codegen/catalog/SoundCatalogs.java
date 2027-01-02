@@ -47,6 +47,16 @@ public final class SoundCatalogs {
     private static final String PARTICLE_MANAGER = "net/minecraft/client/particle/ParticleManager";
     private static final String PARTICLES_1_13 = "net/minecraft/init/Particles";
 
+    private static final Map<String, String> SOUND_OVERRIDES = Map.of(
+            "ambient.weather.rain", "weather.rain",
+            "music.nether", "music.nether.nether_wastes",
+            "random.chestclosed", "block.chest.close",
+            "random.chestopen", "block.chest.open",
+            "random.click", "ui.button.click",
+            "random.glass", "block.glass.break",
+            "random.splash", "entity.generic.splash"
+    );
+
     private static final Map<String, List<Use>> CONTINUITY = Map.of(
             "1.3.2/1.4.2", List.of(
                     new Use("net.minecraft.entity.passive.EntityCow", "mob.cow", "mob.cow.say"), new Use("net.minecraft.entity.passive.EntityCow", "mob.cowhurt", "mob.cow.hurt"),
@@ -124,7 +134,10 @@ public final class SoundCatalogs {
             Map<String, String> aliases = new TreeMap<>();
             for (String id : ve.soundIds()) {
                 if (!currentSounds.contains(id)) {
-                    String resolved = resolveSoundId(i, currentIdx, id, evidence, byFrom, byTo, legacyAssets, runtimeAssets, continuous);
+                    String override = SOUND_OVERRIDES.get(id);
+                    String resolved = override != null && currentSounds.contains(override)
+                            ? override
+                            : resolveSoundId(i, currentIdx, id, evidence, byFrom, byTo, legacyAssets, runtimeAssets, continuous);
                     if (resolved != null && currentSounds.contains(resolved) && !resolved.equals(id)) {
                         aliases.put(id, resolved);
                     }

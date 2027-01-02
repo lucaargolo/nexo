@@ -282,14 +282,14 @@ public final class Minecraft1110PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.FLUID, buildMap(4, Minecraft100PlatformImpl::applyFluidsMap));
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft131PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(93, Minecraft1110PlatformImpl::applyEntitiesMap));
-        result.put(Feature.Type.SOUND, buildMap(608, Minecraft1110PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(75, Minecraft1110PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.SOUND, buildMap(610, Minecraft1110PlatformImpl::applySoundsMap));
+        result.put(Feature.Type.PARTICLE, buildMap(77, Minecraft1110PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(469, Minecraft1110PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(88, Minecraft190PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(97, Minecraft1102PlatformImpl::applyDecorationsMap));
         result.put(Feature.Type.STRUCTURE, buildMap(12, Minecraft1110PlatformImpl::applyStructuresMap));
         result.put(Feature.Type.WORLD, buildMap(3, Minecraft100PlatformImpl::applyWorldsMap));
-        result.put(Feature.Type.COMMAND, buildMap(55, Minecraft1110PlatformImpl::applyCommandsMap));
+        result.put(Feature.Type.COMMAND, buildMap(57, Minecraft1110PlatformImpl::applyCommandsMap));
         result.put(Feature.Type.data(), buildMap(11, Minecraft191PlatformImpl::applyDataMap));
         return Map.copyOf(result);
     }
@@ -404,9 +404,9 @@ public final class Minecraft1110PlatformImpl extends VersionedMinecraftPlatformI
         private @Nullable Minecraft190Platform.SoundsEnchant enchant;
         private @Nullable SoundsEntity entity;
         private @Nullable SoundsItem item;
-        private @Nullable Minecraft172Platform.SoundsMusic music;
+        private @Nullable Minecraft190Platform.SoundsMusic music;
         private @Nullable Minecraft172Platform.SoundsMusicDisc musicDisc;
-        private @Nullable Minecraft172Platform.SoundsUi ui;
+        private @Nullable Minecraft100Platform.SoundsUi ui;
         private @Nullable Minecraft190Platform.SoundsWeather weather;
 
         public SoundsImpl(@NotNull NexoMinecraft nexo) {
@@ -454,9 +454,9 @@ public final class Minecraft1110PlatformImpl extends VersionedMinecraftPlatformI
         }
 
         @Override
-        public @NotNull Minecraft172Platform.SoundsMusic music() {
+        public @NotNull Minecraft190Platform.SoundsMusic music() {
             if (this.music == null) {
-                this.music = new Minecraft172PlatformImpl.SoundsMusicImpl(this.nexo);
+                this.music = new Minecraft190PlatformImpl.SoundsMusicImpl(this.nexo);
             }
             return this.music;
         }
@@ -470,9 +470,9 @@ public final class Minecraft1110PlatformImpl extends VersionedMinecraftPlatformI
         }
 
         @Override
-        public @NotNull Minecraft172Platform.SoundsUi ui() {
+        public @NotNull Minecraft100Platform.SoundsUi ui() {
             if (this.ui == null) {
-                this.ui = new Minecraft172PlatformImpl.SoundsUiImpl(this.nexo);
+                this.ui = new Minecraft100PlatformImpl.SoundsUiImpl(this.nexo);
             }
             return this.ui;
         }
@@ -1447,7 +1447,7 @@ public final class Minecraft1110PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> observerBackLit() {
-            return null;
+            return get("textures/block/observer_back_on.png");
         }
 
         @Override
@@ -1467,82 +1467,82 @@ public final class Minecraft1110PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> shulkerTopBlack() {
-            return null;
+            return get("textures/block/black_shulker_box.png");
         }
 
         @Override
         public @Nullable Resource<Image> shulkerTopBlue() {
-            return null;
+            return get("textures/block/blue_shulker_box.png");
         }
 
         @Override
         public @Nullable Resource<Image> shulkerTopBrown() {
-            return null;
+            return get("textures/block/brown_shulker_box.png");
         }
 
         @Override
         public @Nullable Resource<Image> shulkerTopCyan() {
-            return null;
+            return get("textures/block/cyan_shulker_box.png");
         }
 
         @Override
         public @Nullable Resource<Image> shulkerTopGray() {
-            return null;
+            return get("textures/block/gray_shulker_box.png");
         }
 
         @Override
         public @Nullable Resource<Image> shulkerTopGreen() {
-            return null;
+            return get("textures/block/green_shulker_box.png");
         }
 
         @Override
         public @Nullable Resource<Image> shulkerTopLightBlue() {
-            return null;
+            return get("textures/block/light_blue_shulker_box.png");
         }
 
         @Override
         public @Nullable Resource<Image> shulkerTopLime() {
-            return null;
+            return get("textures/block/lime_shulker_box.png");
         }
 
         @Override
         public @Nullable Resource<Image> shulkerTopMagenta() {
-            return null;
+            return get("textures/block/magenta_shulker_box.png");
         }
 
         @Override
         public @Nullable Resource<Image> shulkerTopOrange() {
-            return null;
+            return get("textures/block/orange_shulker_box.png");
         }
 
         @Override
         public @Nullable Resource<Image> shulkerTopPink() {
-            return null;
+            return get("textures/block/pink_shulker_box.png");
         }
 
         @Override
         public @Nullable Resource<Image> shulkerTopPurple() {
-            return null;
+            return get("textures/block/purple_shulker_box.png");
         }
 
         @Override
         public @Nullable Resource<Image> shulkerTopRed() {
-            return null;
+            return get("textures/block/red_shulker_box.png");
         }
 
         @Override
         public @Nullable Resource<Image> shulkerTopSilver() {
-            return null;
+            return get("textures/block/light_gray_shulker_box.png");
         }
 
         @Override
         public @Nullable Resource<Image> shulkerTopWhite() {
-            return null;
+            return get("textures/block/white_shulker_box.png");
         }
 
         @Override
         public @Nullable Resource<Image> shulkerTopYellow() {
-            return null;
+            return get("textures/block/yellow_shulker_box.png");
         }
 
     }
@@ -1560,7 +1560,7 @@ public final class Minecraft1110PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> illagerFangs() {
-            return null;
+            return get("textures/entity/illager/evoker_fangs.png");
         }
 
         @Override
@@ -1580,107 +1580,107 @@ public final class Minecraft1110PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorBlack() {
-            return null;
+            return get("textures/entity/llama/decor/black.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorBlue() {
-            return null;
+            return get("textures/entity/llama/decor/blue.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorBrown() {
-            return null;
+            return get("textures/entity/llama/decor/brown.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorCyan() {
-            return null;
+            return get("textures/entity/llama/decor/cyan.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorGray() {
-            return null;
+            return get("textures/entity/llama/decor/gray.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorGreen() {
-            return null;
+            return get("textures/entity/llama/decor/green.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorLightBlue() {
-            return null;
+            return get("textures/entity/llama/decor/light_blue.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorLime() {
-            return null;
+            return get("textures/entity/llama/decor/lime.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorMagenta() {
-            return null;
+            return get("textures/entity/llama/decor/magenta.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorOrange() {
-            return null;
+            return get("textures/entity/llama/decor/orange.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorPink() {
-            return null;
+            return get("textures/entity/llama/decor/pink.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorPurple() {
-            return null;
+            return get("textures/entity/llama/decor/purple.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorRed() {
-            return null;
+            return get("textures/entity/llama/decor/red.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorSilver() {
-            return null;
+            return get("textures/entity/llama/decor/light_gray.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorWhite() {
-            return null;
+            return get("textures/entity/llama/decor/white.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaDecorDecorYellow() {
-            return null;
+            return get("textures/entity/llama/decor/yellow.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaLlama() {
-            return null;
+            return get("textures/entity/llama/creamy.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaLlamaBrown() {
-            return null;
+            return get("textures/entity/llama/brown.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaLlamaCreamy() {
-            return null;
+            return get("textures/entity/llama/creamy.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaLlamaGray() {
-            return null;
+            return get("textures/entity/llama/gray.png");
         }
 
         @Override
         public @Nullable Resource<Image> llamaLlamaWhite() {
-            return null;
+            return get("textures/entity/llama/white.png");
         }
 
         @Override
@@ -1755,7 +1755,7 @@ public final class Minecraft1110PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> shulkerShulkerSilver() {
-            return null;
+            return get("textures/entity/shulker/shulker_light_gray.png");
         }
 
         @Override
@@ -1791,7 +1791,7 @@ public final class Minecraft1110PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> mapFilledMarkings() {
-            return null;
+            return get("textures/item/filled_map_markings.png");
         }
 
         @Override
@@ -1801,7 +1801,7 @@ public final class Minecraft1110PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> totem() {
-            return null;
+            return get("textures/item/totem_of_undying.png");
         }
 
     }
@@ -1813,11 +1813,6 @@ public final class Minecraft1110PlatformImpl extends VersionedMinecraftPlatformI
         }
 
         @Override
-        public @Nullable Resource<Model> magma() {
-            return get("models/block/magma_block.json");
-        }
-
-        @Override
         public @Nullable Resource<Model> observer() {
             return get("models/block/observer.json");
         }
@@ -1825,11 +1820,6 @@ public final class Minecraft1110PlatformImpl extends VersionedMinecraftPlatformI
         @Override
         public @Nullable Resource<Model> observerPowered() {
             return null;
-        }
-
-        @Override
-        public @Nullable Resource<Model> redNetherBrick() {
-            return get("models/block/red_nether_bricks.json");
         }
 
     }

@@ -387,6 +387,7 @@ public final class Minecraft131PlatformImpl extends VersionedMinecraftPlatformIm
         private @Nullable SoundsBlock block;
         private @Nullable Minecraft121Platform.SoundsEntity entity;
         private @Nullable Minecraft100Platform.SoundsItem item;
+        private @Nullable Minecraft100Platform.SoundsUi ui;
         private @Nullable Minecraft100Platform.SoundsWeather weather;
 
         public SoundsImpl(@NotNull NexoMinecraft nexo) {
@@ -423,6 +424,14 @@ public final class Minecraft131PlatformImpl extends VersionedMinecraftPlatformIm
                 this.item = new Minecraft100PlatformImpl.SoundsItemImpl(this.nexo);
             }
             return this.item;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.SoundsUi ui() {
+            if (this.ui == null) {
+                this.ui = new Minecraft100PlatformImpl.SoundsUiImpl(this.nexo);
+            }
+            return this.ui;
         }
 
         @Override
@@ -1255,27 +1264,27 @@ public final class Minecraft131PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> creativeInvListItems() {
-            return null;
+            return get("textures/gui/container/creative_inventory/tab_items.png");
         }
 
         @Override
         public @Nullable Resource<Image> creativeInvSearch() {
-            return null;
+            return get("textures/gui/container/creative_inventory/tab_item_search.png");
         }
 
         @Override
         public @Nullable Resource<Image> creativeInvSurvivalInv() {
-            return null;
+            return get("textures/gui/container/creative_inventory/tab_inventory.png");
         }
 
         @Override
         public @Nullable Resource<Image> demoBg() {
-            return null;
+            return get("textures/gui/demo_background.png");
         }
 
         @Override
         public @Nullable Resource<Image> trading() {
-            return null;
+            return get("textures/gui/container/villager.png");
         }
 
     }
@@ -1288,7 +1297,7 @@ public final class Minecraft131PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> enderchest() {
-            return null;
+            return get("textures/entity/chest/ender.png");
         }
 
     }
@@ -1331,7 +1340,7 @@ public final class Minecraft131PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> cocoa() {
-            return null;
+            return get("models/block/cocoa_stage0.json");
         }
 
         @Override
@@ -1361,17 +1370,17 @@ public final class Minecraft131PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> infestedCobblestone() {
-            return null;
+            return get("models/block/cobblestone.json");
         }
 
         @Override
         public @Nullable Resource<Model> infestedStone() {
-            return null;
+            return get("models/block/stone.json");
         }
 
         @Override
         public @Nullable Resource<Model> infestedStoneBricks() {
-            return null;
+            return get("models/block/stone_bricks.json");
         }
 
         @Override
@@ -1441,7 +1450,7 @@ public final class Minecraft131PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> tripwire() {
-            return null;
+            return get("models/block/tripwire_ns.json");
         }
 
         @Override

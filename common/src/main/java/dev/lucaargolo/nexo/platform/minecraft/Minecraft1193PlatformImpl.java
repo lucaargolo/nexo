@@ -286,7 +286,7 @@ public final class Minecraft1193PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(14, Minecraft1193PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(119, Minecraft1193PlatformImpl::applyEntitiesMap));
         result.put(Feature.Type.SOUND, buildMap(1392, Minecraft1193PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(92, Minecraft1190PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.PARTICLE, buildMap(93, Minecraft1190PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(1054, Minecraft1193PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(63, Minecraft1190PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(227, Minecraft1190PlatformImpl::applyDecorationsMap));

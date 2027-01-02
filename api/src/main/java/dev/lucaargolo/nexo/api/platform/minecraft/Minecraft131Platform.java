@@ -79,6 +79,8 @@ public interface Minecraft131Platform extends MinecraftPlatform.Versioned {
 
         @NotNull Minecraft100Platform.SoundsItem item();
 
+        @NotNull Minecraft100Platform.SoundsUi ui();
+
         @NotNull Minecraft100Platform.SoundsWeather weather();
 
     }
@@ -292,13 +294,13 @@ public interface Minecraft131Platform extends MinecraftPlatform.Versioned {
     @ApiStatus.NonExtendable
     interface SoundsBlock {
 
-        @NotNull Feature.Identity<SoundBase> dispenserDispense();
+        @NotNull Feature.Identity<SoundBase> chestClose();
 
-        @NotNull Feature.Identity<SoundBase> enderChestClose();
-
-        @NotNull Feature.Identity<SoundBase> enderChestOpen();
+        @NotNull Feature.Identity<SoundBase> chestOpen();
 
         @NotNull Feature.Identity<SoundBase> fireAmbient();
+
+        @NotNull Feature.Identity<SoundBase> glassBreak();
 
         @NotNull Feature.Identity<SoundBase> grassStep();
 

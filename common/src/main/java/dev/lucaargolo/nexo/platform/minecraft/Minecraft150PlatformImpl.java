@@ -275,7 +275,7 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
         result.put(Feature.Type.FLUID, buildMap(4, Minecraft100PlatformImpl::applyFluidsMap));
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft131PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(74, Minecraft150PlatformImpl::applyEntitiesMap));
-        result.put(Feature.Type.SOUND, buildMap(284, Minecraft146PlatformImpl::applySoundsMap));
+        result.put(Feature.Type.SOUND, buildMap(283, Minecraft146PlatformImpl::applySoundsMap));
         result.put(Feature.Type.PARTICLE, buildMap(51, Minecraft146PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(221, Minecraft150PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(29, Minecraft121PlatformImpl::applyBiomesMap));
@@ -984,7 +984,7 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> moon() {
-            return null;
+            return get("textures/environment/moon_phases.png");
         }
 
         @Override
@@ -1007,7 +1007,7 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> hopper() {
-            return null;
+            return get("textures/gui/container/hopper.png");
         }
 
     }
@@ -1025,7 +1025,7 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> chestsTrapSmall() {
-            return null;
+            return get("textures/entity/chest/trapped.png");
         }
 
     }
@@ -1040,37 +1040,37 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> blocksActivatorrail() {
-            return null;
+            return get("textures/block/activator_rail.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksActivatorrailPowered() {
-            return null;
+            return get("textures/block/activator_rail_on.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksAnvilBase() {
-            return null;
+            return get("textures/block/anvil.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksAnvilTop() {
-            return null;
+            return get("textures/block/anvil_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksAnvilTopDamaged1() {
-            return null;
+            return get("textures/block/chipped_anvil_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksAnvilTopDamaged2() {
-            return null;
+            return get("textures/block/damaged_anvil_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksBeacon() {
-            return null;
+            return get("textures/block/beacon.png");
         }
 
         @Override
@@ -1105,877 +1105,877 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> blocksBedrock() {
-            return null;
+            return get("textures/block/bedrock.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksBlockdiamond() {
-            return null;
+            return get("textures/block/diamond_block.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksBlockemerald() {
-            return null;
+            return get("textures/block/emerald_block.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksBlockgold() {
-            return null;
+            return get("textures/block/gold_block.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksBlockiron() {
-            return null;
+            return get("textures/block/iron_block.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksBlocklapis() {
-            return null;
+            return get("textures/block/lapis_block.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksBlockredstone() {
-            return null;
+            return get("textures/block/redstone_block.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksBookshelf() {
-            return null;
+            return get("textures/block/bookshelf.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksBrewingstand() {
-            return null;
+            return get("textures/block/brewing_stand.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksBrewingstandBase() {
-            return null;
+            return get("textures/block/brewing_stand_base.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksBrick() {
-            return null;
+            return get("textures/block/bricks.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCactusBottom() {
-            return null;
+            return get("textures/block/cactus_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCactusSide() {
-            return null;
+            return get("textures/block/cactus_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCactusTop() {
-            return null;
+            return get("textures/block/cactus_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCakeBottom() {
-            return null;
+            return get("textures/block/cake_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCakeInner() {
-            return null;
+            return get("textures/block/cake_inner.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCakeSide() {
-            return null;
+            return get("textures/block/cake_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCakeTop() {
-            return null;
+            return get("textures/block/cake_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCarrots0() {
-            return null;
+            return get("textures/block/carrots_stage0.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCarrots1() {
-            return null;
+            return get("textures/block/carrots_stage1.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCarrots2() {
-            return null;
+            return get("textures/block/carrots_stage2.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCarrots3() {
-            return null;
+            return get("textures/block/carrots_stage3.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCauldronBottom() {
-            return null;
+            return get("textures/block/cauldron_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCauldronInner() {
-            return null;
+            return get("textures/block/cauldron_inner.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCauldronSide() {
-            return null;
+            return get("textures/block/cauldron_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCauldronTop() {
-            return null;
+            return get("textures/block/cauldron_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksClay() {
-            return null;
+            return get("textures/block/clay.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth0() {
-            return null;
+            return get("textures/block/white_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth1() {
-            return null;
+            return get("textures/block/orange_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth10() {
-            return null;
+            return get("textures/block/purple_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth11() {
-            return null;
+            return get("textures/block/blue_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth12() {
-            return null;
+            return get("textures/block/brown_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth13() {
-            return null;
+            return get("textures/block/green_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth14() {
-            return null;
+            return get("textures/block/red_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth15() {
-            return null;
+            return get("textures/block/black_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth2() {
-            return null;
+            return get("textures/block/magenta_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth3() {
-            return null;
+            return get("textures/block/light_blue_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth4() {
-            return null;
+            return get("textures/block/yellow_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth5() {
-            return null;
+            return get("textures/block/lime_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth6() {
-            return null;
+            return get("textures/block/pink_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth7() {
-            return null;
+            return get("textures/block/gray_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth8() {
-            return null;
+            return get("textures/block/light_gray_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCloth9() {
-            return null;
+            return get("textures/block/cyan_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCocoa0() {
-            return null;
+            return get("textures/block/cocoa_stage0.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCocoa1() {
-            return null;
+            return get("textures/block/cocoa_stage1.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCocoa2() {
-            return null;
+            return get("textures/block/cocoa_stage2.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCommandblock() {
-            return null;
+            return get("textures/block/command_block_back.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksComparator() {
-            return null;
+            return get("textures/block/comparator.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksComparatorLit() {
-            return null;
+            return get("textures/block/comparator_on.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCrops0() {
-            return null;
+            return get("textures/block/wheat_stage0.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCrops1() {
-            return null;
+            return get("textures/block/wheat_stage1.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCrops2() {
-            return null;
+            return get("textures/block/wheat_stage2.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCrops3() {
-            return null;
+            return get("textures/block/wheat_stage3.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCrops4() {
-            return null;
+            return get("textures/block/wheat_stage4.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCrops5() {
-            return null;
+            return get("textures/block/wheat_stage5.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCrops6() {
-            return null;
+            return get("textures/block/wheat_stage6.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksCrops7() {
-            return null;
+            return get("textures/block/wheat_stage7.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDaylightdetectorSide() {
-            return null;
+            return get("textures/block/daylight_detector_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDaylightdetectorTop() {
-            return null;
+            return get("textures/block/daylight_detector_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDeadbush() {
-            return null;
+            return get("textures/block/dead_bush.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy0() {
-            return null;
+            return get("textures/block/destroy_stage_0.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy1() {
-            return null;
+            return get("textures/block/destroy_stage_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy2() {
-            return null;
+            return get("textures/block/destroy_stage_2.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy3() {
-            return null;
+            return get("textures/block/destroy_stage_3.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy4() {
-            return null;
+            return get("textures/block/destroy_stage_4.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy5() {
-            return null;
+            return get("textures/block/destroy_stage_5.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy6() {
-            return null;
+            return get("textures/block/destroy_stage_6.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy7() {
-            return null;
+            return get("textures/block/destroy_stage_7.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy8() {
-            return null;
+            return get("textures/block/destroy_stage_8.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy9() {
-            return null;
+            return get("textures/block/destroy_stage_9.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDetectorrail() {
-            return null;
+            return get("textures/block/detector_rail.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDetectorrailOn() {
-            return null;
+            return get("textures/block/detector_rail_on.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDirt() {
-            return null;
+            return get("textures/block/dirt.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDispenserFront() {
-            return null;
+            return get("textures/block/dispenser_front.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDispenserFrontVertical() {
-            return null;
+            return get("textures/block/dispenser_front_vertical.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDoorironLower() {
-            return null;
+            return get("textures/block/iron_door_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDoorironUpper() {
-            return null;
+            return get("textures/block/iron_door_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDoorwoodLower() {
-            return null;
+            return get("textures/block/oak_door_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDoorwoodUpper() {
-            return null;
+            return get("textures/block/oak_door_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDragonegg() {
-            return null;
+            return get("textures/block/dragon_egg.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDropperFront() {
-            return null;
+            return get("textures/block/dropper_front.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksDropperFrontVertical() {
-            return null;
+            return get("textures/block/dropper_front_vertical.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksEnchantmentBottom() {
-            return null;
+            return get("textures/block/enchanting_table_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksEnchantmentSide() {
-            return null;
+            return get("textures/block/enchanting_table_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksEnchantmentTop() {
-            return null;
+            return get("textures/block/enchanting_table_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksEndframeEye() {
-            return null;
+            return get("textures/block/end_portal_frame_eye.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksEndframeSide() {
-            return null;
+            return get("textures/block/end_portal_frame_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksEndframeTop() {
-            return null;
+            return get("textures/block/end_portal_frame_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksFarmlandDry() {
-            return null;
+            return get("textures/block/farmland.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksFarmlandWet() {
-            return null;
+            return get("textures/block/farmland_moist.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksFenceiron() {
-            return null;
+            return get("textures/block/iron_bars.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksFern() {
-            return null;
+            return get("textures/block/fern.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksFire0() {
-            return null;
+            return get("textures/block/fire_0.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksFire1() {
-            return null;
+            return get("textures/block/fire_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksFlower() {
-            return null;
+            return get("textures/block/dandelion.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksFlowerpot() {
-            return null;
+            return get("textures/block/flower_pot.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksFurnaceFront() {
-            return null;
+            return get("textures/block/furnace_front.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksFurnaceFrontLit() {
-            return null;
+            return get("textures/block/furnace_front_on.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksFurnaceSide() {
-            return null;
+            return get("textures/block/furnace_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksFurnaceTop() {
-            return null;
+            return get("textures/block/furnace_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksGlass() {
-            return null;
+            return get("textures/block/glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksGoldenrail() {
-            return null;
+            return get("textures/block/powered_rail.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksGoldenrailPowered() {
-            return null;
+            return get("textures/block/powered_rail_on.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksGrassSide() {
-            return null;
+            return get("textures/block/grass_block_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksGrassSideOverlay() {
-            return null;
+            return get("textures/block/grass_block_side_overlay.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksGrassTop() {
-            return null;
+            return get("textures/block/grass_block_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksGravel() {
-            return null;
+            return get("textures/block/gravel.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksHellrock() {
-            return null;
+            return get("textures/block/netherrack.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksHellsand() {
-            return null;
+            return get("textures/block/soul_sand.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksHopper() {
-            return null;
+            return get("textures/block/hopper_outside.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksHopperInside() {
-            return null;
+            return get("textures/block/hopper_inside.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksHopperTop() {
-            return null;
+            return get("textures/block/hopper_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksIce() {
-            return null;
+            return get("textures/block/ice.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksItemframeBack() {
-            return null;
+            return get("textures/block/item_frame.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksJukeboxTop() {
-            return null;
+            return get("textures/block/jukebox_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksLadder() {
-            return null;
+            return get("textures/block/ladder.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksLava() {
-            return null;
+            return get("textures/block/lava_still.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksLavaFlow() {
-            return null;
+            return get("textures/block/lava_flow.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksLeaves() {
-            return null;
+            return get("textures/block/oak_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksLeavesJungle() {
-            return null;
+            return get("textures/block/jungle_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksLeavesJungleOpaque() {
-            return null;
+            return get("textures/block/jungle_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksLeavesOpaque() {
-            return null;
+            return get("textures/block/oak_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksLeavesSpruce() {
-            return null;
+            return get("textures/block/spruce_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksLeavesSpruceOpaque() {
-            return null;
+            return get("textures/block/spruce_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksLever() {
-            return null;
+            return get("textures/block/lever.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksLightgem() {
-            return null;
+            return get("textures/block/glowstone.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksMelonSide() {
-            return null;
+            return get("textures/block/melon_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksMelonTop() {
-            return null;
+            return get("textures/block/melon_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksMobspawner() {
-            return null;
+            return get("textures/block/spawner.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksMushroomBrown() {
-            return null;
+            return get("textures/block/brown_mushroom.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksMushroomInside() {
-            return null;
+            return get("textures/block/mushroom_block_inside.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksMushroomRed() {
-            return null;
+            return get("textures/block/red_mushroom.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksMushroomSkinBrown() {
-            return null;
+            return get("textures/block/brown_mushroom_block.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksMushroomSkinRed() {
-            return null;
+            return get("textures/block/red_mushroom_block.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksMushroomSkinStem() {
-            return null;
+            return get("textures/block/mushroom_stem.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksMusicblock() {
-            return null;
+            return get("textures/block/note_block.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksMycelSide() {
-            return null;
+            return get("textures/block/mycelium_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksMycelTop() {
-            return null;
+            return get("textures/block/mycelium_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksNetherbrick() {
-            return null;
+            return get("textures/block/nether_bricks.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksNetherquartz() {
-            return null;
+            return get("textures/block/nether_quartz_ore.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksNetherstalk0() {
-            return null;
+            return get("textures/block/nether_wart_stage0.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksNetherstalk1() {
-            return null;
+            return get("textures/block/nether_wart_stage1.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksNetherstalk2() {
-            return null;
+            return get("textures/block/nether_wart_stage2.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksObsidian() {
-            return null;
+            return get("textures/block/obsidian.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksOrecoal() {
-            return null;
+            return get("textures/block/coal_ore.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksOrediamond() {
-            return null;
+            return get("textures/block/diamond_ore.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksOreemerald() {
-            return null;
+            return get("textures/block/emerald_ore.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksOregold() {
-            return null;
+            return get("textures/block/gold_ore.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksOreiron() {
-            return null;
+            return get("textures/block/iron_ore.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksOrelapis() {
-            return null;
+            return get("textures/block/lapis_ore.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksOreredstone() {
-            return null;
+            return get("textures/block/redstone_ore.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksPistonBottom() {
-            return null;
+            return get("textures/block/piston_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksPistonInnerTop() {
-            return null;
+            return get("textures/block/piston_inner.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksPistonSide() {
-            return null;
+            return get("textures/block/piston_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksPistonTop() {
-            return null;
+            return get("textures/block/piston_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksPistonTopSticky() {
-            return null;
+            return get("textures/block/piston_top_sticky.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksPortal() {
-            return null;
+            return get("textures/block/nether_portal.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksPotatoes0() {
-            return null;
+            return get("textures/block/potatoes_stage0.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksPotatoes1() {
-            return null;
+            return get("textures/block/potatoes_stage1.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksPotatoes2() {
-            return null;
+            return get("textures/block/potatoes_stage2.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksPotatoes3() {
-            return null;
+            return get("textures/block/potatoes_stage3.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksPumpkinFace() {
-            return null;
+            return get("textures/block/carved_pumpkin.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksPumpkinJack() {
-            return null;
+            return get("textures/block/jack_o_lantern.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksPumpkinSide() {
-            return null;
+            return get("textures/block/pumpkin_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksPumpkinTop() {
-            return null;
+            return get("textures/block/pumpkin_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksQuartzblockBottom() {
-            return null;
+            return get("textures/block/quartz_block_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksQuartzblockChiseled() {
-            return null;
+            return get("textures/block/chiseled_quartz_block.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksQuartzblockChiseledTop() {
-            return null;
+            return get("textures/block/chiseled_quartz_block_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksQuartzblockLines() {
-            return null;
+            return get("textures/block/quartz_pillar.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksQuartzblockLinesTop() {
-            return null;
+            return get("textures/block/quartz_pillar_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksQuartzblockSide() {
-            return null;
+            return get("textures/block/quartz_block_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksQuartzblockTop() {
-            return null;
+            return get("textures/block/quartz_block_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksRail() {
-            return null;
+            return get("textures/block/rail.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksRailTurn() {
-            return null;
+            return get("textures/block/rail_corner.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksRedstonedustCross() {
-            return null;
+            return get("textures/block/redstone_dust_dot.png");
         }
 
         @Override
@@ -1985,7 +1985,7 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> blocksRedstonedustLine() {
-            return null;
+            return get("textures/block/redstone_dust_line0.png");
         }
 
         @Override
@@ -1995,312 +1995,312 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> blocksRedstonelight() {
-            return null;
+            return get("textures/block/redstone_lamp.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksRedstonelightLit() {
-            return null;
+            return get("textures/block/redstone_lamp_on.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksRedtorch() {
-            return null;
+            return get("textures/block/redstone_torch_off.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksRedtorchLit() {
-            return null;
+            return get("textures/block/redstone_torch.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksReeds() {
-            return null;
+            return get("textures/block/sugar_cane.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksRepeater() {
-            return null;
+            return get("textures/block/repeater.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksRepeaterLit() {
-            return null;
+            return get("textures/block/repeater_on.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksRose() {
-            return null;
+            return get("textures/block/poppy.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksSand() {
-            return null;
+            return get("textures/block/sand.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksSandstoneBottom() {
-            return null;
+            return get("textures/block/sandstone_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksSandstoneCarved() {
-            return null;
+            return get("textures/block/chiseled_sandstone.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksSandstoneSide() {
-            return null;
+            return get("textures/block/sandstone.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksSandstoneSmooth() {
-            return null;
+            return get("textures/block/cut_sandstone.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksSandstoneTop() {
-            return null;
+            return get("textures/block/sandstone_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksSapling() {
-            return null;
+            return get("textures/block/oak_sapling.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksSaplingBirch() {
-            return null;
+            return get("textures/block/birch_sapling.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksSaplingJungle() {
-            return null;
+            return get("textures/block/jungle_sapling.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksSaplingSpruce() {
-            return null;
+            return get("textures/block/spruce_sapling.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksSnow() {
-            return null;
+            return get("textures/block/snow.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksSnowSide() {
-            return null;
+            return get("textures/block/grass_block_snow.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksSponge() {
-            return null;
+            return get("textures/block/sponge.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksStemBent() {
-            return null;
+            return get("textures/block/attached_melon_stem.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksStemStraight() {
-            return null;
+            return get("textures/block/melon_stem.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksStone() {
-            return null;
+            return get("textures/block/stone.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksStonebrick() {
-            return null;
+            return get("textures/block/stone_bricks.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksStonebricksmooth() {
-            return null;
+            return get("textures/block/stone_bricks.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksStonebricksmoothCarved() {
-            return null;
+            return get("textures/block/chiseled_stone_bricks.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksStonebricksmoothCracked() {
-            return null;
+            return get("textures/block/cracked_stone_bricks.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksStonebricksmoothMossy() {
-            return null;
+            return get("textures/block/mossy_stone_bricks.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksStonemoss() {
-            return null;
+            return get("textures/block/mossy_cobblestone.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksStoneslabSide() {
-            return null;
+            return get("textures/block/smooth_stone_slab_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksStoneslabTop() {
-            return null;
+            return get("textures/block/smooth_stone.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksTallgrass() {
-            return null;
+            return get("textures/block/short_grass.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksThinglassTop() {
-            return null;
+            return get("textures/block/glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksTntBottom() {
-            return null;
+            return get("textures/block/tnt_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksTntSide() {
-            return null;
+            return get("textures/block/tnt_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksTntTop() {
-            return null;
+            return get("textures/block/tnt_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksTorch() {
-            return null;
+            return get("textures/block/torch.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksTrapdoor() {
-            return null;
+            return get("textures/block/oak_trapdoor.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksTreeBirch() {
-            return null;
+            return get("textures/block/birch_log.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksTreeJungle() {
-            return null;
+            return get("textures/block/jungle_log.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksTreeSide() {
-            return null;
+            return get("textures/block/oak_log.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksTreeSpruce() {
-            return null;
+            return get("textures/block/spruce_log.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksTreeTop() {
-            return null;
+            return get("textures/block/oak_log_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksTripwire() {
-            return null;
+            return get("textures/block/tripwire.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksTripwiresource() {
-            return null;
+            return get("textures/block/tripwire_hook.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksVine() {
-            return null;
+            return get("textures/block/vine.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksWater() {
-            return null;
+            return get("textures/block/water_still.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksWaterFlow() {
-            return null;
+            return get("textures/block/water_flow.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksWaterlily() {
-            return null;
+            return get("textures/block/lily_pad.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksWeb() {
-            return null;
+            return get("textures/block/cobweb.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksWhitestone() {
-            return null;
+            return get("textures/block/end_stone.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksWood() {
-            return null;
+            return get("textures/block/oak_planks.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksWoodBirch() {
-            return null;
+            return get("textures/block/birch_planks.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksWoodJungle() {
-            return null;
+            return get("textures/block/jungle_planks.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksWoodSpruce() {
-            return null;
+            return get("textures/block/spruce_planks.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksWorkbenchFront() {
-            return null;
+            return get("textures/block/crafting_table_front.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksWorkbenchSide() {
-            return null;
+            return get("textures/block/crafting_table_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> blocksWorkbenchTop() {
-            return null;
+            return get("textures/block/crafting_table_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsApple() {
-            return null;
+            return get("textures/item/apple.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsApplegold() {
-            return null;
+            return get("textures/item/golden_apple.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsArrow() {
-            return null;
+            return get("textures/item/arrow.png");
         }
 
         @Override
@@ -2310,612 +2310,612 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> itemsBeefcooked() {
-            return null;
+            return get("textures/item/cooked_beef.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBeefraw() {
-            return null;
+            return get("textures/item/beef.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBlazepowder() {
-            return null;
+            return get("textures/item/blaze_powder.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBlazerod() {
-            return null;
+            return get("textures/item/blaze_rod.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBoat() {
-            return null;
+            return get("textures/item/oak_boat.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBone() {
-            return null;
+            return get("textures/item/bone.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBook() {
-            return null;
+            return get("textures/item/book.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBootschain() {
-            return null;
+            return get("textures/item/chainmail_boots.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBootscloth() {
-            return null;
+            return get("textures/item/leather_boots.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBootsclothOverlay() {
-            return null;
+            return get("textures/item/leather_boots_overlay.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBootsdiamond() {
-            return null;
+            return get("textures/item/diamond_boots.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBootsgold() {
-            return null;
+            return get("textures/item/golden_boots.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBootsiron() {
-            return null;
+            return get("textures/item/iron_boots.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBow() {
-            return null;
+            return get("textures/item/bow.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBowPull0() {
-            return null;
+            return get("textures/item/bow_pulling_0.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBowPull1() {
-            return null;
+            return get("textures/item/bow_pulling_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBowPull2() {
-            return null;
+            return get("textures/item/bow_pulling_2.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBowl() {
-            return null;
+            return get("textures/item/bowl.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBread() {
-            return null;
+            return get("textures/item/bread.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBrewingstand() {
-            return null;
+            return get("textures/item/brewing_stand.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBrick() {
-            return null;
+            return get("textures/item/brick.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBucket() {
-            return null;
+            return get("textures/item/bucket.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBucketlava() {
-            return null;
+            return get("textures/item/lava_bucket.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsBucketwater() {
-            return null;
+            return get("textures/item/water_bucket.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsCake() {
-            return null;
+            return get("textures/item/cake.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsCarrotgolden() {
-            return null;
+            return get("textures/item/golden_carrot.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsCarrotonastick() {
-            return null;
+            return get("textures/item/carrot_on_a_stick.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsCarrots() {
-            return null;
+            return get("textures/item/carrot.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsCauldron() {
-            return null;
+            return get("textures/item/cauldron.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsChestplatechain() {
-            return null;
+            return get("textures/item/chainmail_chestplate.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsChestplatecloth() {
-            return null;
+            return get("textures/item/leather_chestplate.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsChestplateclothOverlay() {
-            return null;
+            return get("textures/item/leather_chestplate_overlay.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsChestplatediamond() {
-            return null;
+            return get("textures/item/diamond_chestplate.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsChestplategold() {
-            return null;
+            return get("textures/item/golden_chestplate.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsChestplateiron() {
-            return null;
+            return get("textures/item/iron_chestplate.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsChickencooked() {
-            return null;
+            return get("textures/item/cooked_chicken.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsChickenraw() {
-            return null;
+            return get("textures/item/chicken.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsClay() {
-            return null;
+            return get("textures/item/clay_ball.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsClock() {
-            return null;
+            return get("textures/item/clock_00.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsCoal() {
-            return null;
+            return get("textures/item/coal.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsComparator() {
-            return null;
+            return get("textures/item/comparator.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsCompass() {
-            return null;
+            return get("textures/item/compass_00.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsCookie() {
-            return null;
+            return get("textures/item/cookie.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDiamond() {
-            return null;
+            return get("textures/item/diamond.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDiode() {
-            return null;
+            return get("textures/item/repeater.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDooriron() {
-            return null;
+            return get("textures/item/iron_door.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDoorwood() {
-            return null;
+            return get("textures/item/oak_door.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderBlack() {
-            return null;
+            return get("textures/item/ink_sac.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderBlue() {
-            return null;
+            return get("textures/item/lapis_lazuli.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderBrown() {
-            return null;
+            return get("textures/item/cocoa_beans.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderCyan() {
-            return null;
+            return get("textures/item/cyan_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderGray() {
-            return null;
+            return get("textures/item/gray_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderGreen() {
-            return null;
+            return get("textures/item/green_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderLightblue() {
-            return null;
+            return get("textures/item/light_blue_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderLime() {
-            return null;
+            return get("textures/item/lime_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderMagenta() {
-            return null;
+            return get("textures/item/magenta_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderOrange() {
-            return null;
+            return get("textures/item/orange_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderPink() {
-            return null;
+            return get("textures/item/pink_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderPurple() {
-            return null;
+            return get("textures/item/purple_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderRed() {
-            return null;
+            return get("textures/item/red_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderSilver() {
-            return null;
+            return get("textures/item/light_gray_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderWhite() {
-            return null;
+            return get("textures/item/bone_meal.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsDyepowderYellow() {
-            return null;
+            return get("textures/item/yellow_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsEgg() {
-            return null;
+            return get("textures/item/egg.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsEmerald() {
-            return null;
+            return get("textures/item/emerald.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsEmptymap() {
-            return null;
+            return get("textures/item/map.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsEnchantedbook() {
-            return null;
+            return get("textures/item/enchanted_book.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsEnderpearl() {
-            return null;
+            return get("textures/item/ender_pearl.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsExpbottle() {
-            return null;
+            return get("textures/item/experience_bottle.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsEyeofender() {
-            return null;
+            return get("textures/item/ender_eye.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsFeather() {
-            return null;
+            return get("textures/item/feather.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsFermentedspidereye() {
-            return null;
+            return get("textures/item/fermented_spider_eye.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsFireball() {
-            return null;
+            return get("textures/item/fire_charge.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsFireworks() {
-            return null;
+            return get("textures/item/firework_rocket.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsFireworkscharge() {
-            return null;
+            return get("textures/item/firework_star.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsFireworkschargeOverlay() {
-            return null;
+            return get("textures/item/firework_star_overlay.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsFishcooked() {
-            return null;
+            return get("textures/item/cooked_cod.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsFishingrod() {
-            return null;
+            return get("textures/item/fishing_rod.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsFishingrodEmpty() {
-            return null;
+            return get("textures/item/fishing_rod_cast.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsFishraw() {
-            return null;
+            return get("textures/item/cod.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsFlint() {
-            return null;
+            return get("textures/item/flint.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsFlintandsteel() {
-            return null;
+            return get("textures/item/flint_and_steel.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsFlowerpot() {
-            return null;
+            return get("textures/item/flower_pot.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsFrame() {
-            return null;
+            return get("textures/item/item_frame.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsGhasttear() {
-            return null;
+            return get("textures/item/ghast_tear.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsGlassbottle() {
-            return null;
+            return get("textures/item/glass_bottle.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsGoldnugget() {
-            return null;
+            return get("textures/item/gold_nugget.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHatchetdiamond() {
-            return null;
+            return get("textures/item/diamond_axe.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHatchetgold() {
-            return null;
+            return get("textures/item/golden_axe.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHatchetiron() {
-            return null;
+            return get("textures/item/iron_axe.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHatchetstone() {
-            return null;
+            return get("textures/item/stone_axe.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHatchetwood() {
-            return null;
+            return get("textures/item/wooden_axe.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHelmetchain() {
-            return null;
+            return get("textures/item/chainmail_helmet.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHelmetcloth() {
-            return null;
+            return get("textures/item/leather_helmet.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHelmetclothOverlay() {
-            return null;
+            return get("textures/item/leather_helmet_overlay.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHelmetdiamond() {
-            return null;
+            return get("textures/item/diamond_helmet.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHelmetgold() {
-            return null;
+            return get("textures/item/golden_helmet.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHelmetiron() {
-            return null;
+            return get("textures/item/iron_helmet.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHoediamond() {
-            return null;
+            return get("textures/item/diamond_hoe.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHoegold() {
-            return null;
+            return get("textures/item/golden_hoe.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHoeiron() {
-            return null;
+            return get("textures/item/iron_hoe.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHoestone() {
-            return null;
+            return get("textures/item/stone_hoe.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHoewood() {
-            return null;
+            return get("textures/item/wooden_hoe.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsHopper() {
-            return null;
+            return get("textures/item/hopper.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsIngotgold() {
-            return null;
+            return get("textures/item/gold_ingot.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsIngotiron() {
-            return null;
+            return get("textures/item/iron_ingot.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsLeather() {
-            return null;
+            return get("textures/item/leather.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsLeggingschain() {
-            return null;
+            return get("textures/item/chainmail_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsLeggingscloth() {
-            return null;
+            return get("textures/item/leather_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsLeggingsclothOverlay() {
-            return null;
+            return get("textures/item/leather_leggings_overlay.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsLeggingsdiamond() {
-            return null;
+            return get("textures/item/diamond_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsLeggingsgold() {
-            return null;
+            return get("textures/item/golden_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsLeggingsiron() {
-            return null;
+            return get("textures/item/iron_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsMagmacream() {
-            return null;
+            return get("textures/item/magma_cream.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsMap() {
-            return null;
+            return get("textures/item/map.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsMelon() {
-            return null;
+            return get("textures/item/melon_slice.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsMilk() {
-            return null;
+            return get("textures/item/milk_bucket.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsMinecart() {
-            return null;
+            return get("textures/item/minecart.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsMinecartchest() {
-            return null;
+            return get("textures/item/chest_minecart.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsMinecartfurnace() {
-            return null;
+            return get("textures/item/furnace_minecart.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsMinecarthopper() {
-            return null;
+            return get("textures/item/hopper_minecart.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsMinecarttnt() {
-            return null;
+            return get("textures/item/tnt_minecart.png");
         }
 
         @Override
@@ -2930,107 +2930,107 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> itemsMushroomstew() {
-            return null;
+            return get("textures/item/mushroom_stew.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsNetherbrick() {
-            return null;
+            return get("textures/item/nether_brick.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsNetherquartz() {
-            return null;
+            return get("textures/item/quartz.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsNetherstalkseeds() {
-            return null;
+            return get("textures/item/nether_wart.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsNetherstar() {
-            return null;
+            return get("textures/item/nether_star.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPainting() {
-            return null;
+            return get("textures/item/painting.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPaper() {
-            return null;
+            return get("textures/item/paper.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPickaxediamond() {
-            return null;
+            return get("textures/item/diamond_pickaxe.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPickaxegold() {
-            return null;
+            return get("textures/item/golden_pickaxe.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPickaxeiron() {
-            return null;
+            return get("textures/item/iron_pickaxe.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPickaxestone() {
-            return null;
+            return get("textures/item/stone_pickaxe.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPickaxewood() {
-            return null;
+            return get("textures/item/wooden_pickaxe.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPorkchopcooked() {
-            return null;
+            return get("textures/item/cooked_porkchop.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPorkchopraw() {
-            return null;
+            return get("textures/item/porkchop.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPotato() {
-            return null;
+            return get("textures/item/potato.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPotatobaked() {
-            return null;
+            return get("textures/item/baked_potato.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPotatopoisonous() {
-            return null;
+            return get("textures/item/poisonous_potato.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPotion() {
-            return null;
+            return get("textures/item/potion.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPotionContents() {
-            return null;
+            return get("textures/item/potion_overlay.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPotionSplash() {
-            return null;
+            return get("textures/item/splash_potion.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsPumpkinpie() {
-            return null;
+            return get("textures/item/pumpkin_pie.png");
         }
 
         @Override
@@ -3040,77 +3040,77 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> itemsRecord11() {
-            return null;
+            return get("textures/item/music_disc_11.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsRecord13() {
-            return null;
+            return get("textures/item/music_disc_13.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsRecordBlocks() {
-            return null;
+            return get("textures/item/music_disc_blocks.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsRecordCat() {
-            return null;
+            return get("textures/item/music_disc_cat.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsRecordChirp() {
-            return null;
+            return get("textures/item/music_disc_chirp.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsRecordFar() {
-            return null;
+            return get("textures/item/music_disc_far.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsRecordMall() {
-            return null;
+            return get("textures/item/music_disc_mall.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsRecordMellohi() {
-            return null;
+            return get("textures/item/music_disc_mellohi.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsRecordStal() {
-            return null;
+            return get("textures/item/music_disc_stal.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsRecordStrad() {
-            return null;
+            return get("textures/item/music_disc_strad.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsRecordWait() {
-            return null;
+            return get("textures/item/music_disc_wait.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsRecordWard() {
-            return null;
+            return get("textures/item/music_disc_ward.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsRedstone() {
-            return null;
+            return get("textures/item/redstone.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsReeds() {
-            return null;
+            return get("textures/item/sugar_cane.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsRottenflesh() {
-            return null;
+            return get("textures/item/rotten_flesh.png");
         }
 
         @Override
@@ -3120,57 +3120,57 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> itemsSaddle() {
-            return null;
+            return get("textures/item/saddle.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSeeds() {
-            return null;
+            return get("textures/item/wheat_seeds.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSeedsMelon() {
-            return null;
+            return get("textures/item/melon_seeds.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSeedsPumpkin() {
-            return null;
+            return get("textures/item/pumpkin_seeds.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsShears() {
-            return null;
+            return get("textures/item/shears.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsShoveldiamond() {
-            return null;
+            return get("textures/item/diamond_shovel.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsShovelgold() {
-            return null;
+            return get("textures/item/golden_shovel.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsShoveliron() {
-            return null;
+            return get("textures/item/iron_shovel.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsShovelstone() {
-            return null;
+            return get("textures/item/stone_shovel.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsShovelwood() {
-            return null;
+            return get("textures/item/wooden_shovel.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSign() {
-            return null;
+            return get("textures/item/oak_sign.png");
         }
 
         @Override
@@ -3200,107 +3200,107 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> itemsSlimeball() {
-            return null;
+            return get("textures/item/slime_ball.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSlotEmptyBoots() {
-            return null;
+            return get("textures/item/empty_armor_slot_boots.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSlotEmptyChestplate() {
-            return null;
+            return get("textures/item/empty_armor_slot_chestplate.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSlotEmptyHelmet() {
-            return null;
+            return get("textures/item/empty_armor_slot_helmet.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSlotEmptyLeggings() {
-            return null;
+            return get("textures/item/empty_armor_slot_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSnowball() {
-            return null;
+            return get("textures/item/snowball.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSpeckledmelon() {
-            return null;
+            return get("textures/item/glistering_melon_slice.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSpidereye() {
-            return null;
+            return get("textures/item/spider_eye.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsStick() {
-            return null;
+            return get("textures/item/stick.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsString() {
-            return null;
+            return get("textures/item/string.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSugar() {
-            return null;
+            return get("textures/item/sugar.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSulphur() {
-            return null;
+            return get("textures/item/gunpowder.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSworddiamond() {
-            return null;
+            return get("textures/item/diamond_sword.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSwordgold() {
-            return null;
+            return get("textures/item/golden_sword.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSwordiron() {
-            return null;
+            return get("textures/item/iron_sword.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSwordstone() {
-            return null;
+            return get("textures/item/stone_sword.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsSwordwood() {
-            return null;
+            return get("textures/item/wooden_sword.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsWheat() {
-            return null;
+            return get("textures/item/wheat.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsWritingbook() {
-            return null;
+            return get("textures/item/writable_book.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsWrittenbook() {
-            return null;
+            return get("textures/item/written_book.png");
         }
 
         @Override
         public @Nullable Resource<Image> itemsYellowdust() {
-            return null;
+            return get("textures/item/glowstone_dust.png");
         }
 
         protected @Nullable Resource<Image> get(@NotNull String path) {

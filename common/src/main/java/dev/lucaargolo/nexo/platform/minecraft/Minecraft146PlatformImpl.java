@@ -277,7 +277,7 @@ public final class Minecraft146PlatformImpl extends VersionedMinecraftPlatformIm
         result.put(Feature.Type.FLUID, buildMap(4, Minecraft100PlatformImpl::applyFluidsMap));
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft131PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(63, Minecraft146PlatformImpl::applyEntitiesMap));
-        result.put(Feature.Type.SOUND, buildMap(284, Minecraft146PlatformImpl::applySoundsMap));
+        result.put(Feature.Type.SOUND, buildMap(283, Minecraft146PlatformImpl::applySoundsMap));
         result.put(Feature.Type.PARTICLE, buildMap(51, Minecraft146PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(209, Minecraft146PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(29, Minecraft121PlatformImpl::applyBiomesMap));
@@ -331,6 +331,7 @@ public final class Minecraft146PlatformImpl extends VersionedMinecraftPlatformIm
         private @Nullable Minecraft142Platform.SoundsBlock block;
         private @Nullable SoundsEntity entity;
         private @Nullable Minecraft100Platform.SoundsItem item;
+        private @Nullable Minecraft100Platform.SoundsUi ui;
         private @Nullable Minecraft100Platform.SoundsWeather weather;
 
         public SoundsImpl(@NotNull NexoMinecraft nexo) {
@@ -367,6 +368,14 @@ public final class Minecraft146PlatformImpl extends VersionedMinecraftPlatformIm
                 this.item = new Minecraft100PlatformImpl.SoundsItemImpl(this.nexo);
             }
             return this.item;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.SoundsUi ui() {
+            if (this.ui == null) {
+                this.ui = new Minecraft100PlatformImpl.SoundsUiImpl(this.nexo);
+            }
+            return this.ui;
         }
 
         @Override
@@ -724,12 +733,12 @@ public final class Minecraft146PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> skis() {
-            return null;
+            return get("textures/entity/chest/christmas.png");
         }
 
         @Override
         public @Nullable Resource<Image> xmaschest() {
-            return null;
+            return get("textures/entity/chest/christmas.png");
         }
 
     }

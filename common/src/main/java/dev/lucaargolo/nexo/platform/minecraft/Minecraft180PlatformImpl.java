@@ -282,14 +282,14 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
         result.put(Feature.Type.FLUID, buildMap(4, Minecraft100PlatformImpl::applyFluidsMap));
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft131PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(102, Minecraft180PlatformImpl::applyEntitiesMap));
-        result.put(Feature.Type.SOUND, buildMap(481, Minecraft180PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(62, Minecraft180PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.SOUND, buildMap(479, Minecraft180PlatformImpl::applySoundsMap));
+        result.put(Feature.Type.PARTICLE, buildMap(64, Minecraft180PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(404, Minecraft180PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(72, Minecraft180PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(89, Minecraft172PlatformImpl::applyDecorationsMap));
         result.put(Feature.Type.STRUCTURE, buildMap(8, Minecraft180PlatformImpl::applyStructuresMap));
         result.put(Feature.Type.WORLD, buildMap(3, Minecraft100PlatformImpl::applyWorldsMap));
-        result.put(Feature.Type.COMMAND, buildMap(52, Minecraft180PlatformImpl::applyCommandsMap));
+        result.put(Feature.Type.COMMAND, buildMap(54, Minecraft180PlatformImpl::applyCommandsMap));
         result.put(Feature.Type.data(), buildMap(7, Minecraft172PlatformImpl::applyDataMap));
         return Map.copyOf(result);
     }
@@ -370,7 +370,8 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
     static void applyParticlesMap(@NotNull Map<@NotNull String, @NotNull String> map) {
         Minecraft172PlatformImpl.applyParticlesMap(map);
-        putSame(map, "elder_guardian", "rain");
+        putSame(map, "block_marker", "elder_guardian", "rain");
+        map.put("barrier", "block_marker");
         map.put("droplet", "rain");
         map.put("mobappearance", "elder_guardian");
     }
@@ -415,7 +416,8 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
     static void applyCommandsMap(@NotNull Map<@NotNull String, @NotNull String> map) {
         Minecraft172PlatformImpl.applyCommandsMap(map);
-        putSame(map, "clone", "execute", "fill", "particle", "title", "trigger", "worldborder");
+        putSame(map, "clone", "execute", "fill", "item", "particle", "title", "trigger", "worldborder");
+        map.put("replaceitem", "item");
     }
 
     static class SoundsImpl implements Sounds {
@@ -427,7 +429,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
         private @Nullable SoundsItem item;
         private @Nullable Minecraft172Platform.SoundsMusic music;
         private @Nullable Minecraft172Platform.SoundsMusicDisc musicDisc;
-        private @Nullable Minecraft172Platform.SoundsUi ui;
+        private @Nullable Minecraft100Platform.SoundsUi ui;
         private @Nullable Minecraft100Platform.SoundsWeather weather;
 
         public SoundsImpl(@NotNull NexoMinecraft nexo) {
@@ -483,9 +485,9 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
-        public @NotNull Minecraft172Platform.SoundsUi ui() {
+        public @NotNull Minecraft100Platform.SoundsUi ui() {
             if (this.ui == null) {
-                this.ui = new Minecraft172PlatformImpl.SoundsUiImpl(this.nexo);
+                this.ui = new Minecraft100PlatformImpl.SoundsUiImpl(this.nexo);
             }
             return this.ui;
         }
@@ -1512,6 +1514,11 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
+        public @NotNull Feature.Identity<ParticleBase> blockMarker() {
+            return get("block_marker");
+        }
+
+        @Override
         public @NotNull Feature.Identity<ParticleBase> elderGuardian() {
             return get("elder_guardian");
         }
@@ -1817,6 +1824,11 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
+        public @NotNull Feature.Identity<CommandBase> item() {
+            return get("item");
+        }
+
+        @Override
         public @NotNull Feature.Identity<CommandBase> particle() {
             return get("particle");
         }
@@ -1874,52 +1886,52 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> doorAcaciaLower() {
-            return null;
+            return get("textures/block/acacia_door_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorAcaciaUpper() {
-            return null;
+            return get("textures/block/acacia_door_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorBirchLower() {
-            return null;
+            return get("textures/block/birch_door_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorBirchUpper() {
-            return null;
+            return get("textures/block/birch_door_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorDarkOakLower() {
-            return null;
+            return get("textures/block/dark_oak_door_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorDarkOakUpper() {
-            return null;
+            return get("textures/block/dark_oak_door_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorJungleLower() {
-            return null;
+            return get("textures/block/jungle_door_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorJungleUpper() {
-            return null;
+            return get("textures/block/jungle_door_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorSpruceLower() {
-            return null;
+            return get("textures/block/spruce_door_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorSpruceUpper() {
-            return null;
+            return get("textures/block/spruce_door_top.png");
         }
 
         @Override
@@ -1934,12 +1946,12 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> prismarineDark() {
-            return null;
+            return get("textures/block/dark_prismarine.png");
         }
 
         @Override
         public @Nullable Resource<Image> prismarineRough() {
-            return null;
+            return get("textures/block/prismarine.png");
         }
 
         @Override
@@ -1949,17 +1961,17 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> redSandstoneCarved() {
-            return null;
+            return get("textures/block/chiseled_red_sandstone.png");
         }
 
         @Override
         public @Nullable Resource<Image> redSandstoneNormal() {
-            return null;
+            return get("textures/block/red_sandstone.png");
         }
 
         @Override
         public @Nullable Resource<Image> redSandstoneSmooth() {
-            return null;
+            return get("textures/block/cut_red_sandstone.png");
         }
 
         @Override
@@ -1974,42 +1986,42 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> slime() {
-            return null;
+            return get("textures/block/slime_block.png");
         }
 
         @Override
         public @Nullable Resource<Image> spongeWet() {
-            return null;
+            return get("textures/block/wet_sponge.png");
         }
 
         @Override
         public @Nullable Resource<Image> stoneAndesite() {
-            return null;
+            return get("textures/block/andesite.png");
         }
 
         @Override
         public @Nullable Resource<Image> stoneAndesiteSmooth() {
-            return null;
+            return get("textures/block/polished_andesite.png");
         }
 
         @Override
         public @Nullable Resource<Image> stoneDiorite() {
-            return null;
+            return get("textures/block/diorite.png");
         }
 
         @Override
         public @Nullable Resource<Image> stoneDioriteSmooth() {
-            return null;
+            return get("textures/block/polished_diorite.png");
         }
 
         @Override
         public @Nullable Resource<Image> stoneGranite() {
-            return null;
+            return get("textures/block/granite.png");
         }
 
         @Override
         public @Nullable Resource<Image> stoneGraniteSmooth() {
-            return null;
+            return get("textures/block/polished_granite.png");
         }
 
     }
@@ -2022,7 +2034,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> alex() {
-            return null;
+            return get("textures/entity/player/slim/alex.png");
         }
 
         @Override
@@ -2368,37 +2380,37 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> doorAcacia() {
-            return null;
+            return get("textures/item/acacia_door.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorBirch() {
-            return null;
+            return get("textures/item/birch_door.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorDarkOak() {
-            return null;
+            return get("textures/item/dark_oak_door.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorJungle() {
-            return null;
+            return get("textures/item/jungle_door.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorSpruce() {
-            return null;
+            return get("textures/item/spruce_door.png");
         }
 
         @Override
         public @Nullable Resource<Image> muttonCooked() {
-            return null;
+            return get("textures/item/cooked_mutton.png");
         }
 
         @Override
         public @Nullable Resource<Image> muttonRaw() {
-            return null;
+            return get("textures/item/mutton.png");
         }
 
         @Override
@@ -2413,7 +2425,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> rabbitCooked() {
-            return null;
+            return get("textures/item/cooked_rabbit.png");
         }
 
         @Override
@@ -2428,7 +2440,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> rabbitRaw() {
-            return null;
+            return get("textures/item/rabbit.png");
         }
 
         @Override
@@ -2438,7 +2450,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> woodenArmorstand() {
-            return null;
+            return get("textures/item/armor_stand.png");
         }
 
     }
@@ -2469,32 +2481,32 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> acaciaBark() {
-            return null;
+            return get("models/block/acacia_wood.json");
         }
 
         @Override
         public @Nullable Resource<Model> acaciaDoorBottom() {
-            return null;
+            return get("models/block/acacia_door_bottom_left.json");
         }
 
         @Override
         public @Nullable Resource<Model> acaciaDoorBottomRh() {
-            return null;
+            return get("models/block/acacia_door_bottom_right.json");
         }
 
         @Override
         public @Nullable Resource<Model> acaciaDoorTop() {
-            return null;
+            return get("models/block/acacia_door_top_left.json");
         }
 
         @Override
         public @Nullable Resource<Model> acaciaDoorTopRh() {
-            return null;
+            return get("models/block/acacia_door_top_right.json");
         }
 
         @Override
         public @Nullable Resource<Model> acaciaFenceGateClosed() {
-            return null;
+            return get("models/block/acacia_fence_gate.json");
         }
 
         @Override
@@ -2539,32 +2551,32 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> acaciaInnerStairs() {
-            return null;
+            return get("models/block/acacia_stairs_inner.json");
         }
 
         @Override
         public @Nullable Resource<Model> acaciaLogSide() {
-            return null;
+            return get("models/block/acacia_log.json");
         }
 
         @Override
         public @Nullable Resource<Model> acaciaOuterStairs() {
-            return null;
+            return get("models/block/acacia_stairs_outer.json");
         }
 
         @Override
         public @Nullable Resource<Model> acaciaWallGateClosed() {
-            return null;
+            return get("models/block/acacia_fence_gate_wall.json");
         }
 
         @Override
         public @Nullable Resource<Model> acaciaWallGateOpen() {
-            return null;
+            return get("models/block/acacia_fence_gate_wall_open.json");
         }
 
         @Override
         public @Nullable Resource<Model> activatorRailActiveFlat() {
-            return null;
+            return get("models/block/activator_rail_on.json");
         }
 
         @Override
@@ -2579,7 +2591,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> activatorRailFlat() {
-            return null;
+            return get("models/block/activator_rail.json");
         }
 
         @Override
@@ -2599,22 +2611,22 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> andesiteSmooth() {
-            return null;
+            return get("models/block/polished_andesite.json");
         }
 
         @Override
         public @Nullable Resource<Model> anvilSlightlyDamaged() {
-            return null;
+            return get("models/block/chipped_anvil.json");
         }
 
         @Override
         public @Nullable Resource<Model> anvilUndamaged() {
-            return null;
+            return get("models/block/anvil.json");
         }
 
         @Override
         public @Nullable Resource<Model> anvilVeryDamaged() {
-            return null;
+            return get("models/block/damaged_anvil.json");
         }
 
         @Override
@@ -2659,32 +2671,32 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> birchBark() {
-            return null;
+            return get("models/block/birch_wood.json");
         }
 
         @Override
         public @Nullable Resource<Model> birchDoorBottom() {
-            return null;
+            return get("models/block/birch_door_bottom_left.json");
         }
 
         @Override
         public @Nullable Resource<Model> birchDoorBottomRh() {
-            return null;
+            return get("models/block/birch_door_bottom_right.json");
         }
 
         @Override
         public @Nullable Resource<Model> birchDoorTop() {
-            return null;
+            return get("models/block/birch_door_top_left.json");
         }
 
         @Override
         public @Nullable Resource<Model> birchDoorTopRh() {
-            return null;
+            return get("models/block/birch_door_top_right.json");
         }
 
         @Override
         public @Nullable Resource<Model> birchFenceGateClosed() {
-            return null;
+            return get("models/block/birch_fence_gate.json");
         }
 
         @Override
@@ -2729,27 +2741,27 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> birchInnerStairs() {
-            return null;
+            return get("models/block/birch_stairs_inner.json");
         }
 
         @Override
         public @Nullable Resource<Model> birchLogSide() {
-            return null;
+            return get("models/block/birch_log.json");
         }
 
         @Override
         public @Nullable Resource<Model> birchOuterStairs() {
-            return null;
+            return get("models/block/birch_stairs_outer.json");
         }
 
         @Override
         public @Nullable Resource<Model> birchWallGateClosed() {
-            return null;
+            return get("models/block/birch_fence_gate_wall.json");
         }
 
         @Override
         public @Nullable Resource<Model> birchWallGateOpen() {
-            return null;
+            return get("models/block/birch_fence_gate_wall_open.json");
         }
 
         @Override
@@ -2844,17 +2856,17 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> brick() {
-            return null;
+            return get("models/block/bricks.json");
         }
 
         @Override
         public @Nullable Resource<Model> brickInnerStairs() {
-            return null;
+            return get("models/block/brick_stairs_inner.json");
         }
 
         @Override
         public @Nullable Resource<Model> brickOuterStairs() {
-            return null;
+            return get("models/block/brick_stairs_outer.json");
         }
 
         @Override
@@ -3284,37 +3296,37 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> daisy() {
-            return null;
+            return get("models/block/oxeye_daisy.json");
         }
 
         @Override
         public @Nullable Resource<Model> darkOakBark() {
-            return null;
+            return get("models/block/dark_oak_wood.json");
         }
 
         @Override
         public @Nullable Resource<Model> darkOakDoorBottom() {
-            return null;
+            return get("models/block/dark_oak_door_bottom_left.json");
         }
 
         @Override
         public @Nullable Resource<Model> darkOakDoorBottomRh() {
-            return null;
+            return get("models/block/dark_oak_door_bottom_right.json");
         }
 
         @Override
         public @Nullable Resource<Model> darkOakDoorTop() {
-            return null;
+            return get("models/block/dark_oak_door_top_left.json");
         }
 
         @Override
         public @Nullable Resource<Model> darkOakDoorTopRh() {
-            return null;
+            return get("models/block/dark_oak_door_top_right.json");
         }
 
         @Override
         public @Nullable Resource<Model> darkOakFenceGateClosed() {
-            return null;
+            return get("models/block/dark_oak_fence_gate.json");
         }
 
         @Override
@@ -3359,27 +3371,27 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> darkOakInnerStairs() {
-            return null;
+            return get("models/block/dark_oak_stairs_inner.json");
         }
 
         @Override
         public @Nullable Resource<Model> darkOakLogSide() {
-            return null;
+            return get("models/block/dark_oak_log.json");
         }
 
         @Override
         public @Nullable Resource<Model> darkOakOuterStairs() {
-            return null;
+            return get("models/block/dark_oak_stairs_outer.json");
         }
 
         @Override
         public @Nullable Resource<Model> darkOakWallGateClosed() {
-            return null;
+            return get("models/block/dark_oak_fence_gate_wall.json");
         }
 
         @Override
         public @Nullable Resource<Model> darkOakWallGateOpen() {
-            return null;
+            return get("models/block/dark_oak_fence_gate_wall_open.json");
         }
 
         @Override
@@ -3389,7 +3401,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> detectorRailFlat() {
-            return null;
+            return get("models/block/detector_rail.json");
         }
 
         @Override
@@ -3424,7 +3436,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> dioriteSmooth() {
-            return null;
+            return get("models/block/polished_diorite.json");
         }
 
         @Override
@@ -3454,42 +3466,42 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> doubleFernBottom() {
-            return null;
+            return get("models/block/large_fern_bottom.json");
         }
 
         @Override
         public @Nullable Resource<Model> doubleFernTop() {
-            return null;
+            return get("models/block/large_fern_top.json");
         }
 
         @Override
         public @Nullable Resource<Model> doubleGrassBottom() {
-            return null;
+            return get("models/block/tall_grass_bottom.json");
         }
 
         @Override
         public @Nullable Resource<Model> doubleGrassTop() {
-            return null;
+            return get("models/block/tall_grass_top.json");
         }
 
         @Override
         public @Nullable Resource<Model> doublePaeoniaBottom() {
-            return null;
+            return get("models/block/peony_bottom.json");
         }
 
         @Override
         public @Nullable Resource<Model> doublePaeoniaTop() {
-            return null;
+            return get("models/block/peony_top.json");
         }
 
         @Override
         public @Nullable Resource<Model> doubleRoseBottom() {
-            return null;
+            return get("models/block/rose_bush_bottom.json");
         }
 
         @Override
         public @Nullable Resource<Model> doubleRoseTop() {
-            return null;
+            return get("models/block/rose_bush_top.json");
         }
 
         @Override
@@ -3504,22 +3516,22 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> doubleSunflowerBottom() {
-            return null;
+            return get("models/block/sunflower_bottom.json");
         }
 
         @Override
         public @Nullable Resource<Model> doubleSunflowerTop() {
-            return null;
+            return get("models/block/sunflower_top.json");
         }
 
         @Override
         public @Nullable Resource<Model> doubleSyringaBottom() {
-            return null;
+            return get("models/block/lilac_bottom.json");
         }
 
         @Override
         public @Nullable Resource<Model> doubleSyringaTop() {
-            return null;
+            return get("models/block/lilac_top.json");
         }
 
         @Override
@@ -3529,7 +3541,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> enchantingTableBase() {
-            return null;
+            return get("models/block/enchanting_table.json");
         }
 
         @Override
@@ -3544,7 +3556,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> farmlandDry() {
-            return null;
+            return get("models/block/farmland.json");
         }
 
         @Override
@@ -4184,52 +4196,52 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> glassBlack() {
-            return null;
+            return get("models/block/black_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> glassBlue() {
-            return null;
+            return get("models/block/blue_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> glassBrown() {
-            return null;
+            return get("models/block/brown_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> glassCyan() {
-            return null;
+            return get("models/block/cyan_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> glassGray() {
-            return null;
+            return get("models/block/gray_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> glassGreen() {
-            return null;
+            return get("models/block/green_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> glassLightBlue() {
-            return null;
+            return get("models/block/light_blue_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> glassLime() {
-            return null;
+            return get("models/block/lime_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> glassMagenta() {
-            return null;
+            return get("models/block/magenta_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> glassOrange() {
-            return null;
+            return get("models/block/orange_stained_glass.json");
         }
 
         @Override
@@ -4259,37 +4271,37 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> glassPink() {
-            return null;
+            return get("models/block/pink_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> glassPurple() {
-            return null;
+            return get("models/block/purple_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> glassRed() {
-            return null;
+            return get("models/block/red_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> glassSilver() {
-            return null;
+            return get("models/block/light_gray_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> glassWhite() {
-            return null;
+            return get("models/block/white_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> glassYellow() {
-            return null;
+            return get("models/block/yellow_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> goldenRailActiveFlat() {
-            return null;
+            return get("models/block/powered_rail_on.json");
         }
 
         @Override
@@ -4304,7 +4316,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> goldenRailFlat() {
-            return null;
+            return get("models/block/powered_rail.json");
         }
 
         @Override
@@ -4324,7 +4336,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> graniteSmooth() {
-            return null;
+            return get("models/block/polished_granite.json");
         }
 
         @Override
@@ -4334,7 +4346,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> grassNormal() {
-            return null;
+            return get("models/block/grass_block.json");
         }
 
         @Override
@@ -4474,92 +4486,92 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> hardenedClayBlack() {
-            return null;
+            return get("models/block/black_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hardenedClayBlue() {
-            return null;
+            return get("models/block/blue_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hardenedClayBrown() {
-            return null;
+            return get("models/block/brown_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hardenedClayCyan() {
-            return null;
+            return get("models/block/cyan_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hardenedClayGray() {
-            return null;
+            return get("models/block/gray_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hardenedClayGreen() {
-            return null;
+            return get("models/block/green_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hardenedClayLightBlue() {
-            return null;
+            return get("models/block/light_blue_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hardenedClayLime() {
-            return null;
+            return get("models/block/lime_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hardenedClayMagenta() {
-            return null;
+            return get("models/block/magenta_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hardenedClayOrange() {
-            return null;
+            return get("models/block/orange_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hardenedClayPink() {
-            return null;
+            return get("models/block/pink_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hardenedClayPurple() {
-            return null;
+            return get("models/block/purple_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hardenedClayRed() {
-            return null;
+            return get("models/block/red_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hardenedClaySilver() {
-            return null;
+            return get("models/block/light_gray_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hardenedClayWhite() {
-            return null;
+            return get("models/block/white_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hardenedClayYellow() {
-            return null;
+            return get("models/block/yellow_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> hay() {
-            return null;
+            return get("models/block/hay_block.json");
         }
 
         @Override
         public @Nullable Resource<Model> haySide() {
-            return null;
+            return get("models/block/hay_block_horizontal.json");
         }
 
         @Override
@@ -4589,7 +4601,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> houstonia() {
-            return null;
+            return get("models/block/azure_bluet.json");
         }
 
         @Override
@@ -4599,22 +4611,22 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> ironDoorBottom() {
-            return null;
+            return get("models/block/iron_door_bottom_left.json");
         }
 
         @Override
         public @Nullable Resource<Model> ironDoorBottomRh() {
-            return null;
+            return get("models/block/iron_door_bottom_right.json");
         }
 
         @Override
         public @Nullable Resource<Model> ironDoorTop() {
-            return null;
+            return get("models/block/iron_door_top_left.json");
         }
 
         @Override
         public @Nullable Resource<Model> ironDoorTopRh() {
-            return null;
+            return get("models/block/iron_door_top_right.json");
         }
 
         @Override
@@ -4644,32 +4656,32 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> jungleBark() {
-            return null;
+            return get("models/block/jungle_wood.json");
         }
 
         @Override
         public @Nullable Resource<Model> jungleDoorBottom() {
-            return null;
+            return get("models/block/jungle_door_bottom_left.json");
         }
 
         @Override
         public @Nullable Resource<Model> jungleDoorBottomRh() {
-            return null;
+            return get("models/block/jungle_door_bottom_right.json");
         }
 
         @Override
         public @Nullable Resource<Model> jungleDoorTop() {
-            return null;
+            return get("models/block/jungle_door_top_left.json");
         }
 
         @Override
         public @Nullable Resource<Model> jungleDoorTopRh() {
-            return null;
+            return get("models/block/jungle_door_top_right.json");
         }
 
         @Override
         public @Nullable Resource<Model> jungleFenceGateClosed() {
-            return null;
+            return get("models/block/jungle_fence_gate.json");
         }
 
         @Override
@@ -4714,27 +4726,27 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> jungleInnerStairs() {
-            return null;
+            return get("models/block/jungle_stairs_inner.json");
         }
 
         @Override
         public @Nullable Resource<Model> jungleLogSide() {
-            return null;
+            return get("models/block/jungle_log.json");
         }
 
         @Override
         public @Nullable Resource<Model> jungleOuterStairs() {
-            return null;
+            return get("models/block/jungle_stairs_outer.json");
         }
 
         @Override
         public @Nullable Resource<Model> jungleWallGateClosed() {
-            return null;
+            return get("models/block/jungle_fence_gate_wall.json");
         }
 
         @Override
         public @Nullable Resource<Model> jungleWallGateOpen() {
-            return null;
+            return get("models/block/jungle_fence_gate_wall_open.json");
         }
 
         @Override
@@ -4814,7 +4826,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> litFurnace() {
-            return get("models/block/furnace.json");
+            return get("models/block/furnace_on.json");
         }
 
         @Override
@@ -4824,7 +4836,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> litRedstoneLamp() {
-            return get("models/block/redstone_lamp.json");
+            return get("models/block/redstone_lamp_on.json");
         }
 
         @Override
@@ -4914,7 +4926,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> mobSpawnerCage() {
-            return null;
+            return get("models/block/spawner.json");
         }
 
         @Override
@@ -4994,12 +5006,12 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> netherBrickInnerStairs() {
-            return null;
+            return get("models/block/nether_brick_stairs_inner.json");
         }
 
         @Override
         public @Nullable Resource<Model> netherBrickOuterStairs() {
-            return null;
+            return get("models/block/nether_brick_stairs_outer.json");
         }
 
         @Override
@@ -5024,7 +5036,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> normalRailFlat() {
-            return null;
+            return get("models/block/rail.json");
         }
 
         @Override
@@ -5054,12 +5066,12 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> oakBark() {
-            return null;
+            return get("models/block/oak_wood.json");
         }
 
         @Override
         public @Nullable Resource<Model> oakFenceGateClosed() {
-            return null;
+            return get("models/block/oak_fence_gate.json");
         }
 
         @Override
@@ -5104,27 +5116,27 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> oakInnerStairs() {
-            return null;
+            return get("models/block/oak_stairs_inner.json");
         }
 
         @Override
         public @Nullable Resource<Model> oakLogSide() {
-            return null;
+            return get("models/block/oak_log.json");
         }
 
         @Override
         public @Nullable Resource<Model> oakOuterStairs() {
-            return null;
+            return get("models/block/oak_stairs_outer.json");
         }
 
         @Override
         public @Nullable Resource<Model> oakWallGateClosed() {
-            return null;
+            return get("models/block/oak_fence_gate_wall.json");
         }
 
         @Override
         public @Nullable Resource<Model> oakWallGateOpen() {
-            return null;
+            return get("models/block/oak_fence_gate_wall_open.json");
         }
 
         @Override
@@ -5154,7 +5166,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> orchid() {
-            return null;
+            return get("models/block/blue_orchid.json");
         }
 
         @Override
@@ -5324,12 +5336,12 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> prismarineDark() {
-            return null;
+            return get("models/block/dark_prismarine.json");
         }
 
         @Override
         public @Nullable Resource<Model> prismarineRough() {
-            return null;
+            return get("models/block/prismarine.json");
         }
 
         @Override
@@ -5409,22 +5421,22 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> quartzChiseled() {
-            return null;
+            return get("models/block/chiseled_quartz_block.json");
         }
 
         @Override
         public @Nullable Resource<Model> quartzInnerStairs() {
-            return null;
+            return get("models/block/quartz_stairs_inner.json");
         }
 
         @Override
         public @Nullable Resource<Model> quartzLines() {
-            return null;
+            return get("models/block/quartz_pillar.json");
         }
 
         @Override
         public @Nullable Resource<Model> quartzNormal() {
-            return null;
+            return get("models/block/quartz_block.json");
         }
 
         @Override
@@ -5434,7 +5446,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> quartzOuterStairs() {
-            return null;
+            return get("models/block/quartz_stairs_outer.json");
         }
 
         @Override
@@ -5564,7 +5576,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> redSandstoneInnerStairs() {
-            return null;
+            return get("models/block/red_sandstone_stairs_inner.json");
         }
 
         @Override
@@ -5574,7 +5586,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> redSandstoneOuterStairs() {
-            return null;
+            return get("models/block/red_sandstone_stairs_outer.json");
         }
 
         @Override
@@ -5804,7 +5816,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> sandstoneInnerStairs() {
-            return null;
+            return get("models/block/sandstone_stairs_inner.json");
         }
 
         @Override
@@ -5814,7 +5826,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> sandstoneOuterStairs() {
-            return null;
+            return get("models/block/sandstone_stairs_outer.json");
         }
 
         @Override
@@ -5854,7 +5866,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> silverWool() {
-            return null;
+            return get("models/block/light_gray_wool.json");
         }
 
         @Override
@@ -5899,37 +5911,37 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> spongeWet() {
-            return null;
+            return get("models/block/wet_sponge.json");
         }
 
         @Override
         public @Nullable Resource<Model> spruceBark() {
-            return null;
+            return get("models/block/spruce_wood.json");
         }
 
         @Override
         public @Nullable Resource<Model> spruceDoorBottom() {
-            return null;
+            return get("models/block/spruce_door_bottom_left.json");
         }
 
         @Override
         public @Nullable Resource<Model> spruceDoorBottomRh() {
-            return null;
+            return get("models/block/spruce_door_bottom_right.json");
         }
 
         @Override
         public @Nullable Resource<Model> spruceDoorTop() {
-            return null;
+            return get("models/block/spruce_door_top_left.json");
         }
 
         @Override
         public @Nullable Resource<Model> spruceDoorTopRh() {
-            return null;
+            return get("models/block/spruce_door_top_right.json");
         }
 
         @Override
         public @Nullable Resource<Model> spruceFenceGateClosed() {
-            return null;
+            return get("models/block/spruce_fence_gate.json");
         }
 
         @Override
@@ -5974,27 +5986,27 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> spruceInnerStairs() {
-            return null;
+            return get("models/block/spruce_stairs_inner.json");
         }
 
         @Override
         public @Nullable Resource<Model> spruceLogSide() {
-            return null;
+            return get("models/block/spruce_log.json");
         }
 
         @Override
         public @Nullable Resource<Model> spruceOuterStairs() {
-            return null;
+            return get("models/block/spruce_stairs_outer.json");
         }
 
         @Override
         public @Nullable Resource<Model> spruceWallGateClosed() {
-            return null;
+            return get("models/block/spruce_fence_gate_wall.json");
         }
 
         @Override
         public @Nullable Resource<Model> spruceWallGateOpen() {
-            return null;
+            return get("models/block/spruce_fence_gate_wall_open.json");
         }
 
         @Override
@@ -6049,12 +6061,12 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> stoneBrickInnerStairs() {
-            return null;
+            return get("models/block/stone_brick_stairs_inner.json");
         }
 
         @Override
         public @Nullable Resource<Model> stoneBrickOuterStairs() {
-            return null;
+            return get("models/block/stone_brick_stairs_outer.json");
         }
 
         @Override
@@ -6069,7 +6081,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> stoneInnerStairs() {
-            return null;
+            return get("models/block/stone_stairs_inner.json");
         }
 
         @Override
@@ -6079,7 +6091,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> stoneOuterStairs() {
-            return null;
+            return get("models/block/stone_stairs_outer.json");
         }
 
         @Override
@@ -6124,7 +6136,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> tallgrass() {
-            return get("models/block/dead_bush.json");
+            return get("models/block/short_grass.json");
         }
 
         @Override
@@ -6279,7 +6291,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> unlitRedstoneTorch() {
-            return get("models/block/redstone_wall_torch.json");
+            return get("models/block/redstone_torch_off.json");
         }
 
         @Override
@@ -6662,22 +6674,22 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> andesiteSmooth() {
-            return null;
+            return get("models/item/polished_andesite.json");
         }
 
         @Override
         public @Nullable Resource<Model> anvilIntact() {
-            return null;
+            return get("models/item/anvil.json");
         }
 
         @Override
         public @Nullable Resource<Model> anvilSlightlyDamaged() {
-            return null;
+            return get("models/item/chipped_anvil.json");
         }
 
         @Override
         public @Nullable Resource<Model> anvilVeryDamaged() {
-            return null;
+            return get("models/item/damaged_anvil.json");
         }
 
         @Override
@@ -6717,12 +6729,12 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> blackStainedHardenedClay() {
-            return null;
+            return get("models/item/black_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> blueStainedHardenedClay() {
-            return null;
+            return get("models/item/blue_terracotta.json");
         }
 
         @Override
@@ -6732,12 +6744,12 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> bottleDrinkable() {
-            return null;
+            return get("models/item/potion.json");
         }
 
         @Override
         public @Nullable Resource<Model> bottleSplash() {
-            return null;
+            return get("models/item/splash_potion.json");
         }
 
         @Override
@@ -6762,12 +6774,12 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> brownStainedHardenedClay() {
-            return null;
+            return get("models/item/brown_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> chiseledBrickMonsterEgg() {
-            return null;
+            return get("models/item/infested_chiseled_stone_bricks.json");
         }
 
         @Override
@@ -6777,12 +6789,12 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> chiseledStonebrick() {
-            return null;
+            return get("models/item/chiseled_stone_bricks.json");
         }
 
         @Override
         public @Nullable Resource<Model> clownfish() {
-            return null;
+            return get("models/item/tropical_fish.json");
         }
 
         @Override
@@ -6792,7 +6804,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> cobblestoneMonsterEgg() {
-            return null;
+            return get("models/item/infested_cobblestone.json");
         }
 
         @Override
@@ -6807,17 +6819,17 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> crackedBrickMonsterEgg() {
-            return null;
+            return get("models/item/infested_cracked_stone_bricks.json");
         }
 
         @Override
         public @Nullable Resource<Model> crackedStonebrick() {
-            return null;
+            return get("models/item/cracked_stone_bricks.json");
         }
 
         @Override
         public @Nullable Resource<Model> cyanStainedHardenedClay() {
-            return null;
+            return get("models/item/cyan_terracotta.json");
         }
 
         @Override
@@ -6847,102 +6859,102 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> dioriteSmooth() {
-            return null;
+            return get("models/item/polished_diorite.json");
         }
 
         @Override
         public @Nullable Resource<Model> doubleFern() {
-            return null;
+            return get("models/item/large_fern.json");
         }
 
         @Override
         public @Nullable Resource<Model> doubleGrass() {
-            return null;
+            return get("models/item/tall_grass.json");
         }
 
         @Override
         public @Nullable Resource<Model> doubleRose() {
-            return null;
+            return get("models/item/rose_bush.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyeBlack() {
-            return null;
+            return get("models/item/ink_sac.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyeBlue() {
-            return null;
+            return get("models/item/lapis_lazuli.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyeBrown() {
-            return null;
+            return get("models/item/cocoa_beans.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyeCyan() {
-            return null;
+            return get("models/item/cyan_dye.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyeGray() {
-            return null;
+            return get("models/item/gray_dye.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyeGreen() {
-            return null;
+            return get("models/item/green_dye.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyeLightBlue() {
-            return null;
+            return get("models/item/light_blue_dye.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyeLime() {
-            return null;
+            return get("models/item/lime_dye.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyeMagenta() {
-            return null;
+            return get("models/item/magenta_dye.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyeOrange() {
-            return null;
+            return get("models/item/orange_dye.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyePink() {
-            return null;
+            return get("models/item/pink_dye.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyePurple() {
-            return null;
+            return get("models/item/purple_dye.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyeRed() {
-            return null;
+            return get("models/item/red_dye.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyeSilver() {
-            return null;
+            return get("models/item/light_gray_dye.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyeWhite() {
-            return null;
+            return get("models/item/bone_meal.json");
         }
 
         @Override
         public @Nullable Resource<Model> dyeYellow() {
-            return null;
+            return get("models/item/yellow_dye.json");
         }
 
         @Override
@@ -6972,7 +6984,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> graniteSmooth() {
-            return null;
+            return get("models/item/polished_granite.json");
         }
 
         @Override
@@ -6982,12 +6994,12 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> grayStainedHardenedClay() {
-            return null;
+            return get("models/item/gray_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> greenStainedHardenedClay() {
-            return null;
+            return get("models/item/green_terracotta.json");
         }
 
         @Override
@@ -6997,7 +7009,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> houstonia() {
-            return null;
+            return get("models/item/azure_bluet.json");
         }
 
         @Override
@@ -7022,17 +7034,17 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> lightBlueStainedHardenedClay() {
-            return null;
+            return get("models/item/light_blue_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> limeStainedHardenedClay() {
-            return null;
+            return get("models/item/lime_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> litFurnace() {
-            return null;
+            return get("models/item/furnace.json");
         }
 
         @Override
@@ -7042,7 +7054,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> magentaStainedHardenedClay() {
-            return null;
+            return get("models/item/magenta_terracotta.json");
         }
 
         @Override
@@ -7057,12 +7069,12 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> mossyBrickMonsterEgg() {
-            return null;
+            return get("models/item/infested_mossy_stone_bricks.json");
         }
 
         @Override
         public @Nullable Resource<Model> mossyStonebrick() {
-            return null;
+            return get("models/item/mossy_stone_bricks.json");
         }
 
         @Override
@@ -7082,22 +7094,22 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> oldWoodSlab() {
-            return null;
+            return get("models/item/petrified_oak_slab.json");
         }
 
         @Override
         public @Nullable Resource<Model> orangeStainedHardenedClay() {
-            return null;
+            return get("models/item/orange_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> paeonia() {
-            return null;
+            return get("models/item/peony.json");
         }
 
         @Override
         public @Nullable Resource<Model> pinkStainedHardenedClay() {
-            return null;
+            return get("models/item/pink_terracotta.json");
         }
 
         @Override
@@ -7127,12 +7139,12 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> purpleStainedHardenedClay() {
-            return null;
+            return get("models/item/purple_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> quartzColumn() {
-            return null;
+            return get("models/item/quartz_pillar.json");
         }
 
         @Override
@@ -7237,7 +7249,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> redStainedHardenedClay() {
-            return null;
+            return get("models/item/red_terracotta.json");
         }
 
         @Override
@@ -7257,52 +7269,52 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> silverCarpet() {
-            return null;
+            return get("models/item/light_gray_carpet.json");
         }
 
         @Override
         public @Nullable Resource<Model> silverStainedGlass() {
-            return null;
+            return get("models/item/light_gray_stained_glass.json");
         }
 
         @Override
         public @Nullable Resource<Model> silverStainedGlassPane() {
-            return null;
+            return get("models/item/light_gray_stained_glass_pane.json");
         }
 
         @Override
         public @Nullable Resource<Model> silverStainedHardenedClay() {
-            return null;
+            return get("models/item/light_gray_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> silverWool() {
-            return null;
+            return get("models/item/light_gray_wool.json");
         }
 
         @Override
         public @Nullable Resource<Model> skullChar() {
-            return null;
+            return get("models/item/player_head.json");
         }
 
         @Override
         public @Nullable Resource<Model> skullCreeper() {
-            return null;
+            return get("models/item/creeper_head.json");
         }
 
         @Override
         public @Nullable Resource<Model> skullSkeleton() {
-            return null;
+            return get("models/item/skeleton_skull.json");
         }
 
         @Override
         public @Nullable Resource<Model> skullWither() {
-            return null;
+            return get("models/item/wither_skeleton_skull.json");
         }
 
         @Override
         public @Nullable Resource<Model> skullZombie() {
-            return null;
+            return get("models/item/zombie_head.json");
         }
 
         @Override
@@ -7337,7 +7349,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> spongeWet() {
-            return null;
+            return get("models/item/wet_sponge.json");
         }
 
         @Override
@@ -7357,12 +7369,12 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> stoneBrickMonsterEgg() {
-            return null;
+            return get("models/item/infested_stone_bricks.json");
         }
 
         @Override
         public @Nullable Resource<Model> stoneMonsterEgg() {
-            return null;
+            return get("models/item/infested_stone.json");
         }
 
         @Override
@@ -7382,7 +7394,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> syringa() {
-            return null;
+            return get("models/item/lilac.json");
         }
 
         @Override
@@ -7402,12 +7414,12 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> whiteStainedHardenedClay() {
-            return null;
+            return get("models/item/white_terracotta.json");
         }
 
         @Override
         public @Nullable Resource<Model> woodOldSlab() {
-            return null;
+            return get("models/item/petrified_oak_slab.json");
         }
 
         @Override
@@ -7422,7 +7434,7 @@ public final class Minecraft180PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> yellowStainedHardenedClay() {
-            return null;
+            return get("models/item/yellow_terracotta.json");
         }
 
     }

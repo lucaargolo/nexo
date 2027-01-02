@@ -218,6 +218,21 @@ public final class ColorCatalogs {
                     return mapped;
                 }
             }
+            if (base.endsWith("_terracotta")) {
+                String clayColor = base.substring(0, base.length() - "_terracotta".length());
+                clayColor = switch (clayColor) {
+                    case "lime" -> "light_green";
+                    case "silver" -> "light_gray";
+                    default -> clayColor;
+                };
+                String mapped = "map/terracotta_" + clayColor;
+                if (currentIds.contains(mapped)) {
+                    return mapped;
+                }
+            }
+            if ("light_gray".equals(base) && currentIds.contains("map/color_light_gray")) {
+                return "map/color_light_gray";
+            }
             String alias = LEGACY_MAP_COLOR_ALIASES.get(base);
             if (alias != null && currentIds.contains("map/" + alias)) {
                 return "map/" + alias;

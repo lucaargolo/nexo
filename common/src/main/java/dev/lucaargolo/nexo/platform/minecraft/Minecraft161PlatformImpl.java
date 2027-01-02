@@ -277,7 +277,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
         result.put(Feature.Type.FLUID, buildMap(4, Minecraft100PlatformImpl::applyFluidsMap));
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft131PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(77, Minecraft161PlatformImpl::applyEntitiesMap));
-        result.put(Feature.Type.SOUND, buildMap(340, Minecraft161PlatformImpl::applySoundsMap));
+        result.put(Feature.Type.SOUND, buildMap(339, Minecraft161PlatformImpl::applySoundsMap));
         result.put(Feature.Type.PARTICLE, buildMap(51, Minecraft146PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(258, Minecraft161PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(29, Minecraft121PlatformImpl::applyBiomesMap));
@@ -399,6 +399,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
         private @Nullable Minecraft142Platform.SoundsBlock block;
         private @Nullable SoundsEntity entity;
         private @Nullable Minecraft100Platform.SoundsItem item;
+        private @Nullable Minecraft100Platform.SoundsUi ui;
         private @Nullable Minecraft100Platform.SoundsWeather weather;
 
         public SoundsImpl(@NotNull NexoMinecraft nexo) {
@@ -435,6 +436,14 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
                 this.item = new Minecraft100PlatformImpl.SoundsItemImpl(this.nexo);
             }
             return this.item;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.SoundsUi ui() {
+            if (this.ui == null) {
+                this.ui = new Minecraft100PlatformImpl.SoundsUiImpl(this.nexo);
+            }
+            return this.ui;
         }
 
         @Override
@@ -1429,22 +1438,22 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> anvilBase() {
-            return null;
+            return get("textures/block/anvil.png");
         }
 
         @Override
         public @Nullable Resource<Image> anvilTopDamaged0() {
-            return null;
+            return get("textures/block/anvil_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> anvilTopDamaged1() {
-            return null;
+            return get("textures/block/chipped_anvil_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> anvilTopDamaged2() {
-            return null;
+            return get("textures/block/damaged_anvil_top.png");
         }
 
         @Override
@@ -1504,7 +1513,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> brick() {
-            return null;
+            return get("textures/block/bricks.png");
         }
 
         @Override
@@ -1544,22 +1553,22 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> carrotsStage0() {
-            return null;
+            return get("textures/block/carrots_stage0.png");
         }
 
         @Override
         public @Nullable Resource<Image> carrotsStage1() {
-            return null;
+            return get("textures/block/carrots_stage1.png");
         }
 
         @Override
         public @Nullable Resource<Image> carrotsStage2() {
-            return null;
+            return get("textures/block/carrots_stage2.png");
         }
 
         @Override
         public @Nullable Resource<Image> carrotsStage3() {
-            return null;
+            return get("textures/block/carrots_stage3.png");
         }
 
         @Override
@@ -1604,32 +1613,32 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> cobblestoneMossy() {
-            return null;
+            return get("textures/block/mossy_cobblestone.png");
         }
 
         @Override
         public @Nullable Resource<Image> cocoaStage0() {
-            return null;
+            return get("textures/block/cocoa_stage0.png");
         }
 
         @Override
         public @Nullable Resource<Image> cocoaStage1() {
-            return null;
+            return get("textures/block/cocoa_stage1.png");
         }
 
         @Override
         public @Nullable Resource<Image> cocoaStage2() {
-            return null;
+            return get("textures/block/cocoa_stage2.png");
         }
 
         @Override
         public @Nullable Resource<Image> commandBlock() {
-            return null;
+            return get("textures/block/command_block_back.png");
         }
 
         @Override
         public @Nullable Resource<Image> comparatorOff() {
-            return null;
+            return get("textures/block/comparator.png");
         }
 
         @Override
@@ -1664,7 +1673,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> deadbush() {
-            return null;
+            return get("textures/block/dead_bush.png");
         }
 
         @Override
@@ -1734,7 +1743,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> dispenserFrontHorizontal() {
-            return null;
+            return get("textures/block/dispenser_front.png");
         }
 
         @Override
@@ -1744,22 +1753,22 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> doorIronLower() {
-            return null;
+            return get("textures/block/iron_door_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorIronUpper() {
-            return null;
+            return get("textures/block/iron_door_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorWoodLower() {
-            return null;
+            return get("textures/block/oak_door_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorWoodUpper() {
-            return null;
+            return get("textures/block/oak_door_top.png");
         }
 
         @Override
@@ -1769,7 +1778,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> dropperFrontHorizontal() {
-            return null;
+            return get("textures/block/dropper_front.png");
         }
 
         @Override
@@ -1809,27 +1818,27 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> endframeEye() {
-            return null;
+            return get("textures/block/end_portal_frame_eye.png");
         }
 
         @Override
         public @Nullable Resource<Image> endframeSide() {
-            return null;
+            return get("textures/block/end_portal_frame_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> endframeTop() {
-            return null;
+            return get("textures/block/end_portal_frame_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> farmlandDry() {
-            return null;
+            return get("textures/block/farmland.png");
         }
 
         @Override
         public @Nullable Resource<Image> farmlandWet() {
-            return null;
+            return get("textures/block/farmland_moist.png");
         }
 
         @Override
@@ -1839,17 +1848,17 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> fireLayer0() {
-            return null;
+            return get("textures/block/fire_0.png");
         }
 
         @Override
         public @Nullable Resource<Image> fireLayer1() {
-            return null;
+            return get("textures/block/fire_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> flowerDandelion() {
-            return null;
+            return get("textures/block/dandelion.png");
         }
 
         @Override
@@ -1859,12 +1868,12 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> flowerRose() {
-            return null;
+            return get("textures/block/poppy.png");
         }
 
         @Override
         public @Nullable Resource<Image> furnaceFrontOff() {
-            return null;
+            return get("textures/block/furnace_front.png");
         }
 
         @Override
@@ -1909,22 +1918,22 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> grassSide() {
-            return null;
+            return get("textures/block/grass_block_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> grassSideOverlay() {
-            return null;
+            return get("textures/block/grass_block_side_overlay.png");
         }
 
         @Override
         public @Nullable Resource<Image> grassSideSnowed() {
-            return null;
+            return get("textures/block/grass_block_snow.png");
         }
 
         @Override
         public @Nullable Resource<Image> grassTop() {
-            return null;
+            return get("textures/block/grass_block_top.png");
         }
 
         @Override
@@ -1934,87 +1943,87 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> hardenedClay() {
-            return null;
+            return get("textures/block/terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedBlack() {
-            return null;
+            return get("textures/block/black_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedBlue() {
-            return null;
+            return get("textures/block/blue_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedBrown() {
-            return null;
+            return get("textures/block/brown_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedCyan() {
-            return null;
+            return get("textures/block/cyan_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedGray() {
-            return null;
+            return get("textures/block/gray_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedGreen() {
-            return null;
+            return get("textures/block/green_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedLightBlue() {
-            return null;
+            return get("textures/block/light_blue_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedLime() {
-            return null;
+            return get("textures/block/lime_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedMagenta() {
-            return null;
+            return get("textures/block/magenta_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedOrange() {
-            return null;
+            return get("textures/block/orange_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedPink() {
-            return null;
+            return get("textures/block/pink_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedPurple() {
-            return null;
+            return get("textures/block/purple_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedRed() {
-            return null;
+            return get("textures/block/red_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedSilver() {
-            return null;
+            return get("textures/block/light_gray_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedWhite() {
-            return null;
+            return get("textures/block/white_terracotta.png");
         }
 
         @Override
         public @Nullable Resource<Image> hardenedClayStainedYellow() {
-            return null;
+            return get("textures/block/yellow_terracotta.png");
         }
 
         @Override
@@ -2064,7 +2073,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> itemframeBackground() {
-            return null;
+            return get("textures/block/item_frame.png");
         }
 
         @Override
@@ -2104,42 +2113,42 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> leavesBirch() {
-            return null;
+            return get("textures/block/birch_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> leavesBirchOpaque() {
-            return null;
+            return get("textures/block/birch_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> leavesJungle() {
-            return null;
+            return get("textures/block/jungle_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> leavesJungleOpaque() {
-            return null;
+            return get("textures/block/jungle_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> leavesOak() {
-            return null;
+            return get("textures/block/oak_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> leavesOakOpaque() {
-            return null;
+            return get("textures/block/oak_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> leavesSpruce() {
-            return null;
+            return get("textures/block/spruce_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> leavesSpruceOpaque() {
-            return null;
+            return get("textures/block/spruce_leaves.png");
         }
 
         @Override
@@ -2149,42 +2158,42 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> logBirch() {
-            return null;
+            return get("textures/block/birch_log.png");
         }
 
         @Override
         public @Nullable Resource<Image> logBirchTop() {
-            return null;
+            return get("textures/block/birch_log_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> logJungle() {
-            return null;
+            return get("textures/block/jungle_log.png");
         }
 
         @Override
         public @Nullable Resource<Image> logJungleTop() {
-            return null;
+            return get("textures/block/jungle_log_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> logOak() {
-            return null;
+            return get("textures/block/oak_log.png");
         }
 
         @Override
         public @Nullable Resource<Image> logOakTop() {
-            return null;
+            return get("textures/block/oak_log_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> logSpruce() {
-            return null;
+            return get("textures/block/spruce_log.png");
         }
 
         @Override
         public @Nullable Resource<Image> logSpruceTop() {
-            return null;
+            return get("textures/block/spruce_log_top.png");
         }
 
         @Override
@@ -2194,12 +2203,12 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> melonStemConnected() {
-            return null;
+            return get("textures/block/attached_melon_stem.png");
         }
 
         @Override
         public @Nullable Resource<Image> melonStemDisconnected() {
-            return null;
+            return get("textures/block/melon_stem.png");
         }
 
         @Override
@@ -2209,7 +2218,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> mobSpawner() {
-            return null;
+            return get("textures/block/spawner.png");
         }
 
         @Override
@@ -2219,27 +2228,27 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> mushroomBlockSkinBrown() {
-            return null;
+            return get("textures/block/brown_mushroom_block.png");
         }
 
         @Override
         public @Nullable Resource<Image> mushroomBlockSkinRed() {
-            return null;
+            return get("textures/block/red_mushroom_block.png");
         }
 
         @Override
         public @Nullable Resource<Image> mushroomBlockSkinStem() {
-            return null;
+            return get("textures/block/mushroom_stem.png");
         }
 
         @Override
         public @Nullable Resource<Image> mushroomBrown() {
-            return null;
+            return get("textures/block/brown_mushroom.png");
         }
 
         @Override
         public @Nullable Resource<Image> mushroomRed() {
-            return null;
+            return get("textures/block/red_mushroom.png");
         }
 
         @Override
@@ -2254,22 +2263,22 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> netherBrick() {
-            return null;
+            return get("textures/block/nether_bricks.png");
         }
 
         @Override
         public @Nullable Resource<Image> netherWartStage0() {
-            return null;
+            return get("textures/block/nether_wart_stage0.png");
         }
 
         @Override
         public @Nullable Resource<Image> netherWartStage1() {
-            return null;
+            return get("textures/block/nether_wart_stage1.png");
         }
 
         @Override
         public @Nullable Resource<Image> netherWartStage2() {
-            return null;
+            return get("textures/block/nether_wart_stage2.png");
         }
 
         @Override
@@ -2279,7 +2288,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> noteblock() {
-            return null;
+            return get("textures/block/note_block.png");
         }
 
         @Override
@@ -2304,7 +2313,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> pistonTopNormal() {
-            return null;
+            return get("textures/block/piston_top.png");
         }
 
         @Override
@@ -2314,57 +2323,57 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> planksBirch() {
-            return null;
+            return get("textures/block/birch_planks.png");
         }
 
         @Override
         public @Nullable Resource<Image> planksJungle() {
-            return null;
+            return get("textures/block/jungle_planks.png");
         }
 
         @Override
         public @Nullable Resource<Image> planksOak() {
-            return null;
+            return get("textures/block/oak_planks.png");
         }
 
         @Override
         public @Nullable Resource<Image> planksSpruce() {
-            return null;
+            return get("textures/block/spruce_planks.png");
         }
 
         @Override
         public @Nullable Resource<Image> portal() {
-            return null;
+            return get("textures/block/nether_portal.png");
         }
 
         @Override
         public @Nullable Resource<Image> potatoesStage0() {
-            return null;
+            return get("textures/block/potatoes_stage0.png");
         }
 
         @Override
         public @Nullable Resource<Image> potatoesStage1() {
-            return null;
+            return get("textures/block/potatoes_stage1.png");
         }
 
         @Override
         public @Nullable Resource<Image> potatoesStage2() {
-            return null;
+            return get("textures/block/potatoes_stage2.png");
         }
 
         @Override
         public @Nullable Resource<Image> potatoesStage3() {
-            return null;
+            return get("textures/block/potatoes_stage3.png");
         }
 
         @Override
         public @Nullable Resource<Image> pumpkinFaceOff() {
-            return null;
+            return get("textures/block/carved_pumpkin.png");
         }
 
         @Override
         public @Nullable Resource<Image> pumpkinFaceOn() {
-            return null;
+            return get("textures/block/jack_o_lantern.png");
         }
 
         @Override
@@ -2374,12 +2383,12 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> pumpkinStemConnected() {
-            return null;
+            return get("textures/block/attached_pumpkin_stem.png");
         }
 
         @Override
         public @Nullable Resource<Image> pumpkinStemDisconnected() {
-            return null;
+            return get("textures/block/pumpkin_stem.png");
         }
 
         @Override
@@ -2394,22 +2403,22 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> quartzBlockChiseled() {
-            return null;
+            return get("textures/block/chiseled_quartz_block.png");
         }
 
         @Override
         public @Nullable Resource<Image> quartzBlockChiseledTop() {
-            return null;
+            return get("textures/block/chiseled_quartz_block_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> quartzBlockLines() {
-            return null;
+            return get("textures/block/quartz_pillar.png");
         }
 
         @Override
         public @Nullable Resource<Image> quartzBlockLinesTop() {
-            return null;
+            return get("textures/block/quartz_pillar_top.png");
         }
 
         @Override
@@ -2424,47 +2433,47 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> quartzOre() {
-            return null;
+            return get("textures/block/nether_quartz_ore.png");
         }
 
         @Override
         public @Nullable Resource<Image> railActivator() {
-            return null;
+            return get("textures/block/activator_rail.png");
         }
 
         @Override
         public @Nullable Resource<Image> railActivatorPowered() {
-            return null;
+            return get("textures/block/activator_rail_on.png");
         }
 
         @Override
         public @Nullable Resource<Image> railDetector() {
-            return null;
+            return get("textures/block/detector_rail.png");
         }
 
         @Override
         public @Nullable Resource<Image> railDetectorPowered() {
-            return null;
+            return get("textures/block/detector_rail_on.png");
         }
 
         @Override
         public @Nullable Resource<Image> railGolden() {
-            return null;
+            return get("textures/block/powered_rail.png");
         }
 
         @Override
         public @Nullable Resource<Image> railGoldenPowered() {
-            return null;
+            return get("textures/block/powered_rail_on.png");
         }
 
         @Override
         public @Nullable Resource<Image> railNormal() {
-            return null;
+            return get("textures/block/rail.png");
         }
 
         @Override
         public @Nullable Resource<Image> railNormalTurned() {
-            return null;
+            return get("textures/block/rail_corner.png");
         }
 
         @Override
@@ -2474,7 +2483,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> redstoneDustCross() {
-            return null;
+            return get("textures/block/redstone_dust_dot.png");
         }
 
         @Override
@@ -2484,7 +2493,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> redstoneDustLine() {
-            return null;
+            return get("textures/block/redstone_dust_line0.png");
         }
 
         @Override
@@ -2494,7 +2503,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> redstoneLampOff() {
-            return null;
+            return get("textures/block/redstone_lamp.png");
         }
 
         @Override
@@ -2514,17 +2523,17 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> redstoneTorchOn() {
-            return null;
+            return get("textures/block/redstone_torch.png");
         }
 
         @Override
         public @Nullable Resource<Image> reeds() {
-            return null;
+            return get("textures/block/sugar_cane.png");
         }
 
         @Override
         public @Nullable Resource<Image> repeaterOff() {
-            return null;
+            return get("textures/block/repeater.png");
         }
 
         @Override
@@ -2544,17 +2553,17 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> sandstoneCarved() {
-            return null;
+            return get("textures/block/chiseled_sandstone.png");
         }
 
         @Override
         public @Nullable Resource<Image> sandstoneNormal() {
-            return null;
+            return get("textures/block/sandstone.png");
         }
 
         @Override
         public @Nullable Resource<Image> sandstoneSmooth() {
-            return null;
+            return get("textures/block/cut_sandstone.png");
         }
 
         @Override
@@ -2564,22 +2573,22 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> saplingBirch() {
-            return null;
+            return get("textures/block/birch_sapling.png");
         }
 
         @Override
         public @Nullable Resource<Image> saplingJungle() {
-            return null;
+            return get("textures/block/jungle_sapling.png");
         }
 
         @Override
         public @Nullable Resource<Image> saplingOak() {
-            return null;
+            return get("textures/block/oak_sapling.png");
         }
 
         @Override
         public @Nullable Resource<Image> saplingSpruce() {
-            return null;
+            return get("textures/block/spruce_sapling.png");
         }
 
         @Override
@@ -2604,37 +2613,37 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> stoneSlabSide() {
-            return null;
+            return get("textures/block/smooth_stone_slab_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> stoneSlabTop() {
-            return null;
+            return get("textures/block/smooth_stone.png");
         }
 
         @Override
         public @Nullable Resource<Image> stonebrick() {
-            return null;
+            return get("textures/block/stone_bricks.png");
         }
 
         @Override
         public @Nullable Resource<Image> stonebrickCarved() {
-            return null;
+            return get("textures/block/chiseled_stone_bricks.png");
         }
 
         @Override
         public @Nullable Resource<Image> stonebrickCracked() {
-            return null;
+            return get("textures/block/cracked_stone_bricks.png");
         }
 
         @Override
         public @Nullable Resource<Image> stonebrickMossy() {
-            return null;
+            return get("textures/block/mossy_stone_bricks.png");
         }
 
         @Override
         public @Nullable Resource<Image> tallgrass() {
-            return null;
+            return get("textures/block/short_grass.png");
         }
 
         @Override
@@ -2654,22 +2663,22 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> torchOn() {
-            return null;
+            return get("textures/block/torch.png");
         }
 
         @Override
         public @Nullable Resource<Image> trapdoor() {
-            return null;
+            return get("textures/block/oak_trapdoor.png");
         }
 
         @Override
         public @Nullable Resource<Image> tripWire() {
-            return null;
+            return get("textures/block/tripwire.png");
         }
 
         @Override
         public @Nullable Resource<Image> tripWireSource() {
-            return null;
+            return get("textures/block/tripwire_hook.png");
         }
 
         @Override
@@ -2689,132 +2698,132 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> waterlily() {
-            return null;
+            return get("textures/block/lily_pad.png");
         }
 
         @Override
         public @Nullable Resource<Image> web() {
-            return null;
+            return get("textures/block/cobweb.png");
         }
 
         @Override
         public @Nullable Resource<Image> wheatStage0() {
-            return null;
+            return get("textures/block/wheat_stage0.png");
         }
 
         @Override
         public @Nullable Resource<Image> wheatStage1() {
-            return null;
+            return get("textures/block/wheat_stage1.png");
         }
 
         @Override
         public @Nullable Resource<Image> wheatStage2() {
-            return null;
+            return get("textures/block/wheat_stage2.png");
         }
 
         @Override
         public @Nullable Resource<Image> wheatStage3() {
-            return null;
+            return get("textures/block/wheat_stage3.png");
         }
 
         @Override
         public @Nullable Resource<Image> wheatStage4() {
-            return null;
+            return get("textures/block/wheat_stage4.png");
         }
 
         @Override
         public @Nullable Resource<Image> wheatStage5() {
-            return null;
+            return get("textures/block/wheat_stage5.png");
         }
 
         @Override
         public @Nullable Resource<Image> wheatStage6() {
-            return null;
+            return get("textures/block/wheat_stage6.png");
         }
 
         @Override
         public @Nullable Resource<Image> wheatStage7() {
-            return null;
+            return get("textures/block/wheat_stage7.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredBlack() {
-            return null;
+            return get("textures/block/black_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredBlue() {
-            return null;
+            return get("textures/block/blue_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredBrown() {
-            return null;
+            return get("textures/block/brown_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredCyan() {
-            return null;
+            return get("textures/block/cyan_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredGray() {
-            return null;
+            return get("textures/block/gray_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredGreen() {
-            return null;
+            return get("textures/block/green_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredLightBlue() {
-            return null;
+            return get("textures/block/light_blue_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredLime() {
-            return null;
+            return get("textures/block/lime_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredMagenta() {
-            return null;
+            return get("textures/block/magenta_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredOrange() {
-            return null;
+            return get("textures/block/orange_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredPink() {
-            return null;
+            return get("textures/block/pink_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredPurple() {
-            return null;
+            return get("textures/block/purple_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredRed() {
-            return null;
+            return get("textures/block/red_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredSilver() {
-            return null;
+            return get("textures/block/light_gray_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredWhite() {
-            return null;
+            return get("textures/block/white_wool.png");
         }
 
         @Override
         public @Nullable Resource<Image> woolColoredYellow() {
-            return null;
+            return get("textures/block/yellow_wool.png");
         }
 
         protected @Nullable Resource<Image> get(@NotNull String path) {
@@ -2857,7 +2866,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> arrow() {
-            return null;
+            return get("textures/entity/projectiles/arrow.png");
         }
 
         @Override
@@ -2877,7 +2886,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> boat() {
-            return null;
+            return get("textures/entity/boat/oak.png");
         }
 
         @Override
@@ -2947,7 +2956,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> cowMooshroom() {
-            return null;
+            return get("textures/entity/cow/red_mooshroom.png");
         }
 
         @Override
@@ -2972,12 +2981,12 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> endercrystalEndercrystal() {
-            return null;
+            return get("textures/entity/end_crystal/end_crystal.png");
         }
 
         @Override
         public @Nullable Resource<Image> endercrystalEndercrystalBeam() {
-            return null;
+            return get("textures/entity/end_crystal/end_crystal_beam.png");
         }
 
         @Override
@@ -3117,7 +3126,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> ironGolem() {
-            return null;
+            return get("textures/entity/iron_golem/iron_golem.png");
         }
 
         @Override
@@ -3152,7 +3161,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> sign() {
-            return null;
+            return get("textures/entity/signs/oak.png");
         }
 
         @Override
@@ -3182,7 +3191,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> snowman() {
-            return null;
+            return get("textures/entity/snow_golem.png");
         }
 
         @Override
@@ -3202,37 +3211,37 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> squid() {
-            return null;
+            return get("textures/entity/squid/squid.png");
         }
 
         @Override
         public @Nullable Resource<Image> steve() {
-            return null;
+            return get("textures/entity/player/wide/steve.png");
         }
 
         @Override
         public @Nullable Resource<Image> villagerButcher() {
-            return null;
+            return get("textures/entity/villager/profession/butcher.png");
         }
 
         @Override
         public @Nullable Resource<Image> villagerFarmer() {
-            return null;
+            return get("textures/entity/villager/profession/farmer.png");
         }
 
         @Override
         public @Nullable Resource<Image> villagerLibrarian() {
-            return null;
+            return get("textures/entity/villager/profession/librarian.png");
         }
 
         @Override
         public @Nullable Resource<Image> villagerPriest() {
-            return null;
+            return get("textures/entity/villager/profession/cleric.png");
         }
 
         @Override
         public @Nullable Resource<Image> villagerSmith() {
-            return null;
+            return get("textures/entity/villager/profession/weaponsmith.png");
         }
 
         @Override
@@ -3287,12 +3296,12 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> zombieZombieVillager() {
-            return null;
+            return get("textures/entity/zombie_villager/zombie_villager.png");
         }
 
         @Override
         public @Nullable Resource<Image> zombiePigman() {
-            return null;
+            return get("textures/entity/piglin/zombified_piglin.png");
         }
 
         protected @Nullable Resource<Image> get(@NotNull String path) {
@@ -4550,7 +4559,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> optionsBackground() {
-            return null;
+            return get("textures/gui/menu_background.png");
         }
 
         @Override
@@ -4590,7 +4599,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> titleMojang() {
-            return null;
+            return get("textures/gui/title/mojangstudios.png");
         }
 
         @Override
@@ -4613,7 +4622,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> appleGolden() {
-            return null;
+            return get("textures/item/golden_apple.png");
         }
 
         @Override
@@ -4628,12 +4637,12 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> beefCooked() {
-            return null;
+            return get("textures/item/cooked_beef.png");
         }
 
         @Override
         public @Nullable Resource<Image> beefRaw() {
-            return null;
+            return get("textures/item/beef.png");
         }
 
         @Override
@@ -4647,28 +4656,33 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
+        public @Nullable Resource<Image> boat() {
+            return get("textures/item/oak_boat.png");
+        }
+
+        @Override
         public @Nullable Resource<Image> bone() {
             return get("textures/item/bone.png");
         }
 
         @Override
         public @Nullable Resource<Image> bookEnchanted() {
-            return null;
+            return get("textures/item/enchanted_book.png");
         }
 
         @Override
         public @Nullable Resource<Image> bookNormal() {
-            return null;
+            return get("textures/item/book.png");
         }
 
         @Override
         public @Nullable Resource<Image> bookWritable() {
-            return null;
+            return get("textures/item/writable_book.png");
         }
 
         @Override
         public @Nullable Resource<Image> bookWritten() {
-            return null;
+            return get("textures/item/written_book.png");
         }
 
         @Override
@@ -4688,7 +4702,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> bowStandby() {
-            return null;
+            return get("textures/item/bow.png");
         }
 
         @Override
@@ -4713,22 +4727,22 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> bucketEmpty() {
-            return null;
+            return get("textures/item/bucket.png");
         }
 
         @Override
         public @Nullable Resource<Image> bucketLava() {
-            return null;
+            return get("textures/item/lava_bucket.png");
         }
 
         @Override
         public @Nullable Resource<Image> bucketMilk() {
-            return null;
+            return get("textures/item/milk_bucket.png");
         }
 
         @Override
         public @Nullable Resource<Image> bucketWater() {
-            return null;
+            return get("textures/item/water_bucket.png");
         }
 
         @Override
@@ -4743,7 +4757,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> carrotGolden() {
-            return null;
+            return get("textures/item/golden_carrot.png");
         }
 
         @Override
@@ -4783,12 +4797,12 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> chickenCooked() {
-            return null;
+            return get("textures/item/cooked_chicken.png");
         }
 
         @Override
         public @Nullable Resource<Image> chickenRaw() {
-            return null;
+            return get("textures/item/chicken.png");
         }
 
         @Override
@@ -4798,7 +4812,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> clock() {
-            return null;
+            return get("textures/item/clock_00.png");
         }
 
         @Override
@@ -4813,7 +4827,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> compass() {
-            return null;
+            return get("textures/item/compass_00.png");
         }
 
         @Override
@@ -4878,92 +4892,92 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> doorIron() {
-            return null;
+            return get("textures/item/iron_door.png");
         }
 
         @Override
         public @Nullable Resource<Image> doorWood() {
-            return null;
+            return get("textures/item/oak_door.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderBlack() {
-            return null;
+            return get("textures/item/ink_sac.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderBlue() {
-            return null;
+            return get("textures/item/lapis_lazuli.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderBrown() {
-            return null;
+            return get("textures/item/cocoa_beans.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderCyan() {
-            return null;
+            return get("textures/item/cyan_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderGray() {
-            return null;
+            return get("textures/item/gray_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderGreen() {
-            return null;
+            return get("textures/item/green_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderLightBlue() {
-            return null;
+            return get("textures/item/light_blue_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderLime() {
-            return null;
+            return get("textures/item/lime_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderMagenta() {
-            return null;
+            return get("textures/item/magenta_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderOrange() {
-            return null;
+            return get("textures/item/orange_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderPink() {
-            return null;
+            return get("textures/item/pink_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderPurple() {
-            return null;
+            return get("textures/item/purple_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderRed() {
-            return null;
+            return get("textures/item/red_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderSilver() {
-            return null;
+            return get("textures/item/light_gray_dye.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderWhite() {
-            return null;
+            return get("textures/item/bone_meal.png");
         }
 
         @Override
         public @Nullable Resource<Image> dyePowderYellow() {
-            return null;
+            return get("textures/item/yellow_dye.png");
         }
 
         @Override
@@ -5018,32 +5032,32 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> fireball() {
-            return null;
+            return get("textures/item/fire_charge.png");
         }
 
         @Override
         public @Nullable Resource<Image> fireworks() {
-            return null;
+            return get("textures/item/firework_rocket.png");
         }
 
         @Override
         public @Nullable Resource<Image> fireworksCharge() {
-            return null;
+            return get("textures/item/firework_star.png");
         }
 
         @Override
         public @Nullable Resource<Image> fireworksChargeOverlay() {
-            return null;
+            return get("textures/item/firework_star_overlay.png");
         }
 
         @Override
         public @Nullable Resource<Image> fishCooked() {
-            return null;
+            return get("textures/item/cooked_cod.png");
         }
 
         @Override
         public @Nullable Resource<Image> fishRaw() {
-            return null;
+            return get("textures/item/cod.png");
         }
 
         @Override
@@ -5053,7 +5067,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> fishingRodUncast() {
-            return null;
+            return get("textures/item/fishing_rod.png");
         }
 
         @Override
@@ -5083,32 +5097,32 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> goldAxe() {
-            return null;
+            return get("textures/item/golden_axe.png");
         }
 
         @Override
         public @Nullable Resource<Image> goldBoots() {
-            return null;
+            return get("textures/item/golden_boots.png");
         }
 
         @Override
         public @Nullable Resource<Image> goldChestplate() {
-            return null;
+            return get("textures/item/golden_chestplate.png");
         }
 
         @Override
         public @Nullable Resource<Image> goldHelmet() {
-            return null;
+            return get("textures/item/golden_helmet.png");
         }
 
         @Override
         public @Nullable Resource<Image> goldHoe() {
-            return null;
+            return get("textures/item/golden_hoe.png");
         }
 
         @Override
         public @Nullable Resource<Image> goldHorseArmor() {
-            return null;
+            return get("textures/item/golden_horse_armor.png");
         }
 
         @Override
@@ -5118,7 +5132,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> goldLeggings() {
-            return null;
+            return get("textures/item/golden_leggings.png");
         }
 
         @Override
@@ -5128,17 +5142,17 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> goldPickaxe() {
-            return null;
+            return get("textures/item/golden_pickaxe.png");
         }
 
         @Override
         public @Nullable Resource<Image> goldShovel() {
-            return null;
+            return get("textures/item/golden_shovel.png");
         }
 
         @Override
         public @Nullable Resource<Image> goldSword() {
-            return null;
+            return get("textures/item/golden_sword.png");
         }
 
         @Override
@@ -5268,47 +5282,47 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> mapEmpty() {
-            return null;
+            return get("textures/item/map.png");
         }
 
         @Override
         public @Nullable Resource<Image> mapFilled() {
-            return null;
+            return get("textures/item/filled_map.png");
         }
 
         @Override
         public @Nullable Resource<Image> melon() {
-            return null;
+            return get("textures/item/melon_slice.png");
         }
 
         @Override
         public @Nullable Resource<Image> melonSpeckled() {
-            return null;
+            return get("textures/item/glistering_melon_slice.png");
         }
 
         @Override
         public @Nullable Resource<Image> minecartChest() {
-            return null;
+            return get("textures/item/chest_minecart.png");
         }
 
         @Override
         public @Nullable Resource<Image> minecartFurnace() {
-            return null;
+            return get("textures/item/furnace_minecart.png");
         }
 
         @Override
         public @Nullable Resource<Image> minecartHopper() {
-            return null;
+            return get("textures/item/hopper_minecart.png");
         }
 
         @Override
         public @Nullable Resource<Image> minecartNormal() {
-            return null;
+            return get("textures/item/minecart.png");
         }
 
         @Override
         public @Nullable Resource<Image> minecartTnt() {
-            return null;
+            return get("textures/item/tnt_minecart.png");
         }
 
         @Override
@@ -5333,7 +5347,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> netherbrick() {
-            return null;
+            return get("textures/item/nether_brick.png");
         }
 
         @Override
@@ -5348,12 +5362,12 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> porkchopCooked() {
-            return null;
+            return get("textures/item/cooked_porkchop.png");
         }
 
         @Override
         public @Nullable Resource<Image> porkchopRaw() {
-            return null;
+            return get("textures/item/porkchop.png");
         }
 
         @Override
@@ -5363,27 +5377,27 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> potatoBaked() {
-            return null;
+            return get("textures/item/baked_potato.png");
         }
 
         @Override
         public @Nullable Resource<Image> potatoPoisonous() {
-            return null;
+            return get("textures/item/poisonous_potato.png");
         }
 
         @Override
         public @Nullable Resource<Image> potionBottleDrinkable() {
-            return null;
+            return get("textures/item/potion.png");
         }
 
         @Override
         public @Nullable Resource<Image> potionBottleEmpty() {
-            return null;
+            return get("textures/item/glass_bottle.png");
         }
 
         @Override
         public @Nullable Resource<Image> potionBottleSplash() {
-            return null;
+            return get("textures/item/splash_potion.png");
         }
 
         @Override
@@ -5408,72 +5422,72 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> record11() {
-            return null;
+            return get("textures/item/music_disc_11.png");
         }
 
         @Override
         public @Nullable Resource<Image> record13() {
-            return null;
+            return get("textures/item/music_disc_13.png");
         }
 
         @Override
         public @Nullable Resource<Image> recordBlocks() {
-            return null;
+            return get("textures/item/music_disc_blocks.png");
         }
 
         @Override
         public @Nullable Resource<Image> recordCat() {
-            return null;
+            return get("textures/item/music_disc_cat.png");
         }
 
         @Override
         public @Nullable Resource<Image> recordChirp() {
-            return null;
+            return get("textures/item/music_disc_chirp.png");
         }
 
         @Override
         public @Nullable Resource<Image> recordFar() {
-            return null;
+            return get("textures/item/music_disc_far.png");
         }
 
         @Override
         public @Nullable Resource<Image> recordMall() {
-            return null;
+            return get("textures/item/music_disc_mall.png");
         }
 
         @Override
         public @Nullable Resource<Image> recordMellohi() {
-            return null;
+            return get("textures/item/music_disc_mellohi.png");
         }
 
         @Override
         public @Nullable Resource<Image> recordStal() {
-            return null;
+            return get("textures/item/music_disc_stal.png");
         }
 
         @Override
         public @Nullable Resource<Image> recordStrad() {
-            return null;
+            return get("textures/item/music_disc_strad.png");
         }
 
         @Override
         public @Nullable Resource<Image> recordWait() {
-            return null;
+            return get("textures/item/music_disc_wait.png");
         }
 
         @Override
         public @Nullable Resource<Image> recordWard() {
-            return null;
+            return get("textures/item/music_disc_ward.png");
         }
 
         @Override
         public @Nullable Resource<Image> redstoneDust() {
-            return null;
+            return get("textures/item/redstone.png");
         }
 
         @Override
         public @Nullable Resource<Image> reeds() {
-            return null;
+            return get("textures/item/sugar_cane.png");
         }
 
         @Override
@@ -5498,22 +5512,27 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> seedsMelon() {
-            return null;
+            return get("textures/item/melon_seeds.png");
         }
 
         @Override
         public @Nullable Resource<Image> seedsPumpkin() {
-            return null;
+            return get("textures/item/pumpkin_seeds.png");
         }
 
         @Override
         public @Nullable Resource<Image> seedsWheat() {
-            return null;
+            return get("textures/item/wheat_seeds.png");
         }
 
         @Override
         public @Nullable Resource<Image> shears() {
             return get("textures/item/shears.png");
+        }
+
+        @Override
+        public @Nullable Resource<Image> sign() {
+            return get("textures/item/oak_sign.png");
         }
 
         @Override
@@ -5543,7 +5562,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> slimeball() {
-            return null;
+            return get("textures/item/slime_ball.png");
         }
 
         @Override
@@ -5568,7 +5587,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> spiderEyeFermented() {
-            return null;
+            return get("textures/item/fermented_spider_eye.png");
         }
 
         @Override
@@ -5618,27 +5637,27 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> woodAxe() {
-            return null;
+            return get("textures/item/wooden_axe.png");
         }
 
         @Override
         public @Nullable Resource<Image> woodHoe() {
-            return null;
+            return get("textures/item/wooden_hoe.png");
         }
 
         @Override
         public @Nullable Resource<Image> woodPickaxe() {
-            return null;
+            return get("textures/item/wooden_pickaxe.png");
         }
 
         @Override
         public @Nullable Resource<Image> woodShovel() {
-            return null;
+            return get("textures/item/wooden_shovel.png");
         }
 
         @Override
         public @Nullable Resource<Image> woodSword() {
-            return null;
+            return get("textures/item/wooden_sword.png");
         }
 
     }
@@ -5675,7 +5694,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> enchantedItemGlint() {
-            return null;
+            return get("textures/misc/enchanted_glint_item.png");
         }
 
         @Override

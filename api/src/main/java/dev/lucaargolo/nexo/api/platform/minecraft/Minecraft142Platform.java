@@ -80,6 +80,8 @@ public interface Minecraft142Platform extends MinecraftPlatform.Versioned {
 
         @NotNull Minecraft100Platform.SoundsItem item();
 
+        @NotNull Minecraft100Platform.SoundsUi ui();
+
         @NotNull Minecraft100Platform.SoundsWeather weather();
 
     }
@@ -365,8 +367,6 @@ public interface Minecraft142Platform extends MinecraftPlatform.Versioned {
 
         @NotNull Feature.Identity<SoundBase> experienceOrbPickup();
 
-        @NotNull Feature.Identity<SoundBase> fishingBobberSplash();
-
         @NotNull Feature.Identity<SoundBase> genericBigFall();
 
         @NotNull Feature.Identity<SoundBase> genericDrink();
@@ -452,8 +452,6 @@ public interface Minecraft142Platform extends MinecraftPlatform.Versioned {
         @NotNull Feature.Identity<SoundBase> spiderDeath();
 
         @NotNull Feature.Identity<SoundBase> spiderStep();
-
-        @NotNull Feature.Identity<SoundBase> splashPotionBreak();
 
         @NotNull Feature.Identity<SoundBase> witherAmbient();
 

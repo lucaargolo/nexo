@@ -272,15 +272,20 @@ public final class Minecraft1182PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft1120PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(113, Minecraft1170PlatformImpl::applyEntitiesMap));
         result.put(Feature.Type.SOUND, buildMap(1203, Minecraft1180PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(87, Minecraft1180PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.PARTICLE, buildMap(88, Minecraft1180PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(986, Minecraft1170PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(61, Minecraft1180PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(220, Minecraft1180PlatformImpl::applyDecorationsMap));
         result.put(Feature.Type.STRUCTURE, buildMap(31, Minecraft1162PlatformImpl::applyStructuresMap));
         result.put(Feature.Type.WORLD, buildMap(3, Minecraft100PlatformImpl::applyWorldsMap));
-        result.put(Feature.Type.COMMAND, buildMap(75, Minecraft1180PlatformImpl::applyCommandsMap));
+        result.put(Feature.Type.COMMAND, buildMap(77, Minecraft1182PlatformImpl::applyCommandsMap));
         result.put(Feature.Type.data(), buildMap(1331, Minecraft1170PlatformImpl::applyDataMap));
         return Map.copyOf(result);
+    }
+
+    static void applyCommandsMap(@NotNull Map<@NotNull String, @NotNull String> map) {
+        Minecraft1180PlatformImpl.applyCommandsMap(map);
+        map.put("placefeature", "place");
     }
 
     private static @NotNull Map<Feature.@NotNull Type<?, ?>, @NotNull Map<@NotNull String, @NotNull String>> buildTagMap() {
@@ -372,7 +377,7 @@ public final class Minecraft1182PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @NotNull Feature.Identity<CommandBase> placefeature() {
-            return Feature.Identity.unbound(Feature.Type.COMMAND, Location.of("minecraft", "placefeature"));
+            return get("place");
         }
 
     }

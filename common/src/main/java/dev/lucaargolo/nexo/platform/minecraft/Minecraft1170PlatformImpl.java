@@ -292,13 +292,13 @@ public final class Minecraft1170PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft1120PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(113, Minecraft1170PlatformImpl::applyEntitiesMap));
         result.put(Feature.Type.SOUND, buildMap(1190, Minecraft1170PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(86, Minecraft1170PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.PARTICLE, buildMap(89, Minecraft1170PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(986, Minecraft1170PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(81, Minecraft1170PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(163, Minecraft1170PlatformImpl::applyDecorationsMap));
         result.put(Feature.Type.STRUCTURE, buildMap(31, Minecraft1162PlatformImpl::applyStructuresMap));
         result.put(Feature.Type.WORLD, buildMap(3, Minecraft100PlatformImpl::applyWorldsMap));
-        result.put(Feature.Type.COMMAND, buildMap(74, Minecraft1170PlatformImpl::applyCommandsMap));
+        result.put(Feature.Type.COMMAND, buildMap(75, Minecraft1170PlatformImpl::applyCommandsMap));
         result.put(Feature.Type.data(), buildMap(1331, Minecraft1170PlatformImpl::applyDataMap));
         return Map.copyOf(result);
     }
@@ -402,6 +402,7 @@ public final class Minecraft1170PlatformImpl extends VersionedMinecraftPlatformI
                 "dripping_dripstone_lava", "dripping_dripstone_water", "dust_color_transition", "electric_spark", "falling_dripstone_lava", "falling_dripstone_water", "falling_spore_blossom", "glow",
                 "glow_squid_ink", "scrape", "small_flame", "snowflake", "spore_blossom_air", "vibration", "wax_off", "wax_on"
         );
+        map.put("light", "block_marker");
     }
 
     static void applyLootsMap(@NotNull Map<@NotNull String, @NotNull String> map) {
@@ -446,6 +447,7 @@ public final class Minecraft1170PlatformImpl extends VersionedMinecraftPlatformI
 
     static void applyCommandsMap(@NotNull Map<@NotNull String, @NotNull String> map) {
         Minecraft1160PlatformImpl.applyCommandsMap(map);
+        removeAll(map, "replaceitem");
         putSame(map, "item", "perf");
     }
 
@@ -3530,7 +3532,7 @@ public final class Minecraft1170PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @NotNull Feature.Identity<ParticleBase> light() {
-            return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "light"));
+            return get("block_marker");
         }
 
         @Override
@@ -4371,11 +4373,6 @@ public final class Minecraft1170PlatformImpl extends VersionedMinecraftPlatformI
 
         public CommandsImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
-        }
-
-        @Override
-        public @NotNull Feature.Identity<CommandBase> item() {
-            return get("item");
         }
 
         @Override

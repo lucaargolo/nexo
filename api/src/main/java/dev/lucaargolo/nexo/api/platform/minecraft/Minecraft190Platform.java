@@ -85,11 +85,11 @@ public interface Minecraft190Platform extends MinecraftPlatform.Versioned {
 
         @NotNull SoundsItem item();
 
-        @NotNull Minecraft172Platform.SoundsMusic music();
+        @NotNull SoundsMusic music();
 
         @NotNull Minecraft172Platform.SoundsMusicDisc musicDisc();
 
-        @NotNull Minecraft172Platform.SoundsUi ui();
+        @NotNull Minecraft100Platform.SoundsUi ui();
 
         @NotNull SoundsWeather weather();
 
@@ -1370,11 +1370,7 @@ public interface Minecraft190Platform extends MinecraftPlatform.Versioned {
 
         @NotNull Feature.Identity<SoundBase> brewingStandBrew();
 
-        @NotNull Feature.Identity<SoundBase> chestClose();
-
         @NotNull Feature.Identity<SoundBase> chestLocked();
-
-        @NotNull Feature.Identity<SoundBase> chestOpen();
 
         @NotNull Feature.Identity<SoundBase> chorusFlowerDeath();
 
@@ -1382,11 +1378,17 @@ public interface Minecraft190Platform extends MinecraftPlatform.Versioned {
 
         @NotNull Feature.Identity<SoundBase> comparatorClick();
 
+        @NotNull Feature.Identity<SoundBase> dispenserDispense();
+
         @NotNull Feature.Identity<SoundBase> dispenserFail();
 
         @NotNull Feature.Identity<SoundBase> dispenserLaunch();
 
         @NotNull Feature.Identity<SoundBase> endGatewaySpawn();
+
+        @NotNull Feature.Identity<SoundBase> enderChestClose();
+
+        @NotNull Feature.Identity<SoundBase> enderChestOpen();
 
         @NotNull Feature.Identity<SoundBase> fenceGateClose();
 
@@ -1584,6 +1586,8 @@ public interface Minecraft190Platform extends MinecraftPlatform.Versioned {
 
         @NotNull Feature.Identity<SoundBase> fireworkRocketShoot();
 
+        @NotNull Feature.Identity<SoundBase> fishingBobberSplash();
+
         @NotNull Feature.Identity<SoundBase> fishingBobberThrow();
 
         @NotNull Feature.Identity<SoundBase> genericBurn();
@@ -1776,9 +1780,16 @@ public interface Minecraft190Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
+    interface SoundsMusic extends Minecraft172Platform.SoundsMusic {
+
+        @NotNull Feature.Identity<SoundBase> netherNetherWastes();
+
+    }
+
+    @ApiStatus.NonExtendable
     interface SoundsWeather extends Minecraft100Platform.SoundsWeather {
 
-        @NotNull Feature.Identity<SoundBase> rain();
+        @NotNull Feature.Identity<SoundBase> rainAbove();
 
     }
 

@@ -287,7 +287,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
         result.put(Feature.Type.FLUID, buildMap(4, Minecraft100PlatformImpl::applyFluidsMap));
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft131PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(92, Minecraft172PlatformImpl::applyEntitiesMap));
-        result.put(Feature.Type.SOUND, buildMap(447, Minecraft172PlatformImpl::applySoundsMap));
+        result.put(Feature.Type.SOUND, buildMap(445, Minecraft172PlatformImpl::applySoundsMap));
         result.put(Feature.Type.PARTICLE, buildMap(58, Minecraft172PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(365, Minecraft172PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(47, Minecraft172PlatformImpl::applyBiomesMap));
@@ -501,13 +501,13 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
         Minecraft161PlatformImpl.applySoundsMap(map);
         removeAll(map, "damage.fallbig", "damage.fallsmall", "damage.hit", "liquid.splash", "liquid.swim", "random.fuse", "random.glass");
         putSame(map,
-                "block.glass.break", "block.ladder.step", "block.note_block.basedrum", "block.note_block.bass", "block.note_block.harp", "block.note_block.hat", "block.note_block.pling", "block.note_block.snare",
-                "block.portal.travel", "entity.bat.loop", "entity.cat.hiss", "entity.firework_rocket.blast", "entity.firework_rocket.blast_far", "entity.firework_rocket.large_blast", "entity.firework_rocket.large_blast_far", "entity.firework_rocket.twinkle",
-                "entity.firework_rocket.twinkle_far", "entity.generic.death", "entity.ghast.scream", "entity.hostile.big_fall", "entity.hostile.death", "entity.hostile.hurt", "entity.hostile.small_fall", "entity.hostile.splash",
-                "entity.hostile.swim", "entity.magma_cube.jump", "entity.player.big_fall", "entity.player.death", "entity.player.hurt", "entity.player.small_fall", "entity.player.splash", "entity.player.swim",
-                "entity.slime.attack", "entity.tnt.primed", "entity.wolf.howl", "music.creative", "music.credits", "music.dragon", "music.end", "music.game",
+                "block.ladder.step", "block.note_block.basedrum", "block.note_block.bass", "block.note_block.harp", "block.note_block.hat", "block.note_block.pling", "block.note_block.snare", "block.portal.travel",
+                "entity.bat.loop", "entity.cat.hiss", "entity.firework_rocket.blast", "entity.firework_rocket.blast_far", "entity.firework_rocket.large_blast", "entity.firework_rocket.large_blast_far", "entity.firework_rocket.twinkle", "entity.firework_rocket.twinkle_far",
+                "entity.generic.death", "entity.ghast.scream", "entity.hostile.big_fall", "entity.hostile.death", "entity.hostile.hurt", "entity.hostile.small_fall", "entity.hostile.splash", "entity.hostile.swim",
+                "entity.magma_cube.jump", "entity.player.big_fall", "entity.player.death", "entity.player.hurt", "entity.player.small_fall", "entity.player.splash", "entity.player.swim", "entity.slime.attack",
+                "entity.splash_potion.break", "entity.tnt.primed", "entity.wolf.howl", "music.creative", "music.credits", "music.dragon", "music.end", "music.game",
                 "music.menu", "music_disc.11", "music_disc.13", "music_disc.blocks", "music_disc.cat", "music_disc.chirp", "music_disc.far", "music_disc.mall",
-                "music_disc.mellohi", "music_disc.stal", "music_disc.strad", "music_disc.wait", "music_disc.ward", "ui.button.click"
+                "music_disc.mellohi", "music_disc.stal", "music_disc.strad", "music_disc.wait", "music_disc.ward"
         );
         map.put("creeper.primed", "entity.creeper.primed");
         map.put("dig.glass", "block.glass.break");
@@ -667,7 +667,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
         private @Nullable Minecraft100Platform.SoundsItem item;
         private @Nullable SoundsMusic music;
         private @Nullable SoundsMusicDisc musicDisc;
-        private @Nullable SoundsUi ui;
+        private @Nullable Minecraft100Platform.SoundsUi ui;
         private @Nullable Minecraft100Platform.SoundsWeather weather;
 
         public SoundsImpl(@NotNull NexoMinecraft nexo) {
@@ -723,9 +723,9 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
-        public @NotNull SoundsUi ui() {
+        public @NotNull Minecraft100Platform.SoundsUi ui() {
             if (this.ui == null) {
-                this.ui = new SoundsUiImpl(this.nexo);
+                this.ui = new Minecraft100PlatformImpl.SoundsUiImpl(this.nexo);
             }
             return this.ui;
         }
@@ -2093,11 +2093,6 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> glassBreak() {
-            return get("block.glass.break");
-        }
-
-        @Override
         public @NotNull Feature.Identity<SoundBase> ladderStep() {
             return get("block.ladder.step");
         }
@@ -2256,6 +2251,11 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
+        public @NotNull Feature.Identity<SoundBase> splashPotionBreak() {
+            return get("entity.splash_potion.break");
+        }
+
+        @Override
         public @NotNull Feature.Identity<SoundBase> tntPrimed() {
             return get("entity.tnt.primed");
         }
@@ -2377,25 +2377,6 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
         @Override
         public @NotNull Feature.Identity<SoundBase> ward() {
             return get("music_disc.ward");
-        }
-
-        protected @NotNull Feature.Identity<SoundBase> get(@NotNull String id) {
-            return this.nexo.features().get(Feature.Type.SOUND, Location.of("minecraft", id));
-        }
-
-    }
-
-    static class SoundsUiImpl implements SoundsUi {
-
-        protected final @NotNull NexoMinecraft nexo;
-
-        public SoundsUiImpl(@NotNull NexoMinecraft nexo) {
-            this.nexo = nexo;
-        }
-
-        @Override
-        public @NotNull Feature.Identity<SoundBase> buttonClick() {
-            return get("ui.button.click");
         }
 
         protected @NotNull Feature.Identity<SoundBase> get(@NotNull String id) {
@@ -3677,342 +3658,342 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> dirtPodzolSide() {
-            return null;
+            return get("textures/block/podzol_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> dirtPodzolTop() {
-            return null;
+            return get("textures/block/podzol_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> doublePlantFernBottom() {
-            return null;
+            return get("textures/block/large_fern_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> doublePlantFernTop() {
-            return null;
+            return get("textures/block/large_fern_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> doublePlantGrassBottom() {
-            return null;
+            return get("textures/block/tall_grass_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> doublePlantGrassTop() {
-            return null;
+            return get("textures/block/tall_grass_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> doublePlantPaeoniaBottom() {
-            return null;
+            return get("textures/block/peony_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> doublePlantPaeoniaTop() {
-            return null;
+            return get("textures/block/peony_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> doublePlantRoseBottom() {
-            return null;
+            return get("textures/block/rose_bush_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> doublePlantRoseTop() {
-            return null;
+            return get("textures/block/rose_bush_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> doublePlantSunflowerBack() {
-            return null;
+            return get("textures/block/sunflower_back.png");
         }
 
         @Override
         public @Nullable Resource<Image> doublePlantSunflowerBottom() {
-            return null;
+            return get("textures/block/sunflower_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> doublePlantSunflowerFront() {
-            return null;
+            return get("textures/block/sunflower_front.png");
         }
 
         @Override
         public @Nullable Resource<Image> doublePlantSunflowerTop() {
-            return null;
+            return get("textures/block/sunflower_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> doublePlantSyringaBottom() {
-            return null;
+            return get("textures/block/lilac_bottom.png");
         }
 
         @Override
         public @Nullable Resource<Image> doublePlantSyringaTop() {
-            return null;
+            return get("textures/block/lilac_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> flowerAllium() {
-            return null;
+            return get("textures/block/allium.png");
         }
 
         @Override
         public @Nullable Resource<Image> flowerBlueOrchid() {
-            return null;
+            return get("textures/block/blue_orchid.png");
         }
 
         @Override
         public @Nullable Resource<Image> flowerHoustonia() {
-            return null;
+            return get("textures/block/azure_bluet.png");
         }
 
         @Override
         public @Nullable Resource<Image> flowerOxeyeDaisy() {
-            return null;
+            return get("textures/block/oxeye_daisy.png");
         }
 
         @Override
         public @Nullable Resource<Image> flowerPaeonia() {
-            return null;
+            return get("textures/block/peony_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> flowerTulipOrange() {
-            return null;
+            return get("textures/block/orange_tulip.png");
         }
 
         @Override
         public @Nullable Resource<Image> flowerTulipPink() {
-            return null;
+            return get("textures/block/pink_tulip.png");
         }
 
         @Override
         public @Nullable Resource<Image> flowerTulipRed() {
-            return null;
+            return get("textures/block/red_tulip.png");
         }
 
         @Override
         public @Nullable Resource<Image> flowerTulipWhite() {
-            return null;
+            return get("textures/block/white_tulip.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassBlack() {
-            return null;
+            return get("textures/block/black_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassBlue() {
-            return null;
+            return get("textures/block/blue_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassBrown() {
-            return null;
+            return get("textures/block/brown_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassCyan() {
-            return null;
+            return get("textures/block/cyan_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassGray() {
-            return null;
+            return get("textures/block/gray_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassGreen() {
-            return null;
+            return get("textures/block/green_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassLightBlue() {
-            return null;
+            return get("textures/block/light_blue_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassLime() {
-            return null;
+            return get("textures/block/lime_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassMagenta() {
-            return null;
+            return get("textures/block/magenta_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassOrange() {
-            return null;
+            return get("textures/block/orange_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopBlack() {
-            return null;
+            return get("textures/block/black_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopBlue() {
-            return null;
+            return get("textures/block/blue_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopBrown() {
-            return null;
+            return get("textures/block/brown_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopCyan() {
-            return null;
+            return get("textures/block/cyan_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopGray() {
-            return null;
+            return get("textures/block/gray_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopGreen() {
-            return null;
+            return get("textures/block/green_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopLightBlue() {
-            return null;
+            return get("textures/block/light_blue_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopLime() {
-            return null;
+            return get("textures/block/lime_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopMagenta() {
-            return null;
+            return get("textures/block/magenta_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopOrange() {
-            return null;
+            return get("textures/block/orange_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopPink() {
-            return null;
+            return get("textures/block/pink_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopPurple() {
-            return null;
+            return get("textures/block/purple_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopRed() {
-            return null;
+            return get("textures/block/red_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopSilver() {
-            return null;
+            return get("textures/block/light_gray_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopWhite() {
-            return null;
+            return get("textures/block/white_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPaneTopYellow() {
-            return null;
+            return get("textures/block/yellow_stained_glass_pane_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPink() {
-            return null;
+            return get("textures/block/pink_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassPurple() {
-            return null;
+            return get("textures/block/purple_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassRed() {
-            return null;
+            return get("textures/block/red_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassSilver() {
-            return null;
+            return get("textures/block/light_gray_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassWhite() {
-            return null;
+            return get("textures/block/white_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> glassYellow() {
-            return null;
+            return get("textures/block/yellow_stained_glass.png");
         }
 
         @Override
         public @Nullable Resource<Image> icePacked() {
-            return null;
+            return get("textures/block/packed_ice.png");
         }
 
         @Override
         public @Nullable Resource<Image> leavesAcacia() {
-            return null;
+            return get("textures/block/acacia_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> leavesAcaciaOpaque() {
-            return null;
+            return get("textures/block/acacia_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> leavesBigOak() {
-            return null;
+            return get("textures/block/dark_oak_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> leavesBigOakOpaque() {
-            return null;
+            return get("textures/block/dark_oak_leaves.png");
         }
 
         @Override
         public @Nullable Resource<Image> logAcacia() {
-            return null;
+            return get("textures/block/acacia_log.png");
         }
 
         @Override
         public @Nullable Resource<Image> logAcaciaTop() {
-            return null;
+            return get("textures/block/acacia_log_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> logBigOak() {
-            return null;
+            return get("textures/block/dark_oak_log.png");
         }
 
         @Override
         public @Nullable Resource<Image> logBigOakTop() {
-            return null;
+            return get("textures/block/dark_oak_log_top.png");
         }
 
         @Override
         public @Nullable Resource<Image> planksAcacia() {
-            return null;
+            return get("textures/block/acacia_planks.png");
         }
 
         @Override
         public @Nullable Resource<Image> planksBigOak() {
-            return null;
+            return get("textures/block/dark_oak_planks.png");
         }
 
         @Override
@@ -4022,12 +4003,12 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> saplingAcacia() {
-            return null;
+            return get("textures/block/acacia_sapling.png");
         }
 
         @Override
         public @Nullable Resource<Image> saplingRoofedOak() {
-            return null;
+            return get("textures/block/dark_oak_sapling.png");
         }
 
     }
@@ -4053,37 +4034,37 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> fishClownfishRaw() {
-            return null;
+            return get("textures/item/tropical_fish.png");
         }
 
         @Override
         public @Nullable Resource<Image> fishCodCooked() {
-            return null;
+            return get("textures/item/cooked_cod.png");
         }
 
         @Override
         public @Nullable Resource<Image> fishCodRaw() {
-            return null;
+            return get("textures/item/cod.png");
         }
 
         @Override
         public @Nullable Resource<Image> fishPufferfishRaw() {
-            return null;
+            return get("textures/item/pufferfish.png");
         }
 
         @Override
         public @Nullable Resource<Image> fishSalmonCooked() {
-            return null;
+            return get("textures/item/cooked_salmon.png");
         }
 
         @Override
         public @Nullable Resource<Image> fishSalmonRaw() {
-            return null;
+            return get("textures/item/salmon.png");
         }
 
         @Override
         public @Nullable Resource<Image> minecartCommandBlock() {
-            return null;
+            return get("textures/item/command_block_minecart.png");
         }
 
     }
@@ -4151,7 +4132,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> blackStainedGlassPane() {
-            return null;
+            return get("models/block/black_stained_glass_pane_post.json");
         }
 
         @Override
@@ -4166,7 +4147,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> blueStainedGlassPane() {
-            return null;
+            return get("models/block/blue_stained_glass_pane_post.json");
         }
 
         @Override
@@ -4181,7 +4162,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> brownStainedGlassPane() {
-            return null;
+            return get("models/block/brown_stained_glass_pane_post.json");
         }
 
         @Override
@@ -4211,7 +4192,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> cyanStainedGlassPane() {
-            return null;
+            return get("models/block/cyan_stained_glass_pane_post.json");
         }
 
         @Override
@@ -4266,7 +4247,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> grayStainedGlassPane() {
-            return null;
+            return get("models/block/gray_stained_glass_pane_post.json");
         }
 
         @Override
@@ -4276,22 +4257,22 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> greenStainedGlassPane() {
-            return null;
+            return get("models/block/green_stained_glass_pane_post.json");
         }
 
         @Override
         public @Nullable Resource<Model> infestedChiseledStoneBricks() {
-            return null;
+            return get("models/block/chiseled_stone_bricks.json");
         }
 
         @Override
         public @Nullable Resource<Model> infestedCrackedStoneBricks() {
-            return null;
+            return get("models/block/cracked_stone_bricks.json");
         }
 
         @Override
         public @Nullable Resource<Model> infestedMossyStoneBricks() {
-            return null;
+            return get("models/block/mossy_stone_bricks.json");
         }
 
         @Override
@@ -4301,7 +4282,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> largeFern() {
-            return null;
+            return get("models/block/large_fern_bottom.json");
         }
 
         @Override
@@ -4311,7 +4292,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> lightBlueStainedGlassPane() {
-            return null;
+            return get("models/block/light_blue_stained_glass_pane_post.json");
         }
 
         @Override
@@ -4321,12 +4302,12 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> lightGrayStainedGlassPane() {
-            return null;
+            return get("models/block/light_gray_stained_glass_pane_post.json");
         }
 
         @Override
         public @Nullable Resource<Model> lilac() {
-            return null;
+            return get("models/block/lilac_bottom.json");
         }
 
         @Override
@@ -4336,7 +4317,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> limeStainedGlassPane() {
-            return null;
+            return get("models/block/lime_stained_glass_pane_post.json");
         }
 
         @Override
@@ -4346,12 +4327,12 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> magentaStainedGlassPane() {
-            return null;
+            return get("models/block/magenta_stained_glass_pane_post.json");
         }
 
         @Override
         public @Nullable Resource<Model> melonStem() {
-            return null;
+            return get("models/block/melon_stem_stage0.json");
         }
 
         @Override
@@ -4376,7 +4357,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> orangeStainedGlassPane() {
-            return null;
+            return get("models/block/orange_stained_glass_pane_post.json");
         }
 
         @Override
@@ -4396,7 +4377,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> peony() {
-            return null;
+            return get("models/block/peony_bottom.json");
         }
 
         @Override
@@ -4406,7 +4387,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> pinkStainedGlassPane() {
-            return null;
+            return get("models/block/pink_stained_glass_pane_post.json");
         }
 
         @Override
@@ -4491,7 +4472,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> pumpkinStem() {
-            return null;
+            return get("models/block/pumpkin_stem_stage0.json");
         }
 
         @Override
@@ -4501,7 +4482,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> purpleStainedGlassPane() {
-            return null;
+            return get("models/block/purple_stained_glass_pane_post.json");
         }
 
         @Override
@@ -4521,7 +4502,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> redStainedGlassPane() {
-            return null;
+            return get("models/block/red_stained_glass_pane_post.json");
         }
 
         @Override
@@ -4541,7 +4522,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> roseBush() {
-            return null;
+            return get("models/block/rose_bush_bottom.json");
         }
 
         @Override
@@ -4576,12 +4557,12 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> sunflower() {
-            return null;
+            return get("models/block/sunflower_bottom.json");
         }
 
         @Override
         public @Nullable Resource<Model> tallGrass() {
-            return null;
+            return get("models/block/tall_grass_bottom.json");
         }
 
         @Override
@@ -4601,7 +4582,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> whiteStainedGlassPane() {
-            return null;
+            return get("models/block/white_stained_glass_pane_post.json");
         }
 
         @Override
@@ -4621,7 +4602,7 @@ public final class Minecraft172PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> yellowStainedGlassPane() {
-            return null;
+            return get("models/block/yellow_stained_glass_pane_post.json");
         }
 
         @Override

@@ -8,6 +8,7 @@ import dev.lucaargolo.nexo.codegen.catalog.MetadataCatalog;
 import dev.lucaargolo.nexo.codegen.catalog.LootCatalogs;
 import dev.lucaargolo.nexo.codegen.source.MinecraftDownloads;
 import dev.lucaargolo.nexo.codegen.source.MinecraftNaming;
+import dev.lucaargolo.nexo.codegen.catalog.ImageCatalogs;
 import dev.lucaargolo.nexo.codegen.catalog.KeyCatalogs;
 import dev.lucaargolo.nexo.codegen.catalog.VersionSnapshot;
 import dev.lucaargolo.nexo.codegen.catalog.VersionSnapshot.DataEntries;
@@ -34,15 +35,115 @@ import java.util.stream.Collectors;
 public final class CatalogMappings {
 
     private static final Map<String, String> EARLY_ENTITIES = Map.ofEntries(
-            Map.entry("ender_crystal", "end_crystal"), Map.entry("entity_horse", "horse"), Map.entry("eye_of_ender_signal", "eye_of_ender"),
-            Map.entry("falling_sand", "falling_block"), Map.entry("fishing_float", "fishing_bobber"), Map.entry("fishing_hook", "fishing_bobber"),
-            Map.entry("fireworks_rocket_entity", "firework_rocket"), Map.entry("lava_slime", "magma_cube"), Map.entry("minecart_chest", "chest_minecart"),
+            Map.entry("area_effect_cloud", "area_effect_cloud"), Map.entry("armorstand", "armor_stand"),
+            Map.entry("commandblock_minecart", "command_block_minecart"), Map.entry("endercrystal", "end_crystal"),
+            Map.entry("ender_crystal", "end_crystal"), Map.entry("entity_horse", "horse"),
+            Map.entry("evocation_fangs", "evoker_fangs"), Map.entry("eye_of_ender_signal", "eye_of_ender"),
+            Map.entry("falling_sand", "falling_block"), Map.entry("fireworks_rocket", "firework_rocket"),
+            Map.entry("fishing_float", "fishing_bobber"), Map.entry("fishing_hook", "fishing_bobber"),
+            Map.entry("fireworks_rocket_entity", "firework_rocket"), Map.entry("item_stack", "item"),
+            Map.entry("lava_slime", "magma_cube"), Map.entry("minecart_chest", "chest_minecart"),
             Map.entry("minecart_furnace", "furnace_minecart"), Map.entry("minecart_hopper", "hopper_minecart"), Map.entry("minecart_rideable", "minecart"),
             Map.entry("minecart_spawner", "spawner_minecart"), Map.entry("minecart_tnt", "tnt_minecart"), Map.entry("mushroom_cow", "mooshroom"),
             Map.entry("ozelot", "ocelot"), Map.entry("pig_zombie", "zombified_piglin"), Map.entry("primed_tnt", "tnt"),
             Map.entry("snow_man", "snow_golem"), Map.entry("thrown_enderpearl", "ender_pearl"), Map.entry("thrown_egg", "egg"),
-            Map.entry("thrown_exp_bottle", "experience_bottle"), Map.entry("thrown_potion", "potion"), Map.entry("villager_golem", "iron_golem"),
-            Map.entry("wither_boss", "wither"), Map.entry("xporb", "experience_orb")
+            Map.entry("thrown_exp_bottle", "experience_bottle"), Map.entry("thrown_potion", "potion"), Map.entry("tipped_arrow", "arrow"),
+            Map.entry("villager_golem", "iron_golem"), Map.entry("wither_boss", "wither"), Map.entry("xporb", "experience_orb")
+    );
+
+    private static final Map<String, String> HISTORICAL_PARTICLES = Map.of(
+            "ambient_entity_effect", "entity_effect",
+            "barrier", "block_marker",
+            "light", "block_marker",
+            "falling_cherry_leaves", "cherry_leaves",
+            "gust_emitter", "gust_emitter_large"
+    );
+
+    private static final Map<String, String> HISTORICAL_COMMANDS = Map.of(
+            "locatebiome", "locate",
+            "placefeature", "place",
+            "replaceitem", "item"
+    );
+
+    private static final List<String> BLOCK_MODEL_VARIANT_SUFFIXES = List.of(
+            "_inventory", "_bottom", "_post", "_stage0", "_height2", "_floor0", "_ns", "_dot", "_bottom_left"
+    );
+
+    private static final Map<String, String> LEGACY_MODEL_ALIASES = Map.ofEntries(
+            Map.entry("block/andesite_smooth", "block/polished_andesite"),
+            Map.entry("block/diorite_smooth", "block/polished_diorite"),
+            Map.entry("block/granite_smooth", "block/polished_granite"),
+            Map.entry("block/anvil_undamaged", "block/anvil"),
+            Map.entry("block/anvil_slightly_damaged", "block/chipped_anvil"),
+            Map.entry("block/anvil_very_damaged", "block/damaged_anvil"),
+            Map.entry("block/brick", "block/bricks"),
+            Map.entry("block/daisy", "block/oxeye_daisy"),
+            Map.entry("block/orchid", "block/blue_orchid"),
+            Map.entry("block/houstonia", "block/azure_bluet"),
+            Map.entry("block/enchanting_table_base", "block/enchanting_table"),
+            Map.entry("block/farmland_dry", "block/farmland"),
+            Map.entry("block/grass_normal", "block/grass_block"),
+            Map.entry("block/grass_path", "block/dirt_path"),
+            Map.entry("block/hanging_lantern", "block/lantern_hanging"),
+            Map.entry("block/hay", "block/hay_block"),
+            Map.entry("block/hay_side", "block/hay_block_horizontal"),
+            Map.entry("block/lit_furnace", "block/furnace_on"),
+            Map.entry("block/unlit_redstone_torch", "block/redstone_torch_off"),
+            Map.entry("block/lit_redstone_lamp", "block/redstone_lamp_on"),
+            Map.entry("block/lit_redstone_ore", "block/redstone_ore"),
+            Map.entry("block/lit_pumpkin", "block/jack_o_lantern"),
+            Map.entry("block/magma", "block/magma_block"),
+            Map.entry("block/mob_spawner_cage", "block/spawner"),
+            Map.entry("block/prismarine_dark", "block/dark_prismarine"),
+            Map.entry("block/prismarine_rough", "block/prismarine"),
+            Map.entry("block/quartz_chiseled", "block/chiseled_quartz_block"),
+            Map.entry("block/quartz_column", "block/quartz_pillar"),
+            Map.entry("block/quartz_lines", "block/quartz_pillar"),
+            Map.entry("block/quartz_normal", "block/quartz_block"),
+            Map.entry("block/red_nether_brick", "block/red_nether_bricks"),
+            Map.entry("block/redstone_wire", "block/redstone_dust_dot"),
+            Map.entry("block/sponge_wet", "block/wet_sponge"),
+            Map.entry("block/activator_rail_flat", "block/activator_rail"),
+            Map.entry("block/activator_rail_active_flat", "block/activator_rail_on"),
+            Map.entry("block/detector_rail_flat", "block/detector_rail"),
+            Map.entry("block/golden_rail_flat", "block/powered_rail"),
+            Map.entry("block/golden_rail_active_flat", "block/powered_rail_on"),
+            Map.entry("block/normal_rail_flat", "block/rail"),
+            Map.entry("item/andesite_smooth", "item/polished_andesite"),
+            Map.entry("item/diorite_smooth", "item/polished_diorite"),
+            Map.entry("item/granite_smooth", "item/polished_granite"),
+            Map.entry("item/anvil_intact", "item/anvil"),
+            Map.entry("item/anvil_slightly_damaged", "item/chipped_anvil"),
+            Map.entry("item/anvil_very_damaged", "item/damaged_anvil"),
+            Map.entry("item/bottle_drinkable", "item/potion"),
+            Map.entry("item/bottle_lingering", "item/lingering_potion"),
+            Map.entry("item/bottle_splash", "item/splash_potion"),
+            Map.entry("item/chiseled_stonebrick", "item/chiseled_stone_bricks"),
+            Map.entry("item/cracked_stonebrick", "item/cracked_stone_bricks"),
+            Map.entry("item/mossy_stonebrick", "item/mossy_stone_bricks"),
+            Map.entry("item/clownfish", "item/tropical_fish"),
+            Map.entry("item/double_fern", "item/large_fern"),
+            Map.entry("item/double_grass", "item/tall_grass"),
+            Map.entry("item/double_rose", "item/rose_bush"),
+            Map.entry("item/houstonia", "item/azure_bluet"),
+            Map.entry("item/lit_furnace", "item/furnace"),
+            Map.entry("item/old_wood_slab", "item/petrified_oak_slab"),
+            Map.entry("item/wood_old_slab", "item/petrified_oak_slab"),
+            Map.entry("item/paeonia", "item/peony"),
+            Map.entry("item/quartz_column", "item/quartz_pillar"),
+            Map.entry("item/skull_char", "item/player_head"),
+            Map.entry("item/skull_creeper", "item/creeper_head"),
+            Map.entry("item/skull_dragon", "item/dragon_head"),
+            Map.entry("item/skull_skeleton", "item/skeleton_skull"),
+            Map.entry("item/skull_wither", "item/wither_skeleton_skull"),
+            Map.entry("item/skull_zombie", "item/zombie_head"),
+            Map.entry("item/sponge_wet", "item/wet_sponge"),
+            Map.entry("item/syringa", "item/lilac"),
+            Map.entry("item/totem", "item/totem_of_undying"),
+            Map.entry("item/dye_black", "item/ink_sac"),
+            Map.entry("item/dye_blue", "item/lapis_lazuli"),
+            Map.entry("item/dye_brown", "item/cocoa_beans"),
+            Map.entry("item/dye_white", "item/bone_meal")
     );
 
     private static final Map<String, String> EARLY_BIOMES = Map.ofEntries(
@@ -243,12 +344,14 @@ public final class CatalogMappings {
                 if (resolved == null) {
                     resolved = resolveViaDfu(id, curIds, latIds, dfuOldToNew, latToCur, preFlat);
                 }
-                if (resolved == null && preFlat) {
+                if (resolved == null) {
                     String norm = MinecraftNaming.legacyIdentifier(id);
                     String candidate = switch (spec.key()) {
-                        case "entities" -> EARLY_ENTITIES.getOrDefault(norm, norm);
-                        case "biomes" -> EARLY_BIOMES.getOrDefault(norm, norm);
-                        case "sounds" -> "mob.slime".equals(id) ? "entity.slime.squish" : id;
+                        case "entities" -> EARLY_ENTITIES.getOrDefault(norm, preFlat ? norm : null);
+                        case "biomes" -> preFlat ? EARLY_BIOMES.getOrDefault(norm, norm) : null;
+                        case "particles" -> HISTORICAL_PARTICLES.get(id);
+                        case "commands" -> HISTORICAL_COMMANDS.get(id);
+                        case "sounds" -> preFlat && "mob.slime".equals(id) ? "entity.slime.squish" : null;
                         default -> null;
                     };
                     if (candidate != null && curIds.contains(candidate)) {
@@ -297,7 +400,16 @@ public final class CatalogMappings {
             Map<String, String> present = new TreeMap<>();
             Set<String> curSet = currentCatalogs.resources().get(spec.key());
             for (String id : snap.catalogs().resources().get(spec.key())) {
-                if ("shaders".equals(spec.key()) || curSet.contains(id)) {
+                if ("images".equals(spec.key())) {
+                    String target = ImageCatalogs.resolveImage(
+                            snap.version(), id, curSet,
+                            lookupMaps.getOrDefault("blocks", Map.of()),
+                            lookupMaps.getOrDefault("items", Map.of())
+                    );
+                    if (target != null) {
+                        present.put(id, target);
+                    }
+                } else if ("shaders".equals(spec.key()) || curSet.contains(id)) {
                     present.put(id, id);
                 } else if ("models".equals(spec.key())) {
                     String target = resolveSyntheticModel(id, lookupMaps.getOrDefault("blocks", Map.of()), lookupMaps.getOrDefault("items", Map.of()), curSet);
@@ -424,6 +536,9 @@ public final class CatalogMappings {
                 mapped = resolveViaDfu(target, curIds, latIds, dfuOldToNew, latToCur, preFlat);
             }
             if (mapped != null && curIds.contains(mapped) && !entry.getKey().equals(mapped)) {
+                if ("tallgrass".equals(entry.getKey()) && curIds.contains("short_grass")) {
+                    mapped = "short_grass";
+                }
                 aliases.put(entry.getKey(), mapped);
             }
         }
@@ -500,12 +615,126 @@ public final class CatalogMappings {
     }
 
     private static String resolveSyntheticModel(String id, Map<String, String> blockMap, Map<String, String> itemMap, Set<String> currentModels) {
+        String alias = LEGACY_MODEL_ALIASES.get(id);
+        if (alias != null && currentModels.contains(alias)) {
+            return alias;
+        }
         String prefix = id.startsWith("block/") ? "block/" : (id.startsWith("item/") ? "item/" : null);
         if (prefix == null) {
             return null;
         }
-        String mapped = ("block/".equals(prefix) ? blockMap : itemMap).get(id.substring(prefix.length()));
-        return mapped != null && currentModels.contains(prefix + mapped) ? prefix + mapped : null;
+        String leaf = id.substring(prefix.length());
+        String patterned = matchLegacyModelPattern(prefix, leaf);
+        if (patterned != null && currentModels.contains(patterned)) {
+            return patterned;
+        }
+        String mapped = ("block/".equals(prefix) ? blockMap : itemMap).get(leaf);
+        String base = mapped != null ? mapped : leaf;
+        if (currentModels.contains(prefix + base)) {
+            return prefix + base;
+        }
+        if ("block/".equals(prefix)) {
+            for (String suffix : BLOCK_MODEL_VARIANT_SUFFIXES) {
+                if (currentModels.contains(prefix + base + suffix)) {
+                    return prefix + base + suffix;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static String matchLegacyModelPattern(String prefix, String leaf) {
+        if (leaf.endsWith("_stained_hardened_clay")) {
+            String color = leaf.substring(0, leaf.length() - "_stained_hardened_clay".length());
+            return prefix + ("silver".equals(color) ? "light_gray" : color) + "_terracotta";
+        }
+        if (leaf.startsWith("silver_")) {
+            return prefix + "light_gray_" + leaf.substring(7);
+        }
+        if ("item/".equals(prefix)) {
+            if (leaf.startsWith("dye_")) {
+                String color = leaf.substring(4);
+                return prefix + ("silver".equals(color) ? "light_gray" : color) + "_dye";
+            }
+            if (leaf.endsWith("_monster_egg")) {
+                String kind = leaf.substring(0, leaf.length() - "_monster_egg".length());
+                String mappedKind = switch (kind) {
+                    case "chiseled_brick" -> "chiseled_stone_bricks";
+                    case "cracked_brick" -> "cracked_stone_bricks";
+                    case "mossy_brick" -> "mossy_stone_bricks";
+                    case "stone_brick" -> "stone_bricks";
+                    default -> kind;
+                };
+                return prefix + "infested_" + mappedKind;
+            }
+        } else if ("block/".equals(prefix)) {
+            if (leaf.startsWith("glass_")) {
+                String color = leaf.substring(6);
+                return prefix + ("silver".equals(color) ? "light_gray" : color) + "_stained_glass";
+            }
+            if (leaf.startsWith("hardened_clay_")) {
+                String color = leaf.substring("hardened_clay_".length());
+                return prefix + ("silver".equals(color) ? "light_gray" : color) + "_terracotta";
+            }
+            if (leaf.startsWith("infested_")) {
+                return prefix + leaf.substring("infested_".length());
+            }
+            if (leaf.startsWith("double_")) {
+                String rest = leaf.substring(7);
+                if (rest.startsWith("fern_")) {
+                    return prefix + "large_fern_" + rest.substring(5);
+                }
+                if (rest.startsWith("grass_")) {
+                    return prefix + "tall_grass_" + rest.substring(6);
+                }
+                if (rest.startsWith("paeonia_")) {
+                    return prefix + "peony_" + rest.substring(8);
+                }
+                if (rest.startsWith("rose_")) {
+                    return prefix + "rose_bush_" + rest.substring(5);
+                }
+                if (rest.startsWith("syringa_")) {
+                    return prefix + "lilac_" + rest.substring(8);
+                }
+                if (rest.startsWith("sunflower_")) {
+                    return prefix + rest;
+                }
+            }
+            if (leaf.endsWith("_bark")) {
+                return prefix + leaf.substring(0, leaf.length() - 5) + "_wood";
+            }
+            if (leaf.endsWith("_log_side")) {
+                return prefix + leaf.substring(0, leaf.length() - 5);
+            }
+            if (leaf.endsWith("_inner_stairs")) {
+                return prefix + leaf.substring(0, leaf.length() - "_inner_stairs".length()) + "_stairs_inner";
+            }
+            if (leaf.endsWith("_outer_stairs")) {
+                return prefix + leaf.substring(0, leaf.length() - "_outer_stairs".length()) + "_stairs_outer";
+            }
+            if (leaf.endsWith("_fence_gate_closed")) {
+                return prefix + leaf.substring(0, leaf.length() - "_closed".length());
+            }
+            if (leaf.endsWith("_wall_gate_closed")) {
+                return prefix + leaf.substring(0, leaf.length() - "_wall_gate_closed".length()) + "_fence_gate_wall";
+            }
+            if (leaf.endsWith("_wall_gate_open")) {
+                return prefix + leaf.substring(0, leaf.length() - "_wall_gate_open".length()) + "_fence_gate_wall_open";
+            }
+            if (leaf.endsWith("_door_bottom")) {
+                return prefix + leaf + "_left";
+            }
+            if (leaf.endsWith("_door_bottom_rh")) {
+                return prefix + leaf.substring(0, leaf.length() - 3) + "_right";
+            }
+            if (leaf.endsWith("_door_top")) {
+                return prefix + leaf + "_left";
+            }
+            if (leaf.endsWith("_door_top_rh")) {
+                return prefix + leaf.substring(0, leaf.length() - 3) + "_right";
+            }
+        }
+        return null;
     }
 
     private static Map<String, String> resolveComponents(VersionSnapshot snap, boolean isCurrent, DataEntries cur, DataEntries lat, DataDfuContext ctx) {

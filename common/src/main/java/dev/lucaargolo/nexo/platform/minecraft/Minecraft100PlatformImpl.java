@@ -386,7 +386,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         map.put("stone_stairs", "cobblestone_stairs");
         map.put("stonebrick", "cobblestone");
         map.put("stonebricksmooth", "stone_bricks");
-        map.put("tallgrass", "dead_bush");
+        map.put("tallgrass", "short_grass");
         map.put("thin_glass", "glass_pane");
         map.put("trapdoor", "oak_trapdoor");
         map.put("vines", "vine");
@@ -597,7 +597,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         map.put("sword_iron", "iron_sword");
         map.put("sword_stone", "stone_sword");
         map.put("sword_wood", "wooden_sword");
-        map.put("tallgrass", "dead_bush");
+        map.put("tallgrass", "short_grass");
         map.put("thin_glass", "glass_pane");
         map.put("trapdoor", "oak_trapdoor");
         map.put("vines", "vine");
@@ -639,20 +639,20 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
     static void applySoundsMap(@NotNull Map<@NotNull String, @NotNull String> map) {
         putSame(map,
-                "ambient.cave", "block.dispenser.dispense", "block.ender_chest.close", "block.ender_chest.open", "block.fire.ambient", "block.grass.step", "block.gravel.step", "block.lava.extinguish",
+                "ambient.cave", "block.chest.close", "block.chest.open", "block.fire.ambient", "block.glass.break", "block.grass.step", "block.gravel.step", "block.lava.extinguish",
                 "block.piston.contract", "block.piston.extend", "block.portal.ambient", "block.portal.travel", "block.portal.trigger", "block.stone.step", "block.water.ambient", "block.wood.step",
                 "block.wooden_door.close", "block.wooden_door.open", "block.wool.step", "entity.arrow.hit", "entity.arrow.shoot", "entity.blaze.ambient", "entity.blaze.death", "entity.blaze.hurt",
                 "entity.chicken.ambient", "entity.chicken.egg", "entity.chicken.hurt", "entity.cow.ambient", "entity.cow.hurt", "entity.creeper.death", "entity.creeper.hurt", "entity.creeper.primed",
-                "entity.enderman.ambient", "entity.enderman.death", "entity.enderman.hurt", "entity.enderman.teleport", "entity.experience_orb.pickup", "entity.fishing_bobber.splash", "entity.generic.big_fall", "entity.generic.drink",
-                "entity.generic.eat", "entity.generic.explode", "entity.generic.hurt", "entity.generic.small_fall", "entity.ghast.ambient", "entity.ghast.death", "entity.ghast.hurt", "entity.ghast.shoot",
+                "entity.enderman.ambient", "entity.enderman.death", "entity.enderman.hurt", "entity.enderman.teleport", "entity.experience_orb.pickup", "entity.generic.big_fall", "entity.generic.drink", "entity.generic.eat",
+                "entity.generic.explode", "entity.generic.hurt", "entity.generic.small_fall", "entity.generic.splash", "entity.ghast.ambient", "entity.ghast.death", "entity.ghast.hurt", "entity.ghast.shoot",
                 "entity.ghast.warn", "entity.item.break", "entity.item.pickup", "entity.lightning_bolt.thunder", "entity.magma_cube.squish", "entity.magma_cube.squish_small", "entity.pig.ambient", "entity.pig.death",
                 "entity.player.burp", "entity.sheep.ambient", "entity.silverfish.ambient", "entity.silverfish.death", "entity.silverfish.hurt", "entity.silverfish.step", "entity.skeleton.ambient", "entity.skeleton.hurt",
-                "entity.slime.attack", "entity.slime.squish", "entity.spider.ambient", "entity.spider.death", "entity.splash_potion.break", "entity.wolf.ambient", "entity.wolf.death", "entity.wolf.growl",
-                "entity.wolf.hurt", "entity.wolf.pant", "entity.wolf.shake", "entity.wolf.whine", "entity.zombie.ambient", "entity.zombie.death", "entity.zombie.hurt", "entity.zombified_piglin.ambient",
-                "entity.zombified_piglin.angry", "entity.zombified_piglin.death", "entity.zombified_piglin.hurt", "item.flintandsteel.use", "weather.rain.above"
+                "entity.slime.attack", "entity.slime.squish", "entity.spider.ambient", "entity.spider.death", "entity.wolf.ambient", "entity.wolf.death", "entity.wolf.growl", "entity.wolf.hurt",
+                "entity.wolf.pant", "entity.wolf.shake", "entity.wolf.whine", "entity.zombie.ambient", "entity.zombie.death", "entity.zombie.hurt", "entity.zombified_piglin.ambient", "entity.zombified_piglin.angry",
+                "entity.zombified_piglin.death", "entity.zombified_piglin.hurt", "item.flintandsteel.use", "ui.button.click", "weather.rain"
         );
         map.put("ambient.cave.cave", "ambient.cave");
-        map.put("ambient.weather.rain", "weather.rain.above");
+        map.put("ambient.weather.rain", "weather.rain");
         map.put("ambient.weather.thunder", "entity.lightning_bolt.thunder");
         map.put("damage.fallbig", "entity.generic.big_fall");
         map.put("damage.fallsmall", "entity.generic.small_fall");
@@ -715,9 +715,9 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         map.put("random.bowhit", "entity.arrow.hit");
         map.put("random.break", "entity.item.break");
         map.put("random.burp", "entity.player.burp");
-        map.put("random.chestclosed", "block.ender_chest.close");
-        map.put("random.chestopen", "block.ender_chest.open");
-        map.put("random.click", "block.dispenser.dispense");
+        map.put("random.chestclosed", "block.chest.close");
+        map.put("random.chestopen", "block.chest.open");
+        map.put("random.click", "ui.button.click");
         map.put("random.door_close", "block.wooden_door.close");
         map.put("random.door_open", "block.wooden_door.open");
         map.put("random.drink", "entity.generic.drink");
@@ -725,10 +725,10 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         map.put("random.explode", "entity.generic.explode");
         map.put("random.fizz", "block.lava.extinguish");
         map.put("random.fuse", "entity.creeper.primed");
-        map.put("random.glass", "entity.splash_potion.break");
+        map.put("random.glass", "block.glass.break");
         map.put("random.orb", "entity.experience_orb.pickup");
         map.put("random.pop", "entity.item.pickup");
-        map.put("random.splash", "entity.fishing_bobber.splash");
+        map.put("random.splash", "entity.generic.splash");
         map.put("step.cloth", "block.wool.step");
         map.put("step.grass", "block.grass.step");
         map.put("step.gravel", "block.gravel.step");
@@ -839,6 +839,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         private @Nullable SoundsBlock block;
         private @Nullable SoundsEntity entity;
         private @Nullable SoundsItem item;
+        private @Nullable SoundsUi ui;
         private @Nullable SoundsWeather weather;
 
         public SoundsImpl(@NotNull NexoMinecraft nexo) {
@@ -875,6 +876,14 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
                 this.item = new SoundsItemImpl(this.nexo);
             }
             return this.item;
+        }
+
+        @Override
+        public @NotNull SoundsUi ui() {
+            if (this.ui == null) {
+                this.ui = new SoundsUiImpl(this.nexo);
+            }
+            return this.ui;
         }
 
         @Override
@@ -3606,23 +3615,23 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> dispenserDispense() {
-            return get("block.dispenser.dispense");
+        public @NotNull Feature.Identity<SoundBase> chestClose() {
+            return get("block.chest.close");
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> enderChestClose() {
-            return get("block.ender_chest.close");
-        }
-
-        @Override
-        public @NotNull Feature.Identity<SoundBase> enderChestOpen() {
-            return get("block.ender_chest.open");
+        public @NotNull Feature.Identity<SoundBase> chestOpen() {
+            return get("block.chest.open");
         }
 
         @Override
         public @NotNull Feature.Identity<SoundBase> fireAmbient() {
             return get("block.fire.ambient");
+        }
+
+        @Override
+        public @NotNull Feature.Identity<SoundBase> glassBreak() {
+            return get("block.glass.break");
         }
 
         @Override
@@ -3800,11 +3809,6 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> fishingBobberSplash() {
-            return get("entity.fishing_bobber.splash");
-        }
-
-        @Override
         public @NotNull Feature.Identity<SoundBase> genericBigFall() {
             return get("entity.generic.big_fall");
         }
@@ -3832,6 +3836,11 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         @Override
         public @NotNull Feature.Identity<SoundBase> genericSmallFall() {
             return get("entity.generic.small_fall");
+        }
+
+        @Override
+        public @NotNull Feature.Identity<SoundBase> genericSplash() {
+            return get("entity.generic.splash");
         }
 
         @Override
@@ -3955,11 +3964,6 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> splashPotionBreak() {
-            return get("entity.splash_potion.break");
-        }
-
-        @Override
         public @NotNull Feature.Identity<SoundBase> wolfAmbient() {
             return get("entity.wolf.ambient");
         }
@@ -4054,6 +4058,25 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
     }
 
+    static class SoundsUiImpl implements SoundsUi {
+
+        protected final @NotNull NexoMinecraft nexo;
+
+        public SoundsUiImpl(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        @Override
+        public @NotNull Feature.Identity<SoundBase> buttonClick() {
+            return get("ui.button.click");
+        }
+
+        protected @NotNull Feature.Identity<SoundBase> get(@NotNull String id) {
+            return this.nexo.features().get(Feature.Type.SOUND, Location.of("minecraft", id));
+        }
+
+    }
+
     static class SoundsWeatherImpl implements SoundsWeather {
 
         protected final @NotNull NexoMinecraft nexo;
@@ -4063,8 +4086,8 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> rainAbove() {
-            return get("weather.rain.above");
+        public @NotNull Feature.Identity<SoundBase> rain() {
+            return get("weather.rain");
         }
 
         protected @NotNull Feature.Identity<SoundBase> get(@NotNull String id) {
@@ -5419,57 +5442,57 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> chain1() {
-            return null;
+            return get("textures/models/armor/chainmail_layer_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> chain2() {
-            return null;
+            return get("textures/models/armor/chainmail_layer_2.png");
         }
 
         @Override
         public @Nullable Resource<Image> cloth1() {
-            return null;
+            return get("textures/models/armor/leather_layer_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> cloth2() {
-            return null;
+            return get("textures/models/armor/leather_layer_2.png");
         }
 
         @Override
         public @Nullable Resource<Image> diamond1() {
-            return null;
+            return get("textures/models/armor/diamond_layer_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> diamond2() {
-            return null;
+            return get("textures/models/armor/diamond_layer_2.png");
         }
 
         @Override
         public @Nullable Resource<Image> gold1() {
-            return null;
+            return get("textures/models/armor/gold_layer_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> gold2() {
-            return null;
+            return get("textures/models/armor/gold_layer_2.png");
         }
 
         @Override
         public @Nullable Resource<Image> iron1() {
-            return null;
+            return get("textures/models/armor/iron_layer_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> iron2() {
-            return null;
+            return get("textures/models/armor/iron_layer_2.png");
         }
 
         @Override
         public @Nullable Resource<Image> power() {
-            return null;
+            return get("textures/entity/creeper/creeper_armor.png");
         }
 
         protected @Nullable Resource<Image> get(@NotNull String path) {
@@ -5541,12 +5564,12 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> alternate() {
-            return null;
+            return get("textures/font/ascii_sga.png");
         }
 
         @Override
         public @Nullable Resource<Image> standard() {
-            return null;
+            return get("textures/font/ascii.png");
         }
 
         protected @Nullable Resource<Image> get(@NotNull String path) {
@@ -5565,7 +5588,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> alchemy() {
-            return null;
+            return get("textures/gui/container/brewing_stand.png");
         }
 
         @Override
@@ -5575,17 +5598,17 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> background() {
-            return null;
+            return get("textures/gui/menu_background.png");
         }
 
         @Override
         public @Nullable Resource<Image> container() {
-            return null;
+            return get("textures/gui/container/generic_54.png");
         }
 
         @Override
         public @Nullable Resource<Image> crafting() {
-            return null;
+            return get("textures/gui/container/crafting_table.png");
         }
 
         @Override
@@ -5595,12 +5618,12 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> enchant() {
-            return null;
+            return get("textures/gui/container/enchanting_table.png");
         }
 
         @Override
         public @Nullable Resource<Image> furnace() {
-            return null;
+            return get("textures/gui/container/furnace.png");
         }
 
         @Override
@@ -5615,7 +5638,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> inventory() {
-            return null;
+            return get("textures/gui/container/inventory.png");
         }
 
         @Override
@@ -5635,12 +5658,12 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> trap() {
-            return null;
+            return get("textures/gui/container/dispenser.png");
         }
 
         @Override
         public @Nullable Resource<Image> unknownPack() {
-            return null;
+            return get("textures/misc/unknown_pack.png");
         }
 
         protected @Nullable Resource<Image> get(@NotNull String path) {
@@ -5659,27 +5682,27 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> arrows() {
-            return null;
+            return get("textures/entity/projectiles/arrow.png");
         }
 
         @Override
         public @Nullable Resource<Image> boat() {
-            return null;
+            return get("textures/entity/boat/oak.png");
         }
 
         @Override
         public @Nullable Resource<Image> book() {
-            return get("textures/item/book.png");
+            return get("textures/entity/enchanting_table_book.png");
         }
 
         @Override
         public @Nullable Resource<Image> cart() {
-            return null;
+            return get("textures/entity/minecart.png");
         }
 
         @Override
         public @Nullable Resource<Image> chest() {
-            return null;
+            return get("textures/entity/chest/normal.png");
         }
 
         @Override
@@ -5694,12 +5717,12 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> sign() {
-            return null;
+            return get("textures/entity/signs/oak.png");
         }
 
         @Override
         public @Nullable Resource<Image> xporb() {
-            return null;
+            return get("textures/entity/experience_orb.png");
         }
 
         protected @Nullable Resource<Image> get(@NotNull String path) {
@@ -5728,7 +5751,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> foliagecolor() {
-            return null;
+            return get("textures/colormap/foliage.png");
         }
 
         @Override
@@ -5738,17 +5761,17 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> glint() {
-            return null;
+            return get("textures/misc/enchanted_glint_item.png");
         }
 
         @Override
         public @Nullable Resource<Image> grasscolor() {
-            return null;
+            return get("textures/colormap/grass.png");
         }
 
         @Override
         public @Nullable Resource<Image> mapbg() {
-            return null;
+            return get("textures/map/map_background.png");
         }
 
         @Override
@@ -5758,7 +5781,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> particlefield() {
-            return null;
+            return get("textures/entity/end_portal.png");
         }
 
         @Override
@@ -5773,7 +5796,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> tunnel() {
-            return null;
+            return get("textures/environment/end_sky.png");
         }
 
         @Override
@@ -5783,7 +5806,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> water() {
-            return null;
+            return get("textures/misc/underwater.png");
         }
 
         @Override
@@ -5807,32 +5830,32 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> cavespider() {
-            return null;
+            return get("textures/entity/spider/cave_spider.png");
         }
 
         @Override
         public @Nullable Resource<Image> char_() {
-            return null;
+            return get("textures/entity/player/wide/steve.png");
         }
 
         @Override
         public @Nullable Resource<Image> chicken() {
-            return null;
+            return get("textures/entity/chicken.png");
         }
 
         @Override
         public @Nullable Resource<Image> cow() {
-            return null;
+            return get("textures/entity/cow/cow.png");
         }
 
         @Override
         public @Nullable Resource<Image> creeper() {
-            return null;
+            return get("textures/entity/creeper/creeper.png");
         }
 
         @Override
         public @Nullable Resource<Image> enderdragonBeam() {
-            return null;
+            return get("textures/entity/end_crystal/end_crystal_beam.png");
         }
 
         @Override
@@ -5842,7 +5865,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> enderdragonCrystal() {
-            return null;
+            return get("textures/entity/end_crystal/end_crystal.png");
         }
 
         @Override
@@ -5852,52 +5875,52 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> enderdragonEnder() {
-            return null;
+            return get("textures/entity/enderdragon/dragon.png");
         }
 
         @Override
         public @Nullable Resource<Image> enderdragonEnderEyes() {
-            return null;
+            return get("textures/entity/enderdragon/dragon_eyes.png");
         }
 
         @Override
         public @Nullable Resource<Image> enderdragonShuffle() {
-            return null;
+            return get("textures/entity/enderdragon/dragon_exploding.png");
         }
 
         @Override
         public @Nullable Resource<Image> enderman() {
-            return null;
+            return get("textures/entity/enderman/enderman.png");
         }
 
         @Override
         public @Nullable Resource<Image> endermanEyes() {
-            return null;
+            return get("textures/entity/enderman/enderman_eyes.png");
         }
 
         @Override
         public @Nullable Resource<Image> fire() {
-            return null;
+            return get("textures/entity/blaze.png");
         }
 
         @Override
         public @Nullable Resource<Image> ghast() {
-            return null;
+            return get("textures/entity/ghast/ghast.png");
         }
 
         @Override
         public @Nullable Resource<Image> ghastFire() {
-            return null;
+            return get("textures/entity/ghast/ghast_shooting.png");
         }
 
         @Override
         public @Nullable Resource<Image> lava() {
-            return null;
+            return get("textures/entity/slime/magmacube.png");
         }
 
         @Override
         public @Nullable Resource<Image> pig() {
-            return null;
+            return get("textures/entity/pig/pig.png");
         }
 
         @Override
@@ -5907,117 +5930,117 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> pigzombie() {
-            return null;
+            return get("textures/entity/piglin/zombified_piglin.png");
         }
 
         @Override
         public @Nullable Resource<Image> redcow() {
-            return null;
+            return get("textures/entity/cow/red_mooshroom.png");
         }
 
         @Override
         public @Nullable Resource<Image> saddle() {
-            return null;
+            return get("textures/entity/pig/pig_saddle.png");
         }
 
         @Override
         public @Nullable Resource<Image> sheep() {
-            return null;
+            return get("textures/entity/sheep/sheep.png");
         }
 
         @Override
         public @Nullable Resource<Image> sheepFur() {
-            return null;
+            return get("textures/entity/sheep/sheep_fur.png");
         }
 
         @Override
         public @Nullable Resource<Image> silverfish() {
-            return null;
+            return get("textures/entity/silverfish.png");
         }
 
         @Override
         public @Nullable Resource<Image> skeleton() {
-            return null;
+            return get("textures/entity/skeleton/skeleton.png");
         }
 
         @Override
         public @Nullable Resource<Image> slime() {
-            return null;
+            return get("textures/entity/slime/slime.png");
         }
 
         @Override
         public @Nullable Resource<Image> snowman() {
-            return null;
+            return get("textures/entity/snow_golem.png");
         }
 
         @Override
         public @Nullable Resource<Image> spider() {
-            return null;
+            return get("textures/entity/spider/spider.png");
         }
 
         @Override
         public @Nullable Resource<Image> spiderEyes() {
-            return null;
+            return get("textures/entity/spider_eyes.png");
         }
 
         @Override
         public @Nullable Resource<Image> squid() {
-            return null;
+            return get("textures/entity/squid/squid.png");
         }
 
         @Override
         public @Nullable Resource<Image> villager() {
-            return null;
+            return get("textures/entity/villager/villager.png");
         }
 
         @Override
         public @Nullable Resource<Image> villagerButcher() {
-            return null;
+            return get("textures/entity/villager/profession/butcher.png");
         }
 
         @Override
         public @Nullable Resource<Image> villagerFarmer() {
-            return null;
+            return get("textures/entity/villager/profession/farmer.png");
         }
 
         @Override
         public @Nullable Resource<Image> villagerLibrarian() {
-            return null;
+            return get("textures/entity/villager/profession/librarian.png");
         }
 
         @Override
         public @Nullable Resource<Image> villagerPriest() {
-            return null;
+            return get("textures/entity/villager/profession/cleric.png");
         }
 
         @Override
         public @Nullable Resource<Image> villagerSmith() {
-            return null;
+            return get("textures/entity/villager/profession/weaponsmith.png");
         }
 
         @Override
         public @Nullable Resource<Image> villagerVillager() {
-            return null;
+            return get("textures/entity/villager/villager.png");
         }
 
         @Override
         public @Nullable Resource<Image> wolf() {
-            return null;
+            return get("textures/entity/wolf/wolf.png");
         }
 
         @Override
         public @Nullable Resource<Image> wolfAngry() {
-            return null;
+            return get("textures/entity/wolf/wolf_angry.png");
         }
 
         @Override
         public @Nullable Resource<Image> wolfTame() {
-            return null;
+            return get("textures/entity/wolf/wolf_tame.png");
         }
 
         @Override
         public @Nullable Resource<Image> zombie() {
-            return null;
+            return get("textures/entity/zombie/zombie.png");
         }
 
         protected @Nullable Resource<Image> get(@NotNull String path) {
@@ -6036,17 +6059,17 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> moon() {
-            return null;
+            return get("textures/environment/moon_phases.png");
         }
 
         @Override
         public @Nullable Resource<Image> moonPhases() {
-            return null;
+            return get("textures/environment/moon_phases.png");
         }
 
         @Override
         public @Nullable Resource<Image> sun() {
-            return null;
+            return get("textures/environment/sun.png");
         }
 
         protected @Nullable Resource<Image> get(@NotNull String path) {
@@ -6065,32 +6088,32 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> bgPanorama0() {
-            return null;
+            return get("textures/gui/title/background/panorama_0.png");
         }
 
         @Override
         public @Nullable Resource<Image> bgPanorama1() {
-            return null;
+            return get("textures/gui/title/background/panorama_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> bgPanorama2() {
-            return null;
+            return get("textures/gui/title/background/panorama_2.png");
         }
 
         @Override
         public @Nullable Resource<Image> bgPanorama3() {
-            return null;
+            return get("textures/gui/title/background/panorama_3.png");
         }
 
         @Override
         public @Nullable Resource<Image> bgPanorama4() {
-            return null;
+            return get("textures/gui/title/background/panorama_4.png");
         }
 
         @Override
         public @Nullable Resource<Image> bgPanorama5() {
-            return null;
+            return get("textures/gui/title/background/panorama_5.png");
         }
 
         @Override
@@ -6100,12 +6123,12 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> mclogo() {
-            return null;
+            return get("textures/gui/title/minecraft.png");
         }
 
         @Override
         public @Nullable Resource<Image> mojang() {
-            return null;
+            return get("textures/gui/title/mojangstudios.png");
         }
 
         protected @Nullable Resource<Image> get(@NotNull String path) {
@@ -6304,7 +6327,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> fire() {
-            return null;
+            return get("models/block/fire_floor0.json");
         }
 
         @Override
@@ -6319,7 +6342,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> glassPane() {
-            return null;
+            return get("models/block/glass_pane_post.json");
         }
 
         @Override
@@ -6364,7 +6387,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> ironBars() {
-            return null;
+            return get("models/block/iron_bars_post.json");
         }
 
         @Override
@@ -6374,7 +6397,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> ironDoor() {
-            return null;
+            return get("models/block/iron_door_bottom_left.json");
         }
 
         @Override
@@ -6464,7 +6487,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> netherBrickFence() {
-            return null;
+            return get("models/block/nether_brick_fence_inventory.json");
         }
 
         @Override
@@ -6479,12 +6502,12 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> netherPortal() {
-            return null;
+            return get("models/block/nether_portal_ns.json");
         }
 
         @Override
         public @Nullable Resource<Model> netherWart() {
-            return null;
+            return get("models/block/nether_wart_stage0.json");
         }
 
         @Override
@@ -6499,12 +6522,12 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> oakDoor() {
-            return null;
+            return get("models/block/oak_door_bottom_left.json");
         }
 
         @Override
         public @Nullable Resource<Model> oakFence() {
-            return null;
+            return get("models/block/oak_fence_inventory.json");
         }
 
         @Override
@@ -6549,7 +6572,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> oakTrapdoor() {
-            return null;
+            return get("models/block/oak_trapdoor_bottom.json");
         }
 
         @Override
@@ -6634,7 +6657,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> redstoneWire() {
-            return null;
+            return get("models/block/redstone_dust_dot.json");
         }
 
         @Override
@@ -6664,7 +6687,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> snow() {
-            return null;
+            return get("models/block/snow_height2.json");
         }
 
         @Override
@@ -6749,7 +6772,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> wheat() {
-            return null;
+            return get("models/block/wheat_stage0.json");
         }
 
         @Override
@@ -8327,8 +8350,8 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
-        public @Nullable Key<Key.SoundChannel> sound() {
-            return null;
+        public @NotNull Key<Key.SoundChannel> sound() {
+            return this.nexo.createKey("minecraft", "master");
         }
 
     }

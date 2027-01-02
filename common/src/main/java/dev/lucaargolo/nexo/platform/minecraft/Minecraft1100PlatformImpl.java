@@ -280,14 +280,14 @@ public final class Minecraft1100PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.FLUID, buildMap(4, Minecraft100PlatformImpl::applyFluidsMap));
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft131PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(110, Minecraft190PlatformImpl::applyEntitiesMap));
-        result.put(Feature.Type.SOUND, buildMap(567, Minecraft1100PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(72, Minecraft1100PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.SOUND, buildMap(569, Minecraft1100PlatformImpl::applySoundsMap));
+        result.put(Feature.Type.PARTICLE, buildMap(74, Minecraft1100PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(436, Minecraft1100PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(88, Minecraft190PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(94, Minecraft1100PlatformImpl::applyDecorationsMap));
         result.put(Feature.Type.STRUCTURE, buildMap(11, Minecraft1100PlatformImpl::applyStructuresMap));
         result.put(Feature.Type.WORLD, buildMap(3, Minecraft100PlatformImpl::applyWorldsMap));
-        result.put(Feature.Type.COMMAND, buildMap(54, Minecraft1100PlatformImpl::applyCommandsMap));
+        result.put(Feature.Type.COMMAND, buildMap(56, Minecraft1100PlatformImpl::applyCommandsMap));
         result.put(Feature.Type.data(), buildMap(11, Minecraft191PlatformImpl::applyDataMap));
         return Map.copyOf(result);
     }
@@ -343,9 +343,9 @@ public final class Minecraft1100PlatformImpl extends VersionedMinecraftPlatformI
         private @Nullable Minecraft190Platform.SoundsEnchant enchant;
         private @Nullable SoundsEntity entity;
         private @Nullable Minecraft190Platform.SoundsItem item;
-        private @Nullable Minecraft172Platform.SoundsMusic music;
+        private @Nullable Minecraft190Platform.SoundsMusic music;
         private @Nullable Minecraft172Platform.SoundsMusicDisc musicDisc;
-        private @Nullable Minecraft172Platform.SoundsUi ui;
+        private @Nullable Minecraft100Platform.SoundsUi ui;
         private @Nullable Minecraft190Platform.SoundsWeather weather;
 
         public SoundsImpl(@NotNull NexoMinecraft nexo) {
@@ -393,9 +393,9 @@ public final class Minecraft1100PlatformImpl extends VersionedMinecraftPlatformI
         }
 
         @Override
-        public @NotNull Minecraft172Platform.SoundsMusic music() {
+        public @NotNull Minecraft190Platform.SoundsMusic music() {
             if (this.music == null) {
-                this.music = new Minecraft172PlatformImpl.SoundsMusicImpl(this.nexo);
+                this.music = new Minecraft190PlatformImpl.SoundsMusicImpl(this.nexo);
             }
             return this.music;
         }
@@ -409,9 +409,9 @@ public final class Minecraft1100PlatformImpl extends VersionedMinecraftPlatformI
         }
 
         @Override
-        public @NotNull Minecraft172Platform.SoundsUi ui() {
+        public @NotNull Minecraft100Platform.SoundsUi ui() {
             if (this.ui == null) {
-                this.ui = new Minecraft172PlatformImpl.SoundsUiImpl(this.nexo);
+                this.ui = new Minecraft100PlatformImpl.SoundsUiImpl(this.nexo);
             }
             return this.ui;
         }
@@ -879,7 +879,7 @@ public final class Minecraft1100PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> redNetherBrick() {
-            return null;
+            return get("textures/block/red_nether_bricks.png");
         }
 
     }
@@ -938,7 +938,7 @@ public final class Minecraft1100PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Model> magma() {
-            return null;
+            return get("models/block/magma_block.json");
         }
 
         @Override
@@ -948,7 +948,7 @@ public final class Minecraft1100PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Model> redNetherBrick() {
-            return null;
+            return get("models/block/red_nether_bricks.json");
         }
 
         @Override

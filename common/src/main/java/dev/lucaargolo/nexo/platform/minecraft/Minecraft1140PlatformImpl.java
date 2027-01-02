@@ -289,14 +289,14 @@ public final class Minecraft1140PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.FLUID, buildMap(5, Minecraft1130PlatformImpl::applyFluidsMap));
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft1120PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(102, Minecraft1140PlatformImpl::applyEntitiesMap));
-        result.put(Feature.Type.SOUND, buildMap(794, Minecraft1140PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(56, Minecraft1140PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.SOUND, buildMap(795, Minecraft1140PlatformImpl::applySoundsMap));
+        result.put(Feature.Type.PARTICLE, buildMap(58, Minecraft1140PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(751, Minecraft1140PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(75, Minecraft1140PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(123, Minecraft1140PlatformImpl::applyDecorationsMap));
         result.put(Feature.Type.STRUCTURE, buildMap(15, Minecraft1140PlatformImpl::applyStructuresMap));
         result.put(Feature.Type.WORLD, buildMap(3, Minecraft100PlatformImpl::applyWorldsMap));
-        result.put(Feature.Type.COMMAND, buildMap(70, Minecraft1140PlatformImpl::applyCommandsMap));
+        result.put(Feature.Type.COMMAND, buildMap(71, Minecraft1140PlatformImpl::applyCommandsMap));
         result.put(Feature.Type.data(), buildMap(924, Minecraft1140PlatformImpl::applyDataMap));
         return Map.copyOf(result);
     }
@@ -339,6 +339,10 @@ public final class Minecraft1140PlatformImpl extends VersionedMinecraftPlatformI
 
     static void applyEntitiesMap(@NotNull Map<@NotNull String, @NotNull String> map) {
         Minecraft1130PlatformImpl.applyEntitiesMap(map);
+        removeAll(map,
+                "area_effect cloud", "armorstand", "commandblock_minecart", "endercrystal", "evocation_fangs", "fireworks_rocket", "item_stack", "thrown_enderpearl",
+                "thrown_exp bottle", "thrown_potion", "tipped_arrow"
+        );
         putSame(map,
                 "cat", "command_block_minecart", "fox", "iron_golem", "panda", "pillager", "ravager", "trader_llama",
                 "wandering_trader"
@@ -1929,11 +1933,6 @@ public final class Minecraft1140PlatformImpl extends VersionedMinecraftPlatformI
 
         public EntitiesImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
-        }
-
-        @Override
-        public @NotNull Feature.Identity<EntityBase> areaEffectCloud() {
-            return get("area_effect_cloud");
         }
 
         @Override
@@ -5541,7 +5540,7 @@ public final class Minecraft1140PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> containerVillager2() {
-            return null;
+            return get("textures/gui/container/villager.png");
         }
 
     }
@@ -7052,7 +7051,7 @@ public final class Minecraft1140PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Model> hangingLantern() {
-            return null;
+            return get("models/block/lantern_hanging.json");
         }
 
         @Override

@@ -78,6 +78,8 @@ public interface Minecraft121Platform extends MinecraftPlatform.Versioned {
 
         @NotNull Minecraft100Platform.SoundsItem item();
 
+        @NotNull Minecraft100Platform.SoundsUi ui();
+
         @NotNull Minecraft100Platform.SoundsWeather weather();
 
     }

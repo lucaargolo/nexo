@@ -292,13 +292,13 @@ public final class Minecraft1160PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft1120PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(107, Minecraft1160PlatformImpl::applyEntitiesMap));
         result.put(Feature.Type.SOUND, buildMap(985, Minecraft1160PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(70, Minecraft1160PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.PARTICLE, buildMap(72, Minecraft1160PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(848, Minecraft1160PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(79, Minecraft1160PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(148, Minecraft1160PlatformImpl::applyDecorationsMap));
         result.put(Feature.Type.STRUCTURE, buildMap(18, Minecraft1160PlatformImpl::applyStructuresMap));
         result.put(Feature.Type.WORLD, buildMap(3, Minecraft100PlatformImpl::applyWorldsMap));
-        result.put(Feature.Type.COMMAND, buildMap(72, Minecraft1160PlatformImpl::applyCommandsMap));
+        result.put(Feature.Type.COMMAND, buildMap(74, Minecraft1160PlatformImpl::applyCommandsMap));
         result.put(Feature.Type.data(), buildMap(1113, Minecraft1160PlatformImpl::applyDataMap));
         return Map.copyOf(result);
     }
@@ -347,7 +347,7 @@ public final class Minecraft1160PlatformImpl extends VersionedMinecraftPlatformI
 
     static void applySoundsMap(@NotNull Map<@NotNull String, @NotNull String> map) {
         Minecraft1150PlatformImpl.applySoundsMap(map);
-        removeAll(map, "entity.zombie_pigman.ambient", "entity.zombie_pigman.angry", "entity.zombie_pigman.death", "entity.zombie_pigman.hurt");
+        removeAll(map, "entity.zombie_pigman.ambient", "entity.zombie_pigman.angry", "entity.zombie_pigman.death", "entity.zombie_pigman.hurt", "music.nether");
         putSame(map,
                 "ambient.basalt_deltas.additions", "ambient.basalt_deltas.loop", "ambient.basalt_deltas.mood", "ambient.crimson_forest.additions", "ambient.crimson_forest.loop", "ambient.crimson_forest.mood", "ambient.nether_wastes.additions", "ambient.nether_wastes.loop",
                 "ambient.nether_wastes.mood", "ambient.soul_sand_valley.additions", "ambient.soul_sand_valley.loop", "ambient.soul_sand_valley.mood", "ambient.warped_forest.additions", "ambient.warped_forest.loop", "ambient.warped_forest.mood", "block.ancient_debris.break",
@@ -428,6 +428,7 @@ public final class Minecraft1160PlatformImpl extends VersionedMinecraftPlatformI
     static void applyCommandsMap(@NotNull Map<@NotNull String, @NotNull String> map) {
         Minecraft1150PlatformImpl.applyCommandsMap(map);
         putSame(map, "attribute");
+        map.put("locatebiome", "locate");
     }
 
     static void applyDataMap(@NotNull Map<@NotNull String, @NotNull String> map) {
@@ -2901,11 +2902,6 @@ public final class Minecraft1160PlatformImpl extends VersionedMinecraftPlatformI
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> netherNetherWastes() {
-            return get("music.nether.nether_wastes");
-        }
-
-        @Override
         public @NotNull Feature.Identity<SoundBase> netherSoulSandValley() {
             return get("music.nether.soul_sand_valley");
         }
@@ -3686,7 +3682,7 @@ public final class Minecraft1160PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @NotNull Feature.Identity<CommandBase> locatebiome() {
-            return Feature.Identity.unbound(Feature.Type.COMMAND, Location.of("minecraft", "locatebiome"));
+            return get("locate");
         }
 
     }
@@ -5438,7 +5434,7 @@ public final class Minecraft1160PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Model> crimsonDoorBottom() {
-            return null;
+            return get("models/block/crimson_door_bottom_left.json");
         }
 
         @Override
@@ -5448,7 +5444,7 @@ public final class Minecraft1160PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Model> crimsonDoorTop() {
-            return null;
+            return get("models/block/crimson_door_top_left.json");
         }
 
         @Override
@@ -6138,7 +6134,7 @@ public final class Minecraft1160PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Model> warpedDoorBottom() {
-            return null;
+            return get("models/block/warped_door_bottom_left.json");
         }
 
         @Override
@@ -6148,7 +6144,7 @@ public final class Minecraft1160PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Model> warpedDoorTop() {
-            return null;
+            return get("models/block/warped_door_top_left.json");
         }
 
         @Override

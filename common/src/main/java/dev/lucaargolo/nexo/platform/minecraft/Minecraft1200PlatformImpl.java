@@ -293,7 +293,7 @@ public final class Minecraft1200PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(14, Minecraft1193PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(124, Minecraft1194PlatformImpl::applyEntitiesMap));
         result.put(Feature.Type.SOUND, buildMap(1474, Minecraft1200PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(94, Minecraft1200PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.PARTICLE, buildMap(95, Minecraft1200PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(1091, Minecraft1200PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(64, Minecraft1200PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(231, Minecraft1194PlatformImpl::applyDecorationsMap));
@@ -331,7 +331,8 @@ public final class Minecraft1200PlatformImpl extends VersionedMinecraftPlatformI
     }
 
     static void applyParticlesMap(@NotNull Map<@NotNull String, @NotNull String> map) {
-        Minecraft1190PlatformImpl.applyParticlesMap(map);
+        Minecraft1194PlatformImpl.applyParticlesMap(map);
+        removeAll(map, "falling_cherry_leaves");
         putSame(map, "cherry_leaves", "egg_crack");
     }
 

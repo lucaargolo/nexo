@@ -286,14 +286,14 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
         result.put(Feature.Type.FLUID, buildMap(4, Minecraft100PlatformImpl::applyFluidsMap));
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft131PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(110, Minecraft190PlatformImpl::applyEntitiesMap));
-        result.put(Feature.Type.SOUND, buildMap(547, Minecraft190PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(70, Minecraft190PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.SOUND, buildMap(549, Minecraft190PlatformImpl::applySoundsMap));
+        result.put(Feature.Type.PARTICLE, buildMap(72, Minecraft190PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(433, Minecraft190PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(88, Minecraft190PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(92, Minecraft188PlatformImpl::applyDecorationsMap));
         result.put(Feature.Type.STRUCTURE, buildMap(10, Minecraft190PlatformImpl::applyStructuresMap));
         result.put(Feature.Type.WORLD, buildMap(3, Minecraft100PlatformImpl::applyWorldsMap));
-        result.put(Feature.Type.COMMAND, buildMap(52, Minecraft180PlatformImpl::applyCommandsMap));
+        result.put(Feature.Type.COMMAND, buildMap(54, Minecraft180PlatformImpl::applyCommandsMap));
         result.put(Feature.Type.data(), buildMap(10, Minecraft190PlatformImpl::applyDataMap));
         return Map.copyOf(result);
     }
@@ -337,75 +337,74 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
     }
 
     static void applySoundsMap(@NotNull Map<@NotNull String, @NotNull String> map) {
-        Minecraft180PlatformImpl.applySoundsMap(map);
-        removeAll(map,
-                "ambient.cave.cave", "ambient.weather.rain", "ambient.weather.thunder", "creeper.primed", "dig.cloth", "dig.glass", "dig.grass", "dig.gravel",
-                "dig.sand", "dig.snow", "dig.stone", "dig.wood", "fire.fire", "fire.ignite", "fireworks.blast", "fireworks.blast_far",
-                "fireworks.largeBlast", "fireworks.largeBlast_far", "fireworks.launch", "fireworks.twinkle", "fireworks.twinkle_far", "game.hostile.die", "game.hostile.hurt", "game.hostile.hurt.fall.big",
-                "game.hostile.hurt.fall.small", "game.hostile.swim", "game.hostile.swim.splash", "game.neutral.die", "game.neutral.hurt", "game.neutral.hurt.fall.big", "game.neutral.hurt.fall.small", "game.neutral.swim",
-                "game.neutral.swim.splash", "game.player.die", "game.player.hurt", "game.player.hurt.fall.big", "game.player.hurt.fall.small", "game.player.swim", "game.player.swim.splash", "game.potion.smash",
-                "game.tnt.primed", "gui.button.press", "item.fireCharge.use", "liquid.lava", "liquid.lavapop", "liquid.water", "minecart.base", "minecart.inside",
-                "mob.bat.death", "mob.bat.hurt", "mob.bat.idle", "mob.bat.loop", "mob.bat.takeoff", "mob.blaze.breathe", "mob.blaze.death", "mob.blaze.hit",
-                "mob.cat.hiss", "mob.cat.hitt", "mob.cat.meow", "mob.cat.purr", "mob.cat.purreow", "mob.chicken.hurt", "mob.chicken.plop", "mob.chicken.say",
-                "mob.chicken.step", "mob.cow.hurt", "mob.cow.say", "mob.cow.step", "mob.creeper.death", "mob.creeper.say", "mob.enderdragon.end", "mob.enderdragon.growl",
-                "mob.enderdragon.hit", "mob.enderdragon.wings", "mob.endermen.death", "mob.endermen.hit", "mob.endermen.idle", "mob.endermen.portal", "mob.endermen.scream", "mob.endermen.stare",
-                "mob.ghast.affectionate_scream", "mob.ghast.charge", "mob.ghast.death", "mob.ghast.fireball", "mob.ghast.moan", "mob.ghast.scream", "mob.guardian.attack", "mob.guardian.curse",
-                "mob.guardian.death", "mob.guardian.elder.death", "mob.guardian.elder.hit", "mob.guardian.elder.idle", "mob.guardian.flop", "mob.guardian.hit", "mob.guardian.idle", "mob.guardian.land.death",
-                "mob.guardian.land.hit", "mob.guardian.land.idle", "mob.horse.angry", "mob.horse.armor"
-        );
-        removeAll(map,
-                "mob.horse.breathe", "mob.horse.death", "mob.horse.donkey.angry", "mob.horse.donkey.death", "mob.horse.donkey.hit", "mob.horse.donkey.idle", "mob.horse.gallop", "mob.horse.hit",
-                "mob.horse.idle", "mob.horse.jump", "mob.horse.land", "mob.horse.leather", "mob.horse.skeleton.death", "mob.horse.skeleton.hit", "mob.horse.skeleton.idle", "mob.horse.soft",
-                "mob.horse.wood", "mob.horse.zombie.death", "mob.horse.zombie.hit", "mob.horse.zombie.idle", "mob.irongolem.death", "mob.irongolem.hit", "mob.irongolem.throw", "mob.irongolem.walk",
-                "mob.magmacube.big", "mob.magmacube.jump", "mob.magmacube.small", "mob.pig.death", "mob.pig.say", "mob.pig.step", "mob.rabbit.death", "mob.rabbit.hop",
-                "mob.rabbit.hurt", "mob.rabbit.idle", "mob.sheep.say", "mob.sheep.shear", "mob.sheep.step", "mob.silverfish.hit", "mob.silverfish.kill", "mob.silverfish.say",
-                "mob.silverfish.step", "mob.skeleton.death", "mob.skeleton.hurt", "mob.skeleton.say", "mob.skeleton.step", "mob.slime.attack", "mob.spider.death", "mob.spider.say",
-                "mob.spider.step", "mob.villager.death", "mob.villager.haggle", "mob.villager.hit", "mob.villager.idle", "mob.villager.no", "mob.villager.yes", "mob.wither.death",
-                "mob.wither.hurt", "mob.wither.idle", "mob.wither.shoot", "mob.wither.spawn", "mob.wolf.bark", "mob.wolf.death", "mob.wolf.growl", "mob.wolf.howl",
-                "mob.wolf.hurt", "mob.wolf.panting", "mob.wolf.shake", "mob.wolf.step", "mob.wolf.whine", "mob.zombie.death", "mob.zombie.hurt", "mob.zombie.infect",
-                "mob.zombie.metal", "mob.zombie.remedy", "mob.zombie.say", "mob.zombie.step", "mob.zombie.unfect", "mob.zombie.wood", "mob.zombie.woodbreak", "mob.zombiepig.zpig",
-                "mob.zombiepig.zpigangry", "mob.zombiepig.zpigdeath", "mob.zombiepig.zpighurt", "music.game.creative", "music.game.end", "music.game.end.credits", "music.game.end.dragon", "note.bass",
-                "note.bassattack", "note.bd", "note.harp", "note.hat", "note.pling", "note.snare", "portal.portal", "portal.travel",
-                "portal.trigger", "random.anvil_break", "random.anvil_land", "random.anvil_use"
-        );
-        removeAll(map,
-                "random.bow", "random.bowhit", "random.break", "random.burp", "random.chestclosed", "random.chestopen", "random.click", "random.door_close",
-                "random.door_open", "random.drink", "random.eat", "random.explode", "random.fizz", "random.levelup", "random.orb", "random.pop",
-                "random.splash", "random.successful_hit", "records.11", "records.13", "records.blocks", "records.cat", "records.chirp", "records.far",
-                "records.mall", "records.mellohi", "records.stal", "records.strad", "records.wait", "records.ward", "step.cloth", "step.grass",
-                "step.gravel", "step.ladder", "step.sand", "step.snow", "step.stone", "step.wood", "tile.piston.in", "tile.piston.out"
+        putSame(map,
+                "ambient.cave", "block.anvil.break", "block.anvil.destroy", "block.anvil.fall", "block.anvil.hit", "block.anvil.land", "block.anvil.place", "block.anvil.step",
+                "block.anvil.use", "block.brewing_stand.brew", "block.chest.close", "block.chest.locked", "block.chest.open", "block.chorus_flower.death", "block.chorus_flower.grow", "block.comparator.click",
+                "block.dispenser.dispense", "block.dispenser.fail", "block.dispenser.launch", "block.end_gateway.spawn", "block.ender_chest.close", "block.ender_chest.open", "block.fence_gate.close", "block.fence_gate.open",
+                "block.fire.ambient", "block.fire.extinguish", "block.furnace.fire_crackle", "block.glass.break", "block.glass.fall", "block.glass.hit", "block.glass.place", "block.glass.step",
+                "block.grass.break", "block.grass.fall", "block.grass.hit", "block.grass.place", "block.grass.step", "block.gravel.break", "block.gravel.fall", "block.gravel.hit",
+                "block.gravel.place", "block.gravel.step", "block.iron_door.close", "block.iron_door.open", "block.iron_trapdoor.close", "block.iron_trapdoor.open", "block.ladder.break", "block.ladder.fall",
+                "block.ladder.hit", "block.ladder.place", "block.ladder.step", "block.lava.ambient", "block.lava.extinguish", "block.lava.pop", "block.lever.click", "block.lily_pad.place",
+                "block.metal.break", "block.metal.fall", "block.metal.hit", "block.metal.place", "block.metal.step", "block.metal_pressure_plate.click_off", "block.metal_pressure_plate.click_on", "block.note_block.basedrum",
+                "block.note_block.bass", "block.note_block.harp", "block.note_block.hat", "block.note_block.pling", "block.note_block.snare", "block.piston.contract", "block.piston.extend", "block.portal.ambient",
+                "block.portal.travel", "block.portal.trigger", "block.redstone_torch.burnout", "block.sand.break", "block.sand.fall", "block.sand.hit", "block.sand.place", "block.sand.step",
+                "block.slime_block.break", "block.slime_block.fall", "block.slime_block.hit", "block.slime_block.place", "block.slime_block.step", "block.snow.break", "block.snow.fall", "block.snow.hit",
+                "block.snow.place", "block.snow.step", "block.stone.break", "block.stone.fall", "block.stone.hit", "block.stone.place", "block.stone.step", "block.stone_button.click_off",
+                "block.stone_button.click_on", "block.stone_pressure_plate.click_off", "block.stone_pressure_plate.click_on", "block.tripwire.attach"
         );
         putSame(map,
-                "block.anvil.break", "block.anvil.fall", "block.anvil.hit", "block.anvil.place", "block.anvil.step", "block.brewing_stand.brew", "block.chest.close", "block.chest.locked",
-                "block.chest.open", "block.chorus_flower.death", "block.chorus_flower.grow", "block.comparator.click", "block.dispenser.fail", "block.dispenser.launch", "block.end_gateway.spawn", "block.fence_gate.close",
-                "block.fence_gate.open", "block.fire.extinguish", "block.furnace.fire_crackle", "block.glass.fall", "block.glass.hit", "block.glass.place", "block.glass.step", "block.grass.fall",
-                "block.grass.hit", "block.grass.place", "block.gravel.fall", "block.gravel.hit", "block.gravel.place", "block.iron_door.close", "block.iron_door.open", "block.iron_trapdoor.close",
-                "block.iron_trapdoor.open", "block.ladder.break", "block.ladder.fall", "block.ladder.hit", "block.ladder.place", "block.lever.click", "block.lily_pad.place", "block.metal.break",
-                "block.metal.fall", "block.metal.hit", "block.metal.place", "block.metal.step", "block.metal_pressure_plate.click_off", "block.metal_pressure_plate.click_on", "block.redstone_torch.burnout", "block.sand.fall",
-                "block.sand.hit", "block.sand.place", "block.slime_block.break", "block.slime_block.fall", "block.slime_block.hit", "block.slime_block.place", "block.slime_block.step", "block.snow.fall",
-                "block.snow.hit", "block.snow.place", "block.stone.fall", "block.stone.hit", "block.stone.place", "block.stone_button.click_off", "block.stone_button.click_on", "block.stone_pressure_plate.click_off",
-                "block.stone_pressure_plate.click_on", "block.tripwire.attach", "block.tripwire.click_off", "block.tripwire.click_on", "block.tripwire.detach", "block.wood.fall", "block.wood.hit", "block.wood.place",
-                "block.wooden_button.click_off", "block.wooden_button.click_on", "block.wooden_pressure_plate.click_off", "block.wooden_pressure_plate.click_on", "block.wooden_trapdoor.close", "block.wooden_trapdoor.open", "block.wool.fall", "block.wool.hit",
-                "block.wool.place", "enchant.thorns.hit", "entity.armor_stand.break", "entity.armor_stand.fall", "entity.armor_stand.hit", "entity.armor_stand.place", "entity.blaze.burn", "entity.blaze.shoot",
-                "entity.cat.death", "entity.chicken.death", "entity.cow.death", "entity.cow.milk", "entity.donkey.chest", "entity.dragon_fireball.explode", "entity.egg.throw", "entity.elder_guardian.ambient_land",
-                "entity.elder_guardian.death_land", "entity.elder_guardian.hurt_land", "entity.ender_dragon.ambient", "entity.ender_dragon.shoot"
+                "block.tripwire.click_off", "block.tripwire.click_on", "block.tripwire.detach", "block.water.ambient", "block.wood.break", "block.wood.fall", "block.wood.hit", "block.wood.place",
+                "block.wood.step", "block.wooden_button.click_off", "block.wooden_button.click_on", "block.wooden_door.close", "block.wooden_door.open", "block.wooden_pressure_plate.click_off", "block.wooden_pressure_plate.click_on", "block.wooden_trapdoor.close",
+                "block.wooden_trapdoor.open", "block.wool.break", "block.wool.fall", "block.wool.hit", "block.wool.place", "block.wool.step", "enchant.thorns.hit", "entity.armor_stand.break",
+                "entity.armor_stand.fall", "entity.armor_stand.hit", "entity.armor_stand.place", "entity.arrow.hit", "entity.arrow.hit_player", "entity.arrow.shoot", "entity.bat.ambient", "entity.bat.death",
+                "entity.bat.hurt", "entity.bat.loop", "entity.bat.takeoff", "entity.blaze.ambient", "entity.blaze.burn", "entity.blaze.death", "entity.blaze.hurt", "entity.blaze.shoot",
+                "entity.cat.ambient", "entity.cat.death", "entity.cat.hiss", "entity.cat.hurt", "entity.cat.purr", "entity.cat.purreow", "entity.chicken.ambient", "entity.chicken.death",
+                "entity.chicken.egg", "entity.chicken.hurt", "entity.chicken.step", "entity.cow.ambient", "entity.cow.death", "entity.cow.hurt", "entity.cow.milk", "entity.cow.step",
+                "entity.creeper.death", "entity.creeper.hurt", "entity.creeper.primed", "entity.donkey.ambient", "entity.donkey.angry", "entity.donkey.chest", "entity.donkey.death", "entity.donkey.hurt",
+                "entity.dragon_fireball.explode", "entity.egg.throw", "entity.elder_guardian.ambient", "entity.elder_guardian.ambient_land", "entity.elder_guardian.curse", "entity.elder_guardian.death", "entity.elder_guardian.death_land", "entity.elder_guardian.hurt",
+                "entity.elder_guardian.hurt_land", "entity.ender_dragon.ambient", "entity.ender_dragon.death", "entity.ender_dragon.flap", "entity.ender_dragon.growl", "entity.ender_dragon.hurt", "entity.ender_dragon.shoot", "entity.ender_eye.launch",
+                "entity.ender_pearl.throw", "entity.enderman.ambient", "entity.enderman.death", "entity.enderman.hurt", "entity.enderman.scream", "entity.enderman.stare", "entity.enderman.teleport", "entity.endermite.ambient",
+                "entity.endermite.death", "entity.endermite.hurt", "entity.endermite.step", "entity.experience_bottle.throw", "entity.experience_orb.pickup", "entity.firework_rocket.blast", "entity.firework_rocket.blast_far", "entity.firework_rocket.large_blast",
+                "entity.firework_rocket.large_blast_far", "entity.firework_rocket.launch", "entity.firework_rocket.shoot", "entity.firework_rocket.twinkle"
         );
         putSame(map,
-                "entity.ender_eye.launch", "entity.ender_pearl.throw", "entity.endermite.ambient", "entity.endermite.death", "entity.endermite.hurt", "entity.endermite.step", "entity.experience_bottle.throw", "entity.firework_rocket.shoot",
-                "entity.fishing_bobber.throw", "entity.generic.burn", "entity.generic.extinguish_fire", "entity.horse.eat", "entity.item_frame.add_item", "entity.item_frame.break", "entity.item_frame.place", "entity.item_frame.remove_item",
-                "entity.item_frame.rotate_item", "entity.leash_knot.break", "entity.leash_knot.place", "entity.lightning_bolt.impact", "entity.lingering_potion.throw", "entity.magma_cube.death", "entity.magma_cube.death_small", "entity.magma_cube.hurt",
-                "entity.magma_cube.hurt_small", "entity.mooshroom.shear", "entity.mule.ambient", "entity.mule.death", "entity.mule.hurt", "entity.painting.break", "entity.painting.place", "entity.pig.hurt",
-                "entity.pig.saddle", "entity.player.attack.crit", "entity.player.attack.knockback", "entity.player.attack.nodamage", "entity.player.attack.strong", "entity.player.attack.sweep", "entity.player.attack.weak", "entity.player.breath",
-                "entity.rabbit.attack", "entity.sheep.death", "entity.sheep.hurt", "entity.shulker.ambient", "entity.shulker.close", "entity.shulker.death", "entity.shulker.hurt", "entity.shulker.hurt_closed",
-                "entity.shulker.open", "entity.shulker.shoot", "entity.shulker.teleport", "entity.shulker_bullet.hit", "entity.shulker_bullet.hurt", "entity.skeleton.shoot", "entity.slime.death", "entity.slime.death_small",
-                "entity.slime.hurt", "entity.slime.hurt_small", "entity.slime.jump", "entity.slime.jump_small", "entity.slime.squish", "entity.slime.squish_small", "entity.snow_golem.ambient", "entity.snow_golem.death",
-                "entity.snow_golem.hurt", "entity.snow_golem.shoot", "entity.snowball.throw", "entity.spider.hurt", "entity.splash_potion.throw", "entity.squid.ambient", "entity.squid.death", "entity.squid.hurt",
-                "entity.witch.ambient", "entity.witch.death", "entity.witch.drink", "entity.witch.hurt", "entity.witch.throw", "entity.wither.break_block", "entity.zombie_villager.ambient", "entity.zombie_villager.death",
-                "entity.zombie_villager.hurt", "entity.zombie_villager.step", "item.armor.equip_chain", "item.armor.equip_diamond", "item.armor.equip_generic", "item.armor.equip_gold", "item.armor.equip_iron", "item.armor.equip_leather",
-                "item.bottle.fill", "item.bottle.fill_dragonbreath", "item.bucket.empty", "item.bucket.empty_lava", "item.bucket.fill", "item.bucket.fill_lava", "item.chorus_fruit.teleport", "item.elytra.flying",
-                "item.hoe.till", "item.shield.block", "item.shield.break", "item.shovel.flatten"
+                "entity.firework_rocket.twinkle_far", "entity.fishing_bobber.splash", "entity.fishing_bobber.throw", "entity.generic.big_fall", "entity.generic.burn", "entity.generic.death", "entity.generic.drink", "entity.generic.eat",
+                "entity.generic.explode", "entity.generic.extinguish_fire", "entity.generic.hurt", "entity.generic.small_fall", "entity.generic.splash", "entity.generic.swim", "entity.ghast.ambient", "entity.ghast.death",
+                "entity.ghast.hurt", "entity.ghast.scream", "entity.ghast.shoot", "entity.ghast.warn", "entity.guardian.ambient", "entity.guardian.ambient_land", "entity.guardian.attack", "entity.guardian.death",
+                "entity.guardian.death_land", "entity.guardian.flop", "entity.guardian.hurt", "entity.guardian.hurt_land", "entity.horse.ambient", "entity.horse.angry", "entity.horse.armor", "entity.horse.breathe",
+                "entity.horse.death", "entity.horse.eat", "entity.horse.gallop", "entity.horse.hurt", "entity.horse.jump", "entity.horse.land", "entity.horse.saddle", "entity.horse.step",
+                "entity.horse.step_wood", "entity.hostile.big_fall", "entity.hostile.death", "entity.hostile.hurt", "entity.hostile.small_fall", "entity.hostile.splash", "entity.hostile.swim", "entity.iron_golem.attack",
+                "entity.iron_golem.death", "entity.iron_golem.hurt", "entity.iron_golem.step", "entity.item.break", "entity.item.pickup", "entity.item_frame.add_item", "entity.item_frame.break", "entity.item_frame.place",
+                "entity.item_frame.remove_item", "entity.item_frame.rotate_item", "entity.leash_knot.break", "entity.leash_knot.place", "entity.lightning_bolt.impact", "entity.lightning_bolt.thunder", "entity.lingering_potion.throw", "entity.magma_cube.death",
+                "entity.magma_cube.death_small", "entity.magma_cube.hurt", "entity.magma_cube.hurt_small", "entity.magma_cube.jump", "entity.magma_cube.squish", "entity.magma_cube.squish_small", "entity.minecart.inside", "entity.minecart.riding",
+                "entity.mooshroom.shear", "entity.mule.ambient", "entity.mule.death", "entity.mule.hurt", "entity.painting.break", "entity.painting.place", "entity.pig.ambient", "entity.pig.death",
+                "entity.pig.hurt", "entity.pig.saddle", "entity.pig.step", "entity.player.attack.crit", "entity.player.attack.knockback", "entity.player.attack.nodamage", "entity.player.attack.strong", "entity.player.attack.sweep",
+                "entity.player.attack.weak", "entity.player.big_fall", "entity.player.breath", "entity.player.burp", "entity.player.death", "entity.player.hurt", "entity.player.levelup", "entity.player.small_fall",
+                "entity.player.splash", "entity.player.swim", "entity.rabbit.ambient", "entity.rabbit.attack"
         );
-        putSame(map, "weather.rain");
+        putSame(map,
+                "entity.rabbit.death", "entity.rabbit.hurt", "entity.rabbit.jump", "entity.sheep.ambient", "entity.sheep.death", "entity.sheep.hurt", "entity.sheep.shear", "entity.sheep.step",
+                "entity.shulker.ambient", "entity.shulker.close", "entity.shulker.death", "entity.shulker.hurt", "entity.shulker.hurt_closed", "entity.shulker.open", "entity.shulker.shoot", "entity.shulker.teleport",
+                "entity.shulker_bullet.hit", "entity.shulker_bullet.hurt", "entity.silverfish.ambient", "entity.silverfish.death", "entity.silverfish.hurt", "entity.silverfish.step", "entity.skeleton.ambient", "entity.skeleton.death",
+                "entity.skeleton.hurt", "entity.skeleton.shoot", "entity.skeleton.step", "entity.skeleton_horse.ambient", "entity.skeleton_horse.death", "entity.skeleton_horse.hurt", "entity.slime.attack", "entity.slime.death",
+                "entity.slime.death_small", "entity.slime.hurt", "entity.slime.hurt_small", "entity.slime.jump", "entity.slime.jump_small", "entity.slime.squish", "entity.slime.squish_small", "entity.snow_golem.ambient",
+                "entity.snow_golem.death", "entity.snow_golem.hurt", "entity.snow_golem.shoot", "entity.snowball.throw", "entity.spider.ambient", "entity.spider.death", "entity.spider.hurt", "entity.spider.step",
+                "entity.splash_potion.break", "entity.splash_potion.throw", "entity.squid.ambient", "entity.squid.death", "entity.squid.hurt", "entity.tnt.primed", "entity.villager.ambient", "entity.villager.death",
+                "entity.villager.hurt", "entity.villager.no", "entity.villager.trade", "entity.villager.yes", "entity.witch.ambient", "entity.witch.death", "entity.witch.drink", "entity.witch.hurt",
+                "entity.witch.throw", "entity.wither.ambient", "entity.wither.break_block", "entity.wither.death", "entity.wither.hurt", "entity.wither.shoot", "entity.wither.spawn", "entity.wolf.ambient",
+                "entity.wolf.death", "entity.wolf.growl", "entity.wolf.howl", "entity.wolf.hurt", "entity.wolf.pant", "entity.wolf.shake", "entity.wolf.step", "entity.wolf.whine",
+                "entity.zombie.ambient", "entity.zombie.attack_iron_door", "entity.zombie.attack_wooden_door", "entity.zombie.break_wooden_door", "entity.zombie.death", "entity.zombie.hurt", "entity.zombie.infect", "entity.zombie.step",
+                "entity.zombie_horse.ambient", "entity.zombie_horse.death", "entity.zombie_horse.hurt", "entity.zombie_villager.ambient", "entity.zombie_villager.converted", "entity.zombie_villager.cure", "entity.zombie_villager.death", "entity.zombie_villager.hurt",
+                "entity.zombie_villager.step", "entity.zombified_piglin.ambient", "entity.zombified_piglin.angry", "entity.zombified_piglin.death"
+        );
+        putSame(map,
+                "entity.zombified_piglin.hurt", "item.armor.equip_chain", "item.armor.equip_diamond", "item.armor.equip_generic", "item.armor.equip_gold", "item.armor.equip_iron", "item.armor.equip_leather", "item.bottle.fill",
+                "item.bottle.fill_dragonbreath", "item.bucket.empty", "item.bucket.empty_lava", "item.bucket.fill", "item.bucket.fill_lava", "item.chorus_fruit.teleport", "item.elytra.flying", "item.firecharge.use",
+                "item.flintandsteel.use", "item.hoe.till", "item.shield.block", "item.shield.break", "item.shovel.flatten", "music.creative", "music.credits", "music.dragon",
+                "music.end", "music.game", "music.menu", "music.nether.nether_wastes", "music_disc.11", "music_disc.13", "music_disc.blocks", "music_disc.cat",
+                "music_disc.chirp", "music_disc.far", "music_disc.mall", "music_disc.mellohi", "music_disc.stal", "music_disc.strad", "music_disc.wait", "music_disc.ward",
+                "ui.button.click", "weather.rain", "weather.rain.above"
+        );
         map.put("block.cloth.break", "block.wool.break");
         map.put("block.cloth.fall", "block.wool.fall");
         map.put("block.cloth.hit", "block.wool.hit");
@@ -499,6 +498,7 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
         map.put("entity.zombie_pig.angry", "entity.zombified_piglin.angry");
         map.put("entity.zombie_pig.death", "entity.zombified_piglin.death");
         map.put("entity.zombie_pig.hurt", "entity.zombified_piglin.hurt");
+        map.put("music.nether", "music.nether.nether_wastes");
         map.put("record.11", "music_disc.11");
         map.put("record.13", "music_disc.13");
         map.put("record.blocks", "music_disc.blocks");
@@ -615,9 +615,9 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
         private @Nullable SoundsEnchant enchant;
         private @Nullable SoundsEntity entity;
         private @Nullable SoundsItem item;
-        private @Nullable Minecraft172Platform.SoundsMusic music;
+        private @Nullable SoundsMusic music;
         private @Nullable Minecraft172Platform.SoundsMusicDisc musicDisc;
-        private @Nullable Minecraft172Platform.SoundsUi ui;
+        private @Nullable Minecraft100Platform.SoundsUi ui;
         private @Nullable SoundsWeather weather;
 
         public SoundsImpl(@NotNull NexoMinecraft nexo) {
@@ -665,9 +665,9 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
-        public @NotNull Minecraft172Platform.SoundsMusic music() {
+        public @NotNull SoundsMusic music() {
             if (this.music == null) {
-                this.music = new Minecraft172PlatformImpl.SoundsMusicImpl(this.nexo);
+                this.music = new SoundsMusicImpl(this.nexo);
             }
             return this.music;
         }
@@ -681,9 +681,9 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
-        public @NotNull Minecraft172Platform.SoundsUi ui() {
+        public @NotNull Minecraft100Platform.SoundsUi ui() {
             if (this.ui == null) {
-                this.ui = new Minecraft172PlatformImpl.SoundsUiImpl(this.nexo);
+                this.ui = new Minecraft100PlatformImpl.SoundsUiImpl(this.nexo);
             }
             return this.ui;
         }
@@ -1390,18 +1390,8 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> chestClose() {
-            return get("block.chest.close");
-        }
-
-        @Override
         public @NotNull Feature.Identity<SoundBase> chestLocked() {
             return get("block.chest.locked");
-        }
-
-        @Override
-        public @NotNull Feature.Identity<SoundBase> chestOpen() {
-            return get("block.chest.open");
         }
 
         @Override
@@ -1420,6 +1410,11 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
+        public @NotNull Feature.Identity<SoundBase> dispenserDispense() {
+            return get("block.dispenser.dispense");
+        }
+
+        @Override
         public @NotNull Feature.Identity<SoundBase> dispenserFail() {
             return get("block.dispenser.fail");
         }
@@ -1432,6 +1427,16 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
         @Override
         public @NotNull Feature.Identity<SoundBase> endGatewaySpawn() {
             return get("block.end_gateway.spawn");
+        }
+
+        @Override
+        public @NotNull Feature.Identity<SoundBase> enderChestClose() {
+            return get("block.ender_chest.close");
+        }
+
+        @Override
+        public @NotNull Feature.Identity<SoundBase> enderChestOpen() {
+            return get("block.ender_chest.open");
         }
 
         @Override
@@ -1922,6 +1927,11 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
+        public @NotNull Feature.Identity<SoundBase> fishingBobberSplash() {
+            return get("entity.fishing_bobber.splash");
+        }
+
+        @Override
         public @NotNull Feature.Identity<SoundBase> fishingBobberThrow() {
             return get("entity.fishing_bobber.throw");
         }
@@ -2386,6 +2396,19 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
 
     }
 
+    static class SoundsMusicImpl extends Minecraft172PlatformImpl.SoundsMusicImpl implements SoundsMusic {
+
+        public SoundsMusicImpl(@NotNull NexoMinecraft nexo) {
+            super(nexo);
+        }
+
+        @Override
+        public @NotNull Feature.Identity<SoundBase> netherNetherWastes() {
+            return get("music.nether.nether_wastes");
+        }
+
+    }
+
     static class SoundsWeatherImpl extends Minecraft100PlatformImpl.SoundsWeatherImpl implements SoundsWeather {
 
         public SoundsWeatherImpl(@NotNull NexoMinecraft nexo) {
@@ -2393,8 +2416,8 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> rain() {
-            return get("weather.rain");
+        public @NotNull Feature.Identity<SoundBase> rainAbove() {
+            return get("weather.rain.above");
         }
 
     }
@@ -2683,22 +2706,22 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> beetrootsStage0() {
-            return null;
+            return get("textures/block/beetroots_stage0.png");
         }
 
         @Override
         public @Nullable Resource<Image> beetrootsStage1() {
-            return null;
+            return get("textures/block/beetroots_stage1.png");
         }
 
         @Override
         public @Nullable Resource<Image> beetrootsStage2() {
-            return null;
+            return get("textures/block/beetroots_stage2.png");
         }
 
         @Override
         public @Nullable Resource<Image> beetrootsStage3() {
-            return null;
+            return get("textures/block/beetroots_stage3.png");
         }
 
         @Override
@@ -2768,7 +2791,7 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> endBricks() {
-            return null;
+            return get("textures/block/end_stone_bricks.png");
         }
 
         @Override
@@ -2798,12 +2821,12 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> grassPathSide() {
-            return null;
+            return get("textures/block/dirt_path_side.png");
         }
 
         @Override
         public @Nullable Resource<Image> grassPathTop() {
-            return null;
+            return get("textures/block/dirt_path_top.png");
         }
 
         @Override
@@ -2901,32 +2924,32 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> boatBoatAcacia() {
-            return null;
+            return get("textures/entity/boat/acacia.png");
         }
 
         @Override
         public @Nullable Resource<Image> boatBoatBirch() {
-            return null;
+            return get("textures/entity/boat/birch.png");
         }
 
         @Override
         public @Nullable Resource<Image> boatBoatDarkoak() {
-            return null;
+            return get("textures/entity/boat/dark_oak.png");
         }
 
         @Override
         public @Nullable Resource<Image> boatBoatJungle() {
-            return null;
+            return get("textures/entity/boat/jungle.png");
         }
 
         @Override
         public @Nullable Resource<Image> boatBoatOak() {
-            return null;
+            return get("textures/entity/boat/oak.png");
         }
 
         @Override
         public @Nullable Resource<Image> boatBoatSpruce() {
-            return null;
+            return get("textures/entity/boat/spruce.png");
         }
 
         @Override
@@ -3181,27 +3204,27 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> zombieVillagerZombieButcher() {
-            return null;
+            return get("textures/entity/zombie_villager/profession/butcher.png");
         }
 
         @Override
         public @Nullable Resource<Image> zombieVillagerZombieFarmer() {
-            return null;
+            return get("textures/entity/zombie_villager/profession/farmer.png");
         }
 
         @Override
         public @Nullable Resource<Image> zombieVillagerZombieLibrarian() {
-            return null;
+            return get("textures/entity/zombie_villager/profession/librarian.png");
         }
 
         @Override
         public @Nullable Resource<Image> zombieVillagerZombiePriest() {
-            return null;
+            return get("textures/entity/zombie_villager/profession/cleric.png");
         }
 
         @Override
         public @Nullable Resource<Image> zombieVillagerZombieSmith() {
-            return null;
+            return get("textures/entity/zombie_villager/profession/weaponsmith.png");
         }
 
         @Override
@@ -3272,7 +3295,7 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> chorusFruitPopped() {
-            return null;
+            return get("textures/item/popped_chorus_fruit.png");
         }
 
         @Override
@@ -3792,7 +3815,7 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> potionBottleLingering() {
-            return null;
+            return get("textures/item/lingering_potion.png");
         }
 
         @Override
@@ -4485,12 +4508,12 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> purpurInnerStairs() {
-            return null;
+            return get("models/block/purpur_stairs_inner.json");
         }
 
         @Override
         public @Nullable Resource<Model> purpurOuterStairs() {
-            return null;
+            return get("models/block/purpur_stairs_outer.json");
         }
 
         @Override
@@ -4580,27 +4603,27 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> silverStainedGlassPaneNoside() {
-            return null;
+            return get("models/block/light_gray_stained_glass_pane_noside.json");
         }
 
         @Override
         public @Nullable Resource<Model> silverStainedGlassPaneNosideAlt() {
-            return null;
+            return get("models/block/light_gray_stained_glass_pane_noside_alt.json");
         }
 
         @Override
         public @Nullable Resource<Model> silverStainedGlassPanePost() {
-            return null;
+            return get("models/block/light_gray_stained_glass_pane_post.json");
         }
 
         @Override
         public @Nullable Resource<Model> silverStainedGlassPaneSide() {
-            return null;
+            return get("models/block/light_gray_stained_glass_pane_side.json");
         }
 
         @Override
         public @Nullable Resource<Model> silverStainedGlassPaneSideAlt() {
-            return null;
+            return get("models/block/light_gray_stained_glass_pane_side_alt.json");
         }
 
         @Override
@@ -4738,7 +4761,7 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> bottleLingering() {
-            return null;
+            return get("models/item/lingering_potion.json");
         }
 
         @Override
@@ -5338,7 +5361,7 @@ public final class Minecraft190PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> skullDragon() {
-            return null;
+            return get("models/item/dragon_head.json");
         }
 
         @Override

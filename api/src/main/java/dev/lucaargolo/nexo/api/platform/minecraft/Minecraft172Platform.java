@@ -88,7 +88,7 @@ public interface Minecraft172Platform extends MinecraftPlatform.Versioned {
 
         @NotNull SoundsMusicDisc musicDisc();
 
-        @NotNull SoundsUi ui();
+        @NotNull Minecraft100Platform.SoundsUi ui();
 
         @NotNull Minecraft100Platform.SoundsWeather weather();
 
@@ -677,8 +677,6 @@ public interface Minecraft172Platform extends MinecraftPlatform.Versioned {
     @ApiStatus.NonExtendable
     interface SoundsBlock extends Minecraft142Platform.SoundsBlock {
 
-        @NotNull Feature.Identity<SoundBase> glassBreak();
-
         @NotNull Feature.Identity<SoundBase> ladderStep();
 
         @NotNull Feature.Identity<SoundBase> noteBlockBasedrum();
@@ -748,6 +746,8 @@ public interface Minecraft172Platform extends MinecraftPlatform.Versioned {
 
         @NotNull Feature.Identity<SoundBase> slimeAttack();
 
+        @NotNull Feature.Identity<SoundBase> splashPotionBreak();
+
         @NotNull Feature.Identity<SoundBase> tntPrimed();
 
         @NotNull Feature.Identity<SoundBase> wolfHowl();
@@ -797,13 +797,6 @@ public interface Minecraft172Platform extends MinecraftPlatform.Versioned {
         @NotNull Feature.Identity<SoundBase> wait_();
 
         @NotNull Feature.Identity<SoundBase> ward();
-
-    }
-
-    @ApiStatus.NonExtendable
-    interface SoundsUi {
-
-        @NotNull Feature.Identity<SoundBase> buttonClick();
 
     }
 

@@ -270,13 +270,13 @@ public final class Minecraft1171PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft1120PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(113, Minecraft1170PlatformImpl::applyEntitiesMap));
         result.put(Feature.Type.SOUND, buildMap(1190, Minecraft1170PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(86, Minecraft1170PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.PARTICLE, buildMap(89, Minecraft1170PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(986, Minecraft1170PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(81, Minecraft1170PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(163, Minecraft1170PlatformImpl::applyDecorationsMap));
         result.put(Feature.Type.STRUCTURE, buildMap(31, Minecraft1162PlatformImpl::applyStructuresMap));
         result.put(Feature.Type.WORLD, buildMap(3, Minecraft100PlatformImpl::applyWorldsMap));
-        result.put(Feature.Type.COMMAND, buildMap(74, Minecraft1170PlatformImpl::applyCommandsMap));
+        result.put(Feature.Type.COMMAND, buildMap(75, Minecraft1170PlatformImpl::applyCommandsMap));
         result.put(Feature.Type.data(), buildMap(1331, Minecraft1170PlatformImpl::applyDataMap));
         return Map.copyOf(result);
     }

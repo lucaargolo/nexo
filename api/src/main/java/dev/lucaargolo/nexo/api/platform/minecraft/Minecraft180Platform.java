@@ -87,7 +87,7 @@ public interface Minecraft180Platform extends MinecraftPlatform.Versioned {
 
         @NotNull Minecraft172Platform.SoundsMusicDisc musicDisc();
 
-        @NotNull Minecraft172Platform.SoundsUi ui();
+        @NotNull Minecraft100Platform.SoundsUi ui();
 
         @NotNull Minecraft100Platform.SoundsWeather weather();
 
@@ -549,6 +549,8 @@ public interface Minecraft180Platform extends MinecraftPlatform.Versioned {
     @ApiStatus.NonExtendable
     interface Particles extends Minecraft172Platform.Particles {
 
+        @NotNull Feature.Identity<ParticleBase> blockMarker();
+
         @NotNull Feature.Identity<ParticleBase> elderGuardian();
 
         @NotNull Feature.Identity<ParticleBase> rain();
@@ -679,6 +681,8 @@ public interface Minecraft180Platform extends MinecraftPlatform.Versioned {
         @NotNull Feature.Identity<CommandBase> execute();
 
         @NotNull Feature.Identity<CommandBase> fill();
+
+        @NotNull Feature.Identity<CommandBase> item();
 
         @NotNull Feature.Identity<CommandBase> particle();
 

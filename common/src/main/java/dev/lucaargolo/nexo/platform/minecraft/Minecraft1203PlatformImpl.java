@@ -294,7 +294,7 @@ public final class Minecraft1203PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(14, Minecraft1193PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(126, Minecraft1203PlatformImpl::applyEntitiesMap));
         result.put(Feature.Type.SOUND, buildMap(1539, Minecraft1203PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(98, Minecraft1203PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.PARTICLE, buildMap(100, Minecraft1203PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(1159, Minecraft1203PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(64, Minecraft1200PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(232, Minecraft1202PlatformImpl::applyDecorationsMap));
@@ -356,6 +356,7 @@ public final class Minecraft1203PlatformImpl extends VersionedMinecraftPlatformI
     static void applyParticlesMap(@NotNull Map<@NotNull String, @NotNull String> map) {
         Minecraft1200PlatformImpl.applyParticlesMap(map);
         putSame(map, "dust_plume", "gust", "trial_spawner_detection", "white_smoke");
+        map.put("gust_emitter", "gust_emitter_large");
     }
 
     static void applyLootsMap(@NotNull Map<@NotNull String, @NotNull String> map) {
@@ -1786,7 +1787,7 @@ public final class Minecraft1203PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @NotNull Feature.Identity<ParticleBase> gustEmitter() {
-            return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "gust_emitter"));
+            return get("gust_emitter_large");
         }
 
         @Override

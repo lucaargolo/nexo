@@ -269,7 +269,7 @@ public final class Minecraft144PlatformImpl extends VersionedMinecraftPlatformIm
         result.put(Feature.Type.FLUID, buildMap(4, Minecraft100PlatformImpl::applyFluidsMap));
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft131PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(61, Minecraft142PlatformImpl::applyEntitiesMap));
-        result.put(Feature.Type.SOUND, buildMap(280, Minecraft142PlatformImpl::applySoundsMap));
+        result.put(Feature.Type.SOUND, buildMap(279, Minecraft142PlatformImpl::applySoundsMap));
         result.put(Feature.Type.PARTICLE, buildMap(49, Minecraft142PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(208, Minecraft142PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(29, Minecraft121PlatformImpl::applyBiomesMap));

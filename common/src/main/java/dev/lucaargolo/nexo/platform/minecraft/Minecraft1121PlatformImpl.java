@@ -266,14 +266,14 @@ public final class Minecraft1121PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.FLUID, buildMap(4, Minecraft100PlatformImpl::applyFluidsMap));
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft1120PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(96, Minecraft1120PlatformImpl::applyEntitiesMap));
-        result.put(Feature.Type.SOUND, buildMap(683, Minecraft1120PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(75, Minecraft1110PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.SOUND, buildMap(685, Minecraft1120PlatformImpl::applySoundsMap));
+        result.put(Feature.Type.PARTICLE, buildMap(77, Minecraft1110PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(517, Minecraft1120PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(88, Minecraft190PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(98, Minecraft1120PlatformImpl::applyDecorationsMap));
         result.put(Feature.Type.STRUCTURE, buildMap(12, Minecraft1110PlatformImpl::applyStructuresMap));
         result.put(Feature.Type.WORLD, buildMap(3, Minecraft100PlatformImpl::applyWorldsMap));
-        result.put(Feature.Type.COMMAND, buildMap(59, Minecraft1120PlatformImpl::applyCommandsMap));
+        result.put(Feature.Type.COMMAND, buildMap(61, Minecraft1120PlatformImpl::applyCommandsMap));
         result.put(Feature.Type.data(), buildMap(12, Minecraft1120PlatformImpl::applyDataMap));
         return Map.copyOf(result);
     }

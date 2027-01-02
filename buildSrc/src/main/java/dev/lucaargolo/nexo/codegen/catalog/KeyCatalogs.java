@@ -67,7 +67,8 @@ public final class KeyCatalogs {
                 for (String id : new TreeSet<>(byAcc.getOrDefault(meta.accessor(), Set.of()))) {
                     String method = "blockSounds".equals(meta.accessor()) && "break".equals(id) ? "breakSound" : MinecraftNaming.toMethodName(id);
                     String target = !cur.contains(id) && ("thirdperson".equals(id) || "firstperson".equals(id)) && cur.contains(id + "_righthand")
-                            ? id + "_righthand" : id;
+                            ? id + "_righthand"
+                            : (!cur.contains(id) && "soundChannels".equals(meta.accessor()) && "sound".equals(id) && cur.contains("master") ? "master" : id);
                     keys.add(new KeyEntry(method, id, target));
                 }
                 entries.put(ver, List.copyOf(keys));

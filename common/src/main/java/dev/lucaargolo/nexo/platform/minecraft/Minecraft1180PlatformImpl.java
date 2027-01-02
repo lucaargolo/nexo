@@ -5,7 +5,6 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.command.CommandBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
-import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.world.biome.BiomeBase;
 import dev.lucaargolo.nexo.api.feature.world.decoration.DecorationBase;
@@ -286,13 +285,13 @@ public final class Minecraft1180PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft1120PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(113, Minecraft1170PlatformImpl::applyEntitiesMap));
         result.put(Feature.Type.SOUND, buildMap(1203, Minecraft1180PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(87, Minecraft1180PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.PARTICLE, buildMap(88, Minecraft1180PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(986, Minecraft1170PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(61, Minecraft1180PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(220, Minecraft1180PlatformImpl::applyDecorationsMap));
         result.put(Feature.Type.STRUCTURE, buildMap(31, Minecraft1162PlatformImpl::applyStructuresMap));
         result.put(Feature.Type.WORLD, buildMap(3, Minecraft100PlatformImpl::applyWorldsMap));
-        result.put(Feature.Type.COMMAND, buildMap(75, Minecraft1180PlatformImpl::applyCommandsMap));
+        result.put(Feature.Type.COMMAND, buildMap(76, Minecraft1180PlatformImpl::applyCommandsMap));
         result.put(Feature.Type.data(), buildMap(1331, Minecraft1170PlatformImpl::applyDataMap));
         return Map.copyOf(result);
     }
@@ -312,6 +311,7 @@ public final class Minecraft1180PlatformImpl extends VersionedMinecraftPlatformI
 
     static void applyParticlesMap(@NotNull Map<@NotNull String, @NotNull String> map) {
         Minecraft1170PlatformImpl.applyParticlesMap(map);
+        removeAll(map, "barrier", "light");
         putSame(map, "block_marker");
     }
 
@@ -972,11 +972,6 @@ public final class Minecraft1180PlatformImpl extends VersionedMinecraftPlatformI
 
         public ParticlesImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
-        }
-
-        @Override
-        public @NotNull Feature.Identity<ParticleBase> blockMarker() {
-            return get("block_marker");
         }
 
     }

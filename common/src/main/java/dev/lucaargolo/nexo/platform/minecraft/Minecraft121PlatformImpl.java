@@ -345,6 +345,7 @@ public final class Minecraft121PlatformImpl extends VersionedMinecraftPlatformIm
         private @Nullable SoundsBlock block;
         private @Nullable SoundsEntity entity;
         private @Nullable Minecraft100Platform.SoundsItem item;
+        private @Nullable Minecraft100Platform.SoundsUi ui;
         private @Nullable Minecraft100Platform.SoundsWeather weather;
 
         public SoundsImpl(@NotNull NexoMinecraft nexo) {
@@ -381,6 +382,14 @@ public final class Minecraft121PlatformImpl extends VersionedMinecraftPlatformIm
                 this.item = new Minecraft100PlatformImpl.SoundsItemImpl(this.nexo);
             }
             return this.item;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.SoundsUi ui() {
+            if (this.ui == null) {
+                this.ui = new Minecraft100PlatformImpl.SoundsUiImpl(this.nexo);
+            }
+            return this.ui;
         }
 
         @Override
@@ -788,27 +797,27 @@ public final class Minecraft121PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> catBlack() {
-            return null;
+            return get("textures/entity/cat/all_black.png");
         }
 
         @Override
         public @Nullable Resource<Image> catRed() {
-            return null;
+            return get("textures/entity/cat/red.png");
         }
 
         @Override
         public @Nullable Resource<Image> catSiamese() {
-            return null;
+            return get("textures/entity/cat/siamese.png");
         }
 
         @Override
         public @Nullable Resource<Image> ozelot() {
-            return null;
+            return get("textures/entity/cat/ocelot.png");
         }
 
         @Override
         public @Nullable Resource<Image> villagerGolem() {
-            return null;
+            return get("textures/entity/iron_golem/iron_golem.png");
         }
 
     }

@@ -275,7 +275,7 @@ public final class Minecraft142PlatformImpl extends VersionedMinecraftPlatformIm
         result.put(Feature.Type.FLUID, buildMap(4, Minecraft100PlatformImpl::applyFluidsMap));
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft131PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(61, Minecraft142PlatformImpl::applyEntitiesMap));
-        result.put(Feature.Type.SOUND, buildMap(280, Minecraft142PlatformImpl::applySoundsMap));
+        result.put(Feature.Type.SOUND, buildMap(279, Minecraft142PlatformImpl::applySoundsMap));
         result.put(Feature.Type.PARTICLE, buildMap(49, Minecraft142PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(208, Minecraft142PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(29, Minecraft121PlatformImpl::applyBiomesMap));
@@ -330,9 +330,9 @@ public final class Minecraft142PlatformImpl extends VersionedMinecraftPlatformIm
                 "block.anvil.destroy", "block.anvil.land", "block.anvil.use", "block.grass.break", "block.gravel.break", "block.sand.break", "block.sand.step", "block.snow.break",
                 "block.snow.step", "block.stone.break", "block.wood.break", "block.wool.break", "entity.bat.ambient", "entity.bat.death", "entity.bat.hurt", "entity.bat.takeoff",
                 "entity.chicken.step", "entity.cow.step", "entity.ender_dragon.death", "entity.ender_dragon.flap", "entity.ender_dragon.growl", "entity.ender_dragon.hurt", "entity.enderman.scream", "entity.enderman.stare",
-                "entity.generic.splash", "entity.generic.swim", "entity.minecart.inside", "entity.minecart.riding", "entity.pig.step", "entity.player.levelup", "entity.sheep.shear", "entity.sheep.step",
-                "entity.skeleton.death", "entity.skeleton.step", "entity.spider.step", "entity.wither.ambient", "entity.wither.death", "entity.wither.hurt", "entity.wither.shoot", "entity.wither.spawn",
-                "entity.wolf.step", "entity.zombie.infect", "entity.zombie.step", "entity.zombie_villager.converted", "entity.zombie_villager.cure"
+                "entity.generic.swim", "entity.minecart.inside", "entity.minecart.riding", "entity.pig.step", "entity.player.levelup", "entity.sheep.shear", "entity.sheep.step", "entity.skeleton.death",
+                "entity.skeleton.step", "entity.spider.step", "entity.wither.ambient", "entity.wither.death", "entity.wither.hurt", "entity.wither.shoot", "entity.wither.spawn", "entity.wolf.step",
+                "entity.zombie.infect", "entity.zombie.step", "entity.zombie_villager.converted", "entity.zombie_villager.cure"
         );
         map.put("damage.hit", "entity.generic.hurt");
         map.put("dig.cloth", "block.wool.break");
@@ -433,6 +433,7 @@ public final class Minecraft142PlatformImpl extends VersionedMinecraftPlatformIm
         private @Nullable SoundsBlock block;
         private @Nullable SoundsEntity entity;
         private @Nullable Minecraft100Platform.SoundsItem item;
+        private @Nullable Minecraft100Platform.SoundsUi ui;
         private @Nullable Minecraft100Platform.SoundsWeather weather;
 
         public SoundsImpl(@NotNull NexoMinecraft nexo) {
@@ -469,6 +470,14 @@ public final class Minecraft142PlatformImpl extends VersionedMinecraftPlatformIm
                 this.item = new Minecraft100PlatformImpl.SoundsItemImpl(this.nexo);
             }
             return this.item;
+        }
+
+        @Override
+        public @NotNull Minecraft100Platform.SoundsUi ui() {
+            if (this.ui == null) {
+                this.ui = new Minecraft100PlatformImpl.SoundsUiImpl(this.nexo);
+            }
+            return this.ui;
         }
 
         @Override
@@ -1177,11 +1186,6 @@ public final class Minecraft142PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         @Override
-        public @NotNull Feature.Identity<SoundBase> genericSplash() {
-            return get("entity.generic.splash");
-        }
-
-        @Override
         public @NotNull Feature.Identity<SoundBase> genericSwim() {
             return get("entity.generic.swim");
         }
@@ -1431,17 +1435,17 @@ public final class Minecraft142PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> cloth1B() {
-            return null;
+            return get("textures/models/armor/leather_layer_1_overlay.png");
         }
 
         @Override
         public @Nullable Resource<Image> cloth2B() {
-            return null;
+            return get("textures/models/armor/leather_layer_2_overlay.png");
         }
 
         @Override
         public @Nullable Resource<Image> witherarmor() {
-            return null;
+            return get("textures/entity/wither/wither_armor.png");
         }
 
     }
@@ -1454,12 +1458,12 @@ public final class Minecraft142PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> beacon() {
-            return null;
+            return get("textures/gui/container/beacon.png");
         }
 
         @Override
         public @Nullable Resource<Image> repair() {
-            return null;
+            return get("textures/gui/container/anvil.png");
         }
 
     }
@@ -1472,12 +1476,12 @@ public final class Minecraft142PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> beacon() {
-            return null;
+            return get("textures/entity/beacon_beam.png");
         }
 
         @Override
         public @Nullable Resource<Image> beam() {
-            return null;
+            return get("textures/entity/beacon_beam.png");
         }
 
     }
@@ -1490,37 +1494,37 @@ public final class Minecraft142PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> bat() {
-            return null;
+            return get("textures/entity/bat.png");
         }
 
         @Override
         public @Nullable Resource<Image> skeletonWither() {
-            return null;
+            return get("textures/entity/skeleton/wither_skeleton.png");
         }
 
         @Override
         public @Nullable Resource<Image> villagerWitch() {
-            return null;
+            return get("textures/entity/witch.png");
         }
 
         @Override
         public @Nullable Resource<Image> wither() {
-            return null;
+            return get("textures/entity/wither/wither.png");
         }
 
         @Override
         public @Nullable Resource<Image> witherInvul() {
-            return null;
+            return get("textures/entity/wither/wither_invulnerable.png");
         }
 
         @Override
         public @Nullable Resource<Image> wolfCollar() {
-            return null;
+            return get("textures/entity/wolf/wolf_collar.png");
         }
 
         @Override
         public @Nullable Resource<Image> zombieVillager() {
-            return null;
+            return get("textures/entity/zombie_villager/zombie_villager.png");
         }
 
     }
@@ -1543,12 +1547,12 @@ public final class Minecraft142PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> carrots() {
-            return null;
+            return get("models/block/carrots_stage0.json");
         }
 
         @Override
         public @Nullable Resource<Model> cobblestoneWall() {
-            return null;
+            return get("models/block/cobblestone_wall_inventory.json");
         }
 
         @Override
@@ -1563,7 +1567,7 @@ public final class Minecraft142PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> mossyCobblestoneWall() {
-            return null;
+            return get("models/block/mossy_cobblestone_wall_inventory.json");
         }
 
         @Override
@@ -1573,7 +1577,7 @@ public final class Minecraft142PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Model> potatoes() {
-            return null;
+            return get("models/block/potatoes_stage0.json");
         }
 
     }

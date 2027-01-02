@@ -293,15 +293,15 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.ITEM, buildMap(784, Minecraft1130PlatformImpl::applyItemsMap));
         result.put(Feature.Type.FLUID, buildMap(5, Minecraft1130PlatformImpl::applyFluidsMap));
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(17, Minecraft1120PlatformImpl::applyItemCategoriesMap));
-        result.put(Feature.Type.ENTITY, buildMap(93, Minecraft1130PlatformImpl::applyEntitiesMap));
-        result.put(Feature.Type.SOUND, buildMap(661, Minecraft1130PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(48, Minecraft1130PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.ENTITY, buildMap(104, Minecraft1130PlatformImpl::applyEntitiesMap));
+        result.put(Feature.Type.SOUND, buildMap(662, Minecraft1130PlatformImpl::applySoundsMap));
+        result.put(Feature.Type.PARTICLE, buildMap(50, Minecraft1130PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(635, Minecraft1130PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(73, Minecraft1130PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(98, Minecraft1120PlatformImpl::applyDecorationsMap));
         result.put(Feature.Type.STRUCTURE, buildMap(20, Minecraft1130PlatformImpl::applyStructuresMap));
         result.put(Feature.Type.WORLD, buildMap(3, Minecraft100PlatformImpl::applyWorldsMap));
-        result.put(Feature.Type.COMMAND, buildMap(65, Minecraft1130PlatformImpl::applyCommandsMap));
+        result.put(Feature.Type.COMMAND, buildMap(66, Minecraft1130PlatformImpl::applyCommandsMap));
         result.put(Feature.Type.data(), buildMap(751, Minecraft1130PlatformImpl::applyDataMap));
         return Map.copyOf(result);
     }
@@ -400,13 +400,21 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
     static void applyEntitiesMap(@NotNull Map<@NotNull String, @NotNull String> map) {
         Minecraft1122PlatformImpl.applyEntitiesMap(map);
         removeAll(map,
-                "Fishing Hook", "command_block_minecart", "commandblock_minecart", "ender_crystal", "evocation_fangs", "evocation_illager", "eye_of_ender_signal", "fireworks_rocket",
-                "illusion_illager", "iron_golem", "snowman", "villager_golem", "vindication_illager", "xp_bottle", "xp_orb", "zombified_piglin"
+                "Fishing Hook", "command_block_minecart", "ender_crystal", "evocation_illager", "eye_of_ender_signal", "illusion_illager", "iron_golem", "snowman",
+                "villager_golem", "vindication_illager", "xp_bottle", "xp_orb", "zombified_piglin"
         );
         putSame(map,
                 "cod", "dolphin", "drowned", "lightning_bolt", "phantom", "player", "pufferfish", "salmon",
                 "trident", "tropical_fish", "turtle"
         );
+        map.put("area_effect cloud", "area_effect_cloud");
+        map.put("armorstand", "armor_stand");
+        map.put("endercrystal", "end_crystal");
+        map.put("item_stack", "item");
+        map.put("thrown_enderpearl", "ender_pearl");
+        map.put("thrown_exp bottle", "experience_bottle");
+        map.put("thrown_potion", "potion");
+        map.put("tipped_arrow", "arrow");
     }
 
     static void applySoundsMap(@NotNull Map<@NotNull String, @NotNull String> map) {
@@ -430,8 +438,8 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
                 "entity.parrot.imitate.vindication_illager", "entity.polar_bear.baby_ambient", "entity.small_magmacube.death", "entity.small_magmacube.hurt", "entity.small_magmacube.squish", "entity.small_slime.death", "entity.small_slime.hurt", "entity.small_slime.jump",
                 "entity.small_slime.squish", "entity.snowman.ambient", "entity.snowman.death", "entity.snowman.hurt", "entity.snowman.shoot", "entity.villager.trading", "entity.vindication_illager.ambient", "entity.vindication_illager.death",
                 "entity.vindication_illager.hurt", "entity.zombie.attack_door_wood", "entity.zombie.break_door_wood", "entity.zombie_pig.ambient", "entity.zombie_pig.angry", "entity.zombie_pig.death", "entity.zombie_pig.hurt", "entity.zombified_piglin.ambient",
-                "entity.zombified_piglin.angry", "entity.zombified_piglin.death", "entity.zombified_piglin.hurt", "record.11", "record.13", "record.blocks", "record.cat", "record.chirp",
-                "record.far", "record.mall", "record.mellohi", "record.stal", "record.strad", "record.wait", "record.ward"
+                "entity.zombified_piglin.angry", "entity.zombified_piglin.death", "entity.zombified_piglin.hurt", "music.nether.nether_wastes", "record.11", "record.13", "record.blocks", "record.cat",
+                "record.chirp", "record.far", "record.mall", "record.mellohi", "record.stal", "record.strad", "record.wait", "record.ward"
         );
         putSame(map,
                 "ambient.underwater.enter", "ambient.underwater.exit", "ambient.underwater.loop", "ambient.underwater.loop.additions", "ambient.underwater.loop.additions.rare", "ambient.underwater.loop.additions.ultra_rare", "block.beacon.activate", "block.beacon.ambient",
@@ -461,13 +469,14 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
     static void applyParticlesMap(@NotNull Map<@NotNull String, @NotNull String> map) {
         Minecraft1110PlatformImpl.applyParticlesMap(map);
         removeAll(map,
-                "angryVillager", "blockcrack", "blockdust", "damageIndicator", "depthsuspend", "dragonbreath", "dripLava", "dripWater",
-                "droplet", "enchantmenttable", "endRod", "explode", "fallingdust", "fireworksSpark", "happyVillager", "hugeexplosion",
-                "iconcrack", "instantSpell", "largeexplode", "largesmoke", "magicCrit", "mobSpell", "mobappearance", "reddust",
-                "slime", "snowballpoof", "spell", "suspended", "sweepAttack", "totem", "townaura", "wake",
-                "witchMagic"
+                "angryVillager", "block_marker", "blockcrack", "blockdust", "damageIndicator", "depthsuspend", "dragonbreath", "dripLava",
+                "dripWater", "droplet", "enchantmenttable", "endRod", "explode", "fallingdust", "fireworksSpark", "happyVillager",
+                "hugeexplosion", "iconcrack", "instantSpell", "largeexplode", "largesmoke", "magicCrit", "mobSpell", "mobappearance",
+                "reddust", "slime", "snowballpoof", "spell", "suspended", "sweepAttack", "totem", "townaura",
+                "wake", "witchMagic"
         );
         putSame(map, "bubble_column_up", "bubble_pop", "current_down", "dolphin", "nautilus", "squid_ink");
+        map.put("ambient_entity_effect", "entity_effect");
     }
 
     static void applyLootsMap(@NotNull Map<@NotNull String, @NotNull String> map) {
@@ -523,6 +532,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
     static void applyCommandsMap(@NotNull Map<@NotNull String, @NotNull String> map) {
         Minecraft1120PlatformImpl.applyCommandsMap(map);
+        removeAll(map, "item");
         putSame(map, "bossbar", "data", "datapack", "experience", "tag", "team");
     }
 
@@ -2700,18 +2710,13 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
         }
 
         @Override
-        public @NotNull Feature.Identity<EntityBase> areaEffectCloud() {
-            return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "area_effect cloud"));
-        }
-
-        @Override
         public @NotNull Feature.Identity<EntityBase> areaEffectCloud_2() {
             return get("area_effect_cloud");
         }
 
         @Override
         public @NotNull Feature.Identity<EntityBase> armorstand() {
-            return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "armorstand"));
+            return get("armor_stand");
         }
 
         @Override
@@ -2721,7 +2726,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @NotNull Feature.Identity<EntityBase> commandblockMinecart() {
-            return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "commandblock_minecart"));
+            return get("command_block_minecart");
         }
 
         @Override
@@ -2736,22 +2741,22 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @NotNull Feature.Identity<EntityBase> endercrystal() {
-            return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "endercrystal"));
+            return get("end_crystal");
         }
 
         @Override
         public @NotNull Feature.Identity<EntityBase> evocationFangs() {
-            return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "evocation_fangs"));
+            return get("evoker_fangs");
         }
 
         @Override
         public @NotNull Feature.Identity<EntityBase> fireworksRocket() {
-            return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "fireworks_rocket"));
+            return get("firework_rocket");
         }
 
         @Override
         public @NotNull Feature.Identity<EntityBase> itemStack() {
-            return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "item_stack"));
+            return get("item");
         }
 
         @Override
@@ -2781,22 +2786,22 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @NotNull Feature.Identity<EntityBase> thrownEnderpearl() {
-            return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "thrown_enderpearl"));
+            return get("ender_pearl");
         }
 
         @Override
         public @NotNull Feature.Identity<EntityBase> thrownExpBottle() {
-            return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "thrown_exp bottle"));
+            return get("experience_bottle");
         }
 
         @Override
         public @NotNull Feature.Identity<EntityBase> thrownPotion() {
-            return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "thrown_potion"));
+            return get("potion");
         }
 
         @Override
         public @NotNull Feature.Identity<EntityBase> tippedArrow() {
-            return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "tipped_arrow"));
+            return get("arrow");
         }
 
         @Override
@@ -3453,7 +3458,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
     }
 
-    static class SoundsMusicImpl extends Minecraft172PlatformImpl.SoundsMusicImpl implements SoundsMusic {
+    static class SoundsMusicImpl extends Minecraft190PlatformImpl.SoundsMusicImpl implements SoundsMusic {
 
         public SoundsMusicImpl(@NotNull NexoMinecraft nexo) {
             super(nexo);
@@ -3461,7 +3466,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @NotNull Feature.Identity<SoundBase> nether() {
-            return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music.nether"));
+            return get("music.nether.nether_wastes");
         }
 
         @Override
@@ -3479,12 +3484,12 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @NotNull Feature.Identity<ParticleBase> ambientEntityEffect() {
-            return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "ambient_entity_effect"));
+            return get("entity_effect");
         }
 
         @Override
         public @NotNull Feature.Identity<ParticleBase> barrier() {
-            return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "barrier"));
+            return get("block_marker");
         }
 
         @Override
@@ -4782,7 +4787,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @NotNull Feature.Identity<CommandBase> replaceitem() {
-            return Feature.Identity.unbound(Feature.Type.COMMAND, Location.of("minecraft", "replaceitem"));
+            return get("item");
         }
 
         @Override
@@ -8665,26 +8670,6 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
         }
 
         @Override
-        public @Nullable Resource<Image> beetrootsStage0() {
-            return get("textures/block/beetroots_stage0.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> beetrootsStage1() {
-            return get("textures/block/beetroots_stage1.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> beetrootsStage2() {
-            return get("textures/block/beetroots_stage2.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> beetrootsStage3() {
-            return get("textures/block/beetroots_stage3.png");
-        }
-
-        @Override
         public @Nullable Resource<Image> birchDoorBottom() {
             return get("textures/block/birch_door_bottom.png");
         }
@@ -8900,26 +8885,6 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
         }
 
         @Override
-        public @Nullable Resource<Image> carrotsStage0() {
-            return get("textures/block/carrots_stage0.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> carrotsStage1() {
-            return get("textures/block/carrots_stage1.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> carrotsStage2() {
-            return get("textures/block/carrots_stage2.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> carrotsStage3() {
-            return get("textures/block/carrots_stage3.png");
-        }
-
-        @Override
         public @Nullable Resource<Image> carvedPumpkin() {
             return get("textures/block/carved_pumpkin.png");
         }
@@ -8957,21 +8922,6 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
         @Override
         public @Nullable Resource<Image> cobweb() {
             return get("textures/block/cobweb.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> cocoaStage0() {
-            return get("textures/block/cocoa_stage0.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> cocoaStage1() {
-            return get("textures/block/cocoa_stage1.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> cocoaStage2() {
-            return get("textures/block/cocoa_stage2.png");
         }
 
         @Override
@@ -9256,7 +9206,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> grass() {
-            return null;
+            return get("textures/block/short_grass.png");
         }
 
         @Override
@@ -9665,21 +9615,6 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
         }
 
         @Override
-        public @Nullable Resource<Image> netherWartStage0() {
-            return get("textures/block/nether_wart_stage0.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> netherWartStage1() {
-            return get("textures/block/nether_wart_stage1.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> netherWartStage2() {
-            return get("textures/block/nether_wart_stage2.png");
-        }
-
-        @Override
         public @Nullable Resource<Image> noteBlock() {
             return get("textures/block/note_block.png");
         }
@@ -9872,26 +9807,6 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
         @Override
         public @Nullable Resource<Image> poppy() {
             return get("textures/block/poppy.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> potatoesStage0() {
-            return get("textures/block/potatoes_stage0.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> potatoesStage1() {
-            return get("textures/block/potatoes_stage1.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> potatoesStage2() {
-            return get("textures/block/potatoes_stage2.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> potatoesStage3() {
-            return get("textures/block/potatoes_stage3.png");
         }
 
         @Override
@@ -10297,46 +10212,6 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
         @Override
         public @Nullable Resource<Image> wetSponge() {
             return get("textures/block/wet_sponge.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> wheatStage0() {
-            return get("textures/block/wheat_stage0.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> wheatStage1() {
-            return get("textures/block/wheat_stage1.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> wheatStage2() {
-            return get("textures/block/wheat_stage2.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> wheatStage3() {
-            return get("textures/block/wheat_stage3.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> wheatStage4() {
-            return get("textures/block/wheat_stage4.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> wheatStage5() {
-            return get("textures/block/wheat_stage5.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> wheatStage6() {
-            return get("textures/block/wheat_stage6.png");
-        }
-
-        @Override
-        public @Nullable Resource<Image> wheatStage7() {
-            return get("textures/block/wheat_stage7.png");
         }
 
         @Override
@@ -10837,6 +10712,11 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
         }
 
         @Override
+        public @Nullable Resource<Image> book() {
+            return get("textures/item/book.png");
+        }
+
+        @Override
         public @Nullable Resource<Image> bow() {
             return get("textures/item/bow.png");
         }
@@ -10848,7 +10728,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> cactusGreen() {
-            return null;
+            return get("textures/item/green_dye.png");
         }
 
         @Override
@@ -10923,7 +10803,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> dandelionYellow() {
-            return null;
+            return get("textures/item/yellow_dye.png");
         }
 
         @Override
@@ -11298,7 +11178,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> roseRed() {
-            return null;
+            return get("textures/item/red_dye.png");
         }
 
         @Override
@@ -11313,7 +11193,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> scute() {
-            return null;
+            return get("textures/item/turtle_scute.png");
         }
 
         @Override
@@ -12399,7 +12279,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Model> oakDoorBottom() {
-            return null;
+            return get("models/block/oak_door_bottom_left.json");
         }
 
         @Override
@@ -12409,7 +12289,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Model> oakDoorTop() {
-            return null;
+            return get("models/block/oak_door_top_left.json");
         }
 
         @Override
@@ -14940,7 +14820,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Color blackTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_black");
         }
 
         @Override
@@ -14950,7 +14830,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Color blueTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_blue");
         }
 
         @Override
@@ -14960,7 +14840,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Color brownTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_brown");
         }
 
         @Override
@@ -14975,7 +14855,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Color cyanTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_cyan");
         }
 
         @Override
@@ -15015,7 +14895,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Color grayTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_gray");
         }
 
         @Override
@@ -15025,7 +14905,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Color greenTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_green");
         }
 
         @Override
@@ -15050,17 +14930,17 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Color lightBlueTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_light_blue");
         }
 
         @Override
         public @Nullable Color lightGray() {
-            return null;
+            return MinecraftColors.resolve("map/color_light_gray");
         }
 
         @Override
         public @Nullable Color lightGrayTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_light_gray");
         }
 
         @Override
@@ -15070,7 +14950,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Color limeTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_light_green");
         }
 
         @Override
@@ -15080,7 +14960,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Color magentaTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_magenta");
         }
 
         @Override
@@ -15095,7 +14975,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Color orangeTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_orange");
         }
 
         @Override
@@ -15105,7 +14985,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Color pinkTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_pink");
         }
 
         @Override
@@ -15115,7 +14995,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Color purpleTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_purple");
         }
 
         @Override
@@ -15130,7 +15010,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Color redTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_red");
         }
 
         @Override
@@ -15160,7 +15040,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Color whiteTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_white");
         }
 
         @Override
@@ -15180,7 +15060,7 @@ public final class Minecraft1130PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Color yellowTerracotta() {
-            return null;
+            return MinecraftColors.resolve("map/terracotta_yellow");
         }
 
     }

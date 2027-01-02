@@ -87,6 +87,8 @@ public interface Minecraft100Platform extends MinecraftPlatform.Versioned {
 
         @NotNull SoundsItem item();
 
+        @NotNull SoundsUi ui();
+
         @NotNull SoundsWeather weather();
 
     }
@@ -1115,13 +1117,13 @@ public interface Minecraft100Platform extends MinecraftPlatform.Versioned {
     @ApiStatus.NonExtendable
     interface SoundsBlock {
 
-        @NotNull Feature.Identity<SoundBase> dispenserDispense();
+        @NotNull Feature.Identity<SoundBase> chestClose();
 
-        @NotNull Feature.Identity<SoundBase> enderChestClose();
-
-        @NotNull Feature.Identity<SoundBase> enderChestOpen();
+        @NotNull Feature.Identity<SoundBase> chestOpen();
 
         @NotNull Feature.Identity<SoundBase> fireAmbient();
+
+        @NotNull Feature.Identity<SoundBase> glassBreak();
 
         @NotNull Feature.Identity<SoundBase> grassStep();
 
@@ -1192,8 +1194,6 @@ public interface Minecraft100Platform extends MinecraftPlatform.Versioned {
 
         @NotNull Feature.Identity<SoundBase> experienceOrbPickup();
 
-        @NotNull Feature.Identity<SoundBase> fishingBobberSplash();
-
         @NotNull Feature.Identity<SoundBase> genericBigFall();
 
         @NotNull Feature.Identity<SoundBase> genericDrink();
@@ -1205,6 +1205,8 @@ public interface Minecraft100Platform extends MinecraftPlatform.Versioned {
         @NotNull Feature.Identity<SoundBase> genericHurt();
 
         @NotNull Feature.Identity<SoundBase> genericSmallFall();
+
+        @NotNull Feature.Identity<SoundBase> genericSplash();
 
         @NotNull Feature.Identity<SoundBase> ghastAmbient();
 
@@ -1254,8 +1256,6 @@ public interface Minecraft100Platform extends MinecraftPlatform.Versioned {
 
         @NotNull Feature.Identity<SoundBase> spiderDeath();
 
-        @NotNull Feature.Identity<SoundBase> splashPotionBreak();
-
         @NotNull Feature.Identity<SoundBase> wolfAmbient();
 
         @NotNull Feature.Identity<SoundBase> wolfDeath();
@@ -1294,9 +1294,16 @@ public interface Minecraft100Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
+    interface SoundsUi {
+
+        @NotNull Feature.Identity<SoundBase> buttonClick();
+
+    }
+
+    @ApiStatus.NonExtendable
     interface SoundsWeather {
 
-        @NotNull Feature.Identity<SoundBase> rainAbove();
+        @NotNull Feature.Identity<SoundBase> rain();
 
     }
 

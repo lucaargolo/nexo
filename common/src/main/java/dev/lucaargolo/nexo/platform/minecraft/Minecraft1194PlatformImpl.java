@@ -288,7 +288,7 @@ public final class Minecraft1194PlatformImpl extends VersionedMinecraftPlatformI
         result.put(Feature.Type.ITEM_CATEGORY, buildMap(14, Minecraft1193PlatformImpl::applyItemCategoriesMap));
         result.put(Feature.Type.ENTITY, buildMap(124, Minecraft1194PlatformImpl::applyEntitiesMap));
         result.put(Feature.Type.SOUND, buildMap(1454, Minecraft1194PlatformImpl::applySoundsMap));
-        result.put(Feature.Type.PARTICLE, buildMap(92, Minecraft1190PlatformImpl::applyParticlesMap));
+        result.put(Feature.Type.PARTICLE, buildMap(94, Minecraft1194PlatformImpl::applyParticlesMap));
         result.put(Feature.Type.LOOT, buildMap(1079, Minecraft1194PlatformImpl::applyLootsMap));
         result.put(Feature.Type.BIOME, buildMap(63, Minecraft1190PlatformImpl::applyBiomesMap));
         result.put(Feature.Type.DECORATION, buildMap(231, Minecraft1194PlatformImpl::applyDecorationsMap));
@@ -343,6 +343,11 @@ public final class Minecraft1194PlatformImpl extends VersionedMinecraftPlatformI
         );
         map.put("item.brush.brush_sand_completed", "item.brush.brushing.sand.complete");
         map.put("item.brush.brushing", "item.brush.brushing.generic");
+    }
+
+    static void applyParticlesMap(@NotNull Map<@NotNull String, @NotNull String> map) {
+        Minecraft1190PlatformImpl.applyParticlesMap(map);
+        map.put("falling_cherry_leaves", "cherry_leaves");
     }
 
     static void applyLootsMap(@NotNull Map<@NotNull String, @NotNull String> map) {
@@ -1558,7 +1563,7 @@ public final class Minecraft1194PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @NotNull Feature.Identity<ParticleBase> fallingCherryLeaves() {
-            return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "falling_cherry_leaves"));
+            return get("cherry_leaves");
         }
 
         @Override
@@ -2177,22 +2182,22 @@ public final class Minecraft1194PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> decoratedPotPotteryPatternArcher() {
-            return null;
+            return get("textures/entity/decorated_pot/archer_pottery_pattern.png");
         }
 
         @Override
         public @Nullable Resource<Image> decoratedPotPotteryPatternArmsUp() {
-            return null;
+            return get("textures/entity/decorated_pot/arms_up_pottery_pattern.png");
         }
 
         @Override
         public @Nullable Resource<Image> decoratedPotPotteryPatternPrize() {
-            return null;
+            return get("textures/entity/decorated_pot/prize_pottery_pattern.png");
         }
 
         @Override
         public @Nullable Resource<Image> decoratedPotPotteryPatternSkull() {
-            return null;
+            return get("textures/entity/decorated_pot/skull_pottery_pattern.png");
         }
 
         @Override
@@ -2220,7 +2225,7 @@ public final class Minecraft1194PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> containerLegacySmithing() {
-            return null;
+            return get("textures/gui/container/smithing.png");
         }
 
         @Override
@@ -2245,7 +2250,7 @@ public final class Minecraft1194PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> lightDirtBackground() {
-            return null;
+            return get("textures/gui/menu_background.png");
         }
 
         @Override
@@ -2398,22 +2403,22 @@ public final class Minecraft1194PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> potteryShardArcher() {
-            return null;
+            return get("textures/item/archer_pottery_sherd.png");
         }
 
         @Override
         public @Nullable Resource<Image> potteryShardArmsUp() {
-            return null;
+            return get("textures/item/arms_up_pottery_sherd.png");
         }
 
         @Override
         public @Nullable Resource<Image> potteryShardPrize() {
-            return null;
+            return get("textures/item/prize_pottery_sherd.png");
         }
 
         @Override
         public @Nullable Resource<Image> potteryShardSkull() {
-            return null;
+            return get("textures/item/skull_pottery_sherd.png");
         }
 
         @Override

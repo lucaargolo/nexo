@@ -4215,7 +4215,19 @@ public interface Minecraft1130Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface SoundsMusic extends Minecraft172Platform.SoundsMusic {
+    interface SoundsMusic {
+
+        @NotNull Feature.Identity<SoundBase> creative();
+
+        @NotNull Feature.Identity<SoundBase> credits();
+
+        @NotNull Feature.Identity<SoundBase> dragon();
+
+        @NotNull Feature.Identity<SoundBase> end();
+
+        @NotNull Feature.Identity<SoundBase> game();
+
+        @NotNull Feature.Identity<SoundBase> menu();
 
         @NotNull Feature.Identity<SoundBase> nether();
 
@@ -4224,23 +4236,107 @@ public interface Minecraft1130Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Particles extends Minecraft1110Platform.Particles {
+    interface Particles {
 
         @NotNull Feature.Identity<ParticleBase> ambientEntityEffect();
 
+        @NotNull Feature.Identity<ParticleBase> angryVillager();
+
         @NotNull Feature.Identity<ParticleBase> barrier();
+
+        @NotNull Feature.Identity<ParticleBase> block();
+
+        @NotNull Feature.Identity<ParticleBase> bubble();
 
         @NotNull Feature.Identity<ParticleBase> bubbleColumnUp();
 
         @NotNull Feature.Identity<ParticleBase> bubblePop();
 
+        @NotNull Feature.Identity<ParticleBase> cloud();
+
+        @NotNull Feature.Identity<ParticleBase> crit();
+
         @NotNull Feature.Identity<ParticleBase> currentDown();
+
+        @NotNull Feature.Identity<ParticleBase> damageIndicator();
 
         @NotNull Feature.Identity<ParticleBase> dolphin();
 
+        @NotNull Feature.Identity<ParticleBase> dragonBreath();
+
+        @NotNull Feature.Identity<ParticleBase> drippingLava();
+
+        @NotNull Feature.Identity<ParticleBase> drippingWater();
+
+        @NotNull Feature.Identity<ParticleBase> dust();
+
+        @NotNull Feature.Identity<ParticleBase> effect();
+
+        @NotNull Feature.Identity<ParticleBase> elderGuardian();
+
+        @NotNull Feature.Identity<ParticleBase> enchant();
+
+        @NotNull Feature.Identity<ParticleBase> enchantedHit();
+
+        @NotNull Feature.Identity<ParticleBase> endRod();
+
+        @NotNull Feature.Identity<ParticleBase> entityEffect();
+
+        @NotNull Feature.Identity<ParticleBase> explosion();
+
+        @NotNull Feature.Identity<ParticleBase> explosionEmitter();
+
+        @NotNull Feature.Identity<ParticleBase> fallingDust();
+
+        @NotNull Feature.Identity<ParticleBase> firework();
+
+        @NotNull Feature.Identity<ParticleBase> fishing();
+
+        @NotNull Feature.Identity<ParticleBase> flame();
+
+        @NotNull Feature.Identity<ParticleBase> happyVillager();
+
+        @NotNull Feature.Identity<ParticleBase> heart();
+
+        @NotNull Feature.Identity<ParticleBase> instantEffect();
+
+        @NotNull Feature.Identity<ParticleBase> item();
+
+        @NotNull Feature.Identity<ParticleBase> itemSlime();
+
+        @NotNull Feature.Identity<ParticleBase> itemSnowball();
+
+        @NotNull Feature.Identity<ParticleBase> largeSmoke();
+
+        @NotNull Feature.Identity<ParticleBase> lava();
+
+        @NotNull Feature.Identity<ParticleBase> mycelium();
+
         @NotNull Feature.Identity<ParticleBase> nautilus();
 
+        @NotNull Feature.Identity<ParticleBase> note();
+
+        @NotNull Feature.Identity<ParticleBase> poof();
+
+        @NotNull Feature.Identity<ParticleBase> portal();
+
+        @NotNull Feature.Identity<ParticleBase> rain();
+
+        @NotNull Feature.Identity<ParticleBase> smoke();
+
+        @NotNull Feature.Identity<ParticleBase> spit();
+
+        @NotNull Feature.Identity<ParticleBase> splash();
+
         @NotNull Feature.Identity<ParticleBase> squidInk();
+
+        @NotNull Feature.Identity<ParticleBase> sweepAttack();
+
+        @NotNull Feature.Identity<ParticleBase> totemOfUndying();
+
+        @NotNull Feature.Identity<ParticleBase> underwater();
+
+        @NotNull Feature.Identity<ParticleBase> witch();
 
     }
 
@@ -5800,21 +5896,139 @@ public interface Minecraft1130Platform extends MinecraftPlatform.Versioned {
     }
 
     @ApiStatus.NonExtendable
-    interface Commands extends Minecraft1120Platform.Commands {
+    interface Commands {
+
+        @NotNull Feature.Identity<CommandBase> advancement();
+
+        @NotNull Feature.Identity<CommandBase> ban();
+
+        @NotNull Feature.Identity<CommandBase> banIp();
+
+        @NotNull Feature.Identity<CommandBase> banlist();
 
         @NotNull Feature.Identity<CommandBase> bossbar();
+
+        @NotNull Feature.Identity<CommandBase> clear();
+
+        @NotNull Feature.Identity<CommandBase> cloneCommand();
 
         @NotNull Feature.Identity<CommandBase> data();
 
         @NotNull Feature.Identity<CommandBase> datapack();
 
+        @NotNull Feature.Identity<CommandBase> debug();
+
+        @NotNull Feature.Identity<CommandBase> defaultgamemode();
+
+        @NotNull Feature.Identity<CommandBase> deop();
+
+        @NotNull Feature.Identity<CommandBase> difficulty();
+
+        @NotNull Feature.Identity<CommandBase> effect();
+
+        @NotNull Feature.Identity<CommandBase> enchant();
+
+        @NotNull Feature.Identity<CommandBase> execute();
+
         @NotNull Feature.Identity<CommandBase> experience();
 
+        @NotNull Feature.Identity<CommandBase> fill();
+
+        @NotNull Feature.Identity<CommandBase> function();
+
+        @NotNull Feature.Identity<CommandBase> gamemode();
+
+        @NotNull Feature.Identity<CommandBase> gamerule();
+
+        @NotNull Feature.Identity<CommandBase> give();
+
+        @NotNull Feature.Identity<CommandBase> help();
+
+        @NotNull Feature.Identity<CommandBase> kick();
+
+        @NotNull Feature.Identity<CommandBase> kill();
+
+        @NotNull Feature.Identity<CommandBase> list();
+
+        @NotNull Feature.Identity<CommandBase> locate();
+
+        @NotNull Feature.Identity<CommandBase> me();
+
+        @NotNull Feature.Identity<CommandBase> msg();
+
+        @NotNull Feature.Identity<CommandBase> op();
+
+        @NotNull Feature.Identity<CommandBase> pardon();
+
+        @NotNull Feature.Identity<CommandBase> pardonIp();
+
+        @NotNull Feature.Identity<CommandBase> particle();
+
+        @NotNull Feature.Identity<CommandBase> playsound();
+
+        @NotNull Feature.Identity<CommandBase> publish();
+
+        @NotNull Feature.Identity<CommandBase> recipe();
+
+        @NotNull Feature.Identity<CommandBase> reload();
+
         @NotNull Feature.Identity<CommandBase> replaceitem();
+
+        @NotNull Feature.Identity<CommandBase> saveAll();
+
+        @NotNull Feature.Identity<CommandBase> saveOff();
+
+        @NotNull Feature.Identity<CommandBase> saveOn();
+
+        @NotNull Feature.Identity<CommandBase> say();
+
+        @NotNull Feature.Identity<CommandBase> scoreboard();
+
+        @NotNull Feature.Identity<CommandBase> seed();
+
+        @NotNull Feature.Identity<CommandBase> setblock();
+
+        @NotNull Feature.Identity<CommandBase> setidletimeout();
+
+        @NotNull Feature.Identity<CommandBase> setworldspawn();
+
+        @NotNull Feature.Identity<CommandBase> spawnpoint();
+
+        @NotNull Feature.Identity<CommandBase> spreadplayers();
+
+        @NotNull Feature.Identity<CommandBase> stop();
+
+        @NotNull Feature.Identity<CommandBase> stopsound();
+
+        @NotNull Feature.Identity<CommandBase> summon();
 
         @NotNull Feature.Identity<CommandBase> tag();
 
         @NotNull Feature.Identity<CommandBase> team();
+
+        @NotNull Feature.Identity<CommandBase> teleport();
+
+        @NotNull Feature.Identity<CommandBase> tell();
+
+        @NotNull Feature.Identity<CommandBase> tellraw();
+
+        @NotNull Feature.Identity<CommandBase> time();
+
+        @NotNull Feature.Identity<CommandBase> title();
+
+        @NotNull Feature.Identity<CommandBase> tp();
+
+        @NotNull Feature.Identity<CommandBase> trigger();
+
+        @NotNull Feature.Identity<CommandBase> w();
+
+        @NotNull Feature.Identity<CommandBase> weather();
+
+        @NotNull Feature.Identity<CommandBase> whitelist();
+
+        @NotNull Feature.Identity<CommandBase> worldborder();
+
+        @NotNull Feature.Identity<CommandBase> xp();
 
     }
 
