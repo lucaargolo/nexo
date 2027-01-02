@@ -94,6 +94,15 @@ public final class ColorCatalogs {
         Map<String, Set<String>> idsByRelease = new LinkedHashMap<>();
         snapshots.forEach(s -> idsByRelease.put(s.version(), extractColorIds(indexesByVersion.get(s.version()))));
         Set<String> currentIds = idsByRelease.getOrDefault(currentVersion, Set.of());
+        Map<String, String> canonicalToCurrent = new LinkedHashMap<>();
+        for (String curId : new TreeSet<>(currentIds)) {
+            String canonical = canonicalColorId(curId);
+            if (curId.equals(canonical)) {
+                canonicalToCurrent.put(canonical, curId);
+            } else {
+                canonicalToCurrent.putIfAbsent(canonical, curId);
+            }
+        }
         Map<String, List<ColorEntry>> entries = new LinkedHashMap<>();
         idsByRelease.forEach((ver, ids) -> {
             List<ColorEntry> colors = new ArrayList<>();
@@ -101,7 +110,7 @@ public final class ColorCatalogs {
                 int slash = id.indexOf('/');
                 String leaf = slash >= 0 ? id.substring(slash + 1) : id;
                 String method = MinecraftNaming.toMethodName(leaf);
-                String target = canonicalTargetId(id, currentIds);
+                String target = currentIds.contains(id) ? id : canonicalToCurrent.getOrDefault(canonicalColorId(id), id);
                 colors.add(new ColorEntry(method, id, target));
             }
             entries.put(ver, List.copyOf(colors));
@@ -188,10 +197,7 @@ public final class ColorCatalogs {
         }
     }
 
-    private static String canonicalTargetId(String id, Set<String> currentIds) {
-        if (currentIds.contains(id)) {
-            return id;
-        }
+    private static String canonicalColorId(String id) {
         if ("dye/silver".equals(id)) {
             return "dye/light_gray";
         }
@@ -213,10 +219,7 @@ public final class ColorCatalogs {
                     case "silver" -> "light_gray";
                     default -> clayColor;
                 };
-                String mapped = "map/terracotta_" + clayColor;
-                if (currentIds.contains(mapped)) {
-                    return mapped;
-                }
+                return "map/terracotta_" + clayColor;
             }
             if (base.endsWith("_terracotta")) {
                 String clayColor = base.substring(0, base.length() - "_terracotta".length());
@@ -225,21 +228,16 @@ public final class ColorCatalogs {
                     case "silver" -> "light_gray";
                     default -> clayColor;
                 };
-                String mapped = "map/terracotta_" + clayColor;
-                if (currentIds.contains(mapped)) {
-                    return mapped;
-                }
+                return "map/terracotta_" + clayColor;
             }
-            if ("light_gray".equals(base) && currentIds.contains("map/color_light_gray")) {
+            if ("light_gray".equals(base)) {
                 return "map/color_light_gray";
             }
             String alias = LEGACY_MAP_COLOR_ALIASES.get(base);
-            if (alias != null && currentIds.contains("map/" + alias)) {
+            if (alias != null) {
                 return "map/" + alias;
             }
-            if (currentIds.contains("map/" + base)) {
-                return "map/" + base;
-            }
+            return "map/" + base;
         }
         return id;
     }

@@ -1480,7 +1480,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> bannerBannerBase() {
-            return null;
+            return get("textures/entity/banner_base.png");
         }
 
         @Override
@@ -1530,7 +1530,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> catCatAllBlack() {
-            return null;
+            return get("textures/entity/cat/all_black.png");
         }
 
         @Override
@@ -1550,7 +1550,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> catCatBritishShorthair() {
-            return null;
+            return get("textures/entity/cat/british_shorthair.png");
         }
 
         @Override
@@ -1560,7 +1560,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> catCatCalico() {
-            return null;
+            return get("textures/entity/cat/calico.png");
         }
 
         @Override
@@ -1575,7 +1575,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> catCatJellie() {
-            return null;
+            return get("textures/entity/cat/jellie.png");
         }
 
         @Override
@@ -1585,7 +1585,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> catCatPersian() {
-            return null;
+            return get("textures/entity/cat/persian.png");
         }
 
         @Override
@@ -1595,7 +1595,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> catCatRagdoll() {
-            return null;
+            return get("textures/entity/cat/ragdoll.png");
         }
 
         @Override
@@ -1605,7 +1605,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> catCatRed() {
-            return null;
+            return get("textures/entity/cat/red.png");
         }
 
         @Override
@@ -1615,7 +1615,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> catCatSiamese() {
-            return null;
+            return get("textures/entity/cat/siamese.png");
         }
 
         @Override
@@ -1625,7 +1625,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> catCatTabby() {
-            return null;
+            return get("textures/entity/cat/tabby.png");
         }
 
         @Override
@@ -1635,7 +1635,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> catCatWhite() {
-            return null;
+            return get("textures/entity/cat/white.png");
         }
 
         @Override
@@ -1660,7 +1660,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> chickenChickenTemperate() {
-            return null;
+            return get("textures/entity/chicken.png");
         }
 
         @Override
@@ -1720,7 +1720,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> cowCowTemperate() {
-            return null;
+            return get("textures/entity/cow/cow.png");
         }
 
         @Override
@@ -1740,7 +1740,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> cowMooshroomBrown() {
-            return null;
+            return get("textures/entity/cow/brown_mooshroom.png");
         }
 
         @Override
@@ -1750,7 +1750,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> cowMooshroomRed() {
-            return null;
+            return get("textures/entity/cow/red_mooshroom.png");
         }
 
         @Override
@@ -1785,7 +1785,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> endermiteEndermite() {
-            return null;
+            return get("textures/entity/endermite.png");
         }
 
         @Override
@@ -2120,7 +2120,7 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> pigPigTemperate() {
-            return null;
+            return get("textures/entity/pig/pig.png");
         }
 
         @Override
@@ -2300,12 +2300,12 @@ public final class Minecraft2610PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> tridentTrident() {
-            return null;
+            return get("textures/entity/trident.png");
         }
 
         @Override
         public @Nullable Resource<Image> tridentTridentRiptide() {
-            return null;
+            return get("textures/entity/trident_riptide.png");
         }
 
         @Override

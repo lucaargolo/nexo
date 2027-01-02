@@ -2891,7 +2891,7 @@ public final class Minecraft161PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> catBlack() {
-            return get("textures/entity/cat/black.png");
+            return get("textures/entity/cat/all_black.png");
         }
 
         @Override

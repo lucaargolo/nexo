@@ -347,10 +347,10 @@ public final class CatalogMappings {
                 if (resolved == null) {
                     String norm = MinecraftNaming.legacyIdentifier(id);
                     String candidate = switch (spec.key()) {
-                        case "entities" -> EARLY_ENTITIES.getOrDefault(norm, preFlat ? norm : null);
+                        case "entities" -> resolveBidirectional(id, norm, EARLY_ENTITIES, curIds, preFlat);
                         case "biomes" -> preFlat ? EARLY_BIOMES.getOrDefault(norm, norm) : null;
-                        case "particles" -> HISTORICAL_PARTICLES.get(id);
-                        case "commands" -> HISTORICAL_COMMANDS.get(id);
+                        case "particles" -> resolveBidirectional(id, id, HISTORICAL_PARTICLES, curIds, false);
+                        case "commands" -> resolveBidirectional(id, id, HISTORICAL_COMMANDS, curIds, false);
                         case "sounds" -> preFlat && "mob.slime".equals(id) ? "entity.slime.squish" : null;
                         default -> null;
                     };
@@ -395,6 +395,8 @@ public final class CatalogMappings {
         Map<String, String> attrToCur = resolveAttributes(snap, isCurrent, currentData, latestData, dataContext);
         Map<String, String> propToCur = resolveProperties(snap, isCurrent, currentData, featureMaps.get("blocks"), featureMaps.get("fluids"));
 
+        ImageCatalogs.ImageIndex imageIndex = ImageCatalogs.buildIndex(currentVersion, currentCatalogs.resources().get("images"));
+        Map<String, String> canonicalModelToCurrent = buildCanonicalModelIndex(currentCatalogs.resources().get("models"));
         Map<String, Map<String, String>> resourceMaps = new LinkedHashMap<>();
         for (ResourceSpec spec : VersionSnapshot.RESOURCE_SPECS) {
             Map<String, String> present = new TreeMap<>();
@@ -402,7 +404,7 @@ public final class CatalogMappings {
             for (String id : snap.catalogs().resources().get(spec.key())) {
                 if ("images".equals(spec.key())) {
                     String target = ImageCatalogs.resolveImage(
-                            snap.version(), id, curSet,
+                            snap.version(), id, imageIndex,
                             lookupMaps.getOrDefault("blocks", Map.of()),
                             lookupMaps.getOrDefault("items", Map.of())
                     );
@@ -412,7 +414,10 @@ public final class CatalogMappings {
                 } else if ("shaders".equals(spec.key()) || curSet.contains(id)) {
                     present.put(id, id);
                 } else if ("models".equals(spec.key())) {
-                    String target = resolveSyntheticModel(id, lookupMaps.getOrDefault("blocks", Map.of()), lookupMaps.getOrDefault("items", Map.of()), curSet);
+                    String target = resolveSyntheticModel(
+                            id, lookupMaps.getOrDefault("blocks", Map.of()), lookupMaps.getOrDefault("items", Map.of()),
+                            curSet, canonicalModelToCurrent
+                    );
                     if (target != null) {
                         present.put(id, target);
                     }
@@ -614,20 +619,61 @@ public final class CatalogMappings {
         return null;
     }
 
-    private static String resolveSyntheticModel(String id, Map<String, String> blockMap, Map<String, String> itemMap, Set<String> currentModels) {
+    private static String resolveBidirectional(String id, String norm, Map<String, String> aliases, Set<String> curIds, boolean allowNorm) {
+        String forward = aliases.getOrDefault(id, aliases.get(norm));
+        if (forward != null && curIds.contains(forward)) {
+            return forward;
+        }
+        for (Map.Entry<String, String> entry : aliases.entrySet()) {
+            if (entry.getValue().equals(id) && curIds.contains(entry.getKey())) {
+                return entry.getKey();
+            }
+        }
+        return allowNorm && curIds.contains(norm) ? norm : null;
+    }
+
+    private static Map<String, String> buildCanonicalModelIndex(Set<String> currentModels) {
+        Map<String, String> index = new LinkedHashMap<>();
+        for (String curId : new TreeSet<>(currentModels)) {
+            String canonical = canonicalModelId(curId);
+            if (curId.equals(canonical)) {
+                index.put(canonical, curId);
+            } else {
+                index.putIfAbsent(canonical, curId);
+            }
+        }
+        return Map.copyOf(index);
+    }
+
+    private static String canonicalModelId(String id) {
         String alias = LEGACY_MODEL_ALIASES.get(id);
-        if (alias != null && currentModels.contains(alias)) {
+        if (alias != null) {
             return alias;
+        }
+        String prefix = id.startsWith("block/") ? "block/" : (id.startsWith("item/") ? "item/" : null);
+        if (prefix == null) {
+            return id;
+        }
+        String patterned = matchLegacyModelPattern(prefix, id.substring(prefix.length()));
+        return patterned != null ? patterned : id;
+    }
+
+    private static String resolveSyntheticModel(
+            String id,
+            Map<String, String> blockMap,
+            Map<String, String> itemMap,
+            Set<String> currentModels,
+            Map<String, String> canonicalModelToCurrent
+    ) {
+        String byCanonical = canonicalModelToCurrent.get(canonicalModelId(id));
+        if (byCanonical != null) {
+            return byCanonical;
         }
         String prefix = id.startsWith("block/") ? "block/" : (id.startsWith("item/") ? "item/" : null);
         if (prefix == null) {
             return null;
         }
         String leaf = id.substring(prefix.length());
-        String patterned = matchLegacyModelPattern(prefix, leaf);
-        if (patterned != null && currentModels.contains(patterned)) {
-            return patterned;
-        }
         String mapped = ("block/".equals(prefix) ? blockMap : itemMap).get(leaf);
         String base = mapped != null ? mapped : leaf;
         if (currentModels.contains(prefix + base)) {

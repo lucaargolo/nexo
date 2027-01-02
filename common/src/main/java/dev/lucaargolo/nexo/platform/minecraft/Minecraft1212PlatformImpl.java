@@ -2487,197 +2487,197 @@ public final class Minecraft1212PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> equipmentHorseBodyDiamond() {
-            return null;
+            return get("textures/entity/horse/armor/horse_armor_diamond.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHorseBodyGold() {
-            return null;
+            return get("textures/entity/horse/armor/horse_armor_gold.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHorseBodyIron() {
-            return null;
+            return get("textures/entity/horse/armor/horse_armor_iron.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHorseBodyLeather() {
-            return null;
+            return get("textures/entity/horse/armor/horse_armor_leather.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHumanoidChainmail() {
-            return null;
+            return get("textures/models/armor/chainmail_layer_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHumanoidDiamond() {
-            return null;
+            return get("textures/models/armor/diamond_layer_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHumanoidGold() {
-            return null;
+            return get("textures/models/armor/gold_layer_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHumanoidIron() {
-            return null;
+            return get("textures/models/armor/iron_layer_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHumanoidLeather() {
-            return null;
+            return get("textures/models/armor/leather_layer_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHumanoidLeatherOverlay() {
-            return null;
+            return get("textures/models/armor/leather_layer_1_overlay.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHumanoidNetherite() {
-            return null;
+            return get("textures/models/armor/netherite_layer_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHumanoidTurtleScute() {
-            return null;
+            return get("textures/models/armor/turtle_layer_1.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHumanoidLeggingsChainmail() {
-            return null;
+            return get("textures/models/armor/chainmail_layer_2.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHumanoidLeggingsDiamond() {
-            return null;
+            return get("textures/models/armor/diamond_layer_2.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHumanoidLeggingsGold() {
-            return null;
+            return get("textures/models/armor/gold_layer_2.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHumanoidLeggingsIron() {
-            return null;
+            return get("textures/models/armor/iron_layer_2.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHumanoidLeggingsLeather() {
-            return null;
+            return get("textures/models/armor/leather_layer_2.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHumanoidLeggingsLeatherOverlay() {
-            return null;
+            return get("textures/models/armor/leather_layer_2_overlay.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentHumanoidLeggingsNetherite() {
-            return null;
+            return get("textures/models/armor/netherite_layer_2.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyBlack() {
-            return null;
+            return get("textures/entity/llama/decor/black.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyBlue() {
-            return null;
+            return get("textures/entity/llama/decor/blue.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyBrown() {
-            return null;
+            return get("textures/entity/llama/decor/brown.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyCyan() {
-            return null;
+            return get("textures/entity/llama/decor/cyan.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyGray() {
-            return null;
+            return get("textures/entity/llama/decor/gray.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyGreen() {
-            return null;
+            return get("textures/entity/llama/decor/green.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyLightBlue() {
-            return null;
+            return get("textures/entity/llama/decor/light_blue.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyLightGray() {
-            return null;
+            return get("textures/entity/llama/decor/light_gray.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyLime() {
-            return null;
+            return get("textures/entity/llama/decor/lime.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyMagenta() {
-            return null;
+            return get("textures/entity/llama/decor/magenta.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyOrange() {
-            return null;
+            return get("textures/entity/llama/decor/orange.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyPink() {
-            return null;
+            return get("textures/entity/llama/decor/pink.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyPurple() {
-            return null;
+            return get("textures/entity/llama/decor/purple.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyRed() {
-            return null;
+            return get("textures/entity/llama/decor/red.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyTraderLlama() {
-            return null;
+            return get("textures/entity/llama/decor/trader_llama.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyWhite() {
-            return null;
+            return get("textures/entity/llama/decor/white.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentLlamaBodyYellow() {
-            return null;
+            return get("textures/entity/llama/decor/yellow.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentWingsElytra() {
-            return null;
+            return get("textures/entity/elytra.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentWolfBodyArmadilloScute() {
-            return null;
+            return get("textures/entity/wolf/wolf_armor.png");
         }
 
         @Override
         public @Nullable Resource<Image> equipmentWolfBodyArmadilloScuteOverlay() {
-            return null;
+            return get("textures/entity/wolf/wolf_armor_overlay.png");
         }
 
         @Override
@@ -3061,182 +3061,182 @@ public final class Minecraft1212PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> entityHumanoidBolt() {
-            return null;
+            return get("textures/trims/models/armor/bolt.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidCoast() {
-            return null;
+            return get("textures/trims/models/armor/coast.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidDune() {
-            return null;
+            return get("textures/trims/models/armor/dune.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidEye() {
-            return null;
+            return get("textures/trims/models/armor/eye.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidFlow() {
-            return null;
+            return get("textures/trims/models/armor/flow.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidHost() {
-            return null;
+            return get("textures/trims/models/armor/host.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidRaiser() {
-            return null;
+            return get("textures/trims/models/armor/raiser.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidRib() {
-            return null;
+            return get("textures/trims/models/armor/rib.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidSentry() {
-            return null;
+            return get("textures/trims/models/armor/sentry.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidShaper() {
-            return null;
+            return get("textures/trims/models/armor/shaper.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidSilence() {
-            return null;
+            return get("textures/trims/models/armor/silence.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidSnout() {
-            return null;
+            return get("textures/trims/models/armor/snout.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidSpire() {
-            return null;
+            return get("textures/trims/models/armor/spire.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidTide() {
-            return null;
+            return get("textures/trims/models/armor/tide.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidVex() {
-            return null;
+            return get("textures/trims/models/armor/vex.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidWard() {
-            return null;
+            return get("textures/trims/models/armor/ward.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidWayfinder() {
-            return null;
+            return get("textures/trims/models/armor/wayfinder.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidWild() {
-            return null;
+            return get("textures/trims/models/armor/wild.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsBolt() {
-            return null;
+            return get("textures/trims/models/armor/bolt_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsCoast() {
-            return null;
+            return get("textures/trims/models/armor/coast_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsDune() {
-            return null;
+            return get("textures/trims/models/armor/dune_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsEye() {
-            return null;
+            return get("textures/trims/models/armor/eye_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsFlow() {
-            return null;
+            return get("textures/trims/models/armor/flow_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsHost() {
-            return null;
+            return get("textures/trims/models/armor/host_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsRaiser() {
-            return null;
+            return get("textures/trims/models/armor/raiser_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsRib() {
-            return null;
+            return get("textures/trims/models/armor/rib_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsSentry() {
-            return null;
+            return get("textures/trims/models/armor/sentry_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsShaper() {
-            return null;
+            return get("textures/trims/models/armor/shaper_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsSilence() {
-            return null;
+            return get("textures/trims/models/armor/silence_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsSnout() {
-            return null;
+            return get("textures/trims/models/armor/snout_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsSpire() {
-            return null;
+            return get("textures/trims/models/armor/spire_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsTide() {
-            return null;
+            return get("textures/trims/models/armor/tide_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsVex() {
-            return null;
+            return get("textures/trims/models/armor/vex_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsWard() {
-            return null;
+            return get("textures/trims/models/armor/ward_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsWayfinder() {
-            return null;
+            return get("textures/trims/models/armor/wayfinder_leggings.png");
         }
 
         @Override
         public @Nullable Resource<Image> entityHumanoidLeggingsWild() {
-            return null;
+            return get("textures/trims/models/armor/wild_leggings.png");
         }
 
     }

@@ -1667,7 +1667,7 @@ public final class Minecraft12111PlatformImpl extends VersionedMinecraftPlatform
 
         @Override
         public @Nullable Resource<Image> celestialSun() {
-            return null;
+            return get("textures/environment/sun.png");
         }
 
     }

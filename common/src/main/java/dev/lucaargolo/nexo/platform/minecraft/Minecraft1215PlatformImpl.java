@@ -1900,7 +1900,7 @@ public final class Minecraft1215PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> chickenTemperateChicken() {
-            return null;
+            return get("textures/entity/chicken.png");
         }
 
         @Override
@@ -1915,7 +1915,7 @@ public final class Minecraft1215PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> cowTemperateCow() {
-            return null;
+            return get("textures/entity/cow/cow.png");
         }
 
         @Override
@@ -1945,7 +1945,7 @@ public final class Minecraft1215PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> equipmentPigSaddleSaddle() {
-            return null;
+            return get("textures/entity/pig/pig_saddle.png");
         }
 
         @Override
@@ -1955,7 +1955,7 @@ public final class Minecraft1215PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> equipmentStriderSaddleSaddle() {
-            return null;
+            return get("textures/entity/strider/strider_saddle.png");
         }
 
         @Override
@@ -1970,7 +1970,7 @@ public final class Minecraft1215PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> pigTemperatePig() {
-            return null;
+            return get("textures/entity/pig/pig.png");
         }
 
         @Override
@@ -1980,7 +1980,7 @@ public final class Minecraft1215PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> sheepSheepWool() {
-            return null;
+            return get("textures/entity/sheep/sheep_fur.png");
         }
 
         @Override
@@ -2436,7 +2436,7 @@ public final class Minecraft1215PlatformImpl extends VersionedMinecraftPlatformI
 
         @Override
         public @Nullable Resource<Image> enchantedGlintArmor() {
-            return null;
+            return get("textures/misc/enchanted_glint_entity.png");
         }
 
     }

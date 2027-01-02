@@ -1195,22 +1195,22 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> blocksCarrots0() {
-            return get("textures/block/carrots_stage0.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksCarrots1() {
-            return get("textures/block/carrots_stage1.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksCarrots2() {
-            return get("textures/block/carrots_stage2.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksCarrots3() {
-            return get("textures/block/carrots_stage3.png");
+            return null;
         }
 
         @Override
@@ -1320,17 +1320,17 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> blocksCocoa0() {
-            return get("textures/block/cocoa_stage0.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksCocoa1() {
-            return get("textures/block/cocoa_stage1.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksCocoa2() {
-            return get("textures/block/cocoa_stage2.png");
+            return null;
         }
 
         @Override
@@ -1405,52 +1405,52 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> blocksDestroy0() {
-            return get("textures/block/destroy_stage_0.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy1() {
-            return get("textures/block/destroy_stage_1.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy2() {
-            return get("textures/block/destroy_stage_2.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy3() {
-            return get("textures/block/destroy_stage_3.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy4() {
-            return get("textures/block/destroy_stage_4.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy5() {
-            return get("textures/block/destroy_stage_5.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy6() {
-            return get("textures/block/destroy_stage_6.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy7() {
-            return get("textures/block/destroy_stage_7.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy8() {
-            return get("textures/block/destroy_stage_8.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksDestroy9() {
-            return get("textures/block/destroy_stage_9.png");
+            return null;
         }
 
         @Override
@@ -1890,22 +1890,22 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> blocksPotatoes0() {
-            return get("textures/block/potatoes_stage0.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksPotatoes1() {
-            return get("textures/block/potatoes_stage1.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksPotatoes2() {
-            return get("textures/block/potatoes_stage2.png");
+            return null;
         }
 
         @Override
         public @Nullable Resource<Image> blocksPotatoes3() {
-            return get("textures/block/potatoes_stage3.png");
+            return null;
         }
 
         @Override
@@ -2160,7 +2160,7 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> blocksThinglassTop() {
-            return get("textures/block/glass_pane_top.png");
+            return null;
         }
 
         @Override
@@ -2740,7 +2740,7 @@ public final class Minecraft150PlatformImpl extends VersionedMinecraftPlatformIm
 
         @Override
         public @Nullable Resource<Image> itemsGoldnugget() {
-            return get("textures/item/gold_nugget.png");
+            return null;
         }
 
         @Override

@@ -2,8 +2,10 @@ package dev.lucaargolo.nexo.codegen.catalog;
 
 import dev.lucaargolo.nexo.codegen.source.MinecraftNaming;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
 
 public final class ImageCatalogs {
 
@@ -180,6 +182,25 @@ public final class ImageCatalogs {
             Map.entry("entity/villager/librarian", "entity/villager/profession/librarian"),
             Map.entry("entity/villager/priest", "entity/villager/profession/cleric"),
             Map.entry("entity/villager/smith", "entity/villager/profession/weaponsmith"),
+            Map.entry("entity/banner/banner_base", "entity/banner_base"),
+            Map.entry("entity/chicken/chicken_temperate", "entity/chicken"),
+            Map.entry("entity/chicken/temperate_chicken", "entity/chicken"),
+            Map.entry("entity/cow/cow_temperate", "entity/cow/cow"),
+            Map.entry("entity/cow/temperate_cow", "entity/cow/cow"),
+            Map.entry("entity/cow/mooshroom_brown", "entity/cow/brown_mooshroom"),
+            Map.entry("entity/cow/mooshroom_red", "entity/cow/red_mooshroom"),
+            Map.entry("entity/endermite/endermite", "entity/endermite"),
+            Map.entry("entity/equipment/pig_saddle/saddle", "entity/pig/pig_saddle"),
+            Map.entry("entity/equipment/strider_saddle/saddle", "entity/strider/strider_saddle"),
+            Map.entry("entity/equipment/wings/elytra", "entity/elytra"),
+            Map.entry("entity/equipment/wolf_body/armadillo_scute", "entity/wolf/wolf_armor"),
+            Map.entry("entity/equipment/wolf_body/armadillo_scute_overlay", "entity/wolf/wolf_armor_overlay"),
+            Map.entry("entity/pig/pig_temperate", "entity/pig/pig"),
+            Map.entry("entity/pig/temperate_pig", "entity/pig/pig"),
+            Map.entry("entity/sheep/sheep_wool", "entity/sheep/sheep_fur"),
+            Map.entry("entity/trident/trident", "entity/trident"),
+            Map.entry("entity/trident/trident_riptide", "entity/trident_riptide"),
+            Map.entry("environment/celestial/sun", "environment/sun"),
             Map.entry("environment/moon", "environment/moon_phases"),
             Map.entry("gui/container/legacy_smithing", "gui/container/smithing"),
             Map.entry("gui/container/villager2", "gui/container/villager"),
@@ -191,6 +212,7 @@ public final class ImageCatalogs {
             Map.entry("gui/options_background", "gui/menu_background"),
             Map.entry("gui/title/mojang", "gui/title/mojangstudios"),
             Map.entry("mob_effect/bad_omen_121", "mob_effect/bad_omen"),
+            Map.entry("misc/enchanted_glint_armor", "misc/enchanted_glint_entity"),
             Map.entry("misc/enchanted_item_glint", "misc/enchanted_glint_item"),
             Map.entry("misc/enchanted_glint_entity", "misc/enchanted_glint_entity"),
             Map.entry("armor/witherarmor", "entity/wither/wither_armor"),
@@ -518,75 +540,143 @@ public final class ImageCatalogs {
 
     private ImageCatalogs() {}
 
-    public static String resolveImage(String version, String id, Set<String> currentImages, Map<String, String> blockMap, Map<String, String> itemMap) {
+    public static ImageIndex buildIndex(String currentVersion, Set<String> currentImages) {
+        Map<String, String> canonicalToCurrent = new LinkedHashMap<>();
+        Map<String, String> collapsedBlockToCurrent = new LinkedHashMap<>();
+        Map<String, String> collapsedItemToCurrent = new LinkedHashMap<>();
+        for (String curId : new TreeSet<>(currentImages)) {
+            String canonical = canonicalImageId(currentVersion, curId);
+            if (canonical == null) {
+                continue;
+            }
+            if (curId.equals(canonical)) {
+                canonicalToCurrent.put(canonical, curId);
+            } else {
+                canonicalToCurrent.putIfAbsent(canonical, curId);
+            }
+            if (canonical.startsWith("block/")) {
+                collapsedBlockToCurrent.putIfAbsent(canonical.substring(6).replace("_", ""), curId);
+            } else if (canonical.startsWith("item/")) {
+                collapsedItemToCurrent.putIfAbsent(canonical.substring(5).replace("_", ""), curId);
+            }
+        }
+        return new ImageIndex(currentImages, Map.copyOf(canonicalToCurrent), Map.copyOf(collapsedBlockToCurrent), Map.copyOf(collapsedItemToCurrent));
+    }
+
+    public static String resolveImage(String version, String id, ImageIndex index, Map<String, String> blockMap, Map<String, String> itemMap) {
+        String canonical = canonicalImageId(version, id);
+        if (canonical == null) {
+            return null;
+        }
+        String direct = index.canonicalToCurrent().get(canonical);
+        if (direct != null) {
+            return direct;
+        }
+        if (canonical.startsWith("block/")) {
+            String name = canonical.substring(6);
+            String mapped = blockMap.get(name);
+            if (mapped != null) {
+                String byMapped = index.canonicalToCurrent().get("block/" + mapped);
+                if (byMapped != null) {
+                    return byMapped;
+                }
+                if (index.currentImages().contains("block/" + mapped)) {
+                    return "block/" + mapped;
+                }
+            }
+            return index.collapsedBlockToCurrent().get(name.replace("_", ""));
+        }
+        if (canonical.startsWith("item/")) {
+            String name = canonical.substring(5);
+            String mapped = itemMap.get(name);
+            if (mapped != null) {
+                String byMapped = index.canonicalToCurrent().get("item/" + mapped);
+                if (byMapped != null) {
+                    return byMapped;
+                }
+                if (index.currentImages().contains("item/" + mapped)) {
+                    return "item/" + mapped;
+                }
+            }
+            return index.collapsedItemToCurrent().get(name.replace("_", ""));
+        }
+        return null;
+    }
+
+    private static String canonicalImageId(String version, String id) {
         boolean pre16 = MinecraftNaming.versionSortKey(version).compareTo(PRE_1_6_KEY) < 0;
         String norm = id.startsWith("textures/") ? id.substring("textures/".length()) : id;
         if (pre16) {
             String preMapped = PRE_1_6_IMAGES.get(norm);
             if (preMapped != null) {
-                return currentImages.contains(preMapped) ? preMapped : null;
+                return preMapped;
             }
             if (norm.startsWith("item/")) {
                 return null;
             }
         }
-        if (currentImages.contains(norm)) {
-            return norm;
-        }
         String general = GENERAL_IMAGE_ALIASES.get(norm);
-        if (general != null && currentImages.contains(general)) {
+        if (general != null) {
             return general;
         }
         if (norm.startsWith("entity/llama/decor/decor_")) {
-            String candidate = "entity/llama/decor/" + normalizeColor(norm.substring("entity/llama/decor/decor_".length()));
-            if (currentImages.contains(candidate)) {
-                return candidate;
-            }
+            return "entity/llama/decor/" + normalizeColor(norm.substring("entity/llama/decor/decor_".length()));
         }
         if (norm.startsWith("entity/decorated_pot/pottery_pattern_")) {
-            String candidate = "entity/decorated_pot/" + norm.substring("entity/decorated_pot/pottery_pattern_".length()) + "_pottery_pattern";
-            if (currentImages.contains(candidate)) {
-                return candidate;
-            }
+            return "entity/decorated_pot/" + norm.substring("entity/decorated_pot/pottery_pattern_".length()) + "_pottery_pattern";
+        }
+        String futureMapped = canonicalFutureImage(norm);
+        if (futureMapped != null) {
+            return futureMapped;
         }
         if (norm.startsWith("blocks/") || norm.startsWith("block/")) {
             String name = norm.substring(norm.indexOf('/') + 1);
-            String resolved = resolveBlockTexture(name, currentImages, blockMap);
-            if (resolved != null) {
-                return "block/" + resolved;
+            String direct = LEGACY_BLOCK_TEXTURES.get(name);
+            if (direct != null) {
+                return "block/" + direct;
             }
+            String patterned = matchLegacyBlockPattern(name);
+            return "block/" + (patterned != null ? patterned : name);
         }
         if (norm.startsWith("items/") || norm.startsWith("item/")) {
             String name = norm.substring(norm.indexOf('/') + 1);
-            String resolved = resolveItemTexture(name, currentImages, itemMap);
-            if (resolved != null) {
-                return "item/" + resolved;
+            String direct = LEGACY_ITEM_TEXTURES.get(name);
+            if (direct != null) {
+                return "item/" + direct;
             }
+            String patterned = matchLegacyItemPattern(name);
+            return "item/" + (patterned != null ? patterned : name);
         }
-        return null;
+        return norm;
     }
 
-    private static String resolveBlockTexture(String name, Set<String> currentImages, Map<String, String> blockMap) {
-        if (currentImages.contains("block/" + name)) {
-            return name;
+    private static String canonicalFutureImage(String norm) {
+        if (norm.startsWith("trims/entity/humanoid/")) {
+            return "trims/models/armor/" + norm.substring("trims/entity/humanoid/".length());
         }
-        String direct = LEGACY_BLOCK_TEXTURES.get(name);
-        if (direct != null && currentImages.contains("block/" + direct)) {
-            return direct;
+        if (norm.startsWith("trims/entity/humanoid_leggings/")) {
+            return "trims/models/armor/" + norm.substring("trims/entity/humanoid_leggings/".length()) + "_leggings";
         }
-        String mapped = blockMap.get(name);
-        if (mapped != null && currentImages.contains("block/" + mapped)) {
-            return mapped;
+        if (norm.startsWith("entity/equipment/humanoid/")) {
+            String mat = norm.substring("entity/equipment/humanoid/".length());
+            return switch (mat) {
+                case "leather_overlay" -> "models/armor/leather_layer_1_overlay";
+                case "turtle_scute" -> "models/armor/turtle_layer_1";
+                default -> "models/armor/" + mat + "_layer_1";
+            };
         }
-        String patterned = matchLegacyBlockPattern(name);
-        if (patterned != null && currentImages.contains("block/" + patterned)) {
-            return patterned;
+        if (norm.startsWith("entity/equipment/humanoid_leggings/")) {
+            String mat = norm.substring("entity/equipment/humanoid_leggings/".length());
+            return "leather_overlay".equals(mat) ? "models/armor/leather_layer_2_overlay" : "models/armor/" + mat + "_layer_2";
         }
-        String collapsed = name.replace("_", "");
-        for (String cur : currentImages) {
-            if (cur.startsWith("block/") && cur.substring(6).replace("_", "").equals(collapsed)) {
-                return cur.substring(6);
-            }
+        if (norm.startsWith("entity/equipment/horse_body/")) {
+            return "entity/horse/armor/horse_armor_" + norm.substring("entity/equipment/horse_body/".length());
+        }
+        if (norm.startsWith("entity/equipment/llama_body/")) {
+            return "entity/llama/decor/" + norm.substring("entity/equipment/llama_body/".length());
+        }
+        if (norm.startsWith("entity/cat/cat_")) {
+            return "entity/cat/" + norm.substring("entity/cat/cat_".length());
         }
         return null;
     }
@@ -672,31 +762,6 @@ public final class ImageCatalogs {
         return null;
     }
 
-    private static String resolveItemTexture(String name, Set<String> currentImages, Map<String, String> itemMap) {
-        if (currentImages.contains("item/" + name)) {
-            return name;
-        }
-        String direct = LEGACY_ITEM_TEXTURES.get(name);
-        if (direct != null && currentImages.contains("item/" + direct)) {
-            return direct;
-        }
-        String mapped = itemMap.get(name);
-        if (mapped != null && currentImages.contains("item/" + mapped)) {
-            return mapped;
-        }
-        String patterned = matchLegacyItemPattern(name);
-        if (patterned != null && currentImages.contains("item/" + patterned)) {
-            return patterned;
-        }
-        String collapsed = name.replace("_", "");
-        for (String cur : currentImages) {
-            if (cur.startsWith("item/") && cur.substring(5).replace("_", "").equals(collapsed)) {
-                return cur.substring(5);
-            }
-        }
-        return null;
-    }
-
     private static String matchLegacyItemPattern(String name) {
         if (name.startsWith("dyepowder_")) {
             String color = name.substring("dyepowder_".length());
@@ -776,5 +841,12 @@ public final class ImageCatalogs {
             default -> null;
         };
     }
+
+    public record ImageIndex(
+            Set<String> currentImages,
+            Map<String, String> canonicalToCurrent,
+            Map<String, String> collapsedBlockToCurrent,
+            Map<String, String> collapsedItemToCurrent
+    ) {}
 
 }

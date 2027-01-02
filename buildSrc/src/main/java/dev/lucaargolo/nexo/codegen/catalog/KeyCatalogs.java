@@ -66,9 +66,7 @@ public final class KeyCatalogs {
                 Set<String> cur = currentIds.getOrDefault(meta.accessor(), Set.of());
                 for (String id : new TreeSet<>(byAcc.getOrDefault(meta.accessor(), Set.of()))) {
                     String method = "blockSounds".equals(meta.accessor()) && "break".equals(id) ? "breakSound" : MinecraftNaming.toMethodName(id);
-                    String target = !cur.contains(id) && ("thirdperson".equals(id) || "firstperson".equals(id)) && cur.contains(id + "_righthand")
-                            ? id + "_righthand"
-                            : (!cur.contains(id) && "soundChannels".equals(meta.accessor()) && "sound".equals(id) && cur.contains("master") ? "master" : id);
+                    String target = resolveKeyTarget(meta.accessor(), id, cur);
                     keys.add(new KeyEntry(method, id, target));
                 }
                 entries.put(ver, List.copyOf(keys));
@@ -252,6 +250,31 @@ public final class KeyCatalogs {
     }
 
     // --- Key Extractors ---
+
+    private static String resolveKeyTarget(String accessor, String id, Set<String> cur) {
+        if (cur.contains(id)) {
+            return id;
+        }
+        if ("modelTransforms".equals(accessor)) {
+            if (("thirdperson".equals(id) || "firstperson".equals(id)) && cur.contains(id + "_righthand")) {
+                return id + "_righthand";
+            }
+            if (id.endsWith("_righthand")) {
+                String base = id.substring(0, id.length() - "_righthand".length());
+                if (cur.contains(base)) {
+                    return base;
+                }
+            }
+        } else if ("soundChannels".equals(accessor)) {
+            if ("sound".equals(id) && cur.contains("master")) {
+                return "master";
+            }
+            if ("master".equals(id) && cur.contains("sound")) {
+                return "sound";
+            }
+        }
+        return id;
+    }
 
     private static Map<String, Set<String>> extractKeyIds(GameIndex idx, VersionSnapshot snap) {
         Map<String, Set<String>> res = new LinkedHashMap<>();
