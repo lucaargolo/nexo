@@ -69,36 +69,7 @@ public final class ImageAssertions {
     }
 
     public static @NotNull Diff compare(@NotNull Image actual, @NotNull Image expected, int channelTolerance) {
-        Decoded a = decode(actual);
-        Decoded e = decode(expected);
-        if (a.width() != e.width() || a.height() != e.height()) {
-            return new Diff(a.width(), a.height(), e.width(), e.height(), a.width() * a.height(), a.width() * a.height(), 1.0, null);
-        }
-        int width = a.width();
-        int height = a.height();
-        int total = width * height;
-        int different = 0;
-        BufferedImage diffImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                int pa = a.argb(x, y);
-                int pe = e.argb(x, y);
-                int dr = Math.abs(((pa >> 16) & 0xFF) - ((pe >> 16) & 0xFF));
-                int dg = Math.abs(((pa >> 8) & 0xFF) - ((pe >> 8) & 0xFF));
-                int db = Math.abs((pa & 0xFF) - (pe & 0xFF));
-                int da = Math.abs(((pa >>> 24) & 0xFF) - ((pe >>> 24) & 0xFF));
-                if (dr > channelTolerance || dg > channelTolerance || db > channelTolerance || da > channelTolerance) {
-                    different++;
-                    diffImage.setRGB(x, y, 0xFFFF00FF);
-                } else {
-                    int gray = (((pa >> 16) & 0xFF) + ((pa >> 8) & 0xFF) + (pa & 0xFF)) / 3;
-                    int muted = gray / 3;
-                    diffImage.setRGB(x, y, (0xFF << 24) | (muted << 16) | (muted << 8) | muted);
-                }
-            }
-        }
-        double ratio = total == 0 ? 0.0 : (double) different / (double) total;
-        return new Diff(width, height, width, height, total, different, ratio, encodePng(diffImage));
+        return compare(actual, expected, channelTolerance, false);
     }
 
     public static void assertMatches(
@@ -109,8 +80,11 @@ public final class ImageAssertions {
             @Nullable Path dumpDirectory,
             @NotNull String name
     ) {
-        Diff diff = compare(actual, expected, channelTolerance);
+        Diff diff = compare(actual, expected, channelTolerance, false);
         if (diff.width() != diff.expectedWidth() || diff.height() != diff.expectedHeight() || diff.ratio() > maxDiffRatio) {
+            if (dumpDirectory != null && diff.width() == diff.expectedWidth() && diff.height() == diff.expectedHeight()) {
+                diff = compare(actual, expected, channelTolerance, true);
+            }
             String message = (diff.width() != diff.expectedWidth() || diff.height() != diff.expectedHeight())
                     ? String.format("Screenshot '%s' dimension mismatch: actual %dx%d vs expected %dx%d", name, diff.width(), diff.height(), diff.expectedWidth(), diff.expectedHeight())
                     : String.format("Screenshot '%s' differed by %.4f%% (%d/%d pixels, max allowed %.4f%%, tolerance %d)", name, diff.ratio() * 100.0, diff.differentPixels(), diff.totalPixels(), maxDiffRatio * 100.0, channelTolerance);
@@ -129,6 +103,41 @@ public final class ImageAssertions {
             }
             throw error;
         }
+    }
+
+    private static @NotNull Diff compare(@NotNull Image actual, @NotNull Image expected, int channelTolerance, boolean buildDiffImage) {
+        Decoded a = decode(actual);
+        Decoded e = decode(expected);
+        if (a.width() != e.width() || a.height() != e.height()) {
+            return new Diff(a.width(), a.height(), e.width(), e.height(), a.width() * a.height(), a.width() * a.height(), 1.0, null);
+        }
+        int width = a.width();
+        int height = a.height();
+        int total = width * height;
+        int different = 0;
+        BufferedImage diffImage = buildDiffImage ? new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB) : null;
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                int pa = a.argb(x, y);
+                int pe = e.argb(x, y);
+                int dr = Math.abs(((pa >> 16) & 0xFF) - ((pe >> 16) & 0xFF));
+                int dg = Math.abs(((pa >> 8) & 0xFF) - ((pe >> 8) & 0xFF));
+                int db = Math.abs((pa & 0xFF) - (pe & 0xFF));
+                int da = Math.abs(((pa >>> 24) & 0xFF) - ((pe >>> 24) & 0xFF));
+                if (dr > channelTolerance || dg > channelTolerance || db > channelTolerance || da > channelTolerance) {
+                    different++;
+                    if (diffImage != null) {
+                        diffImage.setRGB(x, y, 0xFFFF00FF);
+                    }
+                } else if (diffImage != null) {
+                    int gray = (((pa >> 16) & 0xFF) + ((pa >> 8) & 0xFF) + (pa & 0xFF)) / 3;
+                    int muted = gray / 3;
+                    diffImage.setRGB(x, y, (0xFF << 24) | (muted << 16) | (muted << 8) | muted);
+                }
+            }
+        }
+        double ratio = total == 0 ? 0.0 : (double) different / (double) total;
+        return new Diff(width, height, width, height, total, different, ratio, diffImage != null ? encodePng(diffImage) : null);
     }
 
     private static @NotNull Path resolveCaptureDir() {

@@ -181,12 +181,14 @@ public class MinecraftTestUnit extends TestUnit {
         }
         if (server != null) {
             int target = server.getTickCount() + ticks;
+            server.execute(() -> server.tickRateManager().requestGameToSprint(ticks));
             long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(Math.max(15, ticks / 5L));
             while (server.getTickCount() < target) {
                 if (System.nanoTime() > deadline) {
+                    server.execute(() -> server.tickRateManager().stopSprinting());
                     throw new AssertionError("Timed out waiting for " + ticks + " server ticks");
                 }
-                sleepQuietly(10);
+                sleepQuietly(2);
             }
             return;
         }
@@ -197,7 +199,7 @@ public class MinecraftTestUnit extends TestUnit {
             if (System.nanoTime() > deadline) {
                 throw new AssertionError("Timed out waiting for " + ticks + " client ticks");
             }
-            sleepQuietly(10);
+            sleepQuietly(5);
         }
     }
 
@@ -210,22 +212,37 @@ public class MinecraftTestUnit extends TestUnit {
     @Override
     public void waitUntil(@NotNull BooleanSupplier condition, @NotNull Duration timeout) {
         long deadline = System.nanoTime() + timeout.toNanos();
-        while (true) {
-            boolean met;
-            if (server != null) {
-                met = onServerThread(server, condition::getAsBoolean);
-            } else if (clientIndex >= 0) {
-                met = onClientThread(condition::getAsBoolean);
-            } else {
-                met = condition.getAsBoolean();
+        boolean sprinting = false;
+        try {
+            while (true) {
+                boolean met;
+                if (server != null) {
+                    met = onServerThread(server, condition::getAsBoolean);
+                } else if (clientIndex >= 0) {
+                    met = onClientThread(condition::getAsBoolean);
+                } else {
+                    met = condition.getAsBoolean();
+                }
+                if (met) {
+                    return;
+                }
+                if (System.nanoTime() > deadline) {
+                    throw new AssertionError("Timed out waiting for condition after " + timeout);
+                }
+                if (server != null) {
+                    sprinting = true;
+                    server.execute(() -> {
+                        if (!server.tickRateManager().isSprinting()) {
+                            server.tickRateManager().requestGameToSprint(10);
+                        }
+                    });
+                }
+                sleepQuietly(5);
             }
-            if (met) {
-                return;
+        } finally {
+            if (sprinting && server != null) {
+                server.execute(() -> server.tickRateManager().stopSprinting());
             }
-            if (System.nanoTime() > deadline) {
-                throw new AssertionError("Timed out waiting for condition after " + timeout);
-            }
-            sleepQuietly(20);
         }
     }
 

@@ -127,24 +127,17 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
                 registration.accept(event);
             }
         });
-        nexo.modBus().addListener(ModelLoadingQueryEvent.class, event -> {
-            UnbakedModel model;
-            Supplier<UnbakedModel> supplier = customModels.get(event.id());
+        nexo.modBus().addListener(ModelLoadingQueryEvent.class, event -> event.registerResolver(id -> {
+            Supplier<UnbakedModel> supplier = customModels.get(id);
             if (supplier != null) {
-                model = supplier.get();
+                UnbakedModel model = supplier.get();
                 if (model != null) {
-                    event.setResult(model);
-                    return;
+                    return model;
                 }
             }
-            supplier = blockModels.get(event.id());
-            if (supplier != null) {
-                model = supplier.get();
-                if (model != null) {
-                    event.setResult(model);
-                }
-            }
-        });
+            supplier = blockModels.get(id);
+            return supplier != null ? supplier.get() : null;
+        }));
         nexo.modBus().addListener(InjectOnAtlasStitchEvent.class, event -> event.injected().addAll(this.atlasHandler.getSpriteContents(event.atlas())));
         nexo.modBus().addListener(AtlasStitchedEvent.class, event -> this.atlasHandler.onAtlasStitched(event.atlas(), event.preparations()));
         nexo.modBus().addListener(RegisterClientReloadListenersEvent.class, event -> event.registerReloadListener(atlasHandler));

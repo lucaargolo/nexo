@@ -8,11 +8,13 @@ import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.unit.test.TestUnit;
+import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.ImageAssertions;
 import dev.lucaargolo.test.util.ModelTestHelper;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Vector3i;
 
 import java.util.List;
 import java.util.Objects;
@@ -66,8 +68,12 @@ public final class GltfModelTest {
                     ctx.setRenderHand(false);
                     ctx.setBackgroundColor(0.0F, 0.0F, 0.0F);
                     ctx.setCamera(0.5, 66.4, 0.2, 0.0F, 20.0F, 0.0F);
-                    ctx.waitTicks(15);
-                    ctx.waitFrames(10);
+                    ctx.waitUntil(() -> {
+                        WorldUnit w = ctx.world();
+                        return w != null && w.getBlock(new Vector3i(xs[xs.length - 1], 64, 4)) != null;
+                    });
+                    ctx.waitTicks(2);
+                    ctx.waitFrames(8);
 
                     Image shot = ctx.screenshot();
                     ImageAssertions.assertNotBlank(shot, "Portable glTF block models screenshot must not be blank");
@@ -87,10 +93,11 @@ public final class GltfModelTest {
                     for (int i = 0; i < PORTABLE_BLOCKS.size(); i++) {
                         ctx.runCommand("item replace entity @p hotbar." + i + " with " + PORTABLE_BLOCKS.get(i));
                     }
-                    ctx.waitTicks(10);
+                    ctx.waitTicks(2);
                     ctx.openScreen(Objects.requireNonNull(ctx.nexo().unit(portableItemsScreen)));
-                    ctx.waitTicks(10);
-                    ctx.waitFrames(8);
+                    ctx.waitUntil(() -> ctx.screen() != null);
+                    ctx.waitTicks(1);
+                    ctx.waitFrames(6);
 
                     Image shot = ctx.screenshot();
                     ImageAssertions.assertNotBlank(shot, "Portable glTF item models GUI screenshot must not be blank");
@@ -115,8 +122,12 @@ public final class GltfModelTest {
                         ctx.setRenderHand(false);
                         ctx.setBackgroundColor(0.0F, 0.0F, 0.0F);
                         ctx.setCamera(0.5, 66.2, 1.0, 0.0F, 22.0F, 0.0F);
-                        ctx.waitTicks(15);
-                        ctx.waitFrames(10);
+                        ctx.waitUntil(() -> {
+                            WorldUnit w = ctx.world();
+                            return w != null && w.getBlock(new Vector3i(xs[xs.length - 1], 64, 4)) != null;
+                        });
+                        ctx.waitTicks(2);
+                        ctx.waitFrames(8);
 
                         Image shot = ctx.screenshot();
                         ImageAssertions.assertNotBlank(shot, "Minecraft glTF block models screenshot must not be blank");
@@ -136,10 +147,11 @@ public final class GltfModelTest {
                         for (int i = 0; i < MINECRAFT_BLOCKS.size(); i++) {
                             ctx.runCommand("item replace entity @p hotbar." + i + " with " + MINECRAFT_BLOCKS.get(i));
                         }
-                        ctx.waitTicks(10);
+                        ctx.waitTicks(2);
                         ctx.openScreen(Objects.requireNonNull(ctx.nexo().unit(minecraftItemsScreen)));
-                        ctx.waitTicks(10);
-                        ctx.waitFrames(8);
+                        ctx.waitUntil(() -> ctx.screen() != null);
+                        ctx.waitTicks(1);
+                        ctx.waitFrames(6);
 
                         Image shot = ctx.screenshot();
                         ImageAssertions.assertNotBlank(shot, "Minecraft glTF item models GUI screenshot must not be blank");

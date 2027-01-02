@@ -11,6 +11,7 @@ import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.unit.test.TestUnit;
+import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.NexoTestMod;
@@ -19,6 +20,7 @@ import dev.lucaargolo.test.util.ModelTestHelper;
 import dev.lucaargolo.test.util.TestAssertions;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
+import org.joml.Vector3i;
 
 import java.util.List;
 import java.util.Objects;
@@ -113,8 +115,12 @@ public final class MinecraftModelTest {
                     ctx.setRenderHand(false);
                     ctx.setBackgroundColor(0.0F, 0.0F, 0.0F);
                     ctx.setCamera(0.5, 66.4, 0.2, 0.0F, 20.0F, 0.0F);
-                    ctx.waitTicks(15);
-                    ctx.waitFrames(10);
+                    ctx.waitUntil(() -> {
+                        WorldUnit w = ctx.world();
+                        return w != null && w.getBlock(new Vector3i(xs[xs.length - 1], 64, 4)) != null;
+                    });
+                    ctx.waitTicks(2);
+                    ctx.waitFrames(8);
 
                     Image shot = ctx.screenshot();
                     ImageAssertions.assertNotBlank(shot, "Portable block models screenshot must not be blank");
@@ -136,10 +142,11 @@ public final class MinecraftModelTest {
                     for (int i = 0; i < PORTABLE_ITEMS.size(); i++) {
                         ctx.runCommand("item replace entity @p hotbar." + i + " with " + PORTABLE_ITEMS.get(i));
                     }
-                    ctx.waitTicks(10);
+                    ctx.waitTicks(2);
                     ctx.openScreen(Objects.requireNonNull(ctx.nexo().unit(itemsScreen)));
-                    ctx.waitTicks(10);
-                    ctx.waitFrames(8);
+                    ctx.waitUntil(() -> ctx.screen() != null);
+                    ctx.waitTicks(1);
+                    ctx.waitFrames(6);
 
                     Image shot = ctx.screenshot();
                     ImageAssertions.assertNotBlank(shot, "Portable item models GUI screenshot must not be blank");
@@ -156,18 +163,18 @@ public final class MinecraftModelTest {
                     ctx.setRenderHand(true);
                     ctx.setBackgroundColor(0.0F, 0.0F, 0.0F);
                     ctx.setCamera(0.5, 66.62, 0.5, 0.0F, 0.0F, 0.0F);
-                    ctx.waitTicks(20);
+                    ctx.waitTicks(2);
 
                     ctx.runCommand("item replace entity @p hotbar.0 with " + ITEM_CUSTOM);
-                    ctx.waitTicks(15);
-                    ctx.waitFrames(8);
+                    ctx.waitTicks(10);
+                    ctx.waitFrames(6);
                     Image fpCustom = ctx.screenshot();
                     ImageAssertions.assertNotBlank(fpCustom, "First-person custom item screenshot must not be blank");
                     ImageAssertions.assertMatchesGolden(ctx.nexo(), "minecraft_model/item_custom_first_person", fpCustom);
 
                     ctx.runCommand("item replace entity @p hotbar.0 with " + ITEM_CUSTOM_PARENT_CUSTOM);
-                    ctx.waitTicks(15);
-                    ctx.waitFrames(8);
+                    ctx.waitTicks(10);
+                    ctx.waitFrames(6);
                     Image fpParent = ctx.screenshot();
                     ImageAssertions.assertNotBlank(fpParent, "First-person parented item screenshot must not be blank");
                     ImageAssertions.assertMatchesGolden(ctx.nexo(), "minecraft_model/item_parent_first_person", fpParent);
@@ -186,15 +193,15 @@ public final class MinecraftModelTest {
                     ctx.waitTicks(20);
 
                     ctx.runCommand("item replace entity @p hotbar.0 with " + ITEM_CUSTOM);
-                    ctx.waitTicks(15);
-                    ctx.waitFrames(8);
+                    ctx.waitTicks(10);
+                    ctx.waitFrames(6);
                     Image tpCustom = ctx.screenshot();
                     ImageAssertions.assertNotBlank(tpCustom, "Third-person custom item screenshot must not be blank");
                     ImageAssertions.assertMatchesGolden(ctx.nexo(), "minecraft_model/item_custom_third_person", tpCustom);
 
                     ctx.runCommand("item replace entity @p hotbar.0 with " + ITEM_CUSTOM_PARENT_CUSTOM);
-                    ctx.waitTicks(15);
-                    ctx.waitFrames(8);
+                    ctx.waitTicks(10);
+                    ctx.waitFrames(6);
                     Image tpParent = ctx.screenshot();
                     ImageAssertions.assertNotBlank(tpParent, "Third-person parented item screenshot must not be blank");
                     ImageAssertions.assertMatchesGolden(ctx.nexo(), "minecraft_model/item_parent_third_person", tpParent);
@@ -216,8 +223,12 @@ public final class MinecraftModelTest {
                         ctx.setRenderHand(false);
                         ctx.setBackgroundColor(0.0F, 0.0F, 0.0F);
                         ctx.setCamera(0.5, 66.4, 0.2, 0.0F, 20.0F, 0.0F);
-                        ctx.waitTicks(15);
-                        ctx.waitFrames(10);
+                        ctx.waitUntil(() -> {
+                            WorldUnit w = ctx.world();
+                            return w != null && w.getBlock(new Vector3i(xs[xs.length - 1], 64, 4)) != null;
+                        });
+                        ctx.waitTicks(2);
+                        ctx.waitFrames(8);
 
                         Image shot = ctx.screenshot();
                         ImageAssertions.assertNotBlank(shot, "Minecraft block models screenshot must not be blank");
@@ -239,10 +250,11 @@ public final class MinecraftModelTest {
                         for (int i = 0; i < MINECRAFT_ITEMS.size(); i++) {
                             ctx.runCommand("item replace entity @p hotbar." + i + " with " + MINECRAFT_ITEMS.get(i));
                         }
-                        ctx.waitTicks(10);
+                        ctx.waitTicks(2);
                         ctx.openScreen(Objects.requireNonNull(ctx.nexo().unit(itemsScreen)));
-                        ctx.waitTicks(10);
-                        ctx.waitFrames(8);
+                        ctx.waitUntil(() -> ctx.screen() != null);
+                        ctx.waitTicks(1);
+                        ctx.waitFrames(6);
 
                         Image shot = ctx.screenshot();
                         ImageAssertions.assertNotBlank(shot, "Minecraft item models GUI screenshot must not be blank");

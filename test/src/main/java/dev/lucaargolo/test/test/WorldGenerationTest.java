@@ -396,9 +396,9 @@ public final class WorldGenerationTest {
             assertEquals(netherrack, requireNonNull(nether.getBlock(quartzPos)).feature(), "Restoring vanilla quartz ore should revert to netherrack");
             assertTrue(nether.getDecoration(quartzPos) == null, "Vanilla decoration should be cleared after restore()");
 
-            // Vanilla structure previous() & restore() in minecraft:the_nether
+            // Vanilla structure previous() & restore() in minecraft:the_nether (skip chunk (0, 0) used by RaycastTest)
             StructureUnit vanillaStruct = null;
-            for (int cx = 0; cx < 16 && vanillaStruct == null; cx++) {
+            for (int cx = 2; cx < 18 && vanillaStruct == null; cx++) {
                 for (int cz = 0; cz < 16 && vanillaStruct == null; cz++) {
                     nether.getBlock(new Vector3i(cx * 16 + 8, 64, cz * 16 + 8));
                     for (StructureUnit candidate : nether.structures(new Vector3i(cx * 16, 0, cz * 16), new Vector3i(cx * 16 + 15, 128, cz * 16 + 15))) {

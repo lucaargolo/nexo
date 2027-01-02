@@ -33,6 +33,7 @@ neoForge {
         test {
             client()
             gameDirectory = file('runs/test')
+            programArguments.addAll('--username', 'NexoTest0')
             systemProperty('nexo.test', System.getProperty('nexo.test', 'true'))
         }
     }

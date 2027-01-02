@@ -113,12 +113,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.URL;
 import java.nio.ByteBuffer;
-import java.nio.file.FileSystem;
-import java.nio.file.FileSystems;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -249,10 +244,12 @@ public abstract class NexoMinecraft implements Nexo {
         if (this.getSide().isClient()) {
             try {
                 Minecraft minecraft = Minecraft.getInstance();
-                var optResource = minecraft.getResourceManager().getResource(rl);
-                if (optResource.isPresent()) {
-                    try (InputStream is = optResource.get().open()) {
-                        return is.readAllBytes();
+                if (minecraft != null && minecraft.getResourceManager() != null) {
+                    var optResource = minecraft.getResourceManager().getResource(rl);
+                    if (optResource.isPresent()) {
+                        try (InputStream is = optResource.get().open()) {
+                            return is.readAllBytes();
+                        }
                     }
                 }
             } catch (Exception e) {
@@ -289,28 +286,10 @@ public abstract class NexoMinecraft implements Nexo {
         // 4. Try Nexo mod (directory or JAR)
         Mod mod = getMod(location.namespace());
         if (mod != null) {
-            String resource = location.path();
-            Path modPath = mod.path();
             try {
-                if (Files.isDirectory(modPath)) {
-                    Path file = modPath.resolve(resource);
-                    if (Files.isRegularFile(file)) {
-                        return Files.readAllBytes(file);
-                    }
-                    // Fallback: classpath resource (resources dir separate from classes dir in dev)
-                    URL resourceUrl = Thread.currentThread().getContextClassLoader().getResource(resource);
-                    if (resourceUrl != null) {
-                        try (InputStream is = resourceUrl.openStream()) {
-                            return is.readAllBytes();
-                        }
-                    }
-                } else {
-                    try (FileSystem fs = FileSystems.newFileSystem(modPath, (ClassLoader) null)) {
-                        Path file = fs.getPath(resource);
-                        if (Files.isRegularFile(file)) {
-                            return Files.readAllBytes(file);
-                        }
-                    }
+                byte[] modBytes = this.discoveryHandler.readModResource(mod, location.path());
+                if (modBytes != null) {
+                    return modBytes;
                 }
             } catch (IOException e) {
                 LOGGER.debug("Failed to read resource {} from mod {}", location, mod.value());

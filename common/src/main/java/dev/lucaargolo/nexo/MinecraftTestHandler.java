@@ -69,6 +69,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -107,6 +108,7 @@ public abstract class MinecraftTestHandler {
     public static final String PROPERTY = "nexo.test";
     public static final String ROLE_PROPERTY = "nexo.test.role";
     public static final String TARGET_PROPERTY = "nexo.test.target";
+    public static final String LOAD_TARGETS_PROPERTY = "nexo.test.loadTargets";
     public static final String CLIENT_INDEX_PROPERTY = "nexo.test.clientIndex";
     public static final String SERVER_PORT_PROPERTY = "nexo.test.serverPort";
     public static final String WIDTH_PROPERTY = "nexo.test.width";
@@ -120,6 +122,7 @@ public abstract class MinecraftTestHandler {
     private final @NotNull AtomicLong clientTicks = new AtomicLong();
     private final @NotNull AtomicBoolean workerConnected = new AtomicBoolean();
     private final @NotNull AtomicBoolean stdinStarted = new AtomicBoolean();
+    private final @NotNull CompletableFuture<Void> orchestratorClientReady = new CompletableFuture<>();
 
     private final @NotNull ExecutorService workerExecutor = Executors.newSingleThreadExecutor(runnable -> {
         Thread thread = new Thread(runnable, "nexo-test-worker");
@@ -128,6 +131,9 @@ public abstract class MinecraftTestHandler {
     });
 
     private volatile @Nullable MinecraftServer activeServer;
+    private volatile @Nullable OrchestratorState activeOrchestrator;
+    private volatile @Nullable String activeTempClientWorld;
+    private volatile int connectedServerPort = -1;
 
     protected MinecraftTestHandler(@NotNull NexoMinecraft nexo) {
         this.nexo = nexo;
@@ -145,14 +151,63 @@ public abstract class MinecraftTestHandler {
         if (!isOrchestrator()) {
             return;
         }
-        int exitCode = 1;
-        try {
-            exitCode = executeOrchestrator();
-        } catch (Throwable throwable) {
-            NexoMinecraft.LOGGER.error("Nexo test orchestrator failed", throwable);
-        } finally {
-            Runtime.getRuntime().halt(exitCode);
+        List<Map.Entry<Location, TestBase>> selected = tests.entrySet().stream()
+                .filter(e -> matchesFilter(e.getKey()))
+                .toList();
+
+        NexoMinecraft.LOGGER.info("========================================");
+        NexoMinecraft.LOGGER.info("Nexo Test Suite: running {} test(s) on {}", selected.size(), nexo.getPlatform());
+        NexoMinecraft.LOGGER.info("========================================");
+
+        if (selected.isEmpty()) {
+            NexoMinecraft.LOGGER.warn("No Nexo tests matched filter '{}'", filter());
+            Runtime.getRuntime().halt(0);
+            return;
         }
+
+        List<Map.Entry<Location, TestBase>> clientLoading = selected.stream()
+                .filter(e -> !e.getValue().freshProcess() && e.getValue().phase() == TestBase.Phase.LOADING)
+                .filter(e -> !(e.getValue().hasServer() && e.getValue().clients() == 0))
+                .toList();
+        List<Map.Entry<Location, TestBase>> clientOnly = selected.stream()
+                .filter(e -> !e.getValue().freshProcess() && e.getValue().phase() != TestBase.Phase.LOADING)
+                .filter(e -> !e.getValue().hasServer() && e.getValue().clients() >= 1)
+                .toList();
+        List<Map.Entry<Location, TestBase>> multiplayer = selected.stream()
+                .filter(e -> !e.getValue().freshProcess() && e.getValue().phase() != TestBase.Phase.LOADING)
+                .filter(e -> e.getValue().hasServer() && e.getValue().clients() >= 1)
+                .toList();
+
+        List<TestOutcome> preOutcomes = new ArrayList<>();
+        for (Map.Entry<Location, TestBase> entry : clientLoading) {
+            preOutcomes.add(runInProcessLoadingTest(entry.getKey(), entry.getValue()));
+        }
+
+        boolean needClient = nexo.getSide().isClient() && (!clientOnly.isEmpty() || !multiplayer.isEmpty());
+        if (!needClient) {
+            int exitCode = 1;
+            try {
+                exitCode = executeOrchestrator(selected, preOutcomes, false);
+            } catch (Throwable throwable) {
+                NexoMinecraft.LOGGER.error("Nexo test orchestrator failed", throwable);
+            } finally {
+                Runtime.getRuntime().halt(exitCode);
+            }
+            return;
+        }
+
+        Thread orchestratorThread = new Thread(() -> {
+            int exitCode = 1;
+            try {
+                exitCode = executeOrchestrator(selected, preOutcomes, true);
+            } catch (Throwable throwable) {
+                NexoMinecraft.LOGGER.error("Nexo test orchestrator failed", throwable);
+            } finally {
+                Runtime.getRuntime().halt(exitCode);
+            }
+        }, "nexo-test-orchestrator");
+        orchestratorThread.setDaemon(true);
+        orchestratorThread.start();
     }
 
     public final void onLoadingComplete() {
@@ -160,6 +215,16 @@ public abstract class MinecraftTestHandler {
             return;
         }
         startWorkerStdinReader();
+        List<Location> loadTargets = loadTargets();
+        for (Location loadId : loadTargets) {
+            TestBase test = tests.get(loadId);
+            if (test == null || test.phase() != TestBase.Phase.LOADING) {
+                sendResult(loadId, false, "Loading test not found in worker: " + loadId, 0);
+                continue;
+            }
+            TestOutcome outcome = runInProcessLoadingTest(loadId, test);
+            sendResult(loadId, outcome.passed(), outcome.error(), outcome.durationMs());
+        }
         Location target = target();
         if (target == null) {
             return;
@@ -168,18 +233,9 @@ public abstract class MinecraftTestHandler {
         if (test == null || test.phase() != TestBase.Phase.LOADING) {
             return;
         }
-        long start = System.nanoTime();
-        try {
-            Consumer<TestUnit> action = test.loadAction();
-            if (action != null) {
-                action.accept(new MinecraftTestUnit(nexo, test, nexo.getSide(), this));
-            }
-            sendResult(target, true, null, Duration.ofNanos(System.nanoTime() - start).toMillis());
-        } catch (Throwable throwable) {
-            sendResult(target, false, stackTrace(throwable), Duration.ofNanos(System.nanoTime() - start).toMillis());
-        } finally {
-            Runtime.getRuntime().halt(0);
-        }
+        TestOutcome outcome = runInProcessLoadingTest(target, test);
+        sendResult(target, outcome.passed(), outcome.error(), outcome.durationMs());
+        Runtime.getRuntime().halt(0);
     }
 
     public final void onServerStarted(@NotNull MinecraftServer server) {
@@ -196,6 +252,12 @@ public abstract class MinecraftTestHandler {
     @SideExclusive(Side.CLIENT)
     public final void onClientTick() {
         clientTicks.incrementAndGet();
+        if (isOrchestrator()) {
+            if (!orchestratorClientReady.isDone() && isOnTitleScreen()) {
+                orchestratorClientReady.complete(null);
+            }
+            return;
+        }
         if (!isWorker() || role() != Role.CLIENT || target() != null) {
             return;
         }
@@ -214,7 +276,12 @@ public abstract class MinecraftTestHandler {
         JsonObject msg = ipcMessage("signal");
         msg.addProperty("test", test.toString());
         msg.addProperty("key", key);
-        emitWorkerIpc(msg);
+        OrchestratorState orchestrator = this.activeOrchestrator;
+        if (isOrchestrator() && orchestrator != null) {
+            orchestrator.broadcastSignal(null, msg);
+        } else {
+            emitWorkerIpc(msg);
+        }
     }
 
     public final void awaitSignal(@NotNull Location test, @NotNull String key, @NotNull Duration timeout) {
@@ -242,6 +309,19 @@ public abstract class MinecraftTestHandler {
             @NotNull Map<String, String> properties,
             int clientIndex
     );
+
+    private @NotNull TestOutcome runInProcessLoadingTest(@NotNull Location id, @NotNull TestBase test) {
+        long start = System.nanoTime();
+        try {
+            Consumer<TestUnit> action = test.loadAction();
+            if (action != null) {
+                action.accept(new MinecraftTestUnit(nexo, test, nexo.getSide(), this));
+            }
+            return new TestOutcome(id, true, null, Duration.ofNanos(System.nanoTime() - start).toMillis());
+        } catch (Throwable throwable) {
+            return new TestOutcome(id, false, stackTrace(throwable), Duration.ofNanos(System.nanoTime() - start).toMillis());
+        }
+    }
 
     private void markSignalReceived(@NotNull String fullKey) {
         receivedSignals.add(fullKey);
@@ -295,49 +375,58 @@ public abstract class MinecraftTestHandler {
             case "run" -> {
                 Location testId = Location.parse(message.get("test").getAsString());
                 int serverPort = message.has("serverPort") ? message.get("serverPort").getAsInt() : -1;
-                workerExecutor.submit(() -> executeWorkerTest(testId, serverPort));
+                boolean keepAlive = !message.has("keepAlive") || message.get("keepAlive").getAsBoolean();
+                workerExecutor.submit(() -> executeWorkerTest(testId, serverPort, keepAlive));
+            }
+            case "disconnect" -> {
+                if (role() == Role.CLIENT) {
+                    workerExecutor.submit(this::cleanupLocalClient);
+                }
             }
             case "shutdown" -> Runtime.getRuntime().halt(0);
             default -> {}
         }
     }
 
-    private void executeWorkerTest(@NotNull Location testId, int serverPort) {
+    private void executeWorkerTest(@NotNull Location testId, int serverPort, boolean keepAlive) {
         TestBase test = tests.get(testId);
         if (test == null) {
             sendResult(testId, false, "Test not found in worker: " + testId, 0);
             return;
         }
-        receivedSignals.clear();
-        signalWaiters.clear();
 
         long start = System.nanoTime();
-        String tempClientWorld = null;
         boolean passed = true;
         String error = null;
         try {
             if (role() == Role.SERVER) {
                 MinecraftServer server = Objects.requireNonNull(activeServer, "No active server in server test worker");
-                server.submit(() -> resetVoidWorld(server)).get(30, TimeUnit.SECONDS);
                 if (test.clients() > 0) {
                     waitForServerPlayers(server, test.clients(), Duration.ofSeconds(45));
-                    server.submit(() -> resetVoidWorld(server)).get(30, TimeUnit.SECONDS);
+                    for (int i = 0; i < test.clients(); i++) {
+                        awaitSignal(testId, "__nexo_client_ready_" + i, Duration.ofSeconds(45));
+                    }
+                }
+                server.submit(() -> resetVoidWorld(server)).get(30, TimeUnit.SECONDS);
+                if (test.clients() > 0) {
+                    sendSignal(testId, "__nexo_server_ready");
                 }
                 Consumer<TestUnit> action = test.serverAction();
                 if (action != null) {
                     action.accept(new MinecraftTestUnit(nexo, test, server, this));
                 }
             } else if (role() == Role.CLIENT) {
-                tempClientWorld = runClientTest(test, serverPort);
+                runClientTest(testId, test, clientIndex(), serverPort);
             }
         } catch (Throwable throwable) {
             passed = false;
             error = stackTrace(throwable);
         } finally {
+            clearSignalsForTest(testId);
             MinecraftServer server = activeServer;
-            if (role() == Role.CLIENT) {
-                cleanupClientAfterTest(tempClientWorld);
-            } else if (role() == Role.SERVER && test.clients() > 0 && server != null) {
+            if (role() == Role.CLIENT && (!keepAlive || !passed)) {
+                cleanupLocalClient();
+            } else if (role() == Role.SERVER && test.clients() > 0 && server != null && (!keepAlive || !passed)) {
                 waitForServerDisconnect(server, Duration.ofSeconds(10));
             }
         }
@@ -345,76 +434,276 @@ public abstract class MinecraftTestHandler {
     }
 
     @SideExclusive(Side.CLIENT)
-    private @Nullable String runClientTest(@NotNull TestBase test, int serverPort) throws Exception {
-        int clientIndex = clientIndex();
-        prepareClientForTest(test.width(), test.height());
-        String tempClientWorld = null;
+    private @NotNull WorkerResult executeLocalClientTest(@NotNull Location testId, @NotNull TestBase test, int serverPort, boolean keepAlive) {
+        long start = System.nanoTime();
+        boolean passed = true;
+        String error = null;
+        try {
+            runClientTest(testId, test, 0, serverPort);
+        } catch (Throwable throwable) {
+            passed = false;
+            error = stackTrace(throwable);
+        } finally {
+            clearSignalsForTest(testId);
+            if (!keepAlive || !passed) {
+                cleanupLocalClient();
+            }
+        }
+        return new WorkerResult(passed, error, Duration.ofNanos(System.nanoTime() - start).toMillis());
+    }
+
+    private void clearSignalsForTest(@NotNull Location testId) {
+        String prefix = testId + "#";
+        receivedSignals.removeIf(key -> key.startsWith(prefix));
+        signalWaiters.keySet().removeIf(key -> key.startsWith(prefix));
+    }
+
+    @SideExclusive(Side.CLIENT)
+    private void cleanupLocalClient() {
+        String tempWorld = this.activeTempClientWorld;
+        this.activeTempClientWorld = null;
+        this.connectedServerPort = -1;
+        cleanupClientAfterTest(tempWorld);
+    }
+
+    @SideExclusive(Side.CLIENT)
+    private void runClientTest(@NotNull Location testId, @NotNull TestBase test, int clientIndex, int serverPort) throws Exception {
+        prepareClientForTest(test.width(), test.height(), this.nexo);
         if (test.phase() == TestBase.Phase.WORLD) {
             if (serverPort > 0) {
-                connectClientToServer(serverPort);
+                if (this.connectedServerPort != serverPort || !isClientInWorld()) {
+                    if (this.activeTempClientWorld != null || isClientInWorld()) {
+                        cleanupLocalClient();
+                    }
+                    connectClientToServer(serverPort);
+                    this.connectedServerPort = serverPort;
+                }
+                sendSignal(testId, "__nexo_client_ready_" + clientIndex);
+                awaitSignal(testId, "__nexo_server_ready", Duration.ofSeconds(30));
             } else {
-                tempClientWorld = startClientTempVoidWorld();
+                if (this.connectedServerPort > 0) {
+                    cleanupLocalClient();
+                }
+                if (this.activeTempClientWorld == null || !isClientInSingleplayerWorld()) {
+                    this.activeTempClientWorld = startClientTempVoidWorld();
+                } else {
+                    resetIntegratedServerWorld();
+                }
             }
         } else if (test.phase() == TestBase.Phase.SCREEN) {
+            if (this.activeTempClientWorld != null || isClientInWorld()) {
+                cleanupLocalClient();
+            }
             showTitleScreen();
         }
         Consumer<TestUnit> action = test.clientAction(clientIndex);
         if (action != null) {
             action.accept(new MinecraftTestUnit(nexo, test, clientIndex, this));
         }
-        return tempClientWorld;
     }
 
-    private int executeOrchestrator() {
-        List<Map.Entry<Location, TestBase>> selected = tests.entrySet().stream()
-                .filter(e -> matchesFilter(e.getKey()))
+    private int executeOrchestrator(@NotNull List<Map.Entry<Location, TestBase>> selected, @NotNull List<TestOutcome> preOutcomes, boolean useLocalClient) {
+        List<TestOutcome> outcomes = new ArrayList<>(preOutcomes);
+        OrchestratorState state = new OrchestratorState(this::markSignalReceived);
+        this.activeOrchestrator = state;
+
+        List<Map.Entry<Location, TestBase>> freshTests = selected.stream()
+                .filter(e -> e.getValue().freshProcess())
                 .toList();
-
-        NexoMinecraft.LOGGER.info("========================================");
-        NexoMinecraft.LOGGER.info("Nexo Test Suite: running {} test(s) on {}", selected.size(), nexo.getPlatform());
-        NexoMinecraft.LOGGER.info("========================================");
-
-        if (selected.isEmpty()) {
-            NexoMinecraft.LOGGER.warn("No Nexo tests matched filter '{}'", filter());
-            return 0;
-        }
-
-        List<TestOutcome> outcomes = new ArrayList<>();
-        OrchestratorState state = new OrchestratorState();
-
-        for (Map.Entry<Location, TestBase> entry : selected) {
-            TestBase test = entry.getValue();
-            if (test.phase() == TestBase.Phase.LOADING) {
-                outcomes.add(runFreshProcessTest(state, entry.getKey(), test));
-            } else if (test.freshProcess()) {
-                outcomes.addAll(runPooledTests(state, test.hasServer(), test.clients(), List.of(entry)));
-            }
-        }
-
+        List<Map.Entry<Location, TestBase>> serverLoading = selected.stream()
+                .filter(e -> !e.getValue().freshProcess() && e.getValue().phase() == TestBase.Phase.LOADING)
+                .filter(e -> e.getValue().hasServer() && e.getValue().clients() == 0)
+                .toList();
         List<Map.Entry<Location, TestBase>> serverOnly = selected.stream()
                 .filter(e -> !e.getValue().freshProcess() && e.getValue().phase() != TestBase.Phase.LOADING)
                 .filter(e -> e.getValue().hasServer() && e.getValue().clients() == 0)
                 .toList();
-        if (!serverOnly.isEmpty()) {
-            outcomes.addAll(runPooledTests(state, true, 0, serverOnly));
-        }
-
         List<Map.Entry<Location, TestBase>> clientOnly = selected.stream()
                 .filter(e -> !e.getValue().freshProcess() && e.getValue().phase() != TestBase.Phase.LOADING)
                 .filter(e -> !e.getValue().hasServer() && e.getValue().clients() >= 1)
                 .toList();
-        if (!clientOnly.isEmpty()) {
-            int maxClients = clientOnly.stream().mapToInt(e -> e.getValue().clients()).max().orElse(1);
-            outcomes.addAll(runPooledTests(state, false, maxClients, clientOnly));
-        }
-
         List<Map.Entry<Location, TestBase>> multiplayer = selected.stream()
                 .filter(e -> !e.getValue().freshProcess() && e.getValue().phase() != TestBase.Phase.LOADING)
                 .filter(e -> e.getValue().hasServer() && e.getValue().clients() >= 1)
                 .toList();
-        if (!multiplayer.isEmpty()) {
-            int maxClients = multiplayer.stream().mapToInt(e -> e.getValue().clients()).max().orElse(1);
-            outcomes.addAll(runPooledTests(state, true, maxClients, multiplayer));
+
+        boolean needServer = !serverLoading.isEmpty() || !serverOnly.isEmpty() || !multiplayer.isEmpty();
+        int maxClients = Math.max(
+                clientOnly.stream().mapToInt(e -> e.getValue().clients()).max().orElse(0),
+                multiplayer.stream().mapToInt(e -> e.getValue().clients()).max().orElse(0)
+        );
+        int extraClients = useLocalClient ? Math.max(0, maxClients - 1) : maxClients;
+
+        List<Path> tempDirs = new ArrayList<>();
+        List<WorkerProcess> workers = new ArrayList<>();
+        int serverPort = -1;
+
+        try {
+            CompletableFuture<WorkerProcess> serverReady = null;
+            List<CompletableFuture<WorkerResult>> serverLoadFutures = new ArrayList<>();
+            List<CompletableFuture<WorkerProcess>> extraClientReadies = new ArrayList<>();
+
+            if (needServer) {
+                serverPort = findFreePort();
+                Path serverDir = Files.createTempDirectory("nexo-test-server-");
+                tempDirs.add(serverDir);
+                prepareDedicatedServerDir(serverDir, serverPort);
+                serverReady = state.expectWorker("server");
+                for (Map.Entry<Location, TestBase> entry : serverLoading) {
+                    serverLoadFutures.add(state.expectResult(entry.getKey(), "server"));
+                }
+
+                Map<String, String> props = new LinkedHashMap<>();
+                props.put(PROPERTY, "true");
+                props.put(ROLE_PROPERTY, "server");
+                props.put(SERVER_PORT_PROPERTY, Integer.toString(serverPort));
+                if (!serverLoading.isEmpty()) {
+                    String targets = String.join(",", serverLoading.stream().map(e -> e.getKey().toString()).toList());
+                    props.put(LOAD_TARGETS_PROPERTY, targets);
+                }
+                CompletableFuture<WorkerProcess> serverFuture = serverReady;
+                workers.add(startWorker(createWorkerProcess(Side.SERVER, serverDir, props, -1), "server", state, () -> {
+                    if (!serverFuture.isDone()) {
+                        serverFuture.completeExceptionally(new IllegalStateException("Test server worker exited before connecting"));
+                    }
+                    for (CompletableFuture<WorkerResult> loadFuture : serverLoadFutures) {
+                        if (!loadFuture.isDone()) {
+                            loadFuture.complete(new WorkerResult(false, "Test server worker exited before reporting loading test result", 0));
+                        }
+                    }
+                }));
+            }
+
+            int startClientIdx = useLocalClient ? 1 : 0;
+            for (int i = startClientIdx; i < startClientIdx + extraClients; i++) {
+                Path clientDir = Files.createTempDirectory("nexo-test-client-" + i + "-");
+                tempDirs.add(clientDir);
+                String label = "client-" + i;
+                CompletableFuture<WorkerProcess> clientFuture = state.expectWorker(label);
+                extraClientReadies.add(clientFuture);
+
+                Map<String, String> props = new LinkedHashMap<>();
+                props.put(PROPERTY, "true");
+                props.put(ROLE_PROPERTY, "client");
+                props.put(CLIENT_INDEX_PROPERTY, Integer.toString(i));
+                if (serverPort > 0) {
+                    props.put(SERVER_PORT_PROPERTY, Integer.toString(serverPort));
+                }
+                workers.add(startWorker(createWorkerProcess(Side.CLIENT, clientDir, props, i), label, state, () -> {
+                    if (!clientFuture.isDone()) {
+                        clientFuture.completeExceptionally(new IllegalStateException("Test " + label + " worker exited before connecting"));
+                    }
+                }));
+            }
+
+            // 1. Collect server LOADING results and run server-only tests concurrently with client boot & client-only tests
+            CompletableFuture<WorkerProcess> serverWorkFuture = CompletableFuture.completedFuture(null);
+            List<TestOutcome> serverOutcomes = Collections.synchronizedList(new ArrayList<>());
+            if (needServer && serverReady != null) {
+                CompletableFuture<WorkerProcess> finalServerReady = serverReady;
+                serverWorkFuture = CompletableFuture.supplyAsync(() -> {
+                    for (int i = 0; i < serverLoading.size(); i++) {
+                        Map.Entry<Location, TestBase> entry = serverLoading.get(i);
+                        try {
+                            WorkerResult result = serverLoadFutures.get(i).get(entry.getValue().timeout().toMillis(), TimeUnit.MILLISECONDS);
+                            serverOutcomes.add(new TestOutcome(entry.getKey(), result.passed(), result.error(), result.durationMs()));
+                        } catch (Throwable throwable) {
+                            serverOutcomes.add(new TestOutcome(entry.getKey(), false, stackTrace(throwable), 0));
+                        }
+                    }
+                    if (serverOnly.isEmpty() && multiplayer.isEmpty()) {
+                        return null;
+                    }
+                    try {
+                        WorkerProcess readyServer = finalServerReady.get(120, TimeUnit.SECONDS);
+                        for (Map.Entry<Location, TestBase> entry : serverOnly) {
+                            serverOutcomes.add(runSingleTest(state, entry.getKey(), entry.getValue(), readyServer, -1, false, List.of(), true));
+                        }
+                        return readyServer;
+                    } catch (Throwable throwable) {
+                        throw new NexoException("Server worker batch failed", throwable);
+                    }
+                });
+            }
+
+            // 2. Wait for orchestrator client (client-0) and any extra clients
+            if (useLocalClient) {
+                orchestratorClientReady.get(120, TimeUnit.SECONDS);
+            }
+            List<WorkerProcess> extraClientWorkers = new ArrayList<>();
+            for (CompletableFuture<WorkerProcess> future : extraClientReadies) {
+                extraClientWorkers.add(future.get(120, TimeUnit.SECONDS));
+            }
+
+            // 3. Run client-only tests in parallel with server boot/server-only tests, reusing a single void world
+            List<TestOutcome> clientOutcomes = new ArrayList<>();
+            if (!clientOnly.isEmpty()) {
+                for (int i = 0; i < clientOnly.size(); i++) {
+                    Map.Entry<Location, TestBase> entry = clientOnly.get(i);
+                    boolean keepAlive = i + 1 < clientOnly.size();
+                    clientOutcomes.add(runSingleTest(state, entry.getKey(), entry.getValue(), null, -1, useLocalClient, extraClientWorkers, keepAlive));
+                }
+                if (useLocalClient) {
+                    cleanupLocalClient();
+                }
+            }
+
+            WorkerProcess server = serverWorkFuture.get(180, TimeUnit.SECONDS);
+            outcomes.addAll(serverOutcomes);
+            outcomes.addAll(clientOutcomes);
+
+            // 4. Run multiplayer tests reusing the persistent connection to the shared server
+            if (!multiplayer.isEmpty() && server != null) {
+                for (int i = 0; i < multiplayer.size(); i++) {
+                    Map.Entry<Location, TestBase> entry = multiplayer.get(i);
+                    boolean nextSameClients = i + 1 < multiplayer.size()
+                            && multiplayer.get(i + 1).getValue().clients() == entry.getValue().clients();
+                    TestOutcome outcome = runSingleTest(state, entry.getKey(), entry.getValue(), server, serverPort, useLocalClient, extraClientWorkers, nextSameClients);
+                    outcomes.add(outcome);
+                    if (!outcome.passed()) {
+                        if (useLocalClient) {
+                            cleanupLocalClient();
+                        }
+                        JsonObject disconnectMsg = ipcMessage("disconnect");
+                        for (WorkerProcess clientWorker : extraClientWorkers) {
+                            clientWorker.send(disconnectMsg);
+                        }
+                    }
+                }
+                if (useLocalClient) {
+                    cleanupLocalClient();
+                }
+            }
+
+            // 5. Run any explicit freshProcess tests
+            for (Map.Entry<Location, TestBase> entry : freshTests) {
+                TestBase test = entry.getValue();
+                if (test.phase() == TestBase.Phase.LOADING) {
+                    outcomes.add(runFreshProcessTest(state, entry.getKey(), test));
+                } else {
+                    outcomes.addAll(runPooledTests(state, test.hasServer(), test.clients(), List.of(entry)));
+                }
+            }
+
+            JsonObject shutdown = ipcMessage("shutdown");
+            for (WorkerProcess worker : workers) {
+                worker.send(shutdown);
+            }
+        } catch (Throwable throwable) {
+            NexoMinecraft.LOGGER.error("Nexo test batch failed", throwable);
+            for (Map.Entry<Location, TestBase> entry : selected) {
+                if (outcomes.stream().noneMatch(o -> o.location().equals(entry.getKey()))) {
+                    outcomes.add(new TestOutcome(entry.getKey(), false, stackTrace(throwable), 0));
+                }
+            }
+        } finally {
+            this.activeOrchestrator = null;
+            for (WorkerProcess worker : workers) {
+                worker.stop();
+            }
+            for (Path dir : tempDirs) {
+                deleteDirectory(dir);
+            }
         }
 
         int passed = 0;
@@ -433,6 +722,59 @@ public abstract class MinecraftTestHandler {
         NexoMinecraft.LOGGER.info("Summary: {} passed, {} failed, {} total", passed, failed, outcomes.size());
         NexoMinecraft.LOGGER.info("========================================");
         return failed == 0 ? 0 : 1;
+    }
+
+    private @NotNull TestOutcome runSingleTest(
+            @NotNull OrchestratorState state,
+            @NotNull Location id,
+            @NotNull TestBase test,
+            @Nullable WorkerProcess server,
+            int serverPort,
+            boolean useLocalClient,
+            @NotNull List<WorkerProcess> extraClientWorkers,
+            boolean keepAlive
+    ) {
+        long start = System.nanoTime();
+        try {
+            List<CompletableFuture<WorkerResult>> results = new ArrayList<>();
+            JsonObject runMsg = ipcMessage("run");
+            runMsg.addProperty("test", id.toString());
+            runMsg.addProperty("serverPort", serverPort);
+            runMsg.addProperty("keepAlive", keepAlive);
+
+            if (server != null) {
+                results.add(state.expectResult(id, "server"));
+                server.send(runMsg);
+            }
+            int workerStartIndex = 0;
+            if (test.clients() > 0 && useLocalClient) {
+                workerStartIndex = 1;
+                results.add(CompletableFuture.supplyAsync(() -> executeLocalClientTest(id, test, serverPort, keepAlive), workerExecutor));
+            }
+            for (int i = workerStartIndex; i < test.clients(); i++) {
+                int workerIdx = useLocalClient ? i - 1 : i;
+                results.add(state.expectResult(id, "client-" + i));
+                extraClientWorkers.get(workerIdx).send(runMsg);
+            }
+
+            boolean allPassed = true;
+            StringBuilder errors = new StringBuilder();
+            long maxDuration = 0;
+            for (CompletableFuture<WorkerResult> future : results) {
+                WorkerResult result = future.get(test.timeout().toMillis(), TimeUnit.MILLISECONDS);
+                maxDuration = Math.max(maxDuration, result.durationMs());
+                if (!result.passed()) {
+                    allPassed = false;
+                    if (!errors.isEmpty()) {
+                        errors.append("\n---\n");
+                    }
+                    errors.append(result.error());
+                }
+            }
+            return new TestOutcome(id, allPassed, allPassed ? null : errors.toString(), maxDuration);
+        } catch (Throwable throwable) {
+            return new TestOutcome(id, false, stackTrace(throwable), Duration.ofNanos(System.nanoTime() - start).toMillis());
+        }
     }
 
     private @NotNull TestOutcome runFreshProcessTest(@NotNull OrchestratorState state, @NotNull Location id, @NotNull TestBase test) {
@@ -674,6 +1016,21 @@ public abstract class MinecraftTestHandler {
     public static @Nullable Location target() {
         String value = System.getProperty(TARGET_PROPERTY);
         return (value == null || value.isBlank()) ? null : Location.parse(value.trim());
+    }
+
+    public static @NotNull List<Location> loadTargets() {
+        String value = System.getProperty(LOAD_TARGETS_PROPERTY);
+        if (value == null || value.isBlank()) {
+            return List.of();
+        }
+        List<Location> result = new ArrayList<>();
+        for (String token : value.split(",")) {
+            String trimmed = token.trim();
+            if (!trimmed.isEmpty()) {
+                result.add(Location.parse(trimmed));
+            }
+        }
+        return result;
     }
 
     public static int clientIndex() {
@@ -987,8 +1344,8 @@ public abstract class MinecraftTestHandler {
             }
         }
         BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
-        for (int cx = -4; cx <= 4; cx++) {
-            for (int cz = -4; cz <= 4; cz++) {
+        for (int cx = -6; cx <= 6; cx++) {
+            for (int cz = -6; cz <= 6; cz++) {
                 if (!overworld.hasChunk(cx, cz)) {
                     continue;
                 }
@@ -1020,6 +1377,7 @@ public abstract class MinecraftTestHandler {
             ServerPlayer player = players.get(i);
             player.setGameMode(GameType.CREATIVE);
             player.getInventory().clearContent();
+            player.getInventory().selected = 0;
             player.removeAllEffects();
             player.setHealth(player.getMaxHealth());
             player.getFoodData().setFoodLevel(20);
@@ -1045,6 +1403,7 @@ public abstract class MinecraftTestHandler {
         rules.getRule(GameRules.RULE_MOBGRIEFING).set(false, server);
         rules.getRule(GameRules.RULE_KEEPINVENTORY).set(true, server);
         rules.getRule(GameRules.RULE_SENDCOMMANDFEEDBACK).set(false, server);
+        rules.getRule(GameRules.RULE_DO_IMMEDIATE_RESPAWN).set(false, server);
     }
 
     private static void deleteDirectory(@NotNull Path path) {
@@ -1073,12 +1432,48 @@ public abstract class MinecraftTestHandler {
     }
 
     @SideExclusive(Side.CLIENT)
-    private static void prepareClientForTest(int width, int height) throws Exception {
+    private static boolean isClientInWorld() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.level != null && mc.player != null;
+    }
+
+    @SideExclusive(Side.CLIENT)
+    private static boolean isClientInSingleplayerWorld() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.level != null && mc.player != null && mc.getSingleplayerServer() != null;
+    }
+
+    @SideExclusive(Side.CLIENT)
+    private static void resetIntegratedServerWorld() throws Exception {
+        Minecraft mc = Minecraft.getInstance();
+        MinecraftServer integrated = mc.getSingleplayerServer();
+        if (integrated != null) {
+            integrated.submit(() -> resetVoidWorld(integrated)).get(15, TimeUnit.SECONDS);
+        }
+    }
+
+    @SideExclusive(Side.CLIENT)
+    private static void prepareClientForTest(int width, int height, @NotNull NexoMinecraft nexo) throws Exception {
         Minecraft mc = Minecraft.getInstance();
         mc.submit(() -> {
             resetClientState(width, height);
             applyResolution(mc, width, height);
             mc.options.setCameraType(CameraType.FIRST_PERSON);
+            mc.getToasts().clear();
+            if (mc.level != null) {
+                mc.setScreen(null);
+                mc.particleEngine.setLevel(mc.level);
+                nexo.clearParticles();
+                mc.gui.getChat().clearMessages(true);
+                if (mc.player != null) {
+                    mc.player.tickCount = 0;
+                    mc.player.getInventory().selected = 0;
+                    mc.player.setYRot(0.0F);
+                    mc.player.setXRot(0.0F);
+                    mc.player.yRotO = 0.0F;
+                    mc.player.xRotO = 0.0F;
+                }
+            }
         }).get(15, TimeUnit.SECONDS);
     }
 
@@ -1269,9 +1664,14 @@ public abstract class MinecraftTestHandler {
 
     private static final class OrchestratorState {
 
+        private final @NotNull Consumer<String> localSignalReceiver;
         private final @NotNull Map<String, CompletableFuture<WorkerProcess>> workerFutures = new ConcurrentHashMap<>();
         private final @NotNull Map<String, CompletableFuture<WorkerResult>> resultFutures = new ConcurrentHashMap<>();
         private final @NotNull List<WorkerProcess> allWorkers = new CopyOnWriteArrayList<>();
+
+        OrchestratorState(@NotNull Consumer<String> localSignalReceiver) {
+            this.localSignalReceiver = localSignalReceiver;
+        }
 
         void reset() {
             workerFutures.clear();
@@ -1281,6 +1681,14 @@ public abstract class MinecraftTestHandler {
 
         void registerWorker(@NotNull WorkerProcess worker) {
             allWorkers.add(worker);
+        }
+
+        void broadcastSignal(@Nullable WorkerProcess exclude, @NotNull JsonObject message) {
+            for (WorkerProcess peer : allWorkers) {
+                if (peer != exclude) {
+                    peer.send(message);
+                }
+            }
         }
 
         @NotNull CompletableFuture<WorkerProcess> expectWorker(@NotNull String label) {
@@ -1318,11 +1726,8 @@ public abstract class MinecraftTestHandler {
                     }
                 }
                 case "signal" -> {
-                    for (WorkerProcess peer : allWorkers) {
-                        if (peer != worker) {
-                            peer.send(message);
-                        }
-                    }
+                    this.localSignalReceiver.accept(message.get("test").getAsString() + "#" + message.get("key").getAsString());
+                    broadcastSignal(worker, message);
                 }
                 default -> {}
             }

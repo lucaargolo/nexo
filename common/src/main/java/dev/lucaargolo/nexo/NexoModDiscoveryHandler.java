@@ -30,6 +30,7 @@ public abstract class NexoModDiscoveryHandler {
     protected final @NotNull Nexo nexo;
 
     private final Map<String, URLClassLoader> loaders = new HashMap<>();
+    private final Map<String, JarFile> modJars = new ConcurrentHashMap<>();
     private final List<ModDescriptor> discoveredMods = new ArrayList<>();
     private boolean discoveryComplete;
     private boolean modsInitialized;
@@ -68,15 +69,51 @@ public abstract class NexoModDiscoveryHandler {
         NexoMinecraft.LOGGER.info("Nexo mod initialization complete: {} mods initialized", initialized);
     }
 
+    public final byte @Nullable [] readModResource(@NotNull Nexo.Mod mod, @NotNull String resource) throws IOException {
+        Path modPath = mod.path();
+        if (Files.isDirectory(modPath)) {
+            Path file = modPath.resolve(resource);
+            if (Files.isRegularFile(file)) {
+                return Files.readAllBytes(file);
+            }
+            URL resourceUrl = Thread.currentThread().getContextClassLoader().getResource(resource);
+            if (resourceUrl != null) {
+                try (InputStream is = resourceUrl.openStream()) {
+                    return is.readAllBytes();
+                }
+            }
+            return null;
+        }
+        JarFile jar = this.modJars.get(mod.value());
+        if (jar == null) {
+            JarFile opened = new JarFile(modPath.toFile());
+            JarFile existing = this.modJars.putIfAbsent(mod.value(), opened);
+            if (existing != null) {
+                opened.close();
+                jar = existing;
+            } else {
+                jar = opened;
+            }
+        }
+        JarEntry entry = jar.getJarEntry(resource);
+        if (entry == null || entry.isDirectory()) {
+            return null;
+        }
+        try (InputStream is = jar.getInputStream(entry)) {
+            return is.readAllBytes();
+        }
+    }
+
     protected final void init(@NotNull Collection<@NotNull Path> jarPaths, @NotNull Collection<@NotNull Path> dirPaths) {
         if (this.discoveryComplete) {
             throw new IllegalStateException("Nexo mod discovery has already completed");
         }
 
         List<ModDescriptor> descriptors = new ArrayList<>();
-        for (Path jarPath : jarPaths) {
-            scanJarForModJson(jarPath, descriptors);
-        }
+        jarPaths.parallelStream()
+                .map(NexoModDiscoveryHandler::scanJarForModJson)
+                .filter(Objects::nonNull)
+                .forEachOrdered(descriptors::add);
         for (Path dirPath : dirPaths) {
             scanDirectoryForModJson(dirPath, descriptors);
         }
@@ -135,19 +172,19 @@ public abstract class NexoModDiscoveryHandler {
         }
     }
 
-    private static void scanJarForModJson(Path jarPath, List<ModDescriptor> descriptors) {
+    private static @Nullable ModDescriptor scanJarForModJson(Path jarPath) {
         try (JarFile jar = new JarFile(jarPath.toFile())) {
             JarEntry entry = jar.getJarEntry(MOD_JSON);
             if (entry != null) {
                 try (InputStream is = jar.getInputStream(entry); InputStreamReader reader = new InputStreamReader(is, StandardCharsets.UTF_8)) {
                     JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
-                    ModDescriptor descriptor = parseModDescriptor(json, jarPath);
-                    descriptors.add(descriptor);
+                    return parseModDescriptor(json, jarPath);
                 }
             }
         } catch (IOException e) {
             NexoMinecraft.LOGGER.warn("Failed to scan JAR for {}: {}", jarPath, e.getMessage());
         }
+        return null;
     }
 
     private static void scanDirectoryForModJson(Path dirPath, List<ModDescriptor> descriptors) {

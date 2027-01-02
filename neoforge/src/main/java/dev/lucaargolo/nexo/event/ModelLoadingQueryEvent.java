@@ -9,26 +9,27 @@ import net.neoforged.fml.event.IModBusEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+
 @SideExclusive(Side.CLIENT)
 public class ModelLoadingQueryEvent extends Event implements IModBusEvent {
 
-    private final @NotNull ResourceLocation id;
-    @Nullable private UnbakedModel result;
+    private final @NotNull List<@NotNull Function<@NotNull ResourceLocation, @Nullable UnbakedModel>> resolvers = new ArrayList<>();
 
-    public ModelLoadingQueryEvent(@NotNull ResourceLocation id) {
-        this.id = id;
+    public void registerResolver(@NotNull Function<@NotNull ResourceLocation, @Nullable UnbakedModel> resolver) {
+        this.resolvers.add(resolver);
     }
 
-    public @NotNull ResourceLocation id() {
-        return id;
-    }
-
-    public @Nullable UnbakedModel getResult() {
-        return result;
-    }
-
-    public void setResult(@Nullable UnbakedModel model) {
-        this.result = model;
+    public @Nullable UnbakedModel resolve(@NotNull ResourceLocation id) {
+        for (Function<ResourceLocation, UnbakedModel> resolver : this.resolvers) {
+            UnbakedModel model = resolver.apply(id);
+            if (model != null) {
+                return model;
+            }
+        }
+        return null;
     }
 
 }

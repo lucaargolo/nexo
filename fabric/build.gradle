@@ -53,6 +53,7 @@ loom {
             setConfigName('Fabric Test')
             ideConfigGenerated(true)
             runDir('runs/test')
+            programArgs '--username', 'NexoTest0'
             vmArg("-Dnexo.test=${System.getProperty('nexo.test', 'true')}")
         }
     }

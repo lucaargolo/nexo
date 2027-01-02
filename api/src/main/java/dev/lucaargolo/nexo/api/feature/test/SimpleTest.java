@@ -32,7 +32,7 @@ public final class SimpleTest extends TestBase {
     }
 
     public static @NotNull Builder loading() {
-        return new Builder(Phase.LOADING, false, 1, true);
+        return new Builder(Phase.LOADING, false, 1, false);
     }
 
     public static @NotNull Builder server() {
